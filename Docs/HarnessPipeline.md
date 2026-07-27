@@ -8,6 +8,17 @@ It is based on the role-separated pipeline described in `BaeJongHo/Unreal_Harnes
 Unreal work mixes C++, Blueprints, binary assets, generated code, editor-only state, and long builds.
 The harness keeps those concerns separated so feature work is easier to review, test, and recover.
 
+## Targeted Discovery
+
+Before scanning source or content, classify the request with `Docs/ProjectReferenceMap.md`.
+
+1. Inspect the listed primary reference path only.
+2. Read the directly relevant files and their concrete dependencies.
+3. Expand to an adjacent path only when an include, inheritance, call, asset reference, or error provides evidence.
+4. Use repository-wide search only for cross-cutting changes or when the map has no valid route.
+
+Keep generated and cached folders out of discovery. When ownership paths change, update the reference map in the same work item.
+
 ## Lazy Codex Overlay
 
 For large or unclear requests, this project uses the Lazy Codex overlay defined in `Docs/LazyCodexHarness.md`.
@@ -59,7 +70,7 @@ This means every feature should leave enough documentation for future release no
 
 Architect work is read-first and design-focused.
 
-- Inspect existing classes, modules, config, assets referenced by code, and branch context.
+- Use `Docs/ProjectReferenceMap.md` to inspect the smallest relevant set of classes, modules, config, assets, and branch context.
 - Ask questions when the request changes core design, player experience, or technical ownership.
 - Prefer UE 5.8 systems over legacy approaches.
 - Decide the C++ / Blueprint boundary.

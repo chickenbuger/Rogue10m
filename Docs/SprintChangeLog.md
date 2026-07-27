@@ -909,3 +909,20 @@
 - 검증: Editor 빌드 성공, 상속 Validator 통과, 실제 PIE에서 Human Male 자식 Pawn Spawn/Possess 및 EnterSelectedCharacter 후 로비 종료 확인, 최근 오류 로그 0건
 - 상태: 수정 및 자동 PIE 검증 완료
 - 관련 문서: `Feature/doc/2026-07-26_inherited-character-appearance.md`, `DevLog/20260726.txt`
+
+# Sprint#3-1 - 기능별 참조 지도와 좁은 탐색 규칙
+
+- 브랜치: `Sprint#3-1-project-reference-map`
+- 목표: 매 요청마다 저장소 전체를 스캔하지 않고 기능별 소유 경로에서 탐색을 시작하도록 하네스 기준을 추가한다.
+- 주요 변경:
+  - C++, Widget Blueprint, Data Asset, 콘텐츠, 설정, 빌드, 문서 작업의 1차 및 연관 참조 경로 정의
+  - 실제 의존성이 확인될 때만 탐색 범위를 확장하는 단계적 규칙 추가
+  - `AGENTS.md`와 `Docs/HarnessPipeline.md`에서 참조 지도를 기본 진입점으로 연결
+  - 폴더 추가 또는 이동 시 참조 지도를 함께 갱신하는 유지 규칙 추가
+- 검증: 현재 디렉터리 구조 대조, 문서 연결 검색, `Scripts/CheckGeneratedChanges.ps1`, `git diff --check`
+- 상태: 문서 구현 완료
+- 관련 문서:
+  - `Docs/ProjectReferenceMap.md`
+  - `Feature/architect/2026-07-28_project-reference-map.md`
+  - `Feature/doc/2026-07-28_project-reference-map.md`
+  - `DevLog/20260728.txt`
