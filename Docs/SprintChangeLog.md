@@ -3895,3 +3895,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 기존 OpenRunMap의 외곽 지형 211개를 제거해 자연 절벽 안쪽 1,012.5×562.5m를 남겼다. 새 도착점은 기획상의 남쪽 필드 입구다.
 - 유지 지형 높이와 충돌을 독립 재로드로 대조했다. 실제 포탈 보행, 보스 최종 타격·정산·귀환, 새 세션에서 저장 읽기를 검증했다.
 - 현재 작업 브랜치에서 검증을 마쳤다. [작업 계획](../Feature/architect/2026-11-22_openrun-playable-footprint.md) · [검증 결과](../Feature/doc/2026-11-22_openrun-playable-footprint.md)
+
+### Sprint#32-1 — 브랜치 통합, 애니메이션 예시 맵과 시작 장비
+- 작업 브랜치 다섯 개를 합쳤다. 재질 종속성 네 개를 복구하고 OpenRunMap 지형·충돌 컴포넌트 각 45개를 확인했다.
+- 예시 맵에 현재 클립 200개를 배치하고 신규 지급을 너클·대검·방어구로 정리했다.
+- Editor 빌드, 플레이 맵 재로드, 예시 맵 PIE 재생, 실제 플레이어의 두 무기 장착을 통과했다.
+- [계획](../Feature/architect/2026-11-26_integration-animation-review.md) · [결과](../Feature/doc/2026-11-26_integration-animation-review.md)

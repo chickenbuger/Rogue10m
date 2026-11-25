@@ -1,0 +1,1206 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/AnimationReview",
+  "stations": [
+    {
+      "station": "Clip - AM_Dodge_Roll",
+      "clip": "/Game/Rogue10m/Animation/Common/AM_Dodge_Roll.AM_Dodge_Roll",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Punch_01",
+      "clip": "/Game/Rogue10m/Animation/Common/AM_Punch_01.AM_Punch_01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Punch_02",
+      "clip": "/Game/Rogue10m/Animation/Common/AM_Punch_02.AM_Punch_02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Punch_03",
+      "clip": "/Game/Rogue10m/Animation/Common/AM_Punch_03.AM_Punch_03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Punch_Charged",
+      "clip": "/Game/Rogue10m/Animation/Common/AM_Punch_Charged.AM_Punch_Charged",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_CommonForwardRunLanding_L",
+      "clip": "/Game/Rogue10m/Animation/Common/Airborne/A_CommonForwardRunLanding_L.A_CommonForwardRunLanding_L",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_CommonSecondJumpImpulse",
+      "clip": "/Game/Rogue10m/Animation/Common/Airborne/A_CommonSecondJumpImpulse.A_CommonSecondJumpImpulse",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_CommonGroundedDefeat",
+      "clip": "/Game/Rogue10m/Animation/Common/Defeat/A_CommonGroundedDefeat.A_CommonGroundedDefeat",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_CommonShoulderRoll",
+      "clip": "/Game/Rogue10m/Animation/Common/Evade/A_CommonShoulderRoll.A_CommonShoulderRoll",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Jog_Bwd_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Jog_Bwd_Left_PalmReference.MF_Unarmed_Jog_Bwd_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Jog_Bwd_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Jog_Bwd_PalmReference.MF_Unarmed_Jog_Bwd_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Jog_Bwd_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Jog_Bwd_Right_PalmReference.MF_Unarmed_Jog_Bwd_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Jog_Fwd_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Jog_Fwd_Left_PalmReference.MF_Unarmed_Jog_Fwd_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Jog_Fwd_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Jog_Fwd_PalmReference.MF_Unarmed_Jog_Fwd_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Jog_Fwd_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Jog_Fwd_Right_PalmReference.MF_Unarmed_Jog_Fwd_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Jog_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Jog_Left_PalmReference.MF_Unarmed_Jog_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Jog_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Jog_Right_PalmReference.MF_Unarmed_Jog_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Walk_Bwd_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Walk_Bwd_Left_PalmReference.MF_Unarmed_Walk_Bwd_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Walk_Bwd_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Walk_Bwd_PalmReference.MF_Unarmed_Walk_Bwd_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Walk_Bwd_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Walk_Bwd_Right_PalmReference.MF_Unarmed_Walk_Bwd_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Walk_Fwd_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Walk_Fwd_Left_PalmReference.MF_Unarmed_Walk_Fwd_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Walk_Fwd_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Walk_Fwd_PalmReference.MF_Unarmed_Walk_Fwd_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Walk_Fwd_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Walk_Fwd_Right_PalmReference.MF_Unarmed_Walk_Fwd_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Walk_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Walk_Left_PalmReference.MF_Unarmed_Walk_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - MF_Unarmed_Walk_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Locomotion/PalmReference/MF_Unarmed_Walk_Right_PalmReference.MF_Unarmed_Walk_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Fighter_CombatIdle",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterStance/A_Fighter_CombatIdle.A_Fighter_CombatIdle",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_PlayerHitRecoil_Front",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterStance/A_PlayerHitRecoil_Front.A_PlayerHitRecoil_Front",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_PlayerHitRecoil_Rear",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterStance/A_PlayerHitRecoil_Rear.A_PlayerHitRecoil_Rear",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_Charged",
+      "clip": "/Game/Rogue10m/Animation/Combat/Knuckle/AM_Knuckle_Charged.AM_Knuckle_Charged",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/Knuckle/AM_Knuckle_Primary01.AM_Knuckle_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/Knuckle/AM_Knuckle_Primary02.AM_Knuckle_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/Knuckle/AM_Knuckle_Primary03.AM_Knuckle_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/Knuckle/AM_Knuckle_Special.AM_Knuckle_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Fighter_BreakingKick",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_BreakingKick.AM_Fighter_BreakingKick",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Fighter_FlowingCloud_LeftCounter",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_FlowingCloud_LeftCounter.AM_Fighter_FlowingCloud_LeftCounter",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Fighter_IronChain_TwoPunch",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_IronChain_TwoPunch.AM_Fighter_IronChain_TwoPunch",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Fighter_MountainSlam",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_MountainSlam.AM_Fighter_MountainSlam",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Fighter_Overlord_PowerPunch",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_Overlord_PowerPunch.AM_Fighter_Overlord_PowerPunch",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Fighter_ShoulderBash",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_ShoulderBash.AM_Fighter_ShoulderBash",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Fighter_BreakingKick",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/A_Fighter_BreakingKick.A_Fighter_BreakingKick",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Fighter_FlowingCloud_LeftCounter",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/A_Fighter_FlowingCloud_LeftCounter.A_Fighter_FlowingCloud_LeftCounter",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Fighter_IronChain_TwoPunch",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/A_Fighter_IronChain_TwoPunch.A_Fighter_IronChain_TwoPunch",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Fighter_Overlord_PowerPunch",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/A_Fighter_Overlord_PowerPunch.A_Fighter_Overlord_PowerPunch",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Fighter_ShoulderBash",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/A_Fighter_ShoulderBash.A_Fighter_ShoulderBash",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_BodyStraight",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_BodyStraight.AM_Knuckle_BodyStraight",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_HookFlurry",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_HookFlurry.AM_Knuckle_HookFlurry",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_Jab",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_Jab.AM_Knuckle_Jab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_ShortBlow",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_ShortBlow.AM_Knuckle_ShortBlow",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Knuckle_Uppercut",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_Uppercut.AM_Knuckle_Uppercut",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Unarmed_Hook",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_Hook.AM_Unarmed_Hook",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Unarmed_LeftJab",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_LeftJab.AM_Unarmed_LeftJab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Unarmed_RightJab",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_RightJab.AM_Unarmed_RightJab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Unarmed_Straight",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_Straight.AM_Unarmed_Straight",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Knuckle_BodyStraight",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Knuckle_BodyStraight.A_Knuckle_BodyStraight",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Knuckle_HookFlurry",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Knuckle_HookFlurry.A_Knuckle_HookFlurry",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Knuckle_Jab",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Knuckle_Jab.A_Knuckle_Jab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Knuckle_ShortBlow",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Knuckle_ShortBlow.A_Knuckle_ShortBlow",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Knuckle_Uppercut",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Knuckle_Uppercut.A_Knuckle_Uppercut",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Unarmed_Hook",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Unarmed_Hook.A_Unarmed_Hook",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Unarmed_LeftJab",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Unarmed_LeftJab.A_Unarmed_LeftJab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Unarmed_RightJab",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Unarmed_RightJab.A_Unarmed_RightJab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Unarmed_Straight",
+      "clip": "/Game/Rogue10m/Animation/Combat/FistAuthored/A_Unarmed_Straight.A_Unarmed_Straight",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_GreatSword_Charged",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Charged.AM_GreatSword_Charged",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_GreatSword_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Primary01.AM_GreatSword_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_GreatSword_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Primary02.AM_GreatSword_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_GreatSword_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Primary03.AM_GreatSword_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_GreatSword_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Special.AM_GreatSword_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Jog_Bwd_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Jog_Bwd_Left_PalmReference.A_Armed_MF_Unarmed_Jog_Bwd_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Jog_Bwd_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Jog_Bwd_PalmReference.A_Armed_MF_Unarmed_Jog_Bwd_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Jog_Bwd_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Jog_Bwd_Right_PalmReference.A_Armed_MF_Unarmed_Jog_Bwd_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Jog_Fwd_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Jog_Fwd_Left_PalmReference.A_Armed_MF_Unarmed_Jog_Fwd_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Jog_Fwd_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Jog_Fwd_PalmReference.A_Armed_MF_Unarmed_Jog_Fwd_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Jog_Fwd_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Jog_Fwd_Right_PalmReference.A_Armed_MF_Unarmed_Jog_Fwd_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Jog_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Jog_Left_PalmReference.A_Armed_MF_Unarmed_Jog_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Jog_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Jog_Right_PalmReference.A_Armed_MF_Unarmed_Jog_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Walk_Bwd_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Walk_Bwd_Left_PalmReference.A_Armed_MF_Unarmed_Walk_Bwd_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Walk_Bwd_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Walk_Bwd_PalmReference.A_Armed_MF_Unarmed_Walk_Bwd_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Walk_Bwd_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Walk_Bwd_Right_PalmReference.A_Armed_MF_Unarmed_Walk_Bwd_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Walk_Fwd_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Walk_Fwd_Left_PalmReference.A_Armed_MF_Unarmed_Walk_Fwd_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Walk_Fwd_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Walk_Fwd_PalmReference.A_Armed_MF_Unarmed_Walk_Fwd_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Walk_Fwd_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Walk_Fwd_Right_PalmReference.A_Armed_MF_Unarmed_Walk_Fwd_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Walk_Left_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Walk_Left_PalmReference.A_Armed_MF_Unarmed_Walk_Left_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MF_Unarmed_Walk_Right_PalmReference",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MF_Unarmed_Walk_Right_PalmReference.A_Armed_MF_Unarmed_Walk_Right_PalmReference",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Armed_MM_Idle",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_Armed_MM_Idle.A_Armed_MM_Idle",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_AltSlash04",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_AltSlash04.A_GreatSword_AltSlash04",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_AltSlash04Repair1",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_AltSlash04Repair1.A_GreatSword_AltSlash04Repair1",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_AltSlash04Repair1_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_AltSlash04Repair1_Human.A_GreatSword_AltSlash04Repair1_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_AltSlash04_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_AltSlash04_Human.A_GreatSword_AltSlash04_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_AltSlash05",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_AltSlash05.A_GreatSword_AltSlash05",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_AltSlash05Repair1",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_AltSlash05Repair1.A_GreatSword_AltSlash05Repair1",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_AltSlash05Repair1_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_AltSlash05Repair1_Human.A_GreatSword_AltSlash05Repair1_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_AltSlash05_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_AltSlash05_Human.A_GreatSword_AltSlash05_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_CapstoneChargeBrace",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_CapstoneChargeBrace.A_GreatSword_CapstoneChargeBrace",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Charged",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Charged.A_GreatSword_Charged",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Charged_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Charged_Human.A_GreatSword_Charged_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_Idle",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Idle.A_GreatSword_Idle",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Idle_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Idle_Human.A_GreatSword_Idle_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Primary01.A_GreatSword_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Primary01_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Primary01_Human.A_GreatSword_Primary01_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Primary02.A_GreatSword_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Primary02_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Primary02_Human.A_GreatSword_Primary02_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Primary03.A_GreatSword_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Primary03_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Primary03_Human.A_GreatSword_Primary03_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_Run",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Run.A_GreatSword_Run",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Run_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Run_Human.A_GreatSword_Run_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Special.A_GreatSword_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Special_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Special_Human.A_GreatSword_Special_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - A_GreatSword_Walk",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Walk.A_GreatSword_Walk",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Walk_Human",
+      "clip": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/A_GreatSword_Walk_Human.A_GreatSword_Walk_Human",
+      "mesh": "/Game/Rogue10m/Character/OwnerArms/SK_OwnerArms_Hu_M.SK_OwnerArms_Hu_M",
+      "skeleton": "/Game/StylizedCharacter/Meshes/Character/Human/Male/SKEL_Hu_M.SKEL_Hu_M"
+    },
+    {
+      "station": "Clip - AM_GreatSword_CapstoneRelease",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/AM_GreatSword_CapstoneRelease.AM_GreatSword_CapstoneRelease",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_GreatSword_CrushingSlash",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/AM_GreatSword_CrushingSlash.AM_GreatSword_CrushingSlash",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_GreatSword_GuardBreak",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/AM_GreatSword_GuardBreak.AM_GreatSword_GuardBreak",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_GreatSword_Whirlwind",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/AM_GreatSword_Whirlwind.AM_GreatSword_Whirlwind",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_CapstoneRelease",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/A_GreatSword_CapstoneRelease.A_GreatSword_CapstoneRelease",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_CrushingSlash",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/A_GreatSword_CrushingSlash.A_GreatSword_CrushingSlash",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_EarthSplitterCharge",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/A_GreatSword_EarthSplitterCharge.A_GreatSword_EarthSplitterCharge",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_EarthSplitterChargeFemale",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/A_GreatSword_EarthSplitterChargeFemale.A_GreatSword_EarthSplitterChargeFemale",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_EarthSplitterRelease",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/A_GreatSword_EarthSplitterRelease.A_GreatSword_EarthSplitterRelease",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_EarthSplitterReleaseFemale",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/A_GreatSword_EarthSplitterReleaseFemale.A_GreatSword_EarthSplitterReleaseFemale",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_GuardBreak",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/A_GreatSword_GuardBreak.A_GreatSword_GuardBreak",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_GreatSword_Whirlwind",
+      "clip": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/A_GreatSword_Whirlwind.A_GreatSword_Whirlwind",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Brawler_Uppercut",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Brawler_Uppercut.AM_Safe_Brawler_Uppercut",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Dagger_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dagger_Primary01.AM_Safe_Dagger_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Dagger_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dagger_Primary02.AM_Safe_Dagger_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Dagger_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dagger_Primary03.AM_Safe_Dagger_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Dagger_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dagger_Special.AM_Safe_Dagger_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Dodge_Step",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dodge_Step.AM_Safe_Dodge_Step",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_DualBlades_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualBlades_Primary01.AM_Safe_DualBlades_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_DualBlades_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualBlades_Primary02.AM_Safe_DualBlades_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_DualBlades_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualBlades_Primary03.AM_Safe_DualBlades_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_DualBlades_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualBlades_Special.AM_Safe_DualBlades_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_DualDaggers_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualDaggers_Primary01.AM_Safe_DualDaggers_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_DualDaggers_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualDaggers_Primary02.AM_Safe_DualDaggers_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_DualDaggers_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualDaggers_Primary03.AM_Safe_DualDaggers_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_DualDaggers_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualDaggers_Special.AM_Safe_DualDaggers_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Fighter_Overlord_PowerPunch",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Fighter_Overlord_PowerPunch.AM_Safe_Fighter_Overlord_PowerPunch",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_GreatSword_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_GreatSword_Primary02.AM_Safe_GreatSword_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_GreatSword_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_GreatSword_Special.AM_Safe_GreatSword_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Knuckle_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Knuckle_Special.AM_Safe_Knuckle_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_LongSword_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_LongSword_Primary01.AM_Safe_LongSword_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_LongSword_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_LongSword_Primary02.AM_Safe_LongSword_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_LongSword_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_LongSword_Primary03.AM_Safe_LongSword_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_LongSword_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_LongSword_Special.AM_Safe_LongSword_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Punch_01",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Punch_01.AM_Safe_Punch_01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Punch_02",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Punch_02.AM_Safe_Punch_02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Punch_03",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Punch_03.AM_Safe_Punch_03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Shield_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Shield_Primary01.AM_Safe_Shield_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Shield_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Shield_Primary02.AM_Safe_Shield_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Shield_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Shield_Primary03.AM_Safe_Shield_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_Shield_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Shield_Special.AM_Safe_Shield_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_SwordBuckler_Primary01",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_SwordBuckler_Primary01.AM_Safe_SwordBuckler_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_SwordBuckler_Primary02",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_SwordBuckler_Primary02.AM_Safe_SwordBuckler_Primary02",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_SwordBuckler_Primary03",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_SwordBuckler_Primary03.AM_Safe_SwordBuckler_Primary03",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - AM_Safe_SwordBuckler_Special",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_SwordBuckler_Special.AM_Safe_SwordBuckler_Special",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Safe_BrawlerUppercut",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/A_Safe_BrawlerUppercut.A_Safe_BrawlerUppercut",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Safe_Dodge_Step",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/A_Safe_Dodge_Step.A_Safe_Dodge_Step",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Safe_ForwardShortBlow",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/A_Safe_ForwardShortBlow.A_Safe_ForwardShortBlow",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Safe_Hook",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/A_Safe_Hook.A_Safe_Hook",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Safe_LeftJab",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/A_Safe_LeftJab.A_Safe_LeftJab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Safe_OverlordForwardPunch",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/A_Safe_OverlordForwardPunch.A_Safe_OverlordForwardPunch",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Safe_RightJab",
+      "clip": "/Game/Rogue10m/Animation/Combat/HeadSafe/A_Safe_RightJab.A_Safe_RightJab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+    },
+    {
+      "station": "Clip - A_Arin_Talk",
+      "clip": "/Game/Rogue10m/Characters/Arin/RefinedV3/Animations/A_Arin_Talk.A_Arin_Talk",
+      "mesh": "/Game/Rogue10m/Characters/Arin/RefinedV3/SK_Arin.SK_Arin",
+      "skeleton": "/Game/Rogue10m/Characters/Arin/RefinedV3/SK_Arin_Skeleton.SK_Arin_Skeleton"
+    },
+    {
+      "station": "Clip - A_Arin_Walk",
+      "clip": "/Game/Rogue10m/Characters/Arin/RefinedV3/Animations/A_Arin_Walk.A_Arin_Walk",
+      "mesh": "/Game/Rogue10m/Characters/Arin/RefinedV3/SK_Arin.SK_Arin",
+      "skeleton": "/Game/Rogue10m/Characters/Arin/RefinedV3/SK_Arin_Skeleton.SK_Arin_Skeleton"
+    },
+    {
+      "station": "Clip - ArinIdle",
+      "clip": "/Game/Rogue10m/Characters/Arin/RefinedV3/ArinIdle.ArinIdle",
+      "mesh": "/Game/Rogue10m/Characters/Arin/RefinedV3/SK_Arin.SK_Arin",
+      "skeleton": "/Game/Rogue10m/Characters/Arin/RefinedV3/SK_Arin_Skeleton.SK_Arin_Skeleton"
+    },
+    {
+      "station": "Clip - AM_HumanBoss_AbyssZone",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/AM_HumanBoss_AbyssZone.AM_HumanBoss_AbyssZone",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - AM_HumanBoss_Attack",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/AM_HumanBoss_Attack.AM_HumanBoss_Attack",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - AM_HumanBoss_Death",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/AM_HumanBoss_Death.AM_HumanBoss_Death",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - AM_HumanBoss_Death_Right",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/AM_HumanBoss_Death_Right.AM_HumanBoss_Death_Right",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - AM_HumanBoss_FrontalWave",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/AM_HumanBoss_FrontalWave.AM_HumanBoss_FrontalWave",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - AM_HumanBoss_Hit",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/AM_HumanBoss_Hit.AM_HumanBoss_Hit",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - A_HumanBoss_Death",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/A_HumanBoss_Death.A_HumanBoss_Death",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - A_HumanBoss_Death_Right",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/A_HumanBoss_Death_Right.A_HumanBoss_Death_Right",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - A_HumanBoss_Hit",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/A_HumanBoss_Hit.A_HumanBoss_Hit",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - A_HumanBoss_Idle",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/A_HumanBoss_Idle.A_HumanBoss_Idle",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - A_HumanBoss_Walk",
+      "clip": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/A_HumanBoss_Walk.A_HumanBoss_Walk",
+      "mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+      "skeleton": "/Game/Polyart/SharedResources/Characters/Meshes/SkeletalMeshes/SKEL_Mannequin.SKEL_Mannequin"
+    },
+    {
+      "station": "Clip - Idle",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Slime/Slime_IdleNormal_ANIM.Slime_IdleNormal_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Movement",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Slime/Slime_Walk_ANIM.Slime_Walk_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Attack",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Slime/Slime_Attack01_ANIM.Slime_Attack01_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Hit",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Slime/Slime_GetHit_ANIM.Slime_GetHit_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Death",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Slime/Slime_Die_ANIM.Slime_Die_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Idle",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Slime/Slime_IdleNormal_ANIM.Slime_IdleNormal_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Movement",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Slime/Slime_Walk_ANIM.Slime_Walk_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Attack",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Slime/Slime_Attack01_ANIM.Slime_Attack01_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Hit",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Slime/Slime_GetHit_ANIM.Slime_GetHit_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Death",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Slime/Slime_Die_ANIM.Slime_Die_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_SK.Slime_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Slime_Skeleton.Slime_Skeleton"
+    },
+    {
+      "station": "Clip - Idle",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Mushroom/SmileVersion/Mushroom_IdleNormalSmile_ANIM.Mushroom_IdleNormalSmile_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_SK.Mushroom_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_Skeleton.Mushroom_Skeleton"
+    },
+    {
+      "station": "Clip - Movement",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Mushroom/SmileVersion/Mushroom_walkFWDSmile_ANIM.Mushroom_walkFWDSmile_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_SK.Mushroom_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_Skeleton.Mushroom_Skeleton"
+    },
+    {
+      "station": "Clip - Attack",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Mushroom/SmileVersion/Mushroom_Attack01Smile_ANIM.Mushroom_Attack01Smile_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_SK.Mushroom_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_Skeleton.Mushroom_Skeleton"
+    },
+    {
+      "station": "Clip - Hit",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Mushroom/SmileVersion/Mushroom_GetHitSmile_ANIM.Mushroom_GetHitSmile_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_SK.Mushroom_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_Skeleton.Mushroom_Skeleton"
+    },
+    {
+      "station": "Clip - Death",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/Polyart/Mushroom/SmileVersion/Mushroom_DieSmile_ANIM.Mushroom_DieSmile_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_SK.Mushroom_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/Polyart/Mushroom_Skeleton.Mushroom_Skeleton"
+    },
+    {
+      "station": "Clip - Idle",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/TurtleShell/TurtleShell_IdleNormal_ANIM.TurtleShell_IdleNormal_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_SK.TurtleShell_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_Skeleton.TurtleShell_Skeleton"
+    },
+    {
+      "station": "Clip - Movement",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/TurtleShell/TurtleShell_Walk_ANIM.TurtleShell_Walk_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_SK.TurtleShell_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_Skeleton.TurtleShell_Skeleton"
+    },
+    {
+      "station": "Clip - Attack",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/TurtleShell/TurtleShell_Attack01_ANIM.TurtleShell_Attack01_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_SK.TurtleShell_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_Skeleton.TurtleShell_Skeleton"
+    },
+    {
+      "station": "Clip - Hit",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/TurtleShell/TurtleShell_GetHit_ANIM.TurtleShell_GetHit_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_SK.TurtleShell_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_Skeleton.TurtleShell_Skeleton"
+    },
+    {
+      "station": "Clip - Death",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/TurtleShell/TurtleShell_Die_ANIM.TurtleShell_Die_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_SK.TurtleShell_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/TurtleShell_Skeleton.TurtleShell_Skeleton"
+    },
+    {
+      "station": "Clip - Idle",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Cactus/Cactus_IdleNormal_ANIM.Cactus_IdleNormal_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_SK.Cactus_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_Skeleton.Cactus_Skeleton"
+    },
+    {
+      "station": "Clip - Movement",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Cactus/Cactus_WalkFWD_ANIM.Cactus_WalkFWD_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_SK.Cactus_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_Skeleton.Cactus_Skeleton"
+    },
+    {
+      "station": "Clip - Attack",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Cactus/Cactus_Attack01_ANIM.Cactus_Attack01_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_SK.Cactus_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_Skeleton.Cactus_Skeleton"
+    },
+    {
+      "station": "Clip - Hit",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Cactus/Cactus_GetHit_ANIM.Cactus_GetHit_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_SK.Cactus_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_Skeleton.Cactus_Skeleton"
+    },
+    {
+      "station": "Clip - Death",
+      "clip": "/Game/MonsterForSurvivalGame/Animation/PBR/Cactus/Cactus_Die_ANIM.Cactus_Die_ANIM",
+      "mesh": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_SK.Cactus_SK",
+      "skeleton": "/Game/MonsterForSurvivalGame/Mesh/PBR/Cactus_Skeleton.Cactus_Skeleton"
+    }
+  ],
+  "omissions": []
+}
