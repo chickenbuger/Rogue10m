@@ -342,20 +342,25 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Rogue10m|Inventory|Grid")
 	TArray<FRogue10mInventoryContainer> InventoryContainers;
 
-	/** The first-version run weapon. Other weapons are acquired in the field. */
+	/** Starter knuckle available in the inventory when a run starts. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Inventory|Starter")
 	TSoftObjectPtr<URogue10mItemDataAsset> StarterWeaponItem = TSoftObjectPtr<URogue10mItemDataAsset>(
 		FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_StarterKnuckle.DA_Item_StarterKnuckle")));
 
-	/** Adds the configured prototype items once when the base inventory starts empty. */
+	/** Starter greatsword available alongside the knuckle. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Inventory|Starter")
+	TSoftObjectPtr<URogue10mItemDataAsset> StarterGreatSwordItem = TSoftObjectPtr<URogue10mItemDataAsset>(
+		FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_IronLongsword.DA_Item_IronLongsword")));
+
+	/** Adds the starter equipment once when the base inventory starts empty. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Inventory|Prototype")
 	bool bAddPrototypeStartingItems = true;
-	/** Automatically equips compatible data-driven starter equipment for UI verification. */
+	/** Enables automatic armor equip for Blueprint fixtures that opt in. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Inventory|Prototype")
-	bool bEquipPrototypeStarterEquipment = true;
+	bool bEquipPrototypeStarterEquipment = false;
 
 
-	/** Data-driven starter items used to exercise NxM inventory placement. */
+	/** Configured armor for new inventories. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Inventory|Prototype")
 	TArray<TSoftObjectPtr<URogue10mItemDataAsset>> PrototypeStartingItems;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Inventory|Drop")

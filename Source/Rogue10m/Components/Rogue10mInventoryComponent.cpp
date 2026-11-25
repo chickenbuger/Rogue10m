@@ -54,17 +54,10 @@ URogue10mInventoryComponent::URogue10mInventoryComponent()
 	ConsumableQuickSlotItemIndices.Init(INDEX_NONE, 5);
 	ConsumableQuickSlotCooldownEndTimes.Init(0.0f, 5);
 	PrototypeStartingItems = {
-		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Prototype/DA_Item_Prototype_1x1.DA_Item_Prototype_1x1"))),
-		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Prototype/DA_Item_Prototype_2x3.DA_Item_Prototype_2x3"))),
-		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Prototype/DA_Item_Prototype_4x3.DA_Item_Prototype_4x3"))),
-		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_HealthPotion.DA_Item_HealthPotion"))),
-		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_StarterKnuckle.DA_Item_StarterKnuckle"))),
 		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_IronHelmet.DA_Item_IronHelmet"))),
 		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_GuardianHelmet.DA_Item_GuardianHelmet"))),
 		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_LeatherArmor.DA_Item_LeatherArmor"))),
-		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_LeatherArmor.DA_Item_LeatherArmor"))),
-		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_LeatherBoots.DA_Item_LeatherBoots"))),
-		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_NoviceRing.DA_Item_NoviceRing")))
+		TSoftObjectPtr<URogue10mItemDataAsset>(FSoftObjectPath(TEXT("/Game/DataAsset/Item/Starter/DA_Item_LeatherBoots.DA_Item_LeatherBoots")))
 	};
 
 	LeftEquipmentSlots = {
@@ -146,49 +139,52 @@ void URogue10mInventoryComponent::BeginPlay()
 	TArray<FRogue10mItemStack> StarterSlotItems;
 	if (bAddPrototypeStartingItems && InventoryContainers[0].Entries.IsEmpty())
 	{
-		// Blueprint children may still serialize the old sample weapon list. Normalize only
-		// fresh initialization; saved inventory is restored later without this filtering.
+		// Blueprint children may still serialize the old sample inventory. Filter only fresh grants.
 		ItemSlots.Init(MakeEmptyItem(), 80);
 		TArray<TSoftObjectPtr<URogue10mItemDataAsset>> StartingItems;
 		StartingItems.Add(StarterWeaponItem);
+		StartingItems.AddUnique(StarterGreatSwordItem);
 		for (const auto& Reference : PrototypeStartingItems)
 		{
-			if (Reference != StarterWeaponItem) { StartingItems.Add(Reference); }
+			StartingItems.AddUnique(Reference);
 		}
 		for (const TSoftObjectPtr<URogue10mItemDataAsset>& ItemReference : StartingItems)
 		{
 			const URogue10mItemDataAsset* ItemData = ItemReference.LoadSynchronous();
 			if (!ItemData)
 			{
-				UE_LOG(LogRogue10m, Warning, TEXT("Prototype inventory item could not be loaded: %s"),
+				UE_LOG(LogRogue10m, Warning, TEXT("Starter inventory item could not be loaded: %s"),
 					*ItemReference.ToSoftObjectPath().ToString());
 				continue;
 			}
 
-			const bool bWeapon = ItemData->Category == ERogue10mItemCategory::Equipment
-				&& (ItemData->EquipSlotType == ERogue10mInventorySlotType::MainWeapon
-					|| ItemData->EquipSlotType == ERogue10mInventorySlotType::SecondaryWeapon
-					|| ItemData->EquipSlotType == ERogue10mInventorySlotType::Weapon);
-			if (bWeapon && (ItemReference != StarterWeaponItem || ItemData->WeaponType != ERogue10mWeaponType::Knuckle))
+			if (ItemData->Category != ERogue10mItemCategory::Equipment)
 			{
 				continue;
 			}
 
-			const int32 StartingQuantity = ItemData->MaxStackSize > 1
-				? FMath::Min(5, ItemData->MaxStackSize)
-				: 1;
-			if (ItemData->Category == ERogue10mItemCategory::Equipment
-				|| ItemData->Category == ERogue10mItemCategory::Consumable)
+			using ESlot = ERogue10mInventorySlotType;
+			const ESlot Slot = ItemData->EquipSlotType;
+			const bool bStarterWeapon =
+				(Slot == ESlot::MainWeapon || Slot == ESlot::Weapon || Slot == ESlot::SecondaryWeapon)
+				&& ((ItemReference == StarterWeaponItem && ItemData->WeaponType == ERogue10mWeaponType::Knuckle)
+					|| (ItemReference == StarterGreatSwordItem && ItemData->WeaponType == ERogue10mWeaponType::GreatSword));
+			const bool bArmor = Slot == ESlot::Head || Slot == ESlot::Armor
+				|| Slot == ESlot::Hands || Slot == ESlot::Shoes;
+			if (!bStarterWeapon && !bArmor)
 			{
-				StarterSlotItems.Add(MakeItemFromDataAsset(ItemData, StartingQuantity));
+				continue;
 			}
-
 
 			int32 ContainerIndex = INDEX_NONE;
 			FGuid InstanceId;
-			if (!TryAddGridItem(ItemData, StartingQuantity, ContainerIndex, InstanceId))
+			if (TryAddGridItem(ItemData, 1, ContainerIndex, InstanceId))
 			{
-				UE_LOG(LogRogue10m, Warning, TEXT("Prototype inventory item could not be placed: %s"),
+				StarterSlotItems.Add(MakeItemFromDataAsset(ItemData, 1));
+			}
+			else
+			{
+				UE_LOG(LogRogue10m, Warning, TEXT("Starter inventory item could not be placed: %s"),
 					*ItemData->GetName());
 			}
 		}
