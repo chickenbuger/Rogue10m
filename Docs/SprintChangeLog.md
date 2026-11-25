@@ -3883,3 +3883,15 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 기존 우물과 포탈 주변을 마감하고 장비점, 강화소, 접수소, 기록소, 수련장과 숲을 배치했다. 장식 메시 378개와 조명 10개를 저장했다.
 - Development Editor 빌드, 독립 재로드 40개, 아린 서비스 58개를 통과했다. 기본 3인칭 보행으로 양쪽 우회로와 실제 포탈 이동을 확인했다. 다섯 돌바닥의 시각·충돌 일치 검사 25점을 통과했다.
 - StartHub 범위의 구현과 QA를 마쳤다. 작업 브랜치에 게시한다. [설계](../Feature/architect/2026-11-20_start-hub-detail.md) · [결과](../Feature/doc/2026-11-20_start-hub-detail.md)
+
+### Sprint#17-1 — 기존 OpenRunMap 배치 복구
+
+- 기존 필드 레벨에서 지형·두 동굴과 세 마을의 건물, 울타리, 갈색 바닥을 복구했다. 회색 외곽벽 네 개는 충돌 설정을 유지하며 표시를 껐다.
+- 새 Unreal 세션에서 376개 배치를 다시 확인했다. 실제 StartHub 포탈 보행 17개 검사와 동굴 카메라 구체 충돌 검사 48회를 수행했다.
+- 현재 브랜치에 복구 체크포인트를 남겼다. 전체 외곽 지형의 면적 정리는 추가 검증이 필요하다. [작업 계획](../Feature/architect/2026-11-22_openrun-layout-restoration.md) · [검증 결과](../Feature/doc/2026-11-22_openrun-layout-restoration.md)
+
+### Sprint#17-1 — OpenRunMap 플레이 영역 축소
+
+- 기존 OpenRunMap의 외곽 지형 211개를 제거해 자연 절벽 안쪽 1,012.5×562.5m를 남겼다. 새 도착점은 기획상의 남쪽 필드 입구다.
+- 유지 지형 높이와 충돌을 독립 재로드로 대조했다. 실제 포탈 보행, 보스 최종 타격·정산·귀환, 새 세션에서 저장 읽기를 검증했다.
+- 현재 작업 브랜치에서 검증을 마쳤다. [작업 계획](../Feature/architect/2026-11-22_openrun-playable-footprint.md) · [검증 결과](../Feature/doc/2026-11-22_openrun-playable-footprint.md)
