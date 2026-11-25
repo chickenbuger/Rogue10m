@@ -15,6 +15,17 @@ It adapts the harness engineering ideas from `BaeJongHo/Unreal_Harness` to this 
 - Primary branch flow: `Sprint#<sprint>-<work>-<short-description>` -> `develop` -> `test` -> `main`
 - Sprint numbering rule: a Sprint closes and the Sprint number increments only after a successful merge into `main`. Work branches created before that merge keep the same Sprint number and increment only `<work>`; the first work after the merge starts at `<next-sprint>-1`.
 
+## Targeted Reference Map
+
+Use `Docs/ProjectReferenceMap.md` as the default entry point for repository discovery.
+
+- Classify the request by feature area before listing files.
+- Inspect only the map's primary reference path first.
+- Expand to adjacent paths only after an include, inheritance, call, asset reference, build error, or other concrete dependency requires it.
+- Use repository-wide search only for cross-cutting symbol changes, moves, module configuration, or work that is not represented in the map.
+- Update the map in the same change whenever a feature's owning path is added or moved.
+- Never include generated or cached folders in discovery.
+
 ## Harness Pipeline
 
 Use this pipeline for meaningful gameplay, tool, UI, AI, content, level, or balance work:
@@ -48,6 +59,7 @@ In this repository, Lazy Codex means a local harness behavior, not a required ex
 - Route work by role instead of blending design, implementation, build fixes, review, and documentation in one pass.
 - If the same failure repeats twice, stop repeating the same implementation and return to Architect or Reviewer mode.
 - Use cost guards: inspect narrowly first, build only when relevant, and avoid binary asset churn.
+- Start narrow inspection from `Docs/ProjectReferenceMap.md`.
 
 ## Required Per-Command Checklist
 
@@ -136,7 +148,7 @@ Before committing, run:
 
 - Architecture plans: `Feature/architect/YYYY-MM-DD_feature-name.md`
 - Development summaries: `Feature/doc/YYYY-MM-DD_feature-name.md`
-- Harness documentation: `Docs/HarnessPipeline.md`, `Docs/UnrealEngineeringRules.md`, `Docs/LazyCodexHarness.md`
+- Harness documentation: `Docs/HarnessPipeline.md`, `Docs/UnrealEngineeringRules.md`, `Docs/LazyCodexHarness.md`, `Docs/ProjectReferenceMap.md`
 
 Create a paired feature document set:
 
