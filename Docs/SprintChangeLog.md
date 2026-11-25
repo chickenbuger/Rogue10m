@@ -3868,3 +3868,11 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
   - `Feature/architect/2026-07-28_project-reference-map.md`
   - `Feature/doc/2026-07-28_project-reference-map.md`
   - `DevLog/20260728.txt`
+
+### Sprint#14-3 — 시작 마을 북쪽 관문과 출발 대화
+
+- 목표는 StartHub에서 북쪽 관문에 말을 걸고 출발을 확인해 OpenRunMap으로 이동하게 하는 것이다. 기본 선택은 마을에 남기며 필드 도착부터 20분이 흐른다.
+- 관문의 석조 구조와 도로를 보존하고 문양과 청록색 막을 옅게 조정했다. 영문 표지 두 개를 숨기고 아린의 출발 안내를 바꿨다. 관문과 아린 대화 ImageGen 시안 두 장을 보존했다.
+- UE 5.8 Editor 빌드, 관문 패키지 네 건과 아린 문구의 재로드, 실제 렌더링 60개, 출발·저장 59개와 재시작 19개, 이전 저장 진입 17개, 아린 대화 59개를 확인했다.
+- 관문 기능과 외형을 검증하고 맵 제작 작업 브랜치에 게시한다. 아린의 새 대화 카드는 화면과 동작을 설계했다.
+- [작업 계획](../Feature/architect/2026-11-20_start-hub-departure-dialogue.md) · [대화 기획과 검증 결과](../Feature/doc/2026-11-20_start-hub-departure-dialogue.md)
