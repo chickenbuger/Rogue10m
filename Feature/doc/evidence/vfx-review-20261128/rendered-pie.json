@@ -1,0 +1,840 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/VFXReview",
+  "entry": "saved level opened in a rendered Unreal Editor",
+  "input": "programmatic Play in Editor and overview camera selection",
+  "stations": {
+    "Rogue10mVFXReviewStation_21": {
+      "label": "Azathor Attack",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Monsters/NS_Monster_Azathor.NS_Monster_Azathor",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.765908420085907,
+          "activation_seconds": 0.765908420085907,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.5630714893341064,
+          "activation_seconds": 3.5630714893341064,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.368349075317383,
+          "activation_seconds": 6.368349075317383,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_22": {
+      "label": "Azathor Wave",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Monsters/NS_Monster_AzathorWave.NS_Monster_AzathorWave",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.882358193397522,
+          "activation_seconds": 0.882358193397522,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.6814334392547607,
+          "activation_seconds": 3.6814334392547607,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.484050750732422,
+          "activation_seconds": 6.484050750732422,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_23": {
+      "label": "Azathor Zone",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Monsters/NS_Monster_AzathorZone.NS_Monster_AzathorZone",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.3245198726654053,
+          "activation_seconds": 3.3245198726654053,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.12497091293335,
+          "activation_seconds": 6.12497091293335,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_11": {
+      "label": "Bow Cast",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Cast.NS_Bow_Cast",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.765908420085907,
+          "activation_seconds": 0.765908420085907,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.5630714893341064,
+          "activation_seconds": 3.5630714893341064,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.368349075317383,
+          "activation_seconds": 6.368349075317383,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_17": {
+      "label": "Bow Impact",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Impact.NS_Bow_Impact",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 1.0327867269515991,
+          "activation_seconds": 1.0327867269515991,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.8010003566741943,
+          "activation_seconds": 3.8010003566741943,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.606152057647705,
+          "activation_seconds": 6.606152057647705,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_7": {
+      "label": "Dodge Trail",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_DodgeTrail.NS_Motion_DodgeTrail",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.882358193397522,
+          "activation_seconds": 0.882358193397522,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.6814334392547607,
+          "activation_seconds": 3.6814334392547607,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.484050750732422,
+          "activation_seconds": 6.484050750732422,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_9": {
+      "label": "Greatsword Cast",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.3245198726654053,
+          "activation_seconds": 3.3245198726654053,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.12497091293335,
+          "activation_seconds": 6.12497091293335,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_12": {
+      "label": "Greatsword Charge",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Charge.NS_GreatSword_Charge",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.882358193397522,
+          "activation_seconds": 0.882358193397522,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.6814334392547607,
+          "activation_seconds": 3.6814334392547607,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.484050750732422,
+          "activation_seconds": 6.484050750732422,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_15": {
+      "label": "Greatsword Impact",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.765908420085907,
+          "activation_seconds": 0.765908420085907,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.5630714893341064,
+          "activation_seconds": 3.5630714893341064,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.368349075317383,
+          "activation_seconds": 6.368349075317383,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_1": {
+      "label": "Greatsword Slash",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+        "preview_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+        "preview_animation": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Primary01.AM_GreatSword_Primary01"
+      },
+      "delay_seconds": 0.4914529621601105,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 1.192193627357483,
+          "delay_seconds": 0.5075467824935913
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.3245198726654053,
+          "activation_seconds": 3.8242287635803223,
+          "delay_seconds": 0.499708890914917
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.12497091293335,
+          "activation_seconds": 6.617359161376953,
+          "delay_seconds": 0.4923882484436035
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {
+        "0.000000": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "0.684647": {
+          "min": 0.0,
+          "max": 0.8135879039764404
+        },
+        "3.324520": {
+          "min": 0.0,
+          "max": 0.806400716304779
+        },
+        "6.124971": {
+          "min": 0.0,
+          "max": 0.3840629756450653
+        }
+      }
+    },
+    "Rogue10mVFXReviewStation_20": {
+      "label": "Iron Shell",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Monsters/NS_Monster_IronShell.NS_Monster_IronShell",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.4497201442718506,
+          "activation_seconds": 3.4497201442718506,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.242749214172363,
+          "activation_seconds": 6.242749214172363,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_5": {
+      "label": "Jump Burst",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_JumpBurst.NS_Motion_JumpBurst",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.4497201442718506,
+          "activation_seconds": 3.4497201442718506,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.242749214172363,
+          "activation_seconds": 6.242749214172363,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_8": {
+      "label": "Knuckle Cast",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.0,
+          "activation_seconds": 0.0,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.2012829780578613,
+          "activation_seconds": 3.2012829780578613,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.000667095184326,
+          "activation_seconds": 6.000667095184326,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_14": {
+      "label": "Knuckle Impact",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.4497201442718506,
+          "activation_seconds": 3.4497201442718506,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.242749214172363,
+          "activation_seconds": 6.242749214172363,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_0": {
+      "label": "Knuckle Jab",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+        "preview_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+        "preview_animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_Jab.AM_Knuckle_Jab"
+      },
+      "delay_seconds": 0.11194030195474625,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.0,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.6846468448638916
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.2012829780578613,
+          "activation_seconds": 3.3135294914245605,
+          "delay_seconds": 0.11224651336669922
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.000667095184326,
+          "activation_seconds": 6.12497091293335,
+          "delay_seconds": 0.12430381774902344
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {
+        "0.000000": {
+          "min": 0.5360000133514404,
+          "max": 0.9174267053604126
+        },
+        "3.201283": {
+          "min": 0.0,
+          "max": 0.7869949340820312
+        },
+        "6.000667": {
+          "min": 0.0,
+          "max": 0.7970677018165588
+        }
+      }
+    },
+    "Rogue10mVFXReviewStation_6": {
+      "label": "Landing Burst",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_LandBurst.NS_Motion_LandBurst",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.765908420085907,
+          "activation_seconds": 0.765908420085907,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.5630714893341064,
+          "activation_seconds": 3.5630714893341064,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.368349075317383,
+          "activation_seconds": 6.368349075317383,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_4": {
+      "label": "Run Dust",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_RunDust.NS_Motion_RunDust",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.3245198726654053,
+          "activation_seconds": 3.3245198726654053,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.12497091293335,
+          "activation_seconds": 6.12497091293335,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_19": {
+      "label": "Sporeling",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Monsters/NS_Monster_Sporeling.NS_Monster_Sporeling",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.3245198726654053,
+          "activation_seconds": 3.3245198726654053,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.12497091293335,
+          "activation_seconds": 6.12497091293335,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_10": {
+      "label": "Staff Cast",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Cast.NS_Staff_Cast",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.4497201442718506,
+          "activation_seconds": 3.4497201442718506,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.242749214172363,
+          "activation_seconds": 6.242749214172363,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_13": {
+      "label": "Staff Charge",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Charge.NS_Staff_Charge",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.3245198726654053,
+          "activation_seconds": 3.3245198726654053,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.12497091293335,
+          "activation_seconds": 6.12497091293335,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_16": {
+      "label": "Staff Impact",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Impact.NS_Staff_Impact",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.882358193397522,
+          "activation_seconds": 0.882358193397522,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.6814334392547607,
+          "activation_seconds": 3.6814334392547607,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.484050750732422,
+          "activation_seconds": 6.484050750732422,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_2": {
+      "label": "Staff Strike",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Combat/MagicCandidates20261110/MagicMcp01/NS_MagicImpact_DiamondStar_Candidate.NS_MagicImpact_DiamondStar_Candidate",
+        "preview_mesh": "/Game/CombatMagicAnims/Demo/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+        "preview_animation": "/Game/Rogue10m/Animation/Combat/Staff/AM_Staff_Primary01.AM_Staff_Primary01"
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.6846468448638916,
+          "activation_seconds": 0.6846468448638916,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.4497201442718506,
+          "activation_seconds": 3.4497201442718506,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.242749214172363,
+          "activation_seconds": 6.242749214172363,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {
+        "0.000000": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "0.684647": {
+          "min": 0.0,
+          "max": 1.7350435256958008
+        },
+        "3.449720": {
+          "min": 0.0,
+          "max": 1.7382818460464478
+        },
+        "6.242749": {
+          "min": 0.0,
+          "max": 0.40457895398139954
+        }
+      }
+    },
+    "Rogue10mVFXReviewStation_18": {
+      "label": "Verdant Slime",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Monsters/NS_Monster_VerdantSlime.NS_Monster_VerdantSlime",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.0,
+          "activation_seconds": 0.0,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.2012829780578613,
+          "activation_seconds": 3.2012829780578613,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.000667095184326,
+          "activation_seconds": 6.000667095184326,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    },
+    "Rogue10mVFXReviewStation_3": {
+      "label": "Walk Dust",
+      "assets": {
+        "effect_system": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_WalkDust.NS_Motion_WalkDust",
+        "preview_mesh": null,
+        "preview_animation": null
+      },
+      "delay_seconds": 0.0,
+      "interval_seconds": 2.799999952316284,
+      "activations": [
+        {
+          "count": 1,
+          "cycle_seconds": 0.0,
+          "activation_seconds": 0.0,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 2,
+          "cycle_seconds": 3.2012829780578613,
+          "activation_seconds": 3.2012829780578613,
+          "delay_seconds": 0.0
+        },
+        {
+          "count": 3,
+          "cycle_seconds": 6.000667095184326,
+          "activation_seconds": 6.000667095184326,
+          "delay_seconds": 0.0
+        }
+      ],
+      "active_effect_observed": true,
+      "animation_position_by_cycle": {}
+    }
+  },
+  "numeric_completed_seconds": 6.617359217256308,
+  "screenshot": {
+    "file": "vfx-review.png",
+    "camera": "VFX Review Overview",
+    "camera_cm": [
+      -780.0,
+      0.0,
+      345.0
+    ],
+    "request_world_seconds": 9.113829616457224,
+    "recent_paired_activations": 2,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "world_seconds": 9.513829622417688,
+  "passed": true
+}

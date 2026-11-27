@@ -3901,3 +3901,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 예시 맵에 현재 클립 200개를 배치하고 신규 지급을 너클·대검·방어구로 정리했다.
 - Editor 빌드, 플레이 맵 재로드, 예시 맵 PIE 재생, 실제 플레이어의 두 무기 장착을 통과했다.
 - [계획](../Feature/architect/2026-11-26_integration-animation-review.md) · [결과](../Feature/doc/2026-11-26_integration-animation-review.md)
+
+### Sprint#33-1 — VFX 검수 맵
+
+- Preview 폴더에 Niagara 스테이션 24개를 구역별로 배치했다. 너클·대검·지팡이 기본 공격은 각 몽타주와 명중 효과를 함께 반복 재생한다.
+- UE 5.8 Editor 빌드와 저장본 재로드를 완료했다. 렌더링 PIE에서 24개 효과 활성과 후속 두 주기, 몽타주 3개의 재생 위치 변화, 맵 검사 0오류·0경고를 확인했다.
+- 검수 맵 제작과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_vfx-review.md) · [결과](../Feature/doc/2026-11-28_vfx-review.md)

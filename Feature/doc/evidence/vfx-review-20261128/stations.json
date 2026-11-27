@@ -1,0 +1,461 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/VFXReview",
+  "stations": [
+    {
+      "station": "Azathor Attack",
+      "folder": "VFX Review/Monster and Boss",
+      "effect": "/Game/Rogue10m/VFX/Monsters/NS_Monster_Azathor.NS_Monster_Azathor",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        4120.0,
+        525.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "station": "Azathor Wave",
+      "folder": "VFX Review/Monster and Boss",
+      "effect": "/Game/Rogue10m/VFX/Monsters/NS_Monster_AzathorWave.NS_Monster_AzathorWave",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        4120.0,
+        1050.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "station": "Azathor Zone",
+      "folder": "VFX Review/Monster and Boss",
+      "effect": "/Game/Rogue10m/VFX/Monsters/NS_Monster_AzathorZone.NS_Monster_AzathorZone",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        4700.0,
+        0.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "station": "Iron Shell",
+      "folder": "VFX Review/Monster and Boss",
+      "effect": "/Game/Rogue10m/VFX/Monsters/NS_Monster_IronShell.NS_Monster_IronShell",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        4120.0,
+        0.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "station": "Sporeling",
+      "folder": "VFX Review/Monster and Boss",
+      "effect": "/Game/Rogue10m/VFX/Monsters/NS_Monster_Sporeling.NS_Monster_Sporeling",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        4120.0,
+        -525.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "station": "Verdant Slime",
+      "folder": "VFX Review/Monster and Boss",
+      "effect": "/Game/Rogue10m/VFX/Monsters/NS_Monster_VerdantSlime.NS_Monster_VerdantSlime",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        4120.0,
+        -1050.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "station": "Greatsword Slash",
+      "folder": "VFX Review/Motion and Impact",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+      "animation": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Primary01.AM_GreatSword_Primary01",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "effect_delay_seconds": 0.4914529621601105,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        550.0,
+        0.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "station": "Knuckle Jab",
+      "folder": "VFX Review/Motion and Impact",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_Jab.AM_Knuckle_Jab",
+      "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "effect_delay_seconds": 0.11194030195474625,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        550.0,
+        -440.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "station": "Staff Strike",
+      "folder": "VFX Review/Motion and Impact",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/MagicCandidates20261110/MagicMcp01/NS_MagicImpact_DiamondStar_Candidate.NS_MagicImpact_DiamondStar_Candidate",
+      "animation": "/Game/Rogue10m/Animation/Combat/Staff/AM_Staff_Primary01.AM_Staff_Primary01",
+      "mesh": "/Game/CombatMagicAnims/Demo/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        550.0,
+        440.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "station": "Dodge Trail",
+      "folder": "VFX Review/Movement",
+      "effect": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_DodgeTrail.NS_Motion_DodgeTrail",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        1700.0,
+        1050.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    {
+      "station": "Jump Burst",
+      "folder": "VFX Review/Movement",
+      "effect": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_JumpBurst.NS_Motion_JumpBurst",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        1700.0,
+        0.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    {
+      "station": "Landing Burst",
+      "folder": "VFX Review/Movement",
+      "effect": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_LandBurst.NS_Motion_LandBurst",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        1700.0,
+        525.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    {
+      "station": "Run Dust",
+      "folder": "VFX Review/Movement",
+      "effect": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_RunDust.NS_Motion_RunDust",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        1700.0,
+        -525.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    {
+      "station": "Walk Dust",
+      "folder": "VFX Review/Movement",
+      "effect": "/Game/Rogue10m/VFX/Character/Movement/NS_Motion_WalkDust.NS_Motion_WalkDust",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        1700.0,
+        -1050.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    {
+      "station": "Bow Cast",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Cast.NS_Bow_Cast",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        2620.0,
+        525.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Bow Impact",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Impact.NS_Bow_Impact",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        3200.0,
+        1050.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Greatsword Cast",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        2620.0,
+        -525.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Greatsword Charge",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Charge.NS_GreatSword_Charge",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        2620.0,
+        1050.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Greatsword Impact",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        3200.0,
+        0.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Knuckle Cast",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        2620.0,
+        -1050.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Knuckle Impact",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        3200.0,
+        -525.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Staff Cast",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Cast.NS_Staff_Cast",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        2620.0,
+        0.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Staff Charge",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Charge.NS_Staff_Charge",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        3200.0,
+        -1050.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "station": "Staff Impact",
+      "folder": "VFX Review/Weapon Effects",
+      "effect": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Impact.NS_Staff_Impact",
+      "animation": null,
+      "mesh": null,
+      "effect_delay_seconds": 0.0,
+      "cycle_seconds": 2.799999952316284,
+      "location_cm": [
+        3200.0,
+        525.0,
+        13.0
+      ],
+      "effect_scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}
