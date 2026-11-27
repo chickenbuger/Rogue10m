@@ -1,0 +1,402 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "result": "passed",
+  "mode": "programmatic Play in Editor, D3D viewport capture",
+  "stations": 72,
+  "linked_animations": 72,
+  "active_cues": 188,
+  "minimum_matched_steady_cycles_per_cue": 2.0,
+  "max_abs_phase_error_seconds": 0.019620589911937714,
+  "numeric_completed_seconds": 18.898493006825447,
+  "additive_preview_bases": [
+    "SkillReview additive AM_Fighter_MountainSlam uses base pose A_Fighter_CombatIdle (preview fallback).",
+    "SkillReview additive AM_Bow_Charged uses base pose MM_Rifle_Fire (authored).",
+    "SkillReview additive AM_Bow_Primary01 uses base pose MM_Rifle_Fire (authored).",
+    "SkillReview additive AM_Bow_Primary02 uses base pose MM_Rifle_Fire (authored).",
+    "SkillReview additive AM_Bow_Primary03 uses base pose MM_Rifle_Fire (authored).",
+    "SkillReview additive AM_Bow_Special uses base pose MM_Rifle_Fire (authored).",
+    "SkillReview additive AM_Shuriken_Charged uses base pose A_Fighter_CombatIdle (preview fallback).",
+    "SkillReview additive AM_Shuriken_Primary01 uses base pose A_Fighter_CombatIdle (preview fallback).",
+    "SkillReview additive AM_Shuriken_Primary02 uses base pose A_Fighter_CombatIdle (preview fallback).",
+    "SkillReview additive AM_Shuriken_Primary03 uses base pose A_Fighter_CombatIdle (preview fallback).",
+    "SkillReview additive AM_Shuriken_Special uses base pose A_Fighter_CombatIdle (preview fallback)."
+  ],
+  "map_check_errors": 0,
+  "map_check_warnings": 0,
+  "session_log_errors": 0,
+  "screenshot": {
+    "file": "skill-review.png",
+    "camera": "Skill Review Overview",
+    "recent_nearby_effects": [
+      "붕권",
+      "연환권"
+    ],
+    "request_world_seconds": 19.20862850546837,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "station_results": [
+    {
+      "id": "Bow/DA_Attack_Bow_Charged",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Common/C.DoubleJump",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 0
+    },
+    {
+      "id": "Common/C.Roll",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 0
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Charged",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Charged",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 5
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 4
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 4
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 4
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 4
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Charged",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 5
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 4
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 4
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 4
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 4
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Charged",
+      "animation_cycles_with_position_change": 3,
+      "cue_count": 3
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_CrushingSlash",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_EarthSplitter",
+      "animation_cycles_with_position_change": 3,
+      "cue_count": 3
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_GuardBreak",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_Ultimate",
+      "animation_cycles_with_position_change": 3,
+      "cue_count": 3
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_Whirlwind",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Charged",
+      "animation_cycles_with_position_change": 4,
+      "cue_count": 5
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 8
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Knuckle/DA_Attack_StoneFist_ChargedShockwave",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 5
+    },
+    {
+      "id": "Knuckle/DA_Attack_StoneFist_Jab",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Knuckle/DA_Attack_StoneFist_JumpSlam",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Knuckle/DA_Attack_StoneFist_Straight",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Knuckle/DA_BasicBrawler_LeftJab",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 1
+    },
+    {
+      "id": "Knuckle/DA_BasicBrawler_RightHook",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 1
+    },
+    {
+      "id": "Knuckle/DA_BasicBrawler_RightJab",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 1
+    },
+    {
+      "id": "Knuckle/DA_BasicBrawler_RightStraight",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 1
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Charged",
+      "animation_cycles_with_position_change": 4,
+      "cue_count": 3
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Charged",
+      "animation_cycles_with_position_change": 4,
+      "cue_count": 3
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Charged",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Charged",
+      "animation_cycles_with_position_change": 2,
+      "cue_count": 3
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 2
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Special",
+      "animation_cycles_with_position_change": 2,
+      "cue_count": 2
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Charged",
+      "animation_cycles_with_position_change": 4,
+      "cue_count": 5
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary01",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary02",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary03",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Special",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 3
+    },
+    {
+      "id": "Unarmed/DA_BasicBrawler_LeftJab",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 1
+    },
+    {
+      "id": "Unarmed/DA_BasicBrawler_RightJab",
+      "animation_cycles_with_position_change": 5,
+      "cue_count": 1
+    }
+  ]
+}

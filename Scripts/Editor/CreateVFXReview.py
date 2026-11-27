@@ -106,6 +106,8 @@ def standalone_examples():
 
 
 class ReviewLevel:
+    outliner_root = "VFX Review"
+
     def __init__(self):
         self.actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
         self.levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -119,7 +121,7 @@ class ReviewLevel:
         if not actor:
             raise RuntimeError(f"Could not place {label}")
         actor.set_actor_label(label)
-        actor.set_folder_path(f"VFX Review/{folder}")
+        actor.set_folder_path(f"{self.outliner_root}/{folder}")
         return actor
 
     def text(self, label, folder, x, y, z, size, color):

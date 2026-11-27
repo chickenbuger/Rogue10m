@@ -81,11 +81,7 @@ void ARogue10mVFXReviewStation::StartCycle()
 	LastCycleStartTime = GetWorld()->GetTimeSeconds();
 	if (HasCompatibleAnimation())
 	{
-		PreviewMeshComponent->PlayAnimation(PreviewAnimation, false);
-		if (UAnimSingleNodeInstance* Instance = PreviewMeshComponent->GetSingleNodeInstance())
-		{
-			Instance->SetPlayRate(FMath::Max(0.01f, AnimationPlayRate));
-		}
+		PlayPreviewAnimation();
 	}
 	if (EffectDelay > 0.0f)
 	{
@@ -94,6 +90,15 @@ void ARogue10mVFXReviewStation::StartCycle()
 	else
 	{
 		PlayEffect();
+	}
+}
+
+void ARogue10mVFXReviewStation::PlayPreviewAnimation()
+{
+	PreviewMeshComponent->PlayAnimation(PreviewAnimation, false);
+	if (UAnimSingleNodeInstance* Instance = PreviewMeshComponent->GetSingleNodeInstance())
+	{
+		Instance->SetPlayRate(FMath::Max(0.01f, AnimationPlayRate));
 	}
 }
 

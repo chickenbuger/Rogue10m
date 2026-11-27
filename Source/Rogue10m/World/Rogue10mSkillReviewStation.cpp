@@ -1,0 +1,291 @@
+#include "Rogue10mSkillReviewStation.h"
+
+#include "Animation/AnimMontage.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimSingleNodeInstanceProxy.h"
+#include "Components/SceneComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Components/WidgetComponent.h"
+#include "Engine/World.h"
+#include "Framework/Application/SlateApplication.h"
+#include "NiagaraComponent.h"
+#include "NiagaraSystem.h"
+#include "Rogue10m.h"
+#include "Styling/CoreStyle.h"
+#include "TimerManager.h"
+#include "UObject/UObjectGlobals.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/Text/STextBlock.h"
+
+#if WITH_EDITOR
+namespace
+{
+class FSkillReviewSingleNodeProxy final : public FAnimSingleNodeInstanceProxy
+{
+public:
+	explicit FSkillReviewSingleNodeProxy(UAnimInstance* Instance)
+		: FAnimSingleNodeInstanceProxy(Instance)
+	{
+		bCanProcessAdditiveAnimations = true;
+	}
+};
+
+UAnimSequence* LoadReviewBasePose(const UAnimMontage& Montage)
+{
+	const TCHAR* Paths[] = {
+		TEXT("/Game/Rogue10m/Animation/Combat/FighterStance/A_Fighter_CombatIdle.A_Fighter_CombatIdle"),
+		TEXT("/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle"),
+	};
+	for (const TCHAR* Path : Paths)
+	{
+		UAnimSequence* Sequence = LoadObject<UAnimSequence>(nullptr, Path, nullptr, LOAD_NoWarn);
+		if (Sequence && Sequence->GetSkeleton() == Montage.GetSkeleton() && !Sequence->IsValidAdditive())
+		{
+			return Sequence;
+		}
+	}
+	return nullptr;
+}
+}
+#endif
+
+FAnimInstanceProxy* URogue10mSkillReviewAnimInstance::CreateAnimInstanceProxy()
+{
+#if WITH_EDITOR
+	return new FSkillReviewSingleNodeProxy(this);
+#else
+	return Super::CreateAnimInstanceProxy();
+#endif
+}
+
+ARogue10mSkillReviewStation::ARogue10mSkillReviewStation()
+{
+	PreviewMeshComponent->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPose;
+	Nameplate = CreateDefaultSubobject<UWidgetComponent>(TEXT("SkillNameplate"));
+	Nameplate->SetupAttachment(GetRootComponent());
+	Nameplate->SetRelativeLocation(FVector(-184.0, 0.0, 56.0));
+	Nameplate->SetRelativeRotation(FRotator(0.0, 180.0, 0.0));
+	Nameplate->SetRelativeScale3D(FVector(0.5));
+	Nameplate->SetDrawSize(FVector2D(480.0, 116.0));
+	Nameplate->SetWidgetSpace(EWidgetSpace::World);
+	Nameplate->SetBlendMode(EWidgetBlendMode::Transparent);
+	Nameplate->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Nameplate->SetGenerateOverlapEvents(false);
+	Nameplate->SetWindowFocusable(false);
+	Nameplate->SetManuallyRedraw(true);
+}
+
+void ARogue10mSkillReviewStation::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+	RefreshNameplate();
+}
+
+void ARogue10mSkillReviewStation::BeginPlay()
+{
+	BuildPhaseComponents();
+	PrepareAdditivePlayback();
+	Super::BeginPlay();
+	RefreshNameplate();
+}
+
+void ARogue10mSkillReviewStation::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	FTimerManager& Timers = GetWorldTimerManager();
+	Timers.ClearTimer(MotionStartTimer);
+	for (FTimerHandle& Timer : CueStartTimers)
+	{
+		Timers.ClearTimer(Timer);
+	}
+	for (FTimerHandle& Timer : CueEndTimers)
+	{
+		Timers.ClearTimer(Timer);
+	}
+	Super::EndPlay(EndPlayReason);
+}
+
+void ARogue10mSkillReviewStation::RefreshNameplate()
+{
+	if (!FSlateApplication::IsInitialized() || SkillName.IsEmpty())
+	{
+		return;
+	}
+
+	Nameplate->SetSlateWidget(
+		SNew(SBorder)
+		.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
+		.BorderBackgroundColor(FLinearColor(0.012f, 0.023f, 0.036f, 0.94f))
+		.Padding(FMargin(12.0f, 8.0f))
+		.HAlign(HAlign_Center)
+		.VAlign(VAlign_Center)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+			[
+				SNew(STextBlock)
+				.Text(SkillName)
+				.Font(FCoreStyle::GetDefaultFontStyle(TEXT("Bold"), 38))
+				.ColorAndOpacity(FLinearColor::White)
+				.Justification(ETextJustify::Center)
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.0f, 4.0f)
+			[
+				SNew(STextBlock)
+				.Text(SkillSubtitle)
+				.Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), 18))
+				.ColorAndOpacity(FLinearColor(0.54f, 0.82f, 0.94f))
+				.Justification(ETextJustify::Center)
+			]
+		]);
+	Nameplate->RequestRedraw();
+}
+
+void ARogue10mSkillReviewStation::BuildPhaseComponents()
+{
+	PhaseComponents.SetNum(PhaseCues.Num());
+	CueStartTimers.SetNum(PhaseCues.Num());
+	CueEndTimers.SetNum(PhaseCues.Num());
+	CueActivationCounts.SetNumZeroed(PhaseCues.Num());
+	LastCueActivationTimes.Init(-1.0f, PhaseCues.Num());
+	if (PreviewMeshComponent->GetSkeletalMeshAsset() != PreviewMesh)
+	{
+		PreviewMeshComponent->SetSkeletalMeshAsset(PreviewMesh);
+	}
+	for (int32 Index = 0; Index < PhaseCues.Num(); ++Index)
+	{
+		const FRogue10mSkillReviewCue& Cue = PhaseCues[Index];
+		if (!Cue.System || !FMath::IsFinite(Cue.Delay))
+		{
+			continue;
+		}
+		ChargeLeadIn = FMath::Max(ChargeLeadIn, -Cue.Delay);
+		UNiagaraComponent* PhaseComponent = NewObject<UNiagaraComponent>(this, NAME_None, RF_Transient);
+		PhaseComponent->SetAutoActivate(false);
+		PhaseComponent->SetAutoDestroy(false);
+		if (!Cue.Socket.IsNone() && PreviewMeshComponent->DoesSocketExist(Cue.Socket))
+		{
+			PhaseComponent->SetupAttachment(PreviewMeshComponent, Cue.Socket);
+		}
+		else
+		{
+			PhaseComponent->SetupAttachment(GetRootComponent());
+		}
+		PhaseComponent->SetRelativeLocationAndRotation(Cue.Offset, Cue.Rotation);
+		PhaseComponent->SetRelativeScale3D(Cue.Scale);
+		PhaseComponent->SetAsset(Cue.System);
+		PhaseComponent->SetCustomTimeDilation(FMath::Max(0.1f, Cue.TimeDilation));
+		PhaseComponent->RegisterComponent();
+		PhaseComponents[Index] = PhaseComponent;
+	}
+}
+
+void ARogue10mSkillReviewStation::StartCycle()
+{
+	FTimerManager& Timers = GetWorldTimerManager();
+	if (ChargeLeadIn > 0.0f)
+	{
+		Timers.SetTimer(MotionStartTimer, this, &ThisClass::BeginMotion, ChargeLeadIn, false);
+	}
+	else
+	{
+		BeginMotion();
+	}
+
+	for (int32 Index = 0; Index < PhaseComponents.Num(); ++Index)
+	{
+		if (!PhaseComponents[Index])
+		{
+			continue;
+		}
+		Timers.ClearTimer(CueStartTimers[Index]);
+		Timers.ClearTimer(CueEndTimers[Index]);
+		const float CueTime = ChargeLeadIn + PhaseCues[Index].Delay;
+		if (CueTime > 0.0f)
+		{
+			Timers.SetTimer(CueStartTimers[Index],
+				FTimerDelegate::CreateUObject(this, &ThisClass::PlayCue, Index), CueTime, false);
+		}
+		else
+		{
+			PlayCue(Index);
+		}
+	}
+}
+
+void ARogue10mSkillReviewStation::BeginMotion()
+{
+	Super::StartCycle();
+}
+
+void ARogue10mSkillReviewStation::PrepareAdditivePlayback()
+{
+#if WITH_EDITOR
+	if (!PreviewAnimation || !PreviewAnimation->IsValidAdditive())
+	{
+		return;
+	}
+
+	AdditivePlaybackAsset = PreviewAnimation;
+	if (UAnimMontage* Montage = Cast<UAnimMontage>(PreviewAnimation))
+	{
+		UAnimSequence* Base = Montage->PreviewBasePose;
+		if (!Base)
+		{
+			Base = LoadReviewBasePose(*Montage);
+			if (Base)
+			{
+				UAnimMontage* PreviewCopy = DuplicateObject(Montage, this);
+				PreviewCopy->SetFlags(RF_Transient);
+				PreviewCopy->PreviewBasePose = Base;
+				AdditivePlaybackAsset = PreviewCopy;
+			}
+		}
+		if (Base)
+		{
+			UE_LOG(LogRogue10m, Display, TEXT("SkillReview additive %s uses base pose %s (%s)."),
+				*Montage->GetName(), *Base->GetName(), AdditivePlaybackAsset == Montage ? TEXT("authored") : TEXT("preview fallback"));
+		}
+		else
+		{
+			UE_LOG(LogRogue10m, Warning, TEXT("SkillReview additive %s has no compatible preview base pose."), *Montage->GetName());
+		}
+	}
+#endif
+}
+
+void ARogue10mSkillReviewStation::PlayPreviewAnimation()
+{
+#if WITH_EDITOR
+	if (AdditivePlaybackAsset)
+	{
+		PreviewMeshComponent->SetAnimInstanceClass(URogue10mSkillReviewAnimInstance::StaticClass());
+		if (UAnimSingleNodeInstance* Instance = PreviewMeshComponent->GetSingleNodeInstance())
+		{
+			Instance->SetAnimationAsset(AdditivePlaybackAsset, false, FMath::Max(0.01f, AnimationPlayRate));
+			Instance->SetLooping(false);
+			Instance->SetPlaying(true);
+			return;
+		}
+	}
+#endif
+	Super::PlayPreviewAnimation();
+}
+
+void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
+{
+	PhaseComponents[CueIndex]->Activate(true);
+	++CueActivationCount;
+	++CueActivationCounts[CueIndex];
+	LastCueActivationTimes[CueIndex] = GetWorld()->GetTimeSeconds();
+	if (const float Duration = PhaseCues[CueIndex].Duration; Duration > 0.0f)
+	{
+		GetWorldTimerManager().SetTimer(CueEndTimers[CueIndex],
+			FTimerDelegate::CreateUObject(this, &ThisClass::EndCue, CueIndex), Duration, false);
+	}
+}
+
+void ARogue10mSkillReviewStation::EndCue(int32 CueIndex)
+{
+	PhaseComponents[CueIndex]->Deactivate();
+}

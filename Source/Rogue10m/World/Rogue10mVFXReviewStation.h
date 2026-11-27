@@ -23,6 +23,8 @@ protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual void StartCycle();
+	virtual void PlayPreviewAnimation();
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="VFX Review")
 	TObjectPtr<UNiagaraComponent> EffectComponent;
@@ -74,7 +76,6 @@ protected:
 
 private:
 	bool HasCompatibleAnimation() const;
-	void StartCycle();
 	void PlayEffect();
 
 	FTimerHandle CycleTimer;

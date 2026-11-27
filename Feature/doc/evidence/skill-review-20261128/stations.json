@@ -1,0 +1,2095 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "stations": [
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "name": "연환권",
+      "actor": "Rogue10mSkillReviewStation_0",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Knuckle.DA_SkillProfile_Combat_Knuckle",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_Jab.AM_Knuckle_Jab",
+      "animation_rate": 1.340000033378601,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.11194030195474625
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+      "name": "붕권",
+      "actor": "Rogue10mSkillReviewStation_1",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.Bengquan",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_BodyStraight.AM_Knuckle_BodyStraight",
+      "animation_rate": 1.399999976158142,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.11428571492433548
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "name": "백열난무",
+      "actor": "Rogue10mSkillReviewStation_2",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.HundredFists",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_HookFlurry.AM_Knuckle_HookFlurry",
+      "animation_rate": 1.2400000095367432,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_Acceptance_Gain8.NS_KnuckleFlurry_Acceptance_Gain8",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_Acceptance_Gain8.NS_KnuckleFlurry_Acceptance_Gain8",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_ConfirmedImpact_Gain8.NS_KnuckleFlurry_ConfirmedImpact_Gain8",
+          "delay_seconds": 0.14516130089759827
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_ConfirmedImpact_Gain8.NS_KnuckleFlurry_ConfirmedImpact_Gain8",
+          "delay_seconds": 0.2201613038778305
+        },
+        {
+          "phase": "Impact03",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_ConfirmedImpact_Gain8.NS_KnuckleFlurry_ConfirmedImpact_Gain8",
+          "delay_seconds": 0.29516130685806274
+        },
+        {
+          "phase": "Impact04",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_ConfirmedImpact_Gain8.NS_KnuckleFlurry_ConfirmedImpact_Gain8",
+          "delay_seconds": 0.3701612949371338
+        },
+        {
+          "phase": "Impact05",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_ConfirmedImpact_Gain8.NS_KnuckleFlurry_ConfirmedImpact_Gain8",
+          "delay_seconds": 0.4451613128185272
+        },
+        {
+          "phase": "Impact06",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_ConfirmedImpact_Gain8.NS_KnuckleFlurry_ConfirmedImpact_Gain8",
+          "delay_seconds": 0.5201613306999207
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Special",
+      "name": "파진각",
+      "actor": "Rogue10mSkillReviewStation_3",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.BreakingKick",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Special.DA_Attack_Knuckle_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_BreakingKick.AM_Fighter_BreakingKick",
+      "animation_rate": 1.1399999856948853,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.18421052396297455
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Charged",
+      "name": "철산고",
+      "actor": "Rogue10mSkillReviewStation_4",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.Shoulder",
+      "availability": "profile_technique",
+      "binding": "우클릭 차징 전용",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Charged.DA_Attack_Knuckle_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_ShoulderBash.AM_Fighter_ShoulderBash",
+      "animation_rate": 0.8999999761581421,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Charge.NS_Knuckle_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "ChargeOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Charge.NS_Knuckle_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.24444444477558136
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_Attack_StoneFist_Jab",
+      "name": "유운수",
+      "actor": "Rogue10mSkillReviewStation_5",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.CloudHands",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_Jab.DA_Attack_StoneFist_Jab",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_FlowingCloud_LeftCounter.AM_Fighter_FlowingCloud_LeftCounter",
+      "animation_rate": 1.0,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.05000000074505806
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_Attack_StoneFist_Straight",
+      "name": "금강쇄",
+      "actor": "Rogue10mSkillReviewStation_6",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.DiamondStrike",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_Straight.DA_Attack_StoneFist_Straight",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_IronChain_TwoPunch.AM_Fighter_IronChain_TwoPunch",
+      "animation_rate": 1.0,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.27300000190734863
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_Attack_StoneFist_JumpSlam",
+      "name": "태산압정",
+      "actor": "Rogue10mSkillReviewStation_7",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.MountainSlam",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_JumpSlam.DA_Attack_StoneFist_JumpSlam",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_MountainSlam.AM_Fighter_MountainSlam",
+      "animation_rate": 1.0,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_Attack_StoneFist_ChargedShockwave",
+      "name": "무극패왕권",
+      "actor": "Rogue10mSkillReviewStation_8",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.Ultimate",
+      "availability": "profile_technique",
+      "binding": "우클릭 차징 전용",
+      "attack_data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_ChargedShockwave.DA_Attack_StoneFist_ChargedShockwave",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Fighter_Overlord_PowerPunch.AM_Safe_Fighter_Overlord_PowerPunch",
+      "animation_rate": 1.0,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Charge.NS_Knuckle_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "ChargeOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Charge.NS_Knuckle_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.28333333134651184
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_BasicBrawler_LeftJab",
+      "name": "왼손 잽",
+      "actor": "Rogue10mSkillReviewStation_9",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.Basic.LeftJab",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_LeftJab.DA_BasicBrawler_LeftJab",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_LeftJab.AM_Unarmed_LeftJab",
+      "animation_rate": 1.5,
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.2266666740179062
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_BasicBrawler_RightJab",
+      "name": "오른손 잽",
+      "actor": "Rogue10mSkillReviewStation_10",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.Basic.RightJab",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightJab.DA_BasicBrawler_RightJab",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_RightJab.AM_Unarmed_RightJab",
+      "animation_rate": 1.5,
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.2266666740179062
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_BasicBrawler_RightStraight",
+      "name": "오른손 스트레이트",
+      "actor": "Rogue10mSkillReviewStation_11",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.Basic.RightStraight",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightStraight.DA_BasicBrawler_RightStraight",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_Straight.AM_Unarmed_Straight",
+      "animation_rate": 1.0,
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.3400000035762787
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Knuckle/DA_BasicBrawler_RightHook",
+      "name": "차지 오른손 훅",
+      "actor": "Rogue10mSkillReviewStation_12",
+      "group": "Knuckle",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#F.Basic.RightHook",
+      "availability": "profile_technique",
+      "binding": "우클릭 차징 전용",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightHook.DA_BasicBrawler_RightHook",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_Hook.AM_Unarmed_Hook",
+      "animation_rate": 1.5,
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.42222222685813904
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Charged",
+      "name": "대검 전사 차징",
+      "actor": "Rogue10mSkillReviewStation_13",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_GreatSword.DA_SkillProfile_Combat_GreatSword",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Charged.DA_Attack_GreatSword_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Charged.AM_GreatSword_Charged",
+      "animation_rate": 0.6200000047683716,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Charge.NS_GreatSword_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_GreatSwordHeavy_Acceptance_Gain8.NS_GreatSwordHeavy_Acceptance_Gain8",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_GreatSwordHeavy_ConfirmedImpact_Gain8.NS_GreatSwordHeavy_ConfirmedImpact_Gain8",
+          "delay_seconds": 0.6451612710952759
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary01",
+      "name": "대검 전사 1타",
+      "actor": "Rogue10mSkillReviewStation_14",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_GreatSword.DA_SkillProfile_Combat_GreatSword",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Primary01.DA_Attack_GreatSword_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Primary01.AM_GreatSword_Primary01",
+      "animation_rate": 0.7799999713897705,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 0.4914529621601105
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary02",
+      "name": "대검 전사 2타",
+      "actor": "Rogue10mSkillReviewStation_15",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_GreatSword.DA_SkillProfile_Combat_GreatSword",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Primary02.DA_Attack_GreatSword_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Primary02.AM_GreatSword_Primary02",
+      "animation_rate": 0.8399999737739563,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 0.4365079998970032
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary03",
+      "name": "대검 전사 3타",
+      "actor": "Rogue10mSkillReviewStation_16",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_GreatSword.DA_SkillProfile_Combat_GreatSword",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Primary03.DA_Attack_GreatSword_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Primary03.AM_GreatSword_Primary03",
+      "animation_rate": 0.7200000286102295,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 0.46296292543411255
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Attack_GreatSword_Special",
+      "name": "대검 전사 특수",
+      "actor": "Rogue10mSkillReviewStation_17",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_GreatSword.DA_SkillProfile_Combat_GreatSword",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Special.DA_Attack_GreatSword_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/GreatSword20261110/AM_GreatSword_Special.AM_GreatSword_Special",
+      "animation_rate": 0.7599999904632568,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 1.4912281036376953
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_CrushingSlash",
+      "name": "분쇄참",
+      "actor": "Rogue10mSkillReviewStation_18",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#G.CrushingSlash",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_CrushingSlash.DA_Hybrid_GreatSword_CrushingSlash",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/AM_GreatSword_CrushingSlash.AM_GreatSword_CrushingSlash",
+      "animation_rate": 0.7200000286102295,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_Whirlwind",
+      "name": "회전참",
+      "actor": "Rogue10mSkillReviewStation_19",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#G.Whirlwind",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_Whirlwind.DA_Hybrid_GreatSword_Whirlwind",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/AM_GreatSword_Whirlwind.AM_GreatSword_Whirlwind",
+      "animation_rate": 0.7599999904632568,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_GuardBreak",
+      "name": "파쇄참",
+      "actor": "Rogue10mSkillReviewStation_20",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#G.GuardBreak",
+      "availability": "profile_technique",
+      "binding": "공용: Q / E / R / 우클릭",
+      "attack_data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_GuardBreak.DA_Hybrid_GreatSword_GuardBreak",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/AM_GreatSword_GuardBreak.AM_GreatSword_GuardBreak",
+      "animation_rate": 0.8399999737739563,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_EarthSplitter",
+      "name": "대지파쇄",
+      "actor": "Rogue10mSkillReviewStation_21",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#G.EarthSplitter",
+      "availability": "profile_technique",
+      "binding": "우클릭 차징 전용",
+      "attack_data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_EarthSplitter.DA_Hybrid_GreatSword_EarthSplitter",
+      "animation": "/Game/Rogue10m/Animation/Combat/GreatSword/AM_GreatSword_Charged.AM_GreatSword_Charged",
+      "animation_rate": 0.6200000047683716,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Charge.NS_GreatSword_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Greatsword/DA_Hybrid_GreatSword_Ultimate",
+      "name": "패왕참",
+      "actor": "Rogue10mSkillReviewStation_22",
+      "group": "Greatsword",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog#G.Ultimate",
+      "availability": "profile_technique",
+      "binding": "우클릭 차징 전용",
+      "attack_data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_Ultimate.DA_Hybrid_GreatSword_Ultimate",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/GreatSword/AM_GreatSword_CapstoneRelease.AM_GreatSword_CapstoneRelease",
+      "animation_rate": 0.6200000047683716,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Charge.NS_GreatSword_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Cast.NS_GreatSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/GreatSword/NS_GreatSword_Impact.NS_GreatSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": true
+    },
+    {
+      "id": "Common/C.DoubleJump",
+      "name": "이단 점프",
+      "actor": "Rogue10mSkillReviewStation_23",
+      "group": "Common",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog",
+      "availability": "common_unlock",
+      "binding": "movement",
+      "attack_data": null,
+      "animation": "/Game/Rogue10m/Animation/Common/Airborne/A_CommonSecondJumpImpulse.A_CommonSecondJumpImpulse",
+      "animation_rate": 1.0,
+      "effects": [],
+      "absence": "no_active_motion_niagara",
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Common/C.Roll",
+      "name": "구르기",
+      "actor": "Rogue10mSkillReviewStation_24",
+      "group": "Common",
+      "source": "/Game/DataAsset/SkillTree/DA_HybridSkillTreeCatalog",
+      "availability": "common_unlock",
+      "binding": "movement",
+      "attack_data": null,
+      "animation": "/Game/Rogue10m/Animation/Common/Evade/A_CommonShoulderRoll.A_CommonShoulderRoll",
+      "animation_rate": 1.0,
+      "effects": [],
+      "absence": "no_active_motion_niagara",
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Unarmed/DA_BasicBrawler_LeftJab",
+      "name": "왼손 잽",
+      "actor": "Rogue10mSkillReviewStation_25",
+      "group": "Unarmed",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Unarmed.DA_SkillProfile_Unarmed",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_LeftJab.DA_BasicBrawler_LeftJab",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_LeftJab.AM_Unarmed_LeftJab",
+      "animation_rate": 1.5,
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.2266666740179062
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Unarmed/DA_BasicBrawler_RightJab",
+      "name": "오른손 잽",
+      "actor": "Rogue10mSkillReviewStation_26",
+      "group": "Unarmed",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Unarmed.DA_SkillProfile_Unarmed",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightJab.DA_BasicBrawler_RightJab",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_RightJab.AM_Unarmed_RightJab",
+      "animation_rate": 1.5,
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.2266666740179062
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Charged",
+      "name": "마법사 차징",
+      "actor": "Rogue10mSkillReviewStation_27",
+      "group": "Staff",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Staff.DA_SkillProfile_Combat_Staff",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Charged.DA_Attack_Staff_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/Staff/AM_Staff_Charged.AM_Staff_Charged",
+      "animation_rate": 0.7799999713897705,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Charge.NS_Staff_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Cast.NS_Staff_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Impact.NS_Staff_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Primary01",
+      "name": "마법사 1타",
+      "actor": "Rogue10mSkillReviewStation_28",
+      "group": "Staff",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Staff.DA_SkillProfile_Combat_Staff",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Primary01.DA_Attack_Staff_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/Staff/AM_Staff_Primary01.AM_Staff_Primary01",
+      "animation_rate": 1.0800000429153442,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/MagicCandidates20261110/MagicMcp01/NS_MagicTelegraph_Preparation_Candidate.NS_MagicTelegraph_Preparation_Candidate",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/MagicCandidates20261110/MagicMcp01/NS_MagicImpact_DiamondStar_Candidate.NS_MagicImpact_DiamondStar_Candidate",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Primary02",
+      "name": "마법사 2타",
+      "actor": "Rogue10mSkillReviewStation_29",
+      "group": "Staff",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Staff.DA_SkillProfile_Combat_Staff",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Primary02.DA_Attack_Staff_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/Staff/AM_Staff_Primary02.AM_Staff_Primary02",
+      "animation_rate": 1.059999942779541,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Cast.NS_Staff_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Impact.NS_Staff_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Primary03",
+      "name": "마법사 3타",
+      "actor": "Rogue10mSkillReviewStation_30",
+      "group": "Staff",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Staff.DA_SkillProfile_Combat_Staff",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Primary03.DA_Attack_Staff_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/Staff/AM_Staff_Primary03.AM_Staff_Primary03",
+      "animation_rate": 1.0,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Cast.NS_Staff_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Impact.NS_Staff_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Staff/DA_Attack_Staff_Special",
+      "name": "마법사 특수",
+      "actor": "Rogue10mSkillReviewStation_31",
+      "group": "Staff",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Staff.DA_SkillProfile_Combat_Staff",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Special.DA_Attack_Staff_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/Staff/AM_Staff_Special.AM_Staff_Special",
+      "animation_rate": 0.9399999976158142,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Cast.NS_Staff_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Staff/NS_Staff_Impact.NS_Staff_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Charged",
+      "name": "활 도적 차징",
+      "actor": "Rogue10mSkillReviewStation_32",
+      "group": "Bow",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Bow.DA_SkillProfile_Combat_Bow",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Charged.DA_Attack_Bow_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/Bow/AM_Bow_Charged.AM_Bow_Charged",
+      "animation_rate": 0.7200000286102295,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Charge.NS_Bow_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Cast.NS_Bow_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Impact.NS_Bow_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Primary01",
+      "name": "활 도적 1타",
+      "actor": "Rogue10mSkillReviewStation_33",
+      "group": "Bow",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Bow.DA_SkillProfile_Combat_Bow",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Primary01.DA_Attack_Bow_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/Bow/AM_Bow_Primary01.AM_Bow_Primary01",
+      "animation_rate": 1.0199999809265137,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Cast.NS_Bow_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Impact.NS_Bow_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Primary02",
+      "name": "활 도적 2타",
+      "actor": "Rogue10mSkillReviewStation_34",
+      "group": "Bow",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Bow.DA_SkillProfile_Combat_Bow",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Primary02.DA_Attack_Bow_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/Bow/AM_Bow_Primary02.AM_Bow_Primary02",
+      "animation_rate": 1.0800000429153442,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Cast.NS_Bow_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Impact.NS_Bow_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Primary03",
+      "name": "활 도적 3타",
+      "actor": "Rogue10mSkillReviewStation_35",
+      "group": "Bow",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Bow.DA_SkillProfile_Combat_Bow",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Primary03.DA_Attack_Bow_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/Bow/AM_Bow_Primary03.AM_Bow_Primary03",
+      "animation_rate": 1.159999966621399,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Cast.NS_Bow_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Impact.NS_Bow_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Bow/DA_Attack_Bow_Special",
+      "name": "활 도적 특수",
+      "actor": "Rogue10mSkillReviewStation_36",
+      "group": "Bow",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Bow.DA_SkillProfile_Combat_Bow",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Special.DA_Attack_Bow_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/Bow/AM_Bow_Special.AM_Bow_Special",
+      "animation_rate": 0.9200000166893005,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Cast.NS_Bow_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Bow/NS_Bow_Impact.NS_Bow_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Charged",
+      "name": "단검 도적 차징",
+      "actor": "Rogue10mSkillReviewStation_37",
+      "group": "Dagger",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Dagger.DA_SkillProfile_Combat_Dagger",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Charged.DA_Attack_Dagger_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/Dagger/AM_Dagger_Charged.AM_Dagger_Charged",
+      "animation_rate": 1.0800000429153442,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Charge.NS_Dagger_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Cast.NS_Dagger_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Impact.NS_Dagger_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Primary01",
+      "name": "단검 도적 1타",
+      "actor": "Rogue10mSkillReviewStation_38",
+      "group": "Dagger",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Dagger.DA_SkillProfile_Combat_Dagger",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Primary01.DA_Attack_Dagger_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dagger_Primary01.AM_Safe_Dagger_Primary01",
+      "animation_rate": 1.4199999570846558,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Cast.NS_Dagger_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Impact.NS_Dagger_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Primary02",
+      "name": "단검 도적 2타",
+      "actor": "Rogue10mSkillReviewStation_39",
+      "group": "Dagger",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Dagger.DA_SkillProfile_Combat_Dagger",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Primary02.DA_Attack_Dagger_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dagger_Primary02.AM_Safe_Dagger_Primary02",
+      "animation_rate": 1.4800000190734863,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Cast.NS_Dagger_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Impact.NS_Dagger_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Primary03",
+      "name": "단검 도적 3타",
+      "actor": "Rogue10mSkillReviewStation_40",
+      "group": "Dagger",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Dagger.DA_SkillProfile_Combat_Dagger",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Primary03.DA_Attack_Dagger_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dagger_Primary03.AM_Safe_Dagger_Primary03",
+      "animation_rate": 1.3799999952316284,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Cast.NS_Dagger_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Impact.NS_Dagger_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dagger/DA_Attack_Dagger_Special",
+      "name": "단검 도적 특수",
+      "actor": "Rogue10mSkillReviewStation_41",
+      "group": "Dagger",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Dagger.DA_SkillProfile_Combat_Dagger",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Special.DA_Attack_Dagger_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Dagger_Special.AM_Safe_Dagger_Special",
+      "animation_rate": 1.340000033378601,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Cast.NS_Dagger_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Dagger/NS_Dagger_Impact.NS_Dagger_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Charged",
+      "name": "쌍검 전사 차징",
+      "actor": "Rogue10mSkillReviewStation_42",
+      "group": "Dual Blades",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualBlades.DA_SkillProfile_Combat_DualBlades",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Charged.DA_Attack_DualBlades_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/DualBlades/AM_DualBlades_Charged.AM_DualBlades_Charged",
+      "animation_rate": 0.9399999976158142,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Charge.NS_DualBlades_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "ChargeOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Charge.NS_DualBlades_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary01",
+      "name": "쌍검 전사 1타",
+      "actor": "Rogue10mSkillReviewStation_43",
+      "group": "Dual Blades",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualBlades.DA_SkillProfile_Combat_DualBlades",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Primary01.DA_Attack_DualBlades_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualBlades_Primary01.AM_Safe_DualBlades_Primary01",
+      "animation_rate": 1.2799999713897705,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.07000000029802322
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary02",
+      "name": "쌍검 전사 2타",
+      "actor": "Rogue10mSkillReviewStation_44",
+      "group": "Dual Blades",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualBlades.DA_SkillProfile_Combat_DualBlades",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Primary02.DA_Attack_DualBlades_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualBlades_Primary02.AM_Safe_DualBlades_Primary02",
+      "animation_rate": 1.340000033378601,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.07000000029802322
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary03",
+      "name": "쌍검 전사 3타",
+      "actor": "Rogue10mSkillReviewStation_45",
+      "group": "Dual Blades",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualBlades.DA_SkillProfile_Combat_DualBlades",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Primary03.DA_Attack_DualBlades_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualBlades_Primary03.AM_Safe_DualBlades_Primary03",
+      "animation_rate": 1.2200000286102295,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.07000000029802322
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Blades/DA_Attack_DualBlades_Special",
+      "name": "쌍검 전사 특수",
+      "actor": "Rogue10mSkillReviewStation_46",
+      "group": "Dual Blades",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualBlades.DA_SkillProfile_Combat_DualBlades",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Special.DA_Attack_DualBlades_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualBlades_Special.AM_Safe_DualBlades_Special",
+      "animation_rate": 1.1799999475479126,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Cast.NS_DualBlades_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualBlades/NS_DualBlades_Impact.NS_DualBlades_Impact",
+          "delay_seconds": 0.07000000029802322
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Charged",
+      "name": "쌍단검 도적 차징",
+      "actor": "Rogue10mSkillReviewStation_47",
+      "group": "Dual Daggers",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualDaggers.DA_SkillProfile_Combat_DualDaggers",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Charged.DA_Attack_DualDaggers_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/DualDaggers/AM_DualDaggers_Charged.AM_DualDaggers_Charged",
+      "animation_rate": 1.1399999856948853,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Charge.NS_DualDaggers_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "ChargeOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Charge.NS_DualDaggers_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary01",
+      "name": "쌍단검 도적 1타",
+      "actor": "Rogue10mSkillReviewStation_48",
+      "group": "Dual Daggers",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualDaggers.DA_SkillProfile_Combat_DualDaggers",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Primary01.DA_Attack_DualDaggers_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualDaggers_Primary01.AM_Safe_DualDaggers_Primary01",
+      "animation_rate": 1.5499999523162842,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.07000000029802322
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary02",
+      "name": "쌍단검 도적 2타",
+      "actor": "Rogue10mSkillReviewStation_49",
+      "group": "Dual Daggers",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualDaggers.DA_SkillProfile_Combat_DualDaggers",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Primary02.DA_Attack_DualDaggers_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualDaggers_Primary02.AM_Safe_DualDaggers_Primary02",
+      "animation_rate": 1.6200000047683716,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.07000000029802322
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary03",
+      "name": "쌍단검 도적 3타",
+      "actor": "Rogue10mSkillReviewStation_50",
+      "group": "Dual Daggers",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualDaggers.DA_SkillProfile_Combat_DualDaggers",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Primary03.DA_Attack_DualDaggers_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualDaggers_Primary03.AM_Safe_DualDaggers_Primary03",
+      "animation_rate": 1.4800000190734863,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.07000000029802322
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Special",
+      "name": "쌍단검 도적 특수",
+      "actor": "Rogue10mSkillReviewStation_51",
+      "group": "Dual Daggers",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_DualDaggers.DA_SkillProfile_Combat_DualDaggers",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Special.DA_Attack_DualDaggers_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_DualDaggers_Special.AM_Safe_DualDaggers_Special",
+      "animation_rate": 1.4600000381469727,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Cast.NS_DualDaggers_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/DualDaggers/NS_DualDaggers_Impact.NS_DualDaggers_Impact",
+          "delay_seconds": 0.07000000029802322
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Charged",
+      "name": "장검 전사 차징",
+      "actor": "Rogue10mSkillReviewStation_52",
+      "group": "Longsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_LongSword.DA_SkillProfile_Combat_LongSword",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Charged.DA_Attack_LongSword_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/LongSword/AM_LongSword_Charged.AM_LongSword_Charged",
+      "animation_rate": 0.8199999928474426,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Charge.NS_LongSword_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Cast.NS_LongSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Impact.NS_LongSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Primary01",
+      "name": "장검 전사 1타",
+      "actor": "Rogue10mSkillReviewStation_53",
+      "group": "Longsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_LongSword.DA_SkillProfile_Combat_LongSword",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Primary01.DA_Attack_LongSword_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_LongSword_Primary01.AM_Safe_LongSword_Primary01",
+      "animation_rate": 1.0800000429153442,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Cast.NS_LongSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Impact.NS_LongSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Primary02",
+      "name": "장검 전사 2타",
+      "actor": "Rogue10mSkillReviewStation_54",
+      "group": "Longsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_LongSword.DA_SkillProfile_Combat_LongSword",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Primary02.DA_Attack_LongSword_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_LongSword_Primary02.AM_Safe_LongSword_Primary02",
+      "animation_rate": 1.1200000047683716,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Cast.NS_LongSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Impact.NS_LongSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Primary03",
+      "name": "장검 전사 3타",
+      "actor": "Rogue10mSkillReviewStation_55",
+      "group": "Longsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_LongSword.DA_SkillProfile_Combat_LongSword",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Primary03.DA_Attack_LongSword_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_LongSword_Primary03.AM_Safe_LongSword_Primary03",
+      "animation_rate": 1.0199999809265137,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Cast.NS_LongSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Impact.NS_LongSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Longsword/DA_Attack_LongSword_Special",
+      "name": "장검 전사 특수",
+      "actor": "Rogue10mSkillReviewStation_56",
+      "group": "Longsword",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_LongSword.DA_SkillProfile_Combat_LongSword",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Special.DA_Attack_LongSword_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_LongSword_Special.AM_Safe_LongSword_Special",
+      "animation_rate": 0.9599999785423279,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Cast.NS_LongSword_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/LongSword/NS_LongSword_Impact.NS_LongSword_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Charged",
+      "name": "방패 전사 차징",
+      "actor": "Rogue10mSkillReviewStation_57",
+      "group": "Shield",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shield.DA_SkillProfile_Combat_Shield",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Charged.DA_Attack_Shield_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/Shield/AM_Shield_Charged.AM_Shield_Charged",
+      "animation_rate": 0.7200000286102295,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Charge.NS_Shield_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Cast.NS_Shield_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Impact.NS_Shield_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Primary01",
+      "name": "방패 전사 1타",
+      "actor": "Rogue10mSkillReviewStation_58",
+      "group": "Shield",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shield.DA_SkillProfile_Combat_Shield",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Primary01.DA_Attack_Shield_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Shield_Primary01.AM_Safe_Shield_Primary01",
+      "animation_rate": 1.0,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Cast.NS_Shield_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Impact.NS_Shield_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Primary02",
+      "name": "방패 전사 2타",
+      "actor": "Rogue10mSkillReviewStation_59",
+      "group": "Shield",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shield.DA_SkillProfile_Combat_Shield",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Primary02.DA_Attack_Shield_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Shield_Primary02.AM_Safe_Shield_Primary02",
+      "animation_rate": 1.0399999618530273,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Cast.NS_Shield_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Impact.NS_Shield_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Primary03",
+      "name": "방패 전사 3타",
+      "actor": "Rogue10mSkillReviewStation_60",
+      "group": "Shield",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shield.DA_SkillProfile_Combat_Shield",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Primary03.DA_Attack_Shield_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Shield_Primary03.AM_Safe_Shield_Primary03",
+      "animation_rate": 0.9399999976158142,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Cast.NS_Shield_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Impact.NS_Shield_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shield/DA_Attack_Shield_Special",
+      "name": "방패 전사 특수",
+      "actor": "Rogue10mSkillReviewStation_61",
+      "group": "Shield",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shield.DA_SkillProfile_Combat_Shield",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Special.DA_Attack_Shield_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Shield_Special.AM_Safe_Shield_Special",
+      "animation_rate": 0.8600000143051147,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Cast.NS_Shield_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shield/NS_Shield_Impact.NS_Shield_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Charged",
+      "name": "표창 도적 차징",
+      "actor": "Rogue10mSkillReviewStation_62",
+      "group": "Shuriken",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shuriken.DA_SkillProfile_Combat_Shuriken",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Charged.DA_Attack_Shuriken_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/Shuriken/AM_Shuriken_Charged.AM_Shuriken_Charged",
+      "animation_rate": 0.9200000166893005,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Charge.NS_Shuriken_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Cast.NS_Shuriken_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Impact.NS_Shuriken_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary01",
+      "name": "표창 도적 1타",
+      "actor": "Rogue10mSkillReviewStation_63",
+      "group": "Shuriken",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shuriken.DA_SkillProfile_Combat_Shuriken",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Primary01.DA_Attack_Shuriken_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/Shuriken/AM_Shuriken_Primary01.AM_Shuriken_Primary01",
+      "animation_rate": 1.350000023841858,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Cast.NS_Shuriken_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Impact.NS_Shuriken_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary02",
+      "name": "표창 도적 2타",
+      "actor": "Rogue10mSkillReviewStation_64",
+      "group": "Shuriken",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shuriken.DA_SkillProfile_Combat_Shuriken",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Primary02.DA_Attack_Shuriken_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/Shuriken/AM_Shuriken_Primary02.AM_Shuriken_Primary02",
+      "animation_rate": 1.4800000190734863,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Cast.NS_Shuriken_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Impact.NS_Shuriken_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary03",
+      "name": "표창 도적 3타",
+      "actor": "Rogue10mSkillReviewStation_65",
+      "group": "Shuriken",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shuriken.DA_SkillProfile_Combat_Shuriken",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Primary03.DA_Attack_Shuriken_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/Shuriken/AM_Shuriken_Primary03.AM_Shuriken_Primary03",
+      "animation_rate": 1.5800000429153442,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Cast.NS_Shuriken_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Impact.NS_Shuriken_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Shuriken/DA_Attack_Shuriken_Special",
+      "name": "표창 도적 특수",
+      "actor": "Rogue10mSkillReviewStation_66",
+      "group": "Shuriken",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_Shuriken.DA_SkillProfile_Combat_Shuriken",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Special.DA_Attack_Shuriken_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/Shuriken/AM_Shuriken_Special.AM_Shuriken_Special",
+      "animation_rate": 1.25,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Cast.NS_Shuriken_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Shuriken/NS_Shuriken_Impact.NS_Shuriken_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Charged",
+      "name": "한손검 작은방패 전사 차징",
+      "actor": "Rogue10mSkillReviewStation_67",
+      "group": "Sword and Buckler",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_SwordBuckler.DA_SkillProfile_Combat_SwordBuckler",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.CHARGED_SPECIAL: 5>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Charged.DA_Attack_SwordBuckler_Charged",
+      "animation": "/Game/Rogue10m/Animation/Combat/SwordBuckler/AM_SwordBuckler_Charged.AM_SwordBuckler_Charged",
+      "animation_rate": 0.8199999928474426,
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Charge.NS_SwordBuckler_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "ChargeOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Charge.NS_SwordBuckler_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Impact.NS_SwordBuckler_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary01",
+      "name": "한손검 작은방패 전사 1타",
+      "actor": "Rogue10mSkillReviewStation_68",
+      "group": "Sword and Buckler",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_SwordBuckler.DA_SkillProfile_Combat_SwordBuckler",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Primary01.DA_Attack_SwordBuckler_Primary01",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_SwordBuckler_Primary01.AM_Safe_SwordBuckler_Primary01",
+      "animation_rate": 1.1200000047683716,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Impact.NS_SwordBuckler_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary02",
+      "name": "한손검 작은방패 전사 2타",
+      "actor": "Rogue10mSkillReviewStation_69",
+      "group": "Sword and Buckler",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_SwordBuckler.DA_SkillProfile_Combat_SwordBuckler",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Primary02.DA_Attack_SwordBuckler_Primary02",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_SwordBuckler_Primary02.AM_Safe_SwordBuckler_Primary02",
+      "animation_rate": 1.159999966621399,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Impact.NS_SwordBuckler_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary03",
+      "name": "한손검 작은방패 전사 3타",
+      "actor": "Rogue10mSkillReviewStation_70",
+      "group": "Sword and Buckler",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_SwordBuckler.DA_SkillProfile_Combat_SwordBuckler",
+      "availability": "combo_followup",
+      "binding": "<Rogue10mAttackInputSlot.PRIMARY: 0>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Primary03.DA_Attack_SwordBuckler_Primary03",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_SwordBuckler_Primary03.AM_Safe_SwordBuckler_Primary03",
+      "animation_rate": 1.0499999523162842,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Impact.NS_SwordBuckler_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    },
+    {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Special",
+      "name": "한손검 작은방패 전사 특수",
+      "actor": "Rogue10mSkillReviewStation_71",
+      "group": "Sword and Buckler",
+      "source": "/Game/DataAsset/SkillProfile/DA_SkillProfile_Combat_SwordBuckler.DA_SkillProfile_Combat_SwordBuckler",
+      "availability": "profile_default",
+      "binding": "<Rogue10mAttackInputSlot.SPECIAL: 1>",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Special.DA_Attack_SwordBuckler_Special",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_SwordBuckler_Special.AM_Safe_SwordBuckler_Special",
+      "animation_rate": 0.9599999785423279,
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Cast.NS_SwordBuckler_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/SwordBuckler/NS_SwordBuckler_Impact.NS_SwordBuckler_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "absence": null,
+      "procedural_in_combat": false
+    }
+  ]
+}
