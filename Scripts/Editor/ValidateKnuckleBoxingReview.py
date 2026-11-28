@@ -114,7 +114,8 @@ class KnuckleBoxingReview:
         self.last_capture_complete = None
         self.capture_time_dilation = None
         self.capture_release_at = None
-        self.capture_wuxia = os.environ.get("ROGUE_KNUCKLE_WUXIA_CAPTURE") == "1"
+        self.capture_strike = os.environ.get("ROGUE_KNUCKLE_STRIKE_CAPTURE") == "1"
+        self.capture_wuxia = self.capture_strike or os.environ.get("ROGUE_KNUCKLE_WUXIA_CAPTURE") == "1"
         self.screenshot_stages = ["ready", "contact", "airborne", "recovery"]
         if self.capture_wuxia:
             self.screenshot_stages.append("flurry")
@@ -339,7 +340,9 @@ class KnuckleBoxingReview:
         launch_age = now - launch_at
         expected_contact = row["contacts"][pulse]["montage_seconds"]
         clip_length = row["montage_length_seconds"]
-        in_window = {"ready": 0.018 <= position < expected_contact * 0.75,
+        ready_start = expected_contact * 0.44 if self.capture_strike else 0.018
+        ready_end = expected_contact * (0.66 if self.capture_strike else 0.75)
+        in_window = {"ready": ready_start <= position < ready_end,
                      "contact": -0.001 <= launch_age <= 0.025 and abs(position - expected_contact) < 0.085
                      and launch.is_active() and impact.is_active(),
                      "airborne": 0.06 <= launch_age <= 0.13 and launch.is_active(),
@@ -350,7 +353,8 @@ class KnuckleBoxingReview:
             return False
         path = self.output / f"{stage}.png"
         require(self.controller.get_view_target() == self.camera, "Close-up camera lost view target")
-        if self.capture_wuxia and stage in ("airborne", "flurry"):
+        freeze_preparation = self.capture_strike and stage == "ready"
+        if freeze_preparation or (self.capture_wuxia and stage in ("airborne", "flurry")):
             # High-resolution capture may redraw on several later frames before writing the same path.
             self.capture_time_dilation = unreal.GameplayStatics.get_global_time_dilation(self.world)
             unreal.GameplayStatics.set_global_time_dilation(self.world, 0.02)

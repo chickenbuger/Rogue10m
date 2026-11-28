@@ -1,0 +1,25 @@
+D3D11 720p, programmatic gameplay input
+Run KnuckleStrike38
+
+frames=2917
+failures=0
+completed_skills=15
+requested_captures=53
+completed_captures=53
+require_authored_sword=0
+authored_sword_validated=0
+sword_first_damage_checks=0
+NOTE=Actual third-person animation on a transient flat platform in StartHub, legal programmatic bindings and combo inputs, default camera, separate saves, M20 mastery with four paid Sword nodes. The same montage/weapon path is checked for each capstone against an in-range target and a position outside the query. A contact capture is deferred until after mesh sections report geometry. Four separate motion captures sample a frame after the trail appears. Capture mode: rendered PNGs. A capsule measurement is a collision proxy and visual quality requires inspecting the rendered PNGs.
+
+[2026.11.28-05.13.48:244][222]LogRogue10m: Display: WEAPON3P FIRST_DAMAGE skill=DA_Attack_Knuckle_Primary01 frame=993 world=20.568225 montage_s=0.159460 source_s=0.159460 source=/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Jab.A_KnuckleBoxing_Jab sword_capsule_gap_cm=-1.000000 target_radius_cm=34.000000 target_halfheight_cm=88.000000 require_authored_sword=0 sword_gate=0 limit_cm=10 criterion=abstract_capsule_intersection_timing_proxy
+[2026.11.28-05.13.48:465][224]LogRogue10m: Display: KNUCKLE_VOLUME FLIGHT case=5 skill=DA_Attack_Knuckle_Primary01 frame=995 sim_age_s=0.050000
+[2026.11.28-05.13.49:093][264]LogRogue10m: Display: MELEE_VFX CASE index=5 skill=DA_Attack_Knuckle_Primary01 miss=0 tier=0 damage_pulses=1 trail=1 range=1 impact=1 launch_spawns=1 launch_checked=1
+[2026.11.28-05.13.51:343][333]LogRogue10m: Display: WEAPON3P FIRST_DAMAGE skill=DA_Attack_Knuckle_Primary02 frame=1104 world=22.418225 montage_s=0.166600 source_s=0.166600 source=/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_BodyStraight.A_KnuckleBoxing_BodyStraight sword_capsule_gap_cm=-1.000000 target_radius_cm=34.000000 target_halfheight_cm=88.000000 require_authored_sword=0 sword_gate=0 limit_cm=10 criterion=abstract_capsule_intersection_timing_proxy
+[2026.11.28-05.13.51:585][335]LogRogue10m: Display: KNUCKLE_VOLUME FLIGHT case=6 skill=DA_Attack_Knuckle_Primary02 frame=1106 sim_age_s=0.050000
+[2026.11.28-05.13.52:242][375]LogRogue10m: Display: MELEE_VFX CASE index=6 skill=DA_Attack_Knuckle_Primary02 miss=0 tier=1 damage_pulses=1 trail=1 range=1 impact=1 launch_spawns=1 launch_checked=1
+[2026.11.28-05.13.53:442][446]LogRogue10m: Display: WEAPON3P FIRST_DAMAGE skill=DA_Attack_Knuckle_Primary03 frame=1217 world=24.301558 montage_s=0.189720 source_s=0.189720 source=/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry sword_capsule_gap_cm=-1.000000 target_radius_cm=34.000000 target_halfheight_cm=88.000000 require_authored_sword=0 sword_gate=0 limit_cm=10 criterion=abstract_capsule_intersection_timing_proxy
+[2026.11.28-05.13.53:661][448]LogRogue10m: Display: KNUCKLE_VOLUME FLIGHT case=7 skill=DA_Attack_Knuckle_Primary03 frame=1219 sim_age_s=0.050000
+[2026.11.28-05.13.54:683][517]LogRogue10m: Display: MELEE_VFX CASE index=7 skill=DA_Attack_Knuckle_Primary03 miss=0 tier=2 damage_pulses=6 trail=1 range=1 impact=1 launch_spawns=6 launch_checked=1
+[2026.11.28-05.14.18:143][105]LogRogue10m: Display: KNUCKLE_VOLUME FLIGHT case=14 skill=DA_Attack_Knuckle_Primary02 frame=2876 sim_age_s=0.050000
+[2026.11.28-05.14.18:882][145]LogRogue10m: Display: MELEE_VFX CASE index=14 skill=DA_Attack_Knuckle_Primary02 miss=1 tier=1 damage_pulses=0 trail=1 range=1 impact=0 launch_spawns=1 launch_checked=1
+[2026.11.28-05.14.19:099][146]LogRogue10m: Display: RESULT=MELEE_VFX_PASSED completed=15 failures=0

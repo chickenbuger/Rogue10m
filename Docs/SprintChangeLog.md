@@ -3931,3 +3931,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 연환권·붕권·백열난무에 넓게 휘는 옥빛 기류와 금빛 파편을 추가했다. 명중점의 열린 원호는 도달 직후 커지며 사라진다. 붕권과 백열난무에 서로 다른 스케일을 적용했다.
 - 두 Niagara 시스템의 컴파일과 스택, SkillReview의 발사·명중 16개, 실제 3인칭 전투 15개 케이스와 53장 캡처를 검증했다.
 - 작업과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-wuxia.md) · [결과](../Feature/doc/2026-11-28_knuckle-wuxia.md)
+
+### Sprint#38-1 — 너클 준비 자세와 타격 잔광
+
+- 세 권투 시퀀스에 타격 전 체중 이동과 몸통 가속을 넣고, 저장된 접촉 좌표를 SkillReview에 반영했다. 청백색 잔광, 금빛 명중 파편, 연무를 제작했다.
+- 두 Niagara 컴파일과 스택, SkillReview 발사·명중 16개, 실제 3인칭 전투 15개와 이미지 53장을 검증했다.
+- 구현과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-strike-presentation.md) · [결과](../Feature/doc/2026-11-28_knuckle-strike-presentation.md)

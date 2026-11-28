@@ -1,0 +1,259 @@
+{
+  "filament_triangles": 1296,
+  "filament_bounds_cm": [
+    142,
+    27,
+    22.92
+  ],
+  "filament_sha256": "21ebbfeef607c4c86cb0409e066ac852af2bceb96ca02fff822948e0a8c890ce",
+  "haze_sha256": "f10447b7c9e0746587ce6956e76677296f0b4d4d89d844b1e23c5a7f85aeb889",
+  "light": {
+    "RadiusScale": 2.0999999046325684,
+    "bAlphaScalesBrightness": true,
+    "DefaultExponent": 2.5,
+    "DiffuseScale": 0.5799999833106995,
+    "SpecularScale": 0.20000000298023224
+  },
+  "systems": {
+    "NS_KnuckleEnergy_Launch": {
+      "compilation": "UpToDate",
+      "errors": 0,
+      "warnings": 0,
+      "sha256": "cd6b2d4edf13cf8e88ee7a17e8eb2beb524b0f4831ffadc2a651bc112841e74a",
+      "emitters": {
+        "DirectionalBurst": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 4
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.10000000149011612
+            },
+            "Lifetime Max": {
+              "value": 0.1899999976158142
+            },
+            "Color": {
+              "r": 0.5,
+              "g": 1.399999976158142,
+              "b": 3.25,
+              "a": 0.550000011920929
+            },
+            "Velocity Strength": {
+              "dynamicInputAsset": {
+                "refPath": "/Niagara/DynamicInputs/UniformRange/V2/RandomRangeFloat.RandomRangeFloat"
+              }
+            },
+            "Cone Angle": {
+              "value": 24
+            },
+            "Cone Axis": {
+              "x": 1,
+              "y": 0,
+              "z": 0.03500000014901161
+            }
+          }
+        },
+        "JadeCurrent": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.20999999344348907
+            },
+            "Lifetime Max": {
+              "value": 0.25
+            },
+            "Color": {
+              "r": 0.2800000011920929,
+              "g": 1.5,
+              "b": 2.6500000953674316,
+              "a": 0.27000001072883606
+            },
+            "Velocity Strength": {
+              "value": 420
+            },
+            "Cone Angle": {
+              "value": 3
+            },
+            "Cone Axis": {
+              "x": 1,
+              "y": 0,
+              "z": 0.019999999552965164
+            }
+          }
+        },
+        "StormStroke": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.1599999964237213
+            },
+            "Lifetime Max": {
+              "value": 0.20000000298023224
+            },
+            "Color": {
+              "r": 1.899999976158142,
+              "g": 3.9000000953674316,
+              "b": 6.5,
+              "a": 0.9100000262260437
+            },
+            "Velocity Strength": {
+              "value": 555
+            },
+            "Cone Angle": {
+              "value": 4
+            },
+            "Cone Axis": {
+              "x": 1,
+              "y": 0,
+              "z": 0.03999999910593033
+            }
+          }
+        }
+      }
+    },
+    "NS_KnuckleEnergy_Impact": {
+      "compilation": "UpToDate",
+      "errors": 0,
+      "warnings": 0,
+      "sha256": "dc09da845652b72a92bb9498b82163b61291955b60e7a99c88308875caec6507",
+      "emitters": {
+        "DirectionalBurst": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 15
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.09000000357627869
+            },
+            "Lifetime Max": {
+              "value": 0.1899999976158142
+            },
+            "Color": {
+              "r": 4.349999904632568,
+              "g": 1.75,
+              "b": 0.4399999976158142,
+              "a": 0.800000011920929
+            },
+            "Velocity Strength": {
+              "dynamicInputAsset": {
+                "refPath": "/Niagara/DynamicInputs/UniformRange/V2/RandomRangeFloat.RandomRangeFloat"
+              }
+            },
+            "Cone Angle": {
+              "value": 154
+            },
+            "Cone Axis": {
+              "x": -1,
+              "y": 0,
+              "z": 0.11999999731779099
+            }
+          }
+        },
+        "JadeSeal": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties",
+            "/Script/Niagara.NiagaraLightRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.1599999964237213
+            },
+            "Lifetime Max": {
+              "value": 0.1899999976158142
+            },
+            "Color": {
+              "r": 0.5199999809265137,
+              "g": 1.7999999523162842,
+              "b": 3.799999952316284,
+              "a": 0.3700000047683716
+            },
+            "Velocity Strength": {
+              "value": 90
+            },
+            "Cone Angle": {
+              "value": 0
+            },
+            "Cone Axis": {
+              "x": -1,
+              "y": 0,
+              "z": 0
+            },
+            "Scale Factor": {
+              "hlslExpression": "float3(1.0, lerp(0.36, 1.12, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.0)), lerp(0.36, 1.12, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.0)))"
+            }
+          }
+        },
+        "ImpactHaze": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 5
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.2199999988079071
+            },
+            "Lifetime Max": {
+              "value": 0.3100000023841858
+            },
+            "Color": {
+              "r": 0.3100000023841858,
+              "g": 0.3799999952316284,
+              "b": 0.47999998927116394,
+              "a": 0.6700000166893005
+            },
+            "Velocity Strength": {
+              "value": 135
+            },
+            "Cone Angle": {
+              "value": 151
+            },
+            "Cone Axis": {
+              "x": -1,
+              "y": 0,
+              "z": 0.07999999821186066
+            }
+          }
+        }
+      }
+    }
+  }
+}
