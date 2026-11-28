@@ -1,0 +1,142 @@
+{
+  "baseline_commit": "252ae12699718b1690c68d5514bb1ebf521bb79e",
+  "build": "UE 5.8 Win64 Development Editor succeeded",
+  "first_build_failure": "C2662 const component pointer calling nonconst GetProcMeshSection in QA; corrected",
+  "geometry": {
+    "tests": [
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+        "state": "Success",
+        "errors": 0
+      }
+    ],
+    "flat_paths": 14,
+    "flat_turning_paths": 13,
+    "flat_active_triangles_150ms": 132,
+    "flat_residual_triangles_near_519ms": 76,
+    "ledge_paths": 14,
+    "ledge_drop_cm": 18,
+    "gap_paths": 7,
+    "gap_width_cm": 44,
+    "max_projected_xy_step_cm": 14,
+    "path_vertices_and_midpoints_supported": true,
+    "deterministic_cached_world_paths": true,
+    "errors": 0
+  },
+  "review": {
+    "resolution_px": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "fov_deg": 48,
+    "screenshots": 18,
+    "range_pulses": 8,
+    "reactions": 8,
+    "range_size_cm": [
+      165.0,
+      88.0
+    ],
+    "frames": [
+      {
+        "label": "flurry-release",
+        "age_ms": 100.833,
+        "baseline_age_ms": 100.833,
+        "main_wake_triangles": 584,
+        "baseline_main_wake_triangles": 584,
+        "filament_triangles": 36,
+        "scorch_triangles": 120,
+        "haze_sites": 3
+      },
+      {
+        "label": "flurry-follow-through",
+        "age_ms": 167.917,
+        "baseline_age_ms": 167.917,
+        "main_wake_triangles": 648,
+        "baseline_main_wake_triangles": 648,
+        "filament_triangles": 176,
+        "scorch_triangles": 136,
+        "haze_sites": 5
+      },
+      {
+        "label": "flurry-ground",
+        "age_ms": 201.667,
+        "baseline_age_ms": 201.667,
+        "main_wake_triangles": 648,
+        "baseline_main_wake_triangles": 648,
+        "filament_triangles": 180,
+        "scorch_triangles": 136,
+        "haze_sites": 5
+      },
+      {
+        "label": "flurry-aftermath",
+        "age_ms": 352.083,
+        "baseline_age_ms": 352.083,
+        "main_wake_triangles": 496,
+        "baseline_main_wake_triangles": 648,
+        "filament_triangles": 148,
+        "scorch_triangles": 136,
+        "haze_sites": 5
+      },
+      {
+        "label": "flurry-scorch",
+        "age_ms": 519.167,
+        "baseline_age_ms": 519.167,
+        "main_wake_triangles": 0,
+        "baseline_main_wake_triangles": 0,
+        "filament_triangles": 56,
+        "scorch_triangles": 136,
+        "haze_sites": 5
+      },
+      {
+        "label": "flurry-held",
+        "age_ms": 852.917,
+        "baseline_age_ms": 852.917,
+        "main_wake_triangles": 0,
+        "baseline_main_wake_triangles": null,
+        "filament_triangles": 0,
+        "scorch_triangles": 0,
+        "haze_sites": 0
+      }
+    ],
+    "errors": 0
+  },
+  "runtime": {
+    "programmatic_cases": 18,
+    "screenshots": 69,
+    "preserved_saves": 48,
+    "visible_filament_triangles_hit_and_miss_at_200ms": [
+      168,
+      0
+    ],
+    "remaining_hit_and_miss_indices_at_recovery": [
+      0,
+      0
+    ],
+    "haze_sites_hit_and_miss_at_200ms": [
+      5,
+      0
+    ],
+    "same_damage_times": true,
+    "damage_times_seconds_since_acceptance": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "sixth_damage_wrist_delta_cm": 0.0,
+    "errors": 0
+  }
+}

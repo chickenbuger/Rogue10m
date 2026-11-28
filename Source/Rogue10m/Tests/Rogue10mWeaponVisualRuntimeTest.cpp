@@ -222,6 +222,7 @@ private:
  void Check(bool B,const TCHAR* Reason){if(!B){++Failures;UE_LOG(LogRogue10m,Error,TEXT("WEAPON3P FAIL skill=%d frame=%d %s"),Index,Frame,*FString(Reason));}}
  static constexpr int32 TechniqueCount=4;
  static constexpr double FinisherAftermathDelay=.20;
+ static constexpr int32 GroundFilamentSection=6;
  static constexpr int32 KnuckleVolumeMissIndex=14;
  static constexpr int32 KnuckleStepWallIndex=15;
  static constexpr int32 KnuckleStepMissIndex=16;
@@ -2109,6 +2110,42 @@ private:
   UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_GROUND_DEBRIS RESULT case=%d bursts=%d peak_queued=%d peak_drawn=%d remaining=%d"),
    Index,Bursts,PeakGroundDebrisCount,PeakGroundDebrisInstances,Active);
  }
+ UProceduralMeshComponent* FindMeleeCueMesh() const
+ {
+  TInlineComponentArray<UProceduralMeshComponent*> Meshes(Character.Get());
+  for(auto* Mesh:Meshes)
+  {
+   if(Mesh->ComponentHasTag(TEXT("Rogue10m.MeleeVfx"))){return Mesh;}
+  }
+  return nullptr;
+ }
+ int32 CountGroundFilamentTriangles(const FProcMeshSection& Section)
+ {
+  const auto& Indices=Section.ProcIndexBuffer;
+  const auto& Vertices=Section.ProcVertexBuffer;
+  const uint32 VertexCount=static_cast<uint32>(Vertices.Num());
+  Check(Indices.Num()%3==0,TEXT("knuckle_flurry_ground_filament_index_buffer_must_contain_triangles"));
+  int32 Triangles=0;
+  for(int32 Offset=0;Offset+2<Indices.Num();Offset+=3)
+  {
+   const uint32 A=Indices[Offset],B=Indices[Offset+1],C=Indices[Offset+2];
+   if(A>=VertexCount||B>=VertexCount||C>=VertexCount)
+   {
+    Check(false,TEXT("knuckle_flurry_ground_filament_triangle_index_out_of_bounds"));
+    return 0;
+   }
+   const auto& First=Vertices[A];
+   const auto& Second=Vertices[B];
+   const auto& Third=Vertices[C];
+   // The procedural mesh can contain transparent padding in a reused topology bucket.
+   if((First.Color.A||Second.Color.A||Third.Color.A)
+    &&FVector::CrossProduct(Second.Position-First.Position,Third.Position-First.Position).SizeSquared()>UE_SMALL_NUMBER)
+   {
+    ++Triangles;
+   }
+  }
+  return Triangles;
+ }
  bool ObserveMeleeVfx(const URogue10mAttackSkillData& Skill, double Now, double Damage)
  {
   auto* Vfx=Character->FindComponentByClass<URogue10mMeleeVfxComponent>();
@@ -2121,12 +2158,7 @@ private:
    PeakFinisherGroundHazeSites=FMath::Max(PeakFinisherGroundHazeSites,ActiveSites);
    if(ActiveSites>0&&FirstFinisherGroundHazeAt<0.){FirstFinisherGroundHazeAt=Now;}
   }
-  TInlineComponentArray<UProceduralMeshComponent*> Meshes(Character.Get());
-  UProceduralMeshComponent* CueMesh=nullptr;
-  for(auto* Mesh:Meshes)
-  {
-   if(Mesh->ComponentHasTag(TEXT("Rogue10m.MeleeVfx"))){CueMesh=Mesh;break;}
-  }
+  auto* CueMesh=FindMeleeCueMesh();
   const auto TriangleCount=[CueMesh](int32 SectionIndex)
   {
    const auto* Section=CueMesh&&CueMesh->IsRegistered()&&CueMesh->IsVisible()?CueMesh->GetProcMeshSection(SectionIndex):nullptr;
@@ -2256,6 +2288,12 @@ private:
        Check(bFinisherAftermathCaptured,TEXT("knuckle_flurry_ground_haze_aftermath_capture_missing"));
        UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_GROUND_HAZE case=%d miss=%d peak_sites=%d first_after_sixth=%.6f remaining=%d"),
         Index,bMiss,PeakFinisherGroundHazeSites,HazeDelay,RemainingHazeSites);
+       auto* CueMesh=FindMeleeCueMesh();
+       const auto* Filaments=CueMesh?CueMesh->GetProcMeshSection(GroundFilamentSection):nullptr;
+       const int32 RemainingFilamentIndices=Filaments?Filaments->ProcIndexBuffer.Num():0;
+       Check(RemainingFilamentIndices==0,TEXT("knuckle_flurry_ground_filaments_did_not_clear"));
+       UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_GROUND_FILAMENTS case=%d miss=%d remaining_indices=%d"),
+        Index,bMiss,RemainingFilamentIndices);
       }
      }
     }
@@ -2657,11 +2695,18 @@ private:
    const auto* Vfx=Character->FindComponentByClass<URogue10mMeleeVfxComponent>();
    const int32 ActiveSites=Vfx?Vfx->GetActiveGroundHazeCount():-1;
    Check(bFinisherMiss?ActiveSites==0:ActiveSites>0,TEXT("knuckle_flurry_aftermath_requires_active_haze_only_on_hit"));
+   auto* CueMesh=FindMeleeCueMesh();
+   const auto* Filaments=CueMesh?CueMesh->GetProcMeshSection(GroundFilamentSection):nullptr;
+   const bool bFilamentsVisible=CueMesh&&CueMesh->IsRegistered()&&CueMesh->IsVisible()
+    &&Filaments&&Filaments->bSectionVisible;
+   const int32 FilamentTriangles=bFilamentsVisible?CountGroundFilamentTriangles(*Filaments):0;
+   Check(bFinisherMiss?(!Filaments||Filaments->ProcIndexBuffer.IsEmpty()):FilamentTriangles>0,
+    TEXT("knuckle_flurry_aftermath_requires_ground_filaments_only_on_hit"));
    bFinisherAftermathRequested=Capture(bFinisherMiss?TEXT("finisher_miss_aftermath"):TEXT("finisher_aftermath"));
    if(bFinisherAftermathRequested)
    {
-    UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_AFTERMATH case=%d miss=%d anchor=%s frame=%d elapsed=%.6f active_sites=%d"),
-     Index,bFinisherMiss,bFinisherMiss?TEXT("last_launch"):TEXT("sixth_damage"),Frame,FinisherAftermathAge,ActiveSites);
+    UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_AFTERMATH case=%d miss=%d anchor=%s frame=%d elapsed=%.6f active_sites=%d filament_triangles=%d"),
+     Index,bFinisherMiss,bFinisherMiss?TEXT("last_launch"):TEXT("sixth_damage"),Frame,FinisherAftermathAge,ActiveSites,FilamentTriangles);
    }
   }
   else if(bCrushingCapture&&Playing&&bFirstDamageCaptured&&!bCrushingLoadRequested&&!bCapturePending&&MontageTime>=.50)

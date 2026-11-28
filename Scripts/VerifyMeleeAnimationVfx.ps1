@@ -316,15 +316,22 @@ try {
                 $aftermathMarker = "KNUCKLE_FINISHER_AFTERMATH case=$($check.Case) miss=$($check.Miss) anchor=$($check.AftermathAnchor) "
                 $aftermathLine = @(Select-String -LiteralPath $log -SimpleMatch $aftermathMarker)
                 if ($aftermathRequest.Count -ne 1 -or $aftermathCapture.Count -ne 1 -or $aftermathLine.Count -ne 1 -or
-                    $aftermathLine[0].Line -notmatch 'frame=(?<frame>\d+) elapsed=(?<elapsed>\d+\.\d+) active_sites=(?<sites>\d+)\s*$' -or
+                    $aftermathLine[0].Line -notmatch 'frame=(?<frame>\d+) elapsed=(?<elapsed>\d+\.\d+) active_sites=(?<sites>\d+) filament_triangles=(?<triangles>\d+)\s*$' -or
                     $aftermathRequest[0].file -ne $aftermathCapture[0].file -or
                     [int]$aftermathRequest[0].fixture_frame -ne [int]$Matches.frame -or
                     [double]$Matches.elapsed -lt .20 -or [double]$Matches.elapsed -gt .25 -or
-                    ($check.Miss -and [int]$Matches.sites -ne 0) -or (-not $check.Miss -and [int]$Matches.sites -le 0)) {
+                    ($check.Miss -and ([int]$Matches.sites -ne 0 -or [int]$Matches.triangles -ne 0)) -or
+                    (-not $check.Miss -and ([int]$Matches.sites -le 0 -or [int]$Matches.triangles -le 0))) {
                     throw "Missing timed Flurry aftermath capture for case $($check.Case)."
+                }
+                $filamentMarker = "KNUCKLE_FINISHER_GROUND_FILAMENTS case=$($check.Case) miss=$($check.Miss) "
+                $filamentLine = @(Select-String -LiteralPath $log -SimpleMatch $filamentMarker)
+                if ($filamentLine.Count -ne 1 -or $filamentLine[0].Line -notmatch 'remaining_indices=0\s*$') {
+                    throw "Missing Flurry ground filament cleanup evidence for case $($check.Case)."
                 }
                 Write-Output $hazeLine[0].Line
                 Write-Output $aftermathLine[0].Line
+                Write-Output $filamentLine[0].Line
                 Write-Output $aftermathCapture[0].file
             }
         }

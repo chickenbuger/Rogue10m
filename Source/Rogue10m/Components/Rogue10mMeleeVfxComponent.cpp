@@ -39,18 +39,22 @@ constexpr int32 ImpactSection = 2;
 constexpr int32 GroundWakeSection = 3;
 constexpr int32 HandGatherSection = 4;
 constexpr int32 FinisherGatherSection = 5;
+constexpr int32 GroundWakeFilamentSection = 6;
 constexpr double FinisherGatherLead = 0.435;
 constexpr double FinisherGatherEndLead = 0.018;
 constexpr int32 GroundScorchSection = 0;
 constexpr double GroundWakeLiftCm = 3.8;
 constexpr double GroundScorchLiftCm = 1.8;
 constexpr double GroundWakeDuration = 0.46;
+constexpr double GroundWakeFilamentDuration = 0.68;
 constexpr double GroundScorchDuration = 0.82;
 constexpr double GroundWakeDelay = 0.018;
 constexpr double GroundSurfaceDeviationCm = 5.0;
 constexpr double GroundWakeSampleSpacingCm = 22.0;
 constexpr int32 GroundWakeMaxBranchSteps = 8;
 constexpr int32 GroundWakeMaxSurfaceQueries = 320;
+constexpr int32 MaxGroundWakeFilaments = 14;
+constexpr int32 MaxGroundWakeFilamentQueries = 96;
 constexpr double GroundHazeLiftCm = 17.0;
 constexpr double GroundHazeDuration = 0.76;
 constexpr double GroundHazeMaxStartLateness = 0.14;
@@ -477,6 +481,7 @@ bool URogue10mMeleeVfxComponent::EnsureMesh()
 	CueMesh->SetMaterial(RangeSection, CueMaterial);
 	CueMesh->SetMaterial(ImpactSection, CueMaterial);
 	CueMesh->SetMaterial(GroundWakeSection, CueMaterial);
+	CueMesh->SetMaterial(GroundWakeFilamentSection, CueMaterial);
 	CueMesh->SetMaterial(HandGatherSection, CueMaterial);
 	CueMesh->SetMaterial(FinisherGatherSection, CueMaterial);
 	CueMesh->RegisterComponent();
@@ -1002,6 +1007,7 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Origin)
 {
 	FCueGeometry WakeGeometry(Origin);
+	FCueGeometry FilamentGeometry(Origin);
 	FCueGeometry ScorchGeometry(Origin);
 	const FLinearColor Ember(1.0f, 0.34f, 0.046f);
 	const FLinearColor HotGold(1.0f, 0.76f, 0.29f);
@@ -1023,15 +1029,15 @@ void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Orig
 			const double Overshoot = FVector::DotProduct(Point - Wake.Path.Last(), Wake.Direction);
 			return Point - FMath::Max(0.0, Overshoot) * Wake.Direction;
 		};
-		const auto GroundStreak = [&WakeGeometry, &AtOrBeforeTip](const FVector& Start, const FVector& Tip,
+		const auto GroundStreak = [&AtOrBeforeTip](FCueGeometry& Geometry, const FVector& Start, const FVector& Tip,
 			double Width, const FLinearColor& Color, float StartAlpha, float TipAlpha)
 		{
 			const FVector Side = FVector::CrossProduct(FVector::UpVector, Tip - Start).GetSafeNormal() * Width;
 			const FLinearColor A = Opacity(Color, StartAlpha);
 			const FLinearColor B = Opacity(Color, TipAlpha);
 			const FLinearColor Clear = Opacity(Color, 0.0f);
-			WakeGeometry.Quad(AtOrBeforeTip(Start - Side), Start, AtOrBeforeTip(Tip - Side), Tip, Clear, A, Clear, B);
-			WakeGeometry.Quad(Start, AtOrBeforeTip(Start + Side), Tip, AtOrBeforeTip(Tip + Side), A, Clear, B, Clear);
+			Geometry.Quad(AtOrBeforeTip(Start - Side), Start, AtOrBeforeTip(Tip - Side), Tip, Clear, A, Clear, B);
+			Geometry.Quad(Start, AtOrBeforeTip(Start + Side), Tip, AtOrBeforeTip(Tip + Side), A, Clear, B, Clear);
 		};
 		const auto FilamentAlpha = [Age, Alpha](int32 Index)
 		{
@@ -1053,8 +1059,13 @@ void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Orig
 				const FVector Tip = FMath::Lerp(Start, End, Fraction);
 				const float StartAlpha = FilamentAlpha(Index);
 				const float TipAlpha = Index + 1 < LastIndex && Fraction >= 1.0 ? FilamentAlpha(Index + 1) : 0.0f;
-				GroundStreak(Start, Tip, 5.2, Ember, 0.54f * StartAlpha, 0.54f * TipAlpha);
-				GroundStreak(Start, Tip, 1.65, HotGold, StartAlpha, TipAlpha);
+				// A short crest moves with the tip, then settles into the existing gold center.
+				const double Crest = (1.0 - FMath::SmoothStep(0.5, 3.3, LightningDrawn - Index))
+					* (1.0 - FMath::SmoothStep(0.075, 0.120, Age));
+				const FLinearColor Core = FMath::Lerp(HotGold, FLinearColor(1.0f, 0.91f, 0.64f),
+					static_cast<float>(Crest));
+				GroundStreak(WakeGeometry, Start, Tip, 5.2, Ember, 0.54f * StartAlpha, 0.54f * TipAlpha);
+				GroundStreak(WakeGeometry, Start, Tip, 1.65 + 0.55 * Crest, Core, StartAlpha, TipAlpha);
 			}
 
 			if (Index < ScorchDrawn)
@@ -1090,17 +1101,54 @@ void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Orig
 			}
 		}
 
+		for (int32 FilamentIndex = 0; FilamentIndex < Wake.Filaments.Num(); ++FilamentIndex)
+		{
+			const FGroundWakeFilament& Filament = Wake.Filaments[FilamentIndex];
+			if (Age < Filament.StartAge || Age >= Filament.EndAge)
+			{
+				continue;
+			}
+			const int32 LastSegment = Filament.Path.Num() - 1;
+			const double Drawn = LastSegment * FMath::SmoothStep(Filament.StartAge, Filament.StartAge + 0.045, Age);
+			const double Width = Filament.StartAge >= 0.085 ? 0.88 : 0.75;
+			for (int32 Segment = 0; Segment < LastSegment && Segment < Drawn; ++Segment)
+			{
+				// The thin sections go dark at different times, leaving isolated short arcs.
+				const double SegmentEnd = Filament.EndAge - 0.026 * ((2 * Segment + FilamentIndex) % 4);
+				const double Fade = 1.0 - FMath::SmoothStep(SegmentEnd - 0.116, SegmentEnd, Age);
+				if (Fade <= 0.0)
+				{
+					continue;
+				}
+				const double Fraction = FMath::Min(1.0, Drawn - Segment);
+				const float Spark = Filament.Strength * static_cast<float>(Fade
+					* (0.78 + 0.22 * FMath::Sin(96.0 * Age + 1.83 * Segment + 2.70 * FilamentIndex)));
+				const float Taper = 1.0f - 0.57f * static_cast<float>(Segment) / LastSegment;
+				const FVector& Start = Filament.Path[Segment];
+				const FVector Tip = FMath::Lerp(Start, Filament.Path[Segment + 1], Fraction);
+				const bool bInteriorTip = Fraction >= 1.0 && Segment + 1 < LastSegment;
+				GroundStreak(FilamentGeometry, Start, Tip, Width * Taper,
+					FLinearColor(1.0f, 0.80f, 0.29f), Spark * Taper, bInteriorTip ? 0.78f * Spark * Taper : 0.0f);
+			}
+		}
+
 		if (Alpha <= 0.0f)
 		{
 			continue;
 		}
 		for (const FGroundWakeBranch& Branch : Wake.Branches)
 		{
+			const double EndAge = (Branch.bMajor ? 0.378 : 0.277) + 0.023 * (Branch.RootIndex % 4);
+			const float BranchFade = 1.0f - static_cast<float>(FMath::SmoothStep(EndAge - 0.14, EndAge, Age));
+			if (BranchFade <= 0.0f)
+			{
+				continue;
+			}
 			const double StartTime = (Branch.bMajor ? 0.010 : 0.021)
 				+ (Branch.bMajor ? 0.043 : 0.061) * Branch.RootIndex / LastIndex;
 			const int32 LastBranchIndex = Branch.Path.Num() - 1;
 			const double BranchDrawn = LastBranchIndex * FMath::SmoothStep(StartTime, StartTime + 0.058, Age);
-			const float Spark = Branch.Strength * FilamentAlpha(Branch.RootIndex);
+			const float Spark = Branch.Strength * FilamentAlpha(Branch.RootIndex) * BranchFade;
 			for (int32 Index = 0; Index < LastBranchIndex && Index < BranchDrawn; ++Index)
 			{
 				const FVector& Start = Branch.Path[Index];
@@ -1114,16 +1162,17 @@ void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Orig
 				const FLinearColor Color = FMath::Lerp(HotGold, Ember, Progress * 0.56f);
 				if (Branch.bMajor)
 				{
-					GroundStreak(Start, Tip, FMath::Lerp(3.65, 1.50, static_cast<double>(Progress)), Ember,
+					GroundStreak(WakeGeometry, Start, Tip, FMath::Lerp(3.65, 1.50, static_cast<double>(Progress)), Ember,
 						0.45f * FromAlpha, 0.45f * ToAlpha);
 				}
 				const double Width = Branch.bMajor ? FMath::Lerp(1.38, 0.53, static_cast<double>(Progress))
 					: 0.40 + 0.52 * Branch.Strength;
-				GroundStreak(Start, Tip, Width, Color, FromAlpha, ToAlpha);
+				GroundStreak(WakeGeometry, Start, Tip, Width, Color, FromAlpha, ToAlpha);
 			}
 		}
 	}
 	WakeGeometry.Submit(*CueMesh, GroundWakeSection);
+	FilamentGeometry.Submit(*CueMesh, GroundWakeFilamentSection);
 	if (GroundScorchMesh)
 	{
 		GroundScorchMesh->SetWorldLocation(Origin);
@@ -1343,6 +1392,79 @@ void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVe
 			Wake.ScorchEdges.Add({ProjectEdge(-LeftWidth), ProjectEdge(RightWidth)});
 		}
 	}
+
+	// Trace fine detail last so it cannot change the established wake, haze, or scorch.
+	const int32 DetailQueryEnd = FMath::Min(GroundWakeMaxSurfaceQueries, SurfaceQueries + MaxGroundWakeFilamentQueries);
+	FRandomStream DetailPattern(static_cast<int32>(HashCombine(GetTypeHash(Origin), GetTypeHash(Direction)) ^ 0x52b79ad1u));
+	const auto AddFilament = [&](const FGroundWakeSurfacePoint& Root, const FVector& Heading,
+		double StartAge, double EndAge, float Strength)
+	{
+		if (Wake.Filaments.Num() >= MaxGroundWakeFilaments || SurfaceQueries + 2 > DetailQueryEnd)
+		{
+			return;
+		}
+		FGroundWakeFilament Filament;
+		Filament.StartAge = StartAge;
+		Filament.EndAge = EndAge;
+		Filament.Strength = Strength;
+		Filament.Path.Add(Root.Position);
+		const FVector Across = FVector::CrossProduct(FVector::UpVector, Heading);
+		const int32 Segments = DetailPattern.RandRange(3, 4);
+		const double StepCm = DetailPattern.FRandRange(6.9f, 10.0f);
+		FGroundWakeSurfacePoint Last = Root;
+		for (int32 Segment = 1; Segment <= Segments && SurfaceQueries + 2 <= DetailQueryEnd; ++Segment)
+		{
+			const double Bend = (Segment % 2 ? 1.0 : -1.0) * DetailPattern.FRandRange(2.2f, 4.2f);
+			const FVector Point = Root.Position + Heading * (StepCm * Segment) + Across * Bend;
+			if (FVector::DotProduct(Point - Origin, Direction) > ForwardLimit)
+			{
+				break;
+			}
+			const auto Mid = ProjectNeighbor(Last, (Last.Position + Point) * 0.5);
+			const auto Tip = Mid ? ProjectNeighbor(*Mid, Point) : TOptional<FGroundWakeSurfacePoint>();
+			if (!Tip)
+			{
+				break;
+			}
+			Last = *Tip;
+			Filament.Path.Add(Last.Position);
+		}
+		if (Filament.Path.Num() > 1)
+		{
+			Wake.Filaments.Add(MoveTemp(Filament));
+		}
+	};
+	const int32 LastIndex = SurfacePath.Num() - 1;
+	const int32 DistantResidueRoot = (2 * LastIndex / 3) | 1;
+	for (int32 Index = 1; Index < LastIndex && SurfaceQueries + 2 <= DetailQueryEnd; Index += 2)
+	{
+		const double Sign = (Index / 2) % 2 ? -1.0 : 1.0;
+		const FVector Heading = (Direction + Side * Sign * DetailPattern.FRandRange(0.48f, 1.12f)).GetSafeNormal();
+		const double Progress = static_cast<double>(Index) / LastIndex;
+		const double TypicalEnd = Index <= 3 ? GroundWakeFilamentDuration - 0.007 * Index : DetailPattern.FRandRange(0.38f, 0.59f);
+		const double End = Index == DistantResidueRoot ? 0.65 : TypicalEnd;
+		AddFilament(SurfacePath[Index], Heading, 0.045 + 0.076 * Progress, End, 0.84f);
+	}
+	for (const FGroundWakeBranch& Branch : Wake.Branches)
+	{
+		if (!Branch.bMajor || Branch.Path.Num() < 3 || SurfaceQueries + 3 > DetailQueryEnd
+			|| Wake.Filaments.Num() >= MaxGroundWakeFilaments)
+		{
+			continue;
+		}
+		const int32 Attach = FMath::Min(2, Branch.Path.Num() - 2);
+		const FVector& Position = Branch.Path[Attach];
+		const auto Root = Project(Position, Position.Z - GroundWakeLiftCm);
+		if (!Root || !FMath::IsNearlyEqual(Root->Position.Z, Position.Z, 0.05))
+		{
+			continue;
+		}
+		const double Sign = FVector::DotProduct(Branch.Path.Last() - Branch.Path[0], Side) >= 0.0 ? 1.0 : -1.0;
+		const FVector Heading = (Direction + Side * Sign * DetailPattern.FRandRange(0.57f, 1.65f)).GetSafeNormal();
+		const double Progress = static_cast<double>(Branch.RootIndex) / LastIndex;
+		AddFilament(*Root, Heading, 0.093 + 0.065 * Progress, DetailPattern.FRandRange(0.30f, 0.47f), 0.71f);
+	}
+
 	Wake.Time = World->GetTimeSeconds();
 	if (GroundWakes.Num() == MaxRanges)
 	{
@@ -1624,7 +1746,8 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 	}
 	GroundWakes.RemoveAll([Now](const FGroundWake& Wake)
 	{
-		const double GroundDuration = GroundWakeDelay + (Wake.ScorchEdges.IsEmpty() ? GroundWakeDuration : GroundScorchDuration);
+		const double LightningDuration = Wake.Filaments.IsEmpty() ? GroundWakeDuration : GroundWakeFilamentDuration;
+		const double GroundDuration = GroundWakeDelay + (Wake.ScorchEdges.IsEmpty() ? LightningDuration : GroundScorchDuration);
 		const double Duration = Wake.HazeAnchors.IsEmpty() ? GroundDuration : FMath::Max(GroundDuration, GroundHazeDuration);
 		if (Now - Wake.Time < Duration)
 		{
@@ -1680,6 +1803,19 @@ void URogue10mMeleeVfxComponent::EndPlay(const EEndPlayReason::Type EndPlayReaso
 }
 
 #if !UE_BUILD_SHIPPING
+TArray<TArray<FVector>> URogue10mMeleeVfxComponent::GetGroundWakeFilamentPaths() const
+{
+	TArray<TArray<FVector>> Paths;
+	for (const FGroundWake& Wake : GroundWakes)
+	{
+		for (const FGroundWakeFilament& Filament : Wake.Filaments)
+		{
+			Paths.Emplace(Filament.Path.GetData(), Filament.Path.Num());
+		}
+	}
+	return Paths;
+}
+
 TArray<FVector> URogue10mMeleeVfxComponent::GetGroundHazeAnchorPoints() const
 {
 	TArray<FVector> Points;

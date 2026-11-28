@@ -4151,3 +4151,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 연기 텍스처의 두 월드 좌표 샘플과 부드러운 입자 경계를 쓰는 전용 재질을 만들었다. Niagara의 입자별 너비와 높이, 확산 방향 및 투명도를 조정했다.
 - **검증** D3D11 셰이더와 Niagara 읽기 검증, SkillReview 18장, StartHub 프로그램 입력 18건·69장 및 기하 자동화 3건을 통과했다.
 - **상태** 재질과 Niagara 에디터 저장, 새 세션의 리뷰와 실전 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-drifting-dust.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-drifting-dust.md)
+
+### Sprint#70-1 — 백열난무 지면 방전의 잔가지
+
+- **목표** 금빛 중심이 진행하면 작은 가지가 갈라지고, 굵은 방전 뒤에는 짧은 조각이 남도록 한다.
+- **변경** 지면에 투영한 별도 잔가지 경로와 순차 페이드를 사용했다. 명중 약 519ms에는 시작점과 그을음의 먼 쪽에서 잔광이 보인다.
+- **검증** UE 5.8 Editor 빌드, 전투 기하 자동화 3건, SkillReview 18장, StartHub 18건·69장을 통과했다. 165×88cm와 여섯 피해 시각을 확인했다.
+- **상태** 통합 빌드 및 명중·빗나감 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-ground-filaments.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-ground-filaments.md)

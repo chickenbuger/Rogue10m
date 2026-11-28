@@ -143,6 +143,13 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRogue10mFinisherGroundWakeTest,
 bool FRogue10mFinisherGroundWakeTest::RunTest(const FString& Parameters)
 {
 	constexpr int32 GroundWakeSection = 3;
+	constexpr int32 GroundFilamentSection = 6;
+	constexpr int32 MaxFilamentPaths = 14;
+	constexpr int32 MaxFilamentPoints = 5;
+	constexpr int32 MaxFilamentTriangles = MaxFilamentPaths * (MaxFilamentPoints - 1) * 4;
+	constexpr int32 MaxFilamentBufferTriangles = 256; // Power-of-two bucket, including degenerate padding.
+	constexpr double FilamentLiftCm = 3.8;
+	constexpr double MaxFilamentStepCm = 14.0;
 	constexpr double AttackReach = 165.0;
 	constexpr double VisualReach = 305.25;
 	constexpr double LedgeHalfWidth = 45.0;
@@ -310,10 +317,11 @@ bool FRogue10mFinisherGroundWakeTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	struct FGoldWake
+	struct FGroundGeometry
 	{
 		FBox Bounds = FBox(ForceInit);
 		TArray<FVector> TriangleVertices;
+		int32 BufferTriangleCount = 0;
 	};
 	const auto FindCueMesh = [](const URogue10mMeleeVfxComponent& Vfx) -> UProceduralMeshComponent*
 	{
@@ -327,24 +335,25 @@ bool FRogue10mFinisherGroundWakeTest::RunTest(const FString& Parameters)
 		}
 		return nullptr;
 	};
-	const auto SampleGold = [this, &FindCueMesh](const URogue10mMeleeVfxComponent& Vfx, const TCHAR* Label)
+	const auto SampleGround = [this, &FindCueMesh](const URogue10mMeleeVfxComponent& Vfx, int32 SectionIndex, const TCHAR* Label)
 	{
-		FGoldWake Result;
+		FGroundGeometry Result;
 		auto* Mesh = FindCueMesh(Vfx);
 		if (!TestNotNull(FString::Printf(TEXT("%s has the production cue mesh"), Label), Mesh))
 		{
 			return Result;
 		}
-		const auto* Section = Mesh->GetProcMeshSection(GroundWakeSection);
-		if (!TestTrue(FString::Printf(TEXT("%s has a visible indexed gold section"), Label),
+		const auto* Section = Mesh->GetProcMeshSection(SectionIndex);
+		if (!TestTrue(FString::Printf(TEXT("%s has a visible indexed ground section"), Label),
 			Section && Section->bSectionVisible && !Section->ProcIndexBuffer.IsEmpty()
 			&& Section->ProcIndexBuffer.Num() % 3 == 0))
 		{
 			return Result;
 		}
 		TestTrue(FString::Printf(TEXT("%s has no collision, attack outline, or impact cue"), Label),
-			Mesh->GetCollisionEnabled() == ECollisionEnabled::NoCollision
+			Mesh->GetCollisionEnabled() == ECollisionEnabled::NoCollision && !Section->bEnableCollision
 			&& Vfx.GetActiveRangeCount() == 0 && Vfx.GetActiveImpactCount() == 0);
+		Result.BufferTriangleCount = Section->ProcIndexBuffer.Num() / 3;
 		const FVector Origin = Vfx.GetOwner()->GetActorLocation();
 		for (int32 Index = 0; Index < Section->ProcIndexBuffer.Num(); Index += 3)
 		{
@@ -377,10 +386,10 @@ bool FRogue10mFinisherGroundWakeTest::RunTest(const FString& Parameters)
 		}
 		return Result;
 	};
-	const FGoldWake Open = SampleGold(*Flat, TEXT("Flat floor"));
-	const FGoldWake Repeat = SampleGold(*FlatRepeat, TEXT("Repeated flat floor"));
-	const FGoldWake Side = SampleGold(*Ledge, TEXT("Side ledge"));
-	const FGoldWake Break = SampleGold(*Gap, TEXT("Forward gap"));
+	const FGroundGeometry Open = SampleGround(*Flat, GroundWakeSection, TEXT("Flat floor"));
+	const FGroundGeometry Repeat = SampleGround(*FlatRepeat, GroundWakeSection, TEXT("Repeated flat floor"));
+	const FGroundGeometry Side = SampleGround(*Ledge, GroundWakeSection, TEXT("Side ledge"));
+	const FGroundGeometry Break = SampleGround(*Gap, GroundWakeSection, TEXT("Forward gap"));
 	if (!TestTrue(TEXT("All floor cases draw nondegenerate gold triangles"),
 		Open.Bounds.IsValid && Repeat.Bounds.IsValid && Side.Bounds.IsValid && Break.Bounds.IsValid))
 	{
@@ -402,6 +411,80 @@ bool FRogue10mFinisherGroundWakeTest::RunTest(const FString& Parameters)
 		TEXT("ledge_width_cm=%.2f gap_reach_cm=%.2f"),
 		Open.Bounds.Max.X, Open.Bounds.GetSize().Y, Open.TriangleVertices.Num() / 3,
 		Side.Bounds.GetSize().Y, Break.Bounds.Max.X));
+
+	const auto SupportsFilament = [&HasFloorAt](const FVector& Point)
+	{
+		return !Point.ContainsNaN() && FMath::IsNearlyEqual(Point.Z, FilamentLiftCm, 0.05)
+			&& HasFloorAt(Point, Point.Z - FilamentLiftCm);
+	};
+	const auto CheckFilamentPaths = [this, &SupportsFilament](const TArray<TArray<FVector>>& Paths, const TCHAR* Label)
+	{
+		TestTrue(FString::Printf(TEXT("%s has a bounded and nonempty set of ground filaments"), Label),
+			Paths.Num() >= 1 && Paths.Num() <= MaxFilamentPaths);
+		int32 TurningPaths = 0;
+		for (const TArray<FVector>& Path : Paths)
+		{
+			TestTrue(FString::Printf(TEXT("%s filament has two to five centerline vertices"), Label),
+				Path.Num() >= 2 && Path.Num() <= MaxFilamentPoints);
+			bool bSupported = true;
+			bool bLocalSteps = true;
+			bool bTurns = false;
+			for (int32 Index = 0; Index < Path.Num(); ++Index)
+			{
+				const FVector& Point = Path[Index];
+				bSupported &= SupportsFilament(Point);
+				if (Index > 0)
+				{
+					const FVector& Previous = Path[Index - 1];
+					const double Distance = FVector::Dist2D(Previous, Point);
+					bLocalSteps &= Distance > UE_KINDA_SMALL_NUMBER && Distance <= MaxFilamentStepCm + 0.01;
+					bSupported &= SupportsFilament((Previous + Point) * 0.5);
+					if (Index > 1)
+					{
+						const FVector Into = (Previous - Path[Index - 2]).GetSafeNormal2D();
+						const FVector Out = (Point - Previous).GetSafeNormal2D();
+						bTurns |= FMath::Abs(FVector::CrossProduct(Into, Out).Z) >= 0.087;
+					}
+				}
+			}
+			TestTrue(FString::Printf(TEXT("%s filament centerline vertices and midpoints trace to the upper floor"), Label),
+				bSupported);
+			TestTrue(FString::Printf(TEXT("%s filament steps are nonzero and at most fourteen centimeters"), Label),
+				bLocalSteps);
+			TurningPaths += bTurns ? 1 : 0;
+		}
+		return TurningPaths;
+	};
+	const auto CheckFilamentMesh = [this, &SampleGround](const URogue10mMeleeVfxComponent& Vfx, const TCHAR* Label)
+	{
+		FGroundGeometry Geometry = SampleGround(Vfx, GroundFilamentSection, Label);
+		TestTrue(FString::Printf(TEXT("%s filament mesh has real triangles and fits the triangle budget"), Label),
+			Geometry.Bounds.IsValid && Geometry.TriangleVertices.Num() <= 3 * MaxFilamentTriangles
+			&& Geometry.BufferTriangleCount <= MaxFilamentBufferTriangles);
+		return Geometry;
+	};
+	const auto FlatPaths = Flat->GetGroundWakeFilamentPaths();
+	const auto RepeatPaths = FlatRepeat->GetGroundWakeFilamentPaths();
+	const auto LedgePaths = Ledge->GetGroundWakeFilamentPaths();
+	const auto GapPaths = Gap->GetGroundWakeFilamentPaths();
+	const int32 FlatTurns = CheckFilamentPaths(FlatPaths, TEXT("Flat floor"));
+	CheckFilamentPaths(LedgePaths, TEXT("Side ledge"));
+	CheckFilamentPaths(GapPaths, TEXT("Forward gap"));
+	TestTrue(TEXT("Several flat filaments turn along their centerlines"), FlatTurns >= 2);
+	TestTrue(TEXT("The same trace and origin produce the same ordered filament paths"), FlatPaths == RepeatPaths);
+	const FGroundGeometry FlatFilaments = CheckFilamentMesh(*Flat, TEXT("Flat floor"));
+	const FGroundGeometry RepeatFilaments = CheckFilamentMesh(*FlatRepeat, TEXT("Repeated flat floor"));
+	const FGroundGeometry LedgeFilaments = CheckFilamentMesh(*Ledge, TEXT("Side ledge"));
+	const FGroundGeometry GapFilaments = CheckFilamentMesh(*Gap, TEXT("Forward gap"));
+	TestTrue(TEXT("The same trace and origin produce the same rendered filament vertices"),
+		FlatFilaments.TriangleVertices == RepeatFilaments.TriangleVertices);
+	TestTrue(TEXT("The short filament mesh stays near the upper side ledge"),
+		LedgeFilaments.Bounds.Min.Y >= -LedgeHalfWidth - 4.0 && LedgeFilaments.Bounds.Max.Y <= LedgeHalfWidth + 4.0);
+	TestTrue(TEXT("The short filament mesh does not cross to the coplanar far side of the gap"),
+		GapFilaments.Bounds.Max.X <= GapNearEdge + 4.0);
+	AddInfo(FString::Printf(TEXT("KNUCKLE_GROUND_FILAMENT_QA flat_paths=%d flat_turning_paths=%d flat_triangles=%d ")
+		TEXT("ledge_paths=%d gap_paths=%d"), FlatPaths.Num(), FlatTurns,
+		FlatFilaments.TriangleVertices.Num() / 3, LedgePaths.Num(), GapPaths.Num()));
 
 	const auto SampleHaze = [this, &HasFloorAt](const URogue10mMeleeVfxComponent& Vfx, const TCHAR* Label)
 	{
@@ -441,13 +524,25 @@ bool FRogue10mFinisherGroundWakeTest::RunTest(const FString& Parameters)
 	AdvanceWake(12);
 	TestTrue(TEXT("Ground haze keeps its original world anchors at 350ms after its owner moves"),
 		FlatRepeat->GetGroundHazeAnchorPoints() == RepeatHaze);
-	AdvanceWake(42);
+	TestTrue(TEXT("Ground filaments keep their original world paths at 350ms after their owner moves"),
+		FlatRepeat->GetGroundWakeFilamentPaths() == RepeatPaths);
+	AdvanceWake(10);
+	auto* FlatMesh = FindCueMesh(*Flat);
+	const auto* ExpiredGold = FlatMesh ? FlatMesh->GetProcMeshSection(GroundWakeSection) : nullptr;
+	TestTrue(TEXT("The main gold wake has ended near 519ms"), !ExpiredGold || ExpiredGold->ProcIndexBuffer.IsEmpty());
+	const FGroundGeometry Residual = CheckFilamentMesh(*Flat, TEXT("Flat floor near 519ms"));
+	AddInfo(FString::Printf(TEXT("KNUCKLE_GROUND_FILAMENT_QA remaining_triangles_519ms=%d"),
+		Residual.TriangleVertices.Num() / 3));
+	AdvanceWake(32);
 	for (const auto* Vfx : Components)
 	{
 		auto* Mesh = FindCueMesh(*Vfx);
 		const auto* Section = Mesh ? Mesh->GetProcMeshSection(GroundWakeSection) : nullptr;
 		TestTrue(TEXT("The gold wake clears and stops ticking after its lifetime"),
 			(!Section || Section->ProcIndexBuffer.IsEmpty()) && !Vfx->IsComponentTickEnabled());
+		const auto* Filaments = Mesh ? Mesh->GetProcMeshSection(GroundFilamentSection) : nullptr;
+		TestTrue(TEXT("Ground filaments clear their paths and mesh buffers after their lifetime"),
+			Vfx->GetGroundWakeFilamentPaths().IsEmpty() && (!Filaments || Filaments->ProcIndexBuffer.IsEmpty()));
 		TestTrue(TEXT("Ground haze clears its anchors and active components after its lifetime"),
 			Vfx->GetGroundHazeAnchorPoints().IsEmpty() && Vfx->GetActiveGroundHazeCount() == 0);
 	}

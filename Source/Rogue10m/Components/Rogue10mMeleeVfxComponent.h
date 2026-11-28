@@ -67,6 +67,7 @@ public:
 	int32 GetGroundDebrisSpawnCount() const { return GroundDebrisSpawnCount; }
 	double GetLastGroundDebrisSpawnTime() const { return LastGroundDebrisSpawnTime; }
 	TArray<FVector> GetGroundHazeAnchorPoints() const;
+	TArray<TArray<FVector>> GetGroundWakeFilamentPaths() const;
 #endif
 
 protected:
@@ -142,6 +143,14 @@ private:
 		FVector Right;
 	};
 
+	struct FGroundWakeFilament
+	{
+		TArray<FVector, TInlineAllocator<5>> Path;
+		double StartAge = 0.0;
+		double EndAge = 0.0;
+		float Strength = 0.0f;
+	};
+
 	struct FGroundHazeAnchor
 	{
 		FVector Position;
@@ -155,6 +164,7 @@ private:
 	{
 		TArray<FVector> Path;
 		TArray<FGroundWakeBranch> Branches;
+		TArray<FGroundWakeFilament> Filaments;
 		TArray<FGroundScorchEdges> ScorchEdges;
 		TArray<FGroundHazeAnchor, TInlineAllocator<5>> HazeAnchors;
 		FVector Direction = FVector::ZeroVector;

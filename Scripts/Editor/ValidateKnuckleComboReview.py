@@ -42,7 +42,9 @@ CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
             (2, "flurry-release-onset"), (2, "flurry-contact"), (2, "flurry-release"),
             (2, "flurry-follow-through"), (2, "flurry-ground"),
             (2, "flurry-aftermath"), (2, "flurry-scorch"), (2, "flurry-held"))
-GROUND_SECTIONS = {"wake": ("MeleeVfxMesh", 3), "scorch": ("KnuckleGroundScorch", 0)}
+GROUND_SECTIONS = {"wake": ("MeleeVfxMesh", 3), "filaments": ("MeleeVfxMesh", 6),
+                   "scorch": ("KnuckleGroundScorch", 0)}
+MAX_GROUND_FILAMENT_TRIANGLES = 14 * 4 * 4
 HAZE_CAPTURES = ("jab-dust", "cross-smoke", "flurry-drive", "flurry-release-onset", "flurry-contact", "flurry-release",
                  "flurry-follow-through", "flurry-ground", "flurry-aftermath", "flurry-scorch", "flurry-held")
 
@@ -423,13 +425,19 @@ class ComboReview:
         meshes = self.combo.get_components_by_class(unreal.ProceduralMeshComponent)
         geometry = {}
         for layer, (prefix, section) in GROUND_SECTIONS.items():
-            matches = [mesh for mesh in meshes if mesh.get_name().startswith(prefix)
-                       and mesh.is_visible() and not prop(mesh, "hidden_in_game")]
+            matches = [mesh for mesh in meshes if mesh.get_name().startswith(prefix)]
             require(len(matches) == 1, f"Expected one {layer} procedural mesh at {label}")
-            geometry[layer] = mesh_section_geometry(matches[0], section)
-        require(geometry["scorch"]["triangles"] > 0, f"Missing rendered scorch geometry at {label}")
-        require(bool(geometry["wake"]["triangles"]) == (label != "flurry-scorch"),
+            mesh = matches[0]
+            geometry[layer] = (mesh_section_geometry(mesh, section)
+                               if mesh.is_visible() and not prop(mesh, "hidden_in_game")
+                               else {"section": section, "triangles": 0})
+        if label != "flurry-held":
+            require(geometry["scorch"]["triangles"] > 0, f"Missing rendered scorch geometry at {label}")
+        require(bool(geometry["wake"]["triangles"]) == (label not in ("flurry-scorch", "flurry-held")),
                 f"Rendered ground lightning has the wrong lifetime at {label}")
+        filaments = geometry["filaments"]["triangles"]
+        require(bool(filaments) == (label != "flurry-held") and filaments <= MAX_GROUND_FILAMENT_TRIANGLES,
+                f"Rendered ground filaments have the wrong lifetime or triangle count at {label}: {filaments}")
         return geometry
 
     def ground_haze(self, label):
@@ -768,7 +776,8 @@ class ComboReview:
             if label in ("flurry-release-onset", "flurry-contact"):
                 require(impact["active_observed"], f"The final impact was inactive at {label}")
             self.pending["impact"] = impact
-        if label in ("flurry-release", "flurry-follow-through", "flurry-ground", "flurry-aftermath", "flurry-scorch"):
+        if label in ("flurry-release", "flurry-follow-through", "flurry-ground", "flurry-aftermath",
+                     "flurry-scorch", "flurry-held"):
             self.pending["ground_geometry"] = self.flurry_ground_geometry(label)
         if label in HAZE_CAPTURES:
             self.pending["ground_haze"] = self.ground_haze(label)
