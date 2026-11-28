@@ -29,6 +29,8 @@ RECOVERY_FOOTWORK_TAG = "Rogue10m.KnuckleFinisherRecoveryFootwork"
 RECOVERY_FOOTWORK_VERSION = "1"
 ARM_RECOVERY_TAG = "Rogue10m.KnuckleFinisherArmRecovery"
 ARM_RECOVERY_VERSION = "1"
+BODY_DRIVE_TAG = "Rogue10m.KnuckleFinisherBodyDrive"
+BODY_DRIVE_VERSION = "1"
 RATE = 120
 FRAMES = 316
 WINDOW = range(160, 270)
@@ -97,19 +99,27 @@ def installed_weighted_release_fingerprint(weighted_release, recovery_footwork, 
     return weighted_fingerprint
 
 
-def installed_recovery_fingerprints(weighted_release, recovery_footwork, arm_recovery, current):
-    footwork = current
+def installed_recovery_fingerprints(weighted_release, recovery_footwork, arm_recovery, current, body_drive=""):
+    arm = current
+    if body_drive:
+        _, arm, _ = body_drive.split(":", 2)
+        require(arm_recovery and is_pose_fingerprint(arm) and is_pose_fingerprint(current)
+                and arm != current and body_drive == f"{BODY_DRIVE_VERSION}:{arm}:{current}",
+                "Body drive does not match its arm recovery source and current Flurry keys")
+    footwork = arm
     if arm_recovery:
         _, footwork, _ = arm_recovery.split(":", 2)
-        require(recovery_footwork and is_pose_fingerprint(footwork) and is_pose_fingerprint(current)
-                and footwork != current and arm_recovery == f"{ARM_RECOVERY_VERSION}:{footwork}:{current}",
+        require(recovery_footwork and is_pose_fingerprint(footwork) and is_pose_fingerprint(arm)
+                and footwork != arm and arm_recovery == f"{ARM_RECOVERY_VERSION}:{footwork}:{arm}",
                 "Arm recovery does not match its footwork source and current Flurry keys")
     stages = {"weighted_release_fingerprint": installed_weighted_release_fingerprint(
         weighted_release, recovery_footwork, footwork)}
     if recovery_footwork:
         stages["recovery_footwork_fingerprint"] = footwork
     if arm_recovery:
-        stages["arm_recovery_fingerprint"] = current
+        stages["arm_recovery_fingerprint"] = arm
+    if body_drive:
+        stages["body_drive_fingerprint"] = current
     return stages
 
 
@@ -314,9 +324,11 @@ def main(*, apply=False, report_path=None):
     weighted_release = assets.get_metadata_tag(sequence, WEIGHTED_RELEASE_TAG)
     recovery_footwork = assets.get_metadata_tag(sequence, RECOVERY_FOOTWORK_TAG)
     arm_recovery = assets.get_metadata_tag(sequence, ARM_RECOVERY_TAG)
+    body_drive = assets.get_metadata_tag(sequence, BODY_DRIVE_TAG)
     require(not weighted_release or tag, "Weighted release is missing its source foot support receipt")
     require(not recovery_footwork or weighted_release, "Recovery footwork is missing its weighted release receipt")
     require(not arm_recovery or recovery_footwork, "Arm recovery is missing its recovery footwork receipt")
+    require(not body_drive or arm_recovery, "Body drive is missing its arm recovery source")
     receipt = {"sequence": SEQUENCE, "montage": MONTAGE, "skill": SKILL, "frame_rate": RATE, "frames": FRAMES,
                "authored_contacts": contacts, "edited_key_window": [WINDOW.start, WINDOW.stop - 1],
                "lead_plant_runtime_seconds_relative_to_contact": [PLANT_START / PLAY_RATE, PLANT_END / PLAY_RATE],
@@ -327,7 +339,7 @@ def main(*, apply=False, report_path=None):
         chamber = assets.get_metadata_tag(sequence, CHAMBER_TAG)
         if weighted_release:
             chamber_fingerprint = chamber.rpartition(":")[2]
-            stages = installed_recovery_fingerprints(weighted_release, recovery_footwork, arm_recovery, fingerprint)
+            stages = installed_recovery_fingerprints(weighted_release, recovery_footwork, arm_recovery, fingerprint, body_drive)
             weighted_fingerprint = stages["weighted_release_fingerprint"]
             require(base_version == VERSION and is_pose_fingerprint(base_fingerprint)
                     and base_fingerprint != chamber_fingerprint

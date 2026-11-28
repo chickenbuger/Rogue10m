@@ -1,0 +1,99 @@
+{
+  "base_commit": "9fcbefe8b4340c4a9a8db2277af7eda69dcee141",
+  "sequence_sha256_s85_s86": [
+    "9b28ae56f9053eebe90ed08384837c0ca0093ab158c4a50c1c8e6dd529d6f7bf",
+    "dcfba1db3b7d7b2530692a42d888703030da227351f4fe1bf2c8847de8188f51"
+  ],
+  "cold_reload_verified_five_existing_authoring_stages": true,
+  "saved": {
+    "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry",
+    "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry",
+    "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03",
+    "binding_paths": {
+      "cast_effect": null,
+      "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+      "contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+      "final_contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "effect_attach_socket": "hand_l",
+      "off_hand_effect_attach_socket": "hand_r"
+    },
+    "authored_contacts_seconds": [
+      0.18000000715255737,
+      0.32260001083612444,
+      0.4652000145196915,
+      0.6078000182032586,
+      0.7504000218868256,
+      1.8602000067710875
+    ],
+    "raw_frame_rate": 120,
+    "play_rate": 1.24,
+    "source_fingerprint": "d7879313d05edcc60647c3b20337c23e6bbee76f62773a1d04138ff0202b79cd",
+    "edited_key_window": [
+      202,
+      221
+    ],
+    "protected_pose_seconds": [
+      0.18000000715255737,
+      0.32260001083612444,
+      0.4652000145196915,
+      0.6078000182032586,
+      0.7504000218868256,
+      1.8602000067710875,
+      1.6083333333333334,
+      1.675,
+      1.85,
+      1.855041,
+      1.9842000067710877,
+      2.066666666666667,
+      2.283333333333333
+    ],
+    "status": "saved",
+    "strength": 1.0,
+    "motion_before": {
+      "forward_halfway_raw_frames": {
+        "pelvis": 218,
+        "spine_05": 219,
+        "hand_r": 216
+      },
+      "pelvis_backward_travel_cm": 1.0926118947665482,
+      "peak_pelvis_step_cm": 1.8532768294982755,
+      "peak_wrist_step_cm": 9.625371794378198,
+      "peak_wrist_forward_step_cm": 8.261724920480688
+    },
+    "motion_after": {
+      "forward_halfway_raw_frames": {
+        "pelvis": 209,
+        "spine_05": 214,
+        "hand_r": 216
+      },
+      "pelvis_backward_travel_cm": 0.16293777658598785,
+      "peak_pelvis_step_cm": 1.4267033279945396,
+      "peak_wrist_step_cm": 9.30943314806629,
+      "peak_wrist_forward_step_cm": 7.242516693685076
+    },
+    "comparison": {
+      "foot_anchor_max_delta_cm": {
+        "ball_l": 7.763553290293715e-13,
+        "ball_r": 9.80510358135472e-13,
+        "foot_l": 7.476584436270687e-13,
+        "foot_r": 8.734185994040471e-13
+      },
+      "pelvis_halfway_lead_raw_frames": 9,
+      "fist_halfway_after_pelvis_raw_frames": 7
+    },
+    "key_fingerprint": "5961ac168560d40e8adf5e999fd31400fa0de0c5444783b41818dde19fe5e8aa",
+    "max_readback_deltas": [
+      4.061463353824683e-06,
+      2.5123398854584437e-06,
+      0.0
+    ],
+    "protected_pose_delta_cm": 9.722909444272676e-05,
+    "protected_pose_quaternion_delta": 8.739183980778638e-07
+  },
+  "first_candidate_rejected_before_save": "{base}, candidates={trials}\")",
+  "failed_first_candidate_log_errors": 1,
+  "final_log_errors": {
+    "body-drive-kinetic-chain": 0,
+    "body-drive-cold": 0
+  }
+}

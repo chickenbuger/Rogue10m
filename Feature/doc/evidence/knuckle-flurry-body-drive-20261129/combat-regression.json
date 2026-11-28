@@ -1,0 +1,3140 @@
+{
+  "pins": {
+    "base_commit": "9fcbefe8b4340c4a9a8db2277af7eda69dcee141",
+    "unchanged_sha256": {
+      "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset": "4d64801cb3a458c2cc9844bb6628b9dedabb98872ab5eef70946adb048152754",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.uasset": "1fc806bbf10cb633026be455ba9c4574f826b93aa0d95e0e544c3b73a3eac4c1",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.uasset": "411417cb530b2902ed142c40daee95c9d061ae2a55881d5dbe6a1981b6159598",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.uasset": "fe77721265ae0a5675c7c882e6a2d4903b5097a6eb4599e88e860b67f25e738f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.uasset": "a0fadb7f79d670a424d4e3149dfa85a37476bfc16b167c6c27e7ae1830e0d21b",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze.uasset": "f0a8f7a3c7999dafd157675ec64f03c39a622636606bace5443df107ddff0a56",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.uasset": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.uasset": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.uasset": "7cc7c0c3d5e59718a31587f502e98668713c861f762e2757bf79c4b29d4f8f90",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream.uasset": "76c504d497573d57ecb6d7b7a3406d0f64dd55abb8773b665e747e9e5025a0d4",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.uasset": "4c6ebec9efb9512ad6c2f23acc90af12b5c240c90be9d10e9dfb503743bdf863",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.uasset": "3078cd83c04063f37edd34f0ead02d163ae12d25ba452bb6b12d67a90bb12290",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.uasset": "3cd5be3fd506274903d2b5e8cd60413c47575e1643bf8bb35727b1a6cf0f0766",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments.uasset": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+      "Content/Rogue10m/Maps/Preview/SkillReview.umap": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.uasset": "cd69c8394dfa4d43276ebcae5e376aa61687182e929273aeccb54b8a3fd86f0b",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTerminalSurge.uasset": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge.uasset": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623"
+    },
+    "flurry_sequence_s85_s86_sha256": [
+      "9b28ae56f9053eebe90ed08384837c0ca0093ab158c4a50c1c8e6dd529d6f7bf",
+      "dcfba1db3b7d7b2530692a42d888703030da227351f4fe1bf2c8847de8188f51"
+    ]
+  },
+  "runs": [
+    {
+      "label": "KnuckleArmRecovery85",
+      "counts": {
+        "completed_skills": 18,
+        "requested_captures": 69,
+        "completed_captures": 69,
+        "failures": 0
+      },
+      "errors": 0
+    },
+    {
+      "label": "KnuckleBodyDrive86",
+      "counts": {
+        "completed_skills": 18,
+        "requested_captures": 69,
+        "completed_captures": 69,
+        "failures": 0
+      },
+      "errors": 0
+    }
+  ],
+  "protected_release_light_damage_and_ground_rows_s86": [
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=1 elapsed=0.150000 expected=0.142315 blade_target_cm=62.735",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=2 elapsed=0.266667 expected=0.142315 blade_target_cm=6.367",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=3 elapsed=0.383333 expected=0.142315 blade_target_cm=62.542",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=4 elapsed=0.483333 expected=0.142315 blade_target_cm=8.469",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=5 elapsed=0.600000 expected=0.142315 blade_target_cm=63.612",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=6 elapsed=1.483333 expected=0.142315 blade_target_cm=11.921",
+    "KNUCKLE_FINISHER_LIGHT case=7 miss=0 charge_lm=210.371 release_lm=551.126 forward_cm=70.498",
+    "KNUCKLE_FINISHER_RELEASE case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+    "KNUCKLE_FINISHER_GROUND_HAZE case=7 miss=0 peak_sites=5 first_after_sixth=0.083333 remaining=0",
+    "KNUCKLE_FINISHER_LIGHT case=17 miss=1 charge_lm=210.371 release_lm=551.126 forward_cm=70.498",
+    "KNUCKLE_FINISHER_RELEASE case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+    "KNUCKLE_FINISHER_GROUND_HAZE case=17 miss=1 peak_sites=0 first_after_sixth=-1.000000 remaining=0"
+  ],
+  "contact_distance_by_pulse_s85_s86_delta_cm": [
+    [
+      62.736,
+      62.735,
+      0.0009999999999976694
+    ],
+    [
+      6.366,
+      6.367,
+      0.001000000000000334
+    ],
+    [
+      62.543,
+      62.542,
+      0.0009999999999976694
+    ],
+    [
+      8.471,
+      8.469,
+      0.002000000000000668
+    ],
+    [
+      63.612,
+      63.612,
+      0.0
+    ],
+    [
+      11.921,
+      11.921,
+      0.0
+    ]
+  ],
+  "rolled_damage_note": "Each impact uses FRandRange and a critical hit roll in URogue10mAttackSkillData::RollDamage.",
+  "contact": [
+    {
+      "pulse": 1,
+      "damage_elapsed_s": 0.15,
+      "source_pose_s": 0.18972,
+      "world_wrist_deltas_cm": {
+        "l": 0.00360555127569404,
+        "r": 0.0022360679774469138
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          119.599,
+          -2010.981,
+          2019.648
+        ],
+        [
+          119.599,
+          -2010.983,
+          2019.649
+        ]
+      ],
+      "rolled_damage_s85_s86": [
+        28.805,
+        29.461
+      ]
+    },
+    {
+      "pulse": 2,
+      "damage_elapsed_s": 0.266667,
+      "source_pose_s": 0.33728,
+      "world_wrist_deltas_cm": {
+        "l": 0.0,
+        "r": 0.002449489742910905
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          182.77,
+          -2005.285,
+          2013.705
+        ],
+        [
+          182.771,
+          -2005.286,
+          2013.707
+        ]
+      ],
+      "rolled_damage_s85_s86": [
+        26.461,
+        28.305
+      ]
+    },
+    {
+      "pulse": 3,
+      "damage_elapsed_s": 0.383333,
+      "source_pose_s": 0.48484,
+      "world_wrist_deltas_cm": {
+        "l": 0.0,
+        "r": 0.001732050807544329
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          119.533,
+          -2010.731,
+          2018.256
+        ],
+        [
+          119.532,
+          -2010.732,
+          2018.255
+        ]
+      ],
+      "rolled_damage_s85_s86": [
+        28.359,
+        27.555
+      ]
+    },
+    {
+      "pulse": 4,
+      "damage_elapsed_s": 0.483333,
+      "source_pose_s": 0.61132,
+      "world_wrist_deltas_cm": {
+        "l": 0.0009999999997489795,
+        "r": 0.0009999999999763531
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          184.407,
+          -2002.447,
+          2017.999
+        ],
+        [
+          184.407,
+          -2002.447,
+          2017.998
+        ]
+      ],
+      "rolled_damage_s85_s86": [
+        30.484,
+        31.219
+      ]
+    },
+    {
+      "pulse": 5,
+      "damage_elapsed_s": 0.6,
+      "source_pose_s": 0.75888,
+      "world_wrist_deltas_cm": {
+        "l": 0.002999999999938533,
+        "r": 0.0009999999999763531
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          119.738,
+          -2011.328,
+          2021.129
+        ],
+        [
+          119.738,
+          -2011.328,
+          2021.128
+        ]
+      ],
+      "rolled_damage_s85_s86": [
+        28.188,
+        28.812
+      ]
+    },
+    {
+      "pulse": 6,
+      "damage_elapsed_s": 1.483333,
+      "source_pose_s": 1.876121,
+      "world_wrist_deltas_cm": {
+        "l": 0.0,
+        "r": 0.0014142135623396532
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          189.163,
+          -2007.076,
+          2013.937
+        ],
+        [
+          189.163,
+          -2007.075,
+          2013.936
+        ]
+      ],
+      "rolled_damage_s85_s86": [
+        30.789,
+        27.789
+      ]
+    }
+  ],
+  "native_pair": {
+    "hit": {
+      "preimpact_drive": [
+        {
+          "elapsed_s": 1.333333,
+          "source_pose_s": 1.686401,
+          "source_raw_frame": 202.36812,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                96.523,
+                -1980.148,
+                2032.407
+              ],
+              [
+                96.779,
+                -1980.146,
+                2032.297
+              ]
+            ],
+            "l": [
+              [
+                139.435,
+                -2078.937,
+                2024.795
+              ],
+              [
+                139.69,
+                -2078.936,
+                2024.685
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.2786395521098502,
+            "l": 0.2777156819483286
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            14.138,
+            14.146
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.007999999999810825,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.008000000000000895
+          }
+        },
+        {
+          "elapsed_s": 1.35,
+          "source_pose_s": 1.707481,
+          "source_raw_frame": 204.89772,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                98.558,
+                -1980.151,
+                2034.834
+              ],
+              [
+                100.143,
+                -1980.151,
+                2034.154
+              ]
+            ],
+            "l": [
+              [
+                139.41,
+                -2078.952,
+                2024.881
+              ],
+              [
+                140.996,
+                -2078.952,
+                2024.197
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 1.7247101205710096,
+            "l": 1.7272093098406773
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            13.227,
+            13.273
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.04600000000004911,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.045999999999999375
+          }
+        },
+        {
+          "elapsed_s": 1.366667,
+          "source_pose_s": 1.728561,
+          "source_raw_frame": 207.42732,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                100.151,
+                -1980.379,
+                2036.969
+              ],
+              [
+                103.668,
+                -1980.341,
+                2035.268
+              ]
+            ],
+            "l": [
+              [
+                139.355,
+                -2078.952,
+                2024.986
+              ],
+              [
+                142.904,
+                -2078.95,
+                2023.073
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 3.906934092098323,
+            "l": 4.031745775715539
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.66,
+            12.751
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0909999999998945,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0909999999999993
+          }
+        },
+        {
+          "elapsed_s": 1.383333,
+          "source_pose_s": 1.749641,
+          "source_raw_frame": 209.95692,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                105.386,
+                -1978.838,
+                2037.311
+              ],
+              [
+                111.901,
+                -1979.149,
+                2034.359
+              ]
+            ],
+            "l": [
+              [
+                133.664,
+                -2075.614,
+                2027.742
+              ],
+              [
+                139.11,
+                -2075.613,
+                2024.343
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 7.159347037265336,
+            "l": 6.419666502241337
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.473,
+            12.608
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.1349999999999909,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.1349999999999998
+          }
+        },
+        {
+          "elapsed_s": 1.4,
+          "source_pose_s": 1.770721,
+          "source_raw_frame": 212.48651999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                121.457,
+                -1978.146,
+                2031.416
+              ],
+              [
+                124.628,
+                -1978.346,
+                2029.585
+              ]
+            ],
+            "l": [
+              [
+                127.763,
+                -2068.682,
+                2027.953
+              ],
+              [
+                133.914,
+                -2068.679,
+                2023.794
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 3.6671244865697847,
+            "l": 7.425098719882367
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.463,
+            12.649
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.18600000000014916,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.18599999999999994
+          }
+        },
+        {
+          "elapsed_s": 1.416667,
+          "source_pose_s": 1.791801,
+          "source_raw_frame": 215.01612,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                145.179,
+                -1984.763,
+                2022.842
+              ],
+              [
+                144.453,
+                -1983.564,
+                2022.048
+              ]
+            ],
+            "l": [
+              [
+                122.526,
+                -2061.352,
+                2027.116
+              ],
+              [
+                127.583,
+                -2061.353,
+                2023.566
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 1.6109354425301383,
+            "l": 6.178652765773434
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.474,
+            12.657
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.1830000000002201,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.18299999999999983
+          }
+        },
+        {
+          "elapsed_s": 1.433333,
+          "source_pose_s": 1.812881,
+          "source_raw_frame": 217.54572,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                169.832,
+                -1995.77,
+                2018.802
+              ],
+              [
+                168.09,
+                -1997.218,
+                2015.253
+              ]
+            ],
+            "l": [
+              [
+                118.944,
+                -2054.308,
+                2026.445
+              ],
+              [
+                121.696,
+                -2054.314,
+                2024.671
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 4.210305095833327,
+            "l": 3.2742351778697225
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.197,
+            12.35
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.15300000000002,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.15300000000000047
+          }
+        },
+        {
+          "elapsed_s": 1.45,
+          "source_pose_s": 1.833961,
+          "source_raw_frame": 220.07532,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                185.709,
+                -2002.954,
+                2018.309
+              ],
+              [
+                185.683,
+                -2003.828,
+                2016.636
+              ]
+            ],
+            "l": [
+              [
+                116.828,
+                -2050.43,
+                2025.365
+              ],
+              [
+                117.473,
+                -2050.427,
+                2025.0
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 1.8877184641783975,
+            "l": 0.7411200982296997
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.142,
+            11.187
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.04500000000007276,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.04499999999999993
+          }
+        }
+      ],
+      "protected_launch_and_hold": [
+        {
+          "elapsed_s": 1.466667,
+          "source_pose_s": 1.855041,
+          "source_raw_frame": 222.60492,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                189.224,
+                -2006.293,
+                2015.215
+              ],
+              [
+                189.224,
+                -2006.295,
+                2015.214
+              ]
+            ],
+            "l": [
+              [
+                115.194,
+                -2050.086,
+                2023.805
+              ],
+              [
+                115.194,
+                -2050.085,
+                2023.805
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0022360679776502828,
+            "l": 0.0009999999997489795
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.95,
+            10.95
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.483333,
+          "source_pose_s": 1.876121,
+          "source_raw_frame": 225.13451999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                189.163,
+                -2007.076,
+                2013.937
+              ],
+              [
+                189.163,
+                -2007.075,
+                2013.936
+              ]
+            ],
+            "l": [
+              [
+                114.912,
+                -2050.301,
+                2023.332
+              ],
+              [
+                114.912,
+                -2050.301,
+                2023.332
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135623396532,
+            "l": 0.0
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.907,
+            10.907
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.5,
+          "source_pose_s": 1.897201,
+          "source_raw_frame": 227.66412,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                188.85,
+                -2009.322,
+                2011.16
+              ],
+              [
+                188.85,
+                -2009.321,
+                2011.159
+              ]
+            ],
+            "l": [
+              [
+                114.65,
+                -2050.715,
+                2022.089
+              ],
+              [
+                114.65,
+                -2050.715,
+                2022.088
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135623396532,
+            "l": 0.0009999999999763531
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.827,
+            10.827
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.516667,
+          "source_pose_s": 1.918281,
+          "source_raw_frame": 230.19371999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                188.585,
+                -2011.213,
+                2009.324
+              ],
+              [
+                188.585,
+                -2011.21,
+                2009.325
+              ]
+            ],
+            "l": [
+              [
+                114.633,
+                -2050.924,
+                2021.137
+              ],
+              [
+                114.633,
+                -2050.924,
+                2021.138
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0031622776600936015,
+            "l": 0.0009999999999763531
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.888,
+            10.888
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.533333,
+          "source_pose_s": 1.939361,
+          "source_raw_frame": 232.72332,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                188.41,
+                -2012.158,
+                2008.511
+              ],
+              [
+                188.409,
+                -2012.159,
+                2008.511
+              ]
+            ],
+            "l": [
+              [
+                114.66,
+                -2050.997,
+                2020.694
+              ],
+              [
+                114.661,
+                -2050.996,
+                2020.695
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.001414213562520528,
+            "l": 0.0017320508074130548
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.009,
+            11.009
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.55,
+          "source_pose_s": 1.960441,
+          "source_raw_frame": 235.25292000000002,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                188.168,
+                -2012.994,
+                2007.868
+              ],
+              [
+                188.168,
+                -2012.995,
+                2007.868
+              ]
+            ],
+            "l": [
+              [
+                114.762,
+                -2051.023,
+                2020.367
+              ],
+              [
+                114.763,
+                -2051.022,
+                2020.368
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0009999999999763531,
+            "l": 0.0017320508076756032
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.211,
+            11.211
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.566667,
+          "source_pose_s": 1.981521,
+          "source_raw_frame": 237.78252,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                187.351,
+                -2014.595,
+                2006.612
+              ],
+              [
+                187.351,
+                -2014.595,
+                2006.612
+              ]
+            ],
+            "l": [
+              [
+                114.982,
+                -2051.056,
+                2019.775
+              ],
+              [
+                114.981,
+                -2051.057,
+                2019.774
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0,
+            "l": 0.001732050807544329
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.493,
+            11.493
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        }
+      ],
+      "preserved_recovery": [
+        {
+          "elapsed_s": 1.583333,
+          "source_pose_s": 2.002601,
+          "source_raw_frame": 240.31212,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                183.305,
+                -2017.216,
+                2003.672
+              ],
+              [
+                183.305,
+                -2017.217,
+                2003.671
+              ]
+            ],
+            "l": [
+              [
+                115.538,
+                -2051.136,
+                2019.011
+              ],
+              [
+                115.538,
+                -2051.136,
+                2019.009
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135625004309,
+            "l": 0.0019999999999527063
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.687,
+            11.685
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.00200000000018008,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0019999999999988916
+          }
+        },
+        {
+          "elapsed_s": 1.6,
+          "source_pose_s": 2.023681,
+          "source_raw_frame": 242.84171999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                177.701,
+                -2019.243,
+                2000.181
+              ],
+              [
+                177.701,
+                -2019.243,
+                2000.18
+              ]
+            ],
+            "l": [
+              [
+                116.515,
+                -2051.615,
+                2018.93
+              ],
+              [
+                116.515,
+                -2051.616,
+                2018.928
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0009999999999763531,
+            "l": 0.0022360679775485985
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.477,
+            11.475
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0019999999999527063,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.002000000000000668
+          }
+        },
+        {
+          "elapsed_s": 1.616667,
+          "source_pose_s": 2.044761,
+          "source_raw_frame": 245.37131999999997,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                171.414,
+                -2021.993,
+                1997.552
+              ],
+              [
+                171.414,
+                -2021.993,
+                1997.552
+              ]
+            ],
+            "l": [
+              [
+                117.775,
+                -2052.272,
+                2018.863
+              ],
+              [
+                117.775,
+                -2052.271,
+                2018.863
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0,
+            "l": 0.0009999999997489795
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.739,
+            10.74
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0009999999999763531,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0009999999999994458
+          }
+        },
+        {
+          "elapsed_s": 1.633333,
+          "source_pose_s": 2.065841,
+          "source_raw_frame": 247.90091999999999,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                164.854,
+                -2023.101,
+                1996.767
+              ],
+              [
+                164.854,
+                -2023.1,
+                1996.769
+              ]
+            ],
+            "l": [
+              [
+                119.932,
+                -2052.084,
+                2017.832
+              ],
+              [
+                119.932,
+                -2052.085,
+                2017.832
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0022360679775485985,
+            "l": 0.0010000000002037268
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.076,
+            10.078
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0019999999999527063,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0019999999999988916
+          }
+        },
+        {
+          "elapsed_s": 1.65,
+          "source_pose_s": 2.086921,
+          "source_raw_frame": 250.43051999999997,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                157.478,
+                -2020.878,
+                1997.522
+              ],
+              [
+                157.477,
+                -2020.878,
+                1997.522
+              ]
+            ],
+            "l": [
+              [
+                124.875,
+                -2049.494,
+                2015.849
+              ],
+              [
+                124.875,
+                -2049.493,
+                2015.849
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0010000000000047748,
+            "l": 0.0010000000002037268
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            9.913,
+            9.912
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0009999999999763531,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0009999999999994458
+          }
+        },
+        {
+          "elapsed_s": 1.666667,
+          "source_pose_s": 2.108001,
+          "source_raw_frame": 252.96011999999996,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                149.871,
+                -2017.056,
+                1999.776
+              ],
+              [
+                149.871,
+                -2017.057,
+                1999.778
+              ]
+            ],
+            "l": [
+              [
+                128.838,
+                -2045.926,
+                2016.153
+              ],
+              [
+                128.837,
+                -2045.926,
+                2016.156
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0022360679774469138,
+            "l": 0.003162277660102589
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            9.966,
+            9.968
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0019999999999527063,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.002000000000000668
+          }
+        },
+        {
+          "elapsed_s": 1.683333,
+          "source_pose_s": 2.129081,
+          "source_raw_frame": 255.48971999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                143.172,
+                -2015.323,
+                2001.604
+              ],
+              [
+                143.172,
+                -2015.323,
+                2001.607
+              ]
+            ],
+            "l": [
+              [
+                130.032,
+                -2045.923,
+                2017.629
+              ],
+              [
+                130.032,
+                -2045.923,
+                2017.632
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0029999999999290594,
+            "l": 0.003000000000156433
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.015,
+            10.018
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0029999999999290594,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0030000000000001137
+          }
+        },
+        {
+          "elapsed_s": 1.7,
+          "source_pose_s": 2.150161,
+          "source_raw_frame": 258.01932000000005,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                138.77,
+                -2014.331,
+                2004.016
+              ],
+              [
+                138.77,
+                -2014.332,
+                2004.019
+              ]
+            ],
+            "l": [
+              [
+                128.676,
+                -2045.785,
+                2021.288
+              ],
+              [
+                128.675,
+                -2045.784,
+                2021.293
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0031622776601655032,
+            "l": 0.0051961524225837595
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.139,
+            10.141
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0019999999999527063,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.002000000000000668
+          }
+        },
+        {
+          "elapsed_s": 1.716667,
+          "source_pose_s": 2.171241,
+          "source_raw_frame": 260.54892,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                134.301,
+                -2011.379,
+                2008.578
+              ],
+              [
+                134.302,
+                -2011.38,
+                2008.58
+              ]
+            ],
+            "l": [
+              [
+                129.968,
+                -2040.835,
+                2022.24
+              ],
+              [
+                129.968,
+                -2040.835,
+                2022.242
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.002449489742829683,
+            "l": 0.0019999999999527063
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.324,
+            10.327
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0029999999999290594,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0030000000000001137
+          }
+        },
+        {
+          "elapsed_s": 1.733333,
+          "source_pose_s": 2.192321,
+          "source_raw_frame": 263.07852,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                127.848,
+                -2007.81,
+                2011.863
+              ],
+              [
+                127.849,
+                -2007.811,
+                2011.865
+              ]
+            ],
+            "l": [
+              [
+                131.018,
+                -2035.355,
+                2020.39
+              ],
+              [
+                131.018,
+                -2035.355,
+                2020.391
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0024494897427368586,
+            "l": 0.0009999999999763531
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.341,
+            10.342
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0009999999999763531,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0010000000000012221
+          }
+        },
+        {
+          "elapsed_s": 1.75,
+          "source_pose_s": 2.213401,
+          "source_raw_frame": 265.60812000000004,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                121.78,
+                -2005.038,
+                2014.386
+              ],
+              [
+                121.78,
+                -2005.038,
+                2014.385
+              ]
+            ],
+            "l": [
+              [
+                131.589,
+                -2034.76,
+                2019.402
+              ],
+              [
+                131.59,
+                -2034.76,
+                2019.401
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0009999999999763531,
+            "l": 0.0014142135623597504
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.354,
+            10.354
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.766667,
+          "source_pose_s": 2.234481,
+          "source_raw_frame": 268.13772,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                117.788,
+                -2002.971,
+                2017.499
+              ],
+              [
+                117.787,
+                -2002.971,
+                2017.498
+              ]
+            ],
+            "l": [
+              [
+                133.019,
+                -2035.816,
+                2019.96
+              ],
+              [
+                133.018,
+                -2035.815,
+                2019.959
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135623497018,
+            "l": 0.001732050807544329
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.263,
+            10.263
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.783333,
+          "source_pose_s": 2.255561,
+          "source_raw_frame": 270.66732,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                115.84,
+                -2002.159,
+                2020.255
+              ],
+              [
+                115.842,
+                -2002.159,
+                2020.255
+              ]
+            ],
+            "l": [
+              [
+                134.815,
+                -2037.701,
+                2021.67
+              ],
+              [
+                134.815,
+                -2037.702,
+                2021.669
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.001999999999995339,
+            "l": 0.0014142135623396532
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.222,
+            10.222
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.8,
+          "source_pose_s": 2.276641,
+          "source_raw_frame": 273.19692000000003,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                115.424,
+                -2002.672,
+                2022.189
+              ],
+              [
+                115.425,
+                -2002.673,
+                2022.188
+              ]
+            ],
+            "l": [
+              [
+                136.033,
+                -2040.232,
+                2023.412
+              ],
+              [
+                136.034,
+                -2040.232,
+                2023.409
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0017320508075361243,
+            "l": 0.003162277660102589
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.277,
+            10.276
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0009999999999763531,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0009999999999994458
+          }
+        }
+      ],
+      "peak_preimpact_ankle_height_delta_cm": 0.18600000000014916,
+      "peak_preimpact_wrist_delta_cm": 7.425098719882367,
+      "peak_protected_wrist_delta_cm": 0.0051961524225837595
+    },
+    "miss": {
+      "preimpact_drive": [
+        {
+          "elapsed_s": 1.333333,
+          "source_pose_s": 1.686401,
+          "source_raw_frame": 202.36812,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                279.228,
+                -1967.02,
+                2032.407
+              ],
+              [
+                279.484,
+                -1967.018,
+                2032.297
+              ]
+            ],
+            "l": [
+              [
+                322.14,
+                -2065.809,
+                2024.795
+              ],
+              [
+                322.395,
+                -2065.807,
+                2024.685
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.27863955210982405,
+            "l": 0.2777210831032231
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            14.138,
+            14.146
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.007999999999810825,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.008000000000000895
+          }
+        },
+        {
+          "elapsed_s": 1.35,
+          "source_pose_s": 1.707481,
+          "source_raw_frame": 204.89772,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                281.262,
+                -1967.023,
+                2034.834
+              ],
+              [
+                282.847,
+                -1967.023,
+                2034.154
+              ]
+            ],
+            "l": [
+              [
+                322.115,
+                -2065.824,
+                2024.881
+              ],
+              [
+                323.701,
+                -2065.823,
+                2024.197
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 1.7247101205709967,
+            "l": 1.727209599324966
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            13.227,
+            13.273
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.04600000000004911,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.045999999999999375
+          }
+        },
+        {
+          "elapsed_s": 1.366667,
+          "source_pose_s": 1.728561,
+          "source_raw_frame": 207.42732,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                282.856,
+                -1967.251,
+                2036.969
+              ],
+              [
+                286.373,
+                -1967.213,
+                2035.268
+              ]
+            ],
+            "l": [
+              [
+                322.06,
+                -2065.824,
+                2024.986
+              ],
+              [
+                325.609,
+                -2065.821,
+                2023.073
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 3.90693409209831,
+            "l": 4.031746395794245
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.66,
+            12.751
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0909999999998945,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0909999999999993
+          }
+        },
+        {
+          "elapsed_s": 1.383333,
+          "source_pose_s": 1.749641,
+          "source_raw_frame": 209.95692,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                288.091,
+                -1965.709,
+                2037.311
+              ],
+              [
+                294.606,
+                -1966.02,
+                2034.359
+              ]
+            ],
+            "l": [
+              [
+                316.369,
+                -2062.486,
+                2027.742
+              ],
+              [
+                321.815,
+                -2062.485,
+                2024.343
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 7.159347037265324,
+            "l": 6.419666502241289
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.473,
+            12.608
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.1349999999999909,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.1349999999999998
+          }
+        },
+        {
+          "elapsed_s": 1.4,
+          "source_pose_s": 1.770721,
+          "source_raw_frame": 212.48651999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                304.162,
+                -1965.017,
+                2031.416
+              ],
+              [
+                307.333,
+                -1965.217,
+                2029.585
+              ]
+            ],
+            "l": [
+              [
+                310.468,
+                -2055.553,
+                2027.953
+              ],
+              [
+                316.618,
+                -2055.551,
+                2023.794
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 3.6671244865698216,
+            "l": 7.424269997784207
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.463,
+            12.649
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.18600000000014916,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.18599999999999994
+          }
+        },
+        {
+          "elapsed_s": 1.416667,
+          "source_pose_s": 1.791801,
+          "source_raw_frame": 215.01612,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                327.884,
+                -1971.635,
+                2022.842
+              ],
+              [
+                327.158,
+                -1970.436,
+                2022.048
+              ]
+            ],
+            "l": [
+              [
+                305.23,
+                -2048.223,
+                2027.116
+              ],
+              [
+                310.288,
+                -2048.225,
+                2023.566
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 1.6109354425303075,
+            "l": 6.179471498437355
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.474,
+            12.657
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.1830000000002201,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.18299999999999983
+          }
+        },
+        {
+          "elapsed_s": 1.433333,
+          "source_pose_s": 1.812881,
+          "source_raw_frame": 217.54572,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                352.537,
+                -1982.641,
+                2018.802
+              ],
+              [
+                350.794,
+                -1984.089,
+                2015.253
+              ]
+            ],
+            "l": [
+              [
+                301.648,
+                -2041.18,
+                2026.445
+              ],
+              [
+                304.401,
+                -2041.186,
+                2024.671
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 4.210718940988515,
+            "l": 3.2750757243153203
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            12.197,
+            12.35
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.15300000000002,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.15300000000000047
+          }
+        },
+        {
+          "elapsed_s": 1.45,
+          "source_pose_s": 1.833961,
+          "source_raw_frame": 220.07532,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                368.414,
+                -1989.825,
+                2018.309
+              ],
+              [
+                368.388,
+                -1990.7,
+                2016.636
+              ]
+            ],
+            "l": [
+              [
+                299.533,
+                -2037.302,
+                2025.365
+              ],
+              [
+                300.178,
+                -2037.298,
+                2025.0
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 1.8881816649888343,
+            "l": 0.7411248207960535
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.142,
+            11.187
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.04500000000007276,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.04499999999999993
+          }
+        }
+      ],
+      "protected_launch_and_hold": [
+        {
+          "elapsed_s": 1.466667,
+          "source_pose_s": 1.855041,
+          "source_raw_frame": 222.60492,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                371.929,
+                -1993.165,
+                2015.215
+              ],
+              [
+                371.929,
+                -1993.166,
+                2015.214
+              ]
+            ],
+            "l": [
+              [
+                297.899,
+                -2036.957,
+                2023.805
+              ],
+              [
+                297.899,
+                -2036.957,
+                2023.805
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135623396532,
+            "l": 0.0
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.95,
+            10.95
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.483333,
+          "source_pose_s": 1.876121,
+          "source_raw_frame": 225.13451999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                371.867,
+                -1993.948,
+                2013.937
+              ],
+              [
+                371.867,
+                -1993.947,
+                2013.936
+              ]
+            ],
+            "l": [
+              [
+                297.617,
+                -2037.173,
+                2023.332
+              ],
+              [
+                297.616,
+                -2037.172,
+                2023.332
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135625004309,
+            "l": 0.0014142135623798477
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.907,
+            10.907
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.5,
+          "source_pose_s": 1.897201,
+          "source_raw_frame": 227.66412,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                371.555,
+                -1996.193,
+                2011.16
+              ],
+              [
+                371.555,
+                -1996.192,
+                2011.159
+              ]
+            ],
+            "l": [
+              [
+                297.355,
+                -2037.587,
+                2022.089
+              ],
+              [
+                297.355,
+                -2037.587,
+                2022.088
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135623396532,
+            "l": 0.0009999999999763531
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.827,
+            10.827
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.516667,
+          "source_pose_s": 1.918281,
+          "source_raw_frame": 230.19371999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                371.289,
+                -1998.085,
+                2009.324
+              ],
+              [
+                371.289,
+                -1998.082,
+                2009.325
+              ]
+            ],
+            "l": [
+              [
+                297.337,
+                -2037.796,
+                2021.137
+              ],
+              [
+                297.337,
+                -2037.795,
+                2021.138
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0031622776600936015,
+            "l": 0.0014142135623396532
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.888,
+            10.888
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.533333,
+          "source_pose_s": 1.939361,
+          "source_raw_frame": 232.72332,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                371.114,
+                -1999.029,
+                2008.511
+              ],
+              [
+                371.114,
+                -1999.031,
+                2008.511
+              ]
+            ],
+            "l": [
+              [
+                297.365,
+                -2037.868,
+                2020.694
+              ],
+              [
+                297.366,
+                -2037.868,
+                2020.695
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0019999999999527063,
+            "l": 0.0014142135623396532
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.009,
+            11.009
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.55,
+          "source_pose_s": 1.960441,
+          "source_raw_frame": 235.25292000000002,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                370.873,
+                -1999.866,
+                2007.868
+              ],
+              [
+                370.873,
+                -1999.866,
+                2007.868
+              ]
+            ],
+            "l": [
+              [
+                297.467,
+                -2037.894,
+                2020.367
+              ],
+              [
+                297.467,
+                -2037.894,
+                2020.368
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0,
+            "l": 0.0009999999999763531
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.211,
+            11.211
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.566667,
+          "source_pose_s": 1.981521,
+          "source_raw_frame": 237.78252,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                370.056,
+                -2001.466,
+                2006.612
+              ],
+              [
+                370.056,
+                -2001.466,
+                2006.612
+              ]
+            ],
+            "l": [
+              [
+                297.686,
+                -2037.927,
+                2019.775
+              ],
+              [
+                297.686,
+                -2037.928,
+                2019.774
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0,
+            "l": 0.0014142135626612083
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.493,
+            11.493
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        }
+      ],
+      "preserved_recovery": [
+        {
+          "elapsed_s": 1.583333,
+          "source_pose_s": 2.002601,
+          "source_raw_frame": 240.31212,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                366.01,
+                -2004.088,
+                2003.672
+              ],
+              [
+                366.01,
+                -2004.088,
+                2003.671
+              ]
+            ],
+            "l": [
+              [
+                298.243,
+                -2038.007,
+                2019.011
+              ],
+              [
+                298.243,
+                -2038.007,
+                2019.009
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0009999999999763531,
+            "l": 0.0019999999999527063
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.687,
+            11.685
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.00200000000018008,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0019999999999988916
+          }
+        },
+        {
+          "elapsed_s": 1.6,
+          "source_pose_s": 2.023681,
+          "source_raw_frame": 242.84171999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                360.406,
+                -2006.114,
+                2000.181
+              ],
+              [
+                360.406,
+                -2006.114,
+                2000.18
+              ]
+            ],
+            "l": [
+              [
+                299.22,
+                -2038.487,
+                2018.93
+              ],
+              [
+                299.22,
+                -2038.487,
+                2018.928
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0009999999999763531,
+            "l": 0.0019999999999527063
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            11.477,
+            11.475
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0019999999999527063,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.002000000000000668
+          }
+        },
+        {
+          "elapsed_s": 1.616667,
+          "source_pose_s": 2.044761,
+          "source_raw_frame": 245.37131999999997,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                354.119,
+                -2008.864,
+                1997.552
+              ],
+              [
+                354.119,
+                -2008.865,
+                1997.552
+              ]
+            ],
+            "l": [
+              [
+                300.48,
+                -2039.143,
+                2018.863
+              ],
+              [
+                300.48,
+                -2039.143,
+                2018.863
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0009999999999763531,
+            "l": 0.0
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.739,
+            10.74
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0009999999999763531,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0009999999999994458
+          }
+        },
+        {
+          "elapsed_s": 1.633333,
+          "source_pose_s": 2.065841,
+          "source_raw_frame": 247.90091999999999,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                347.559,
+                -2009.972,
+                1996.767
+              ],
+              [
+                347.559,
+                -2009.972,
+                1996.769
+              ]
+            ],
+            "l": [
+              [
+                302.637,
+                -2038.955,
+                2017.832
+              ],
+              [
+                302.637,
+                -2038.957,
+                2017.832
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0019999999999527063,
+            "l": 0.00200000000018008
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.076,
+            10.078
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0019999999999527063,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0019999999999988916
+          }
+        },
+        {
+          "elapsed_s": 1.65,
+          "source_pose_s": 2.086921,
+          "source_raw_frame": 250.43051999999997,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                340.182,
+                -2007.749,
+                1997.522
+              ],
+              [
+                340.182,
+                -2007.749,
+                1997.522
+              ]
+            ],
+            "l": [
+              [
+                307.58,
+                -2036.365,
+                2015.849
+              ],
+              [
+                307.579,
+                -2036.364,
+                2015.849
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0,
+            "l": 0.0014142135623396532
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            9.913,
+            9.912
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0009999999999763531,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0009999999999994458
+          }
+        },
+        {
+          "elapsed_s": 1.666667,
+          "source_pose_s": 2.108001,
+          "source_raw_frame": 252.96011999999996,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                332.575,
+                -2003.927,
+                1999.776
+              ],
+              [
+                332.575,
+                -2003.928,
+                1999.778
+              ]
+            ],
+            "l": [
+              [
+                311.543,
+                -2032.798,
+                2016.153
+              ],
+              [
+                311.542,
+                -2032.797,
+                2016.156
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0022360679775485985,
+            "l": 0.003316624790294111
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            9.966,
+            9.968
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0019999999999527063,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.002000000000000668
+          }
+        },
+        {
+          "elapsed_s": 1.683333,
+          "source_pose_s": 2.129081,
+          "source_raw_frame": 255.48971999999998,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                325.877,
+                -2002.195,
+                2001.604
+              ],
+              [
+                325.877,
+                -2002.194,
+                2001.607
+              ]
+            ],
+            "l": [
+              [
+                312.737,
+                -2032.794,
+                2017.629
+              ],
+              [
+                312.737,
+                -2032.795,
+                2017.632
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0031622776600936015,
+            "l": 0.003162277660309307
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.015,
+            10.018
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0029999999999290594,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0030000000000001137
+          }
+        },
+        {
+          "elapsed_s": 1.7,
+          "source_pose_s": 2.150161,
+          "source_raw_frame": 258.01932000000005,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                321.474,
+                -2001.203,
+                2004.016
+              ],
+              [
+                321.474,
+                -2001.203,
+                2004.019
+              ]
+            ],
+            "l": [
+              [
+                311.381,
+                -2032.656,
+                2021.288
+              ],
+              [
+                311.38,
+                -2032.655,
+                2021.293
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0029999999999290594,
+            "l": 0.0051961524225837595
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.139,
+            10.141
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0019999999999527063,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.002000000000000668
+          }
+        },
+        {
+          "elapsed_s": 1.716667,
+          "source_pose_s": 2.171241,
+          "source_raw_frame": 260.54892,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                317.006,
+                -1998.251,
+                2008.578
+              ],
+              [
+                317.006,
+                -1998.251,
+                2008.58
+              ]
+            ],
+            "l": [
+              [
+                312.672,
+                -2027.707,
+                2022.24
+              ],
+              [
+                312.672,
+                -2027.707,
+                2022.242
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0019999999999527063,
+            "l": 0.0019999999999527063
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.324,
+            10.327
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0029999999999290594,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0030000000000001137
+          }
+        },
+        {
+          "elapsed_s": 1.733333,
+          "source_pose_s": 2.192321,
+          "source_raw_frame": 263.07852,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                310.553,
+                -1994.682,
+                2011.863
+              ],
+              [
+                310.554,
+                -1994.682,
+                2011.865
+              ]
+            ],
+            "l": [
+              [
+                313.722,
+                -2022.226,
+                2020.39
+              ],
+              [
+                313.723,
+                -2022.227,
+                2020.391
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0022360679774469138,
+            "l": 0.0017320508075607383
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.341,
+            10.342
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0009999999999763531,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0010000000000012221
+          }
+        },
+        {
+          "elapsed_s": 1.75,
+          "source_pose_s": 2.213401,
+          "source_raw_frame": 265.60812000000004,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                304.484,
+                -1991.909,
+                2014.386
+              ],
+              [
+                304.484,
+                -1991.909,
+                2014.385
+              ]
+            ],
+            "l": [
+              [
+                314.294,
+                -2021.632,
+                2019.402
+              ],
+              [
+                314.295,
+                -2021.632,
+                2019.401
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0009999999999763531,
+            "l": 0.0014142135623798477
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.354,
+            10.354
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.766667,
+          "source_pose_s": 2.234481,
+          "source_raw_frame": 268.13772,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                300.493,
+                -1989.843,
+                2017.499
+              ],
+              [
+                300.492,
+                -1989.842,
+                2017.498
+              ]
+            ],
+            "l": [
+              [
+                315.723,
+                -2022.687,
+                2019.96
+              ],
+              [
+                315.723,
+                -2022.687,
+                2019.959
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0017320508075279197,
+            "l": 0.0009999999999763531
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.263,
+            10.263
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.783333,
+          "source_pose_s": 2.255561,
+          "source_raw_frame": 270.66732,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                298.545,
+                -1989.03,
+                2020.255
+              ],
+              [
+                298.546,
+                -1989.031,
+                2020.255
+              ]
+            ],
+            "l": [
+              [
+                317.519,
+                -2024.573,
+                2021.67
+              ],
+              [
+                317.52,
+                -2024.574,
+                2021.669
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135623396532,
+            "l": 0.0017320508075279197
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.222,
+            10.222
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0
+          }
+        },
+        {
+          "elapsed_s": 1.8,
+          "source_pose_s": 2.276641,
+          "source_raw_frame": 273.19692000000003,
+          "hands_s85_s86_world_cm": {
+            "r": [
+              [
+                298.129,
+                -1989.544,
+                2022.189
+              ],
+              [
+                298.13,
+                -1989.544,
+                2022.188
+              ]
+            ],
+            "l": [
+              [
+                318.738,
+                -2027.103,
+                2023.412
+              ],
+              [
+                318.739,
+                -2027.104,
+                2023.409
+              ]
+            ]
+          },
+          "hand_delta_cm": {
+            "r": 0.0014142135623396532,
+            "l": 0.003316624790276972
+          },
+          "ankle_marker_above_capsule_floor_s85_s86_cm": [
+            10.277,
+            10.276
+          ],
+          "height_delta_cm": {
+            "min_foot_world_z": 0.0009999999999763531,
+            "capsule_bottom_world_z": 0.0,
+            "foot_above_capsule_bottom_cm": 0.0009999999999994458
+          }
+        }
+      ],
+      "peak_preimpact_ankle_height_delta_cm": 0.18600000000014916,
+      "peak_preimpact_wrist_delta_cm": 7.424269997784207,
+      "peak_protected_wrist_delta_cm": 0.0051961524225837595
+    }
+  },
+  "authored_torso_near_native_drive_samples": {
+    "measurement": "Nearest 120Hz authored component-space marker matched to the native source time. StartHub does not expose torso coordinates.",
+    "author_key_fingerprint": "5961ac168560d40e8adf5e999fd31400fa0de0c5444783b41818dde19fe5e8aa",
+    "raw_comparison": {
+      "foot_anchor_max_delta_cm": {
+        "ball_l": 7.763553290293715e-13,
+        "ball_r": 9.80510358135472e-13,
+        "foot_l": 7.476584436270687e-13,
+        "foot_r": 8.734185994040471e-13
+      },
+      "pelvis_halfway_lead_raw_frames": 9,
+      "fist_halfway_after_pelvis_raw_frames": 7
+    },
+    "samples": [
+      {
+        "native_elapsed_s": 1.333333,
+        "native_source_raw_frame": 202.36812,
+        "nearest_authored_raw_key": 202,
+        "component_positions_s85_s86_cm": {
+          "pelvis": [
+            [
+              0.04705815327307228,
+              4.038598299281011,
+              73.50415761526331
+            ],
+            [
+              0.04705815327307161,
+              4.157381169303551,
+              73.45291794584182
+            ]
+          ],
+          "spine_05": [
+            [
+              1.0614406739640998,
+              10.143707720159622,
+              118.33231980503678
+            ],
+            [
+              1.0614406739640063,
+              10.262490590182185,
+              118.28108013561543
+            ]
+          ]
+        },
+        "forward_delta_cm": {
+          "pelvis": 0.11878287002253973,
+          "spine_05": 0.11878287002256371
+        }
+      },
+      {
+        "native_elapsed_s": 1.35,
+        "native_source_raw_frame": 204.89772,
+        "nearest_authored_raw_key": 205,
+        "component_positions_s85_s86_cm": {
+          "pelvis": [
+            [
+              0.029008055975626945,
+              4.0714162894879395,
+              73.57260560212812
+            ],
+            [
+              0.0290080559756265,
+              5.604098483327158,
+              72.91144857733474
+            ]
+          ],
+          "spine_05": [
+            [
+              1.0485818423715245,
+              10.158375744234263,
+              118.40421212379132
+            ],
+            [
+              1.0485818423714601,
+              11.6910579380735,
+              117.74305509899801
+            ]
+          ]
+        },
+        "forward_delta_cm": {
+          "pelvis": 1.5326821938392188,
+          "spine_05": 1.5326821938392374
+        }
+      },
+      {
+        "native_elapsed_s": 1.366667,
+        "native_source_raw_frame": 207.42732,
+        "nearest_authored_raw_key": 207,
+        "component_positions_s85_s86_cm": {
+          "pelvis": [
+            [
+              0.02119131249550188,
+              4.085628583343766,
+              73.60224944131971
+            ],
+            [
+              0.021191312495502324,
+              6.98239792969989,
+              72.35266266446021
+            ]
+          ],
+          "spine_05": [
+            [
+              1.0429501650195867,
+              10.164770886525691,
+              118.43534020085056
+            ],
+            [
+              1.0429495393279669,
+              13.317776832926892,
+              117.13313410984637
+            ]
+          ]
+        },
+        "forward_delta_cm": {
+          "pelvis": 2.896769346356124,
+          "spine_05": 3.1530059464012012
+        }
+      },
+      {
+        "native_elapsed_s": 1.383333,
+        "native_source_raw_frame": 209.95692,
+        "nearest_authored_raw_key": 210,
+        "component_positions_s85_s86_cm": {
+          "pelvis": [
+            [
+              -0.09108255220130923,
+              3.545606076101343,
+              74.06368271729447
+            ],
+            [
+              -0.09108255220130856,
+              8.201128239887971,
+              72.05541825448455
+            ]
+          ],
+          "spine_05": [
+            [
+              0.29800157657989645,
+              8.145051636841599,
+              119.14021336923682
+            ],
+            [
+              0.2980032382135376,
+              14.038320600916007,
+              116.90913925879288
+            ]
+          ]
+        },
+        "forward_delta_cm": {
+          "pelvis": 4.655522163786628,
+          "spine_05": 5.893268964074409
+        }
+      },
+      {
+        "native_elapsed_s": 1.4,
+        "native_source_raw_frame": 212.48651999999998,
+        "nearest_authored_raw_key": 212,
+        "component_positions_s85_s86_cm": {
+          "pelvis": [
+            [
+              -0.3772853032214365,
+              2.993016688577218,
+              74.60506262718785
+            ],
+            [
+              -0.3772853032214363,
+              8.093016688577219,
+              72.40506262718785
+            ]
+          ],
+          "spine_05": [
+            [
+              -0.8668932592222669,
+              7.063623836665748,
+              119.7278368939185
+            ],
+            [
+              -0.8668940487036647,
+              14.104147322008755,
+              117.18159002614695
+            ]
+          ]
+        },
+        "forward_delta_cm": {
+          "pelvis": 5.100000000000001,
+          "spine_05": 7.040523485343007
+        }
+      },
+      {
+        "native_elapsed_s": 1.416667,
+        "native_source_raw_frame": 215.01612,
+        "nearest_authored_raw_key": 215,
+        "component_positions_s85_s86_cm": {
+          "pelvis": [
+            [
+              -1.8844618230780792,
+              4.59404064246831,
+              75.54454751122711
+            ],
+            [
+              -1.8844618230780792,
+              8.59244064246831,
+              73.8197475112271
+            ]
+          ],
+          "spine_05": [
+            [
+              -3.6592923728595377,
+              8.365732178915007,
+              120.63461930225921
+            ],
+            [
+              -3.659290475153787,
+              14.835079527375092,
+              118.46018292317761
+            ]
+          ]
+        },
+        "forward_delta_cm": {
+          "pelvis": 3.9983999999999993,
+          "spine_05": 6.469347348460085
+        }
+      },
+      {
+        "native_elapsed_s": 1.433333,
+        "native_source_raw_frame": 217.54572,
+        "nearest_authored_raw_key": 218,
+        "component_positions_s85_s86_cm": {
+          "pelvis": [
+            [
+              -3.8533580396142995,
+              9.179268880502558,
+              77.17597005215092
+            ],
+            [
+              -3.853358039614299,
+              10.974468880502558,
+              76.40157005215092
+            ]
+          ],
+          "spine_05": [
+            [
+              -6.862066229262609,
+              13.500000123100065,
+              122.0977764665046
+            ],
+            [
+              -6.862065679776064,
+              16.791171262486937,
+              121.04761785970493
+            ]
+          ]
+        },
+        "forward_delta_cm": {
+          "pelvis": 1.7951999999999995,
+          "spine_05": 3.291171139386872
+        }
+      },
+      {
+        "native_elapsed_s": 1.45,
+        "native_source_raw_frame": 220.07532,
+        "nearest_authored_raw_key": 220,
+        "component_positions_s85_s86_cm": {
+          "pelvis": [
+            [
+              -4.5056717974097324,
+              11.269896111770503,
+              77.80225466468528
+            ],
+            [
+              -4.505671797409732,
+              11.800296111770503,
+              77.57345466468527
+            ]
+          ],
+          "spine_05": [
+            [
+              -7.810357152086173,
+              16.600795197746592,
+              122.53536447275758
+            ],
+            [
+              -7.8103574491812875,
+              17.618947680927615,
+              122.2104262878922
+            ]
+          ]
+        },
+        "forward_delta_cm": {
+          "pelvis": 0.5304000000000002,
+          "spine_05": 1.018152483181023
+        }
+      }
+    ]
+  },
+  "automation": [
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+      "state": "Success",
+      "errors": 0
+    }
+  ],
+  "automation_log_errors": 0
+}
