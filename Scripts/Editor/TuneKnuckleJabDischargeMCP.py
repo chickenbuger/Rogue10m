@@ -146,7 +146,7 @@ def update_layers(client, path, layers, *, verify_only):
             raise RuntimeError(f"Unexpected mesh on {path}/{layer}: {mesh['mesh']}")
         before[layer] = {"mesh": copy.deepcopy(mesh), "inputs": {}}
         desired = {**mesh, **changes}
-        if mesh != desired and not verify_only:
+        if not matches(mesh, desired) and not verify_only:
             client.niagara("SetRendererData", {"renderer": loc, "rendererData": {
                 "propertyValues": json.dumps({"meshes": [desired]})}}, f"{layer}-set-renderer")
         _, checked = renderer(client, path, layer, graph, "after")
@@ -190,13 +190,8 @@ def compile_state(client, path):
     return {"status": state["aggregateStatus"], "errors": issues["numErrors"], "warnings": issues["numWarnings"]}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, required=True)
-    parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--verify-only", action="store_true")
-    args = parser.parse_args()
-    client = Client(f"http://127.0.0.1:{args.port}/mcp", args.report.parent / "rpc")
+def tune_systems(port, report_path, mesh, tuning, *, verify_only):
+    client = Client(f"http://127.0.0.1:{port}/mcp", report_path.parent / "rpc")
     schema = client.tool("describe_toolset", {"toolset_name": TOOLSET}, "niagara-schema")
     if schema.get("name") != TOOLSET:
         raise RuntimeError(f"Missing official Niagara toolset {TOOLSET}")
@@ -204,18 +199,32 @@ def main():
                                  "tool_name": "IsPIERunning", "arguments": {}}, "pie-active") is not False:
         raise RuntimeError("Use an idle, isolated authoring editor")
     if not client.tool("call_tool", {"toolset_name": ASSET_TOOLSET, "tool_name": "exists",
-                                     "arguments": {"path": DISCHARGE}}, "discharge-mesh-exists"):
-        raise RuntimeError(f"Author and save the new mesh first: {DISCHARGE}")
+                                     "arguments": {"path": mesh}}, "authored-mesh-exists"):
+        raise RuntimeError(f"Author and save the new mesh first: {mesh}")
     report = {}
-    for path, layers in TUNING.items():
-        row = update_layers(client, path, layers, verify_only=args.verify_only)
+    for path, layers in tuning.items():
+        row = update_layers(client, path, layers, verify_only=verify_only)
         row["compile"] = compile_state(client, path)
         report[path] = row
-    if not args.verify_only and not client.tool("call_tool", {
-        "toolset_name": ASSET_TOOLSET, "tool_name": "save_assets", "arguments": {"asset_paths": list(TUNING)}
-    }, "save-jab-systems"):
-        raise RuntimeError("Failed to save the Jab Niagara systems")
-    args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not verify_only and not client.tool("call_tool", {
+        "toolset_name": ASSET_TOOLSET, "tool_name": "save_assets", "arguments": {"asset_paths": list(tuning)}
+    }, "save-systems"):
+        raise RuntimeError("Failed to save the Niagara systems")
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return report
+
+
+def recipe_arguments(description):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--port", type=int, required=True)
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--verify-only", action="store_true")
+    return parser.parse_args()
+
+
+def main():
+    args = recipe_arguments(__doc__)
+    report = tune_systems(args.port, args.report, DISCHARGE, TUNING, verify_only=args.verify_only)
     print(f"KNUCKLE_JAB_DISCHARGE_NIAGARA_READY systems={len(report)} report={args.report}")
 
 

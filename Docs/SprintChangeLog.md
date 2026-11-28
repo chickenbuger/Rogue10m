@@ -4067,3 +4067,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 발사용 입체 메시와 시간에 따라 앞으로 펼쳐지는 Niagara 레이어를 만들었다. 연환권의 명중 에셋에는 기존 세 층의 연무를 넓혀 연결했다.
 - **검증** UE 5.8 Editor 빌드와 SkillReview 720p 판정 8회, StartHub 프로그램 입력 18건·63장, 연환권의 명중과 판정 밖 빗나감을 확인했다.
 - **상태** 연환권 두 Niagara 에셋 저장, 리뷰와 실전 3인칭 렌더링 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-jab-forward-discharge.md) · [결과](../Feature/doc/2026-11-28_knuckle-jab-forward-discharge.md)
+
+### Sprint#58-1 — 붕권의 청백색 상승 방전
+
+- **목표** 오른손 타격점에서 청백색 기운이 솟고 양옆 지면에 연무가 남도록 한다.
+- **변경** 주먹을 기준으로 한 가지형 입체 메시를 붕권 발사에 연결하고 명중의 중심 섬광과 세 갈래 연무를 조정했다.
+- **검증** SkillReview 720p에서 피격과 범위 강조 각 8회 및 붕권 165×88cm 범위를 확인했다. StartHub 프로그램 입력 17건과 59장, 첫 피해 0.116667초, 측면·정면·벽 빗나감을 확인했다.
+- **상태** Niagara 컴파일, 새 세션 재로딩과 실전 렌더링 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-cross-rising-storm.md) · [결과](../Feature/doc/2026-11-28_knuckle-cross-rising-storm.md)

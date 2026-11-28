@@ -29,7 +29,8 @@ PULSE_HOLD = .16
 OPENING_GATHER_SECONDS = .450
 GATHER_HANDS = ("hand_l", "hand_r")
 GATHER_FEET = ("ball_l", "ball_r")
-CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"), (1, "cross-contact"), (2, "flurry-ready"),
+CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
+            (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"), (2, "flurry-ready"),
             (2, "flurry-contact"), (2, "flurry-ground"), (2, "flurry-held"))
 
 
@@ -493,6 +494,12 @@ class ComboReview:
                 and float(prop(self.combo, "last_cycle_start_time")) < start
         elif label == "jab-dust":
             ready = count == 1 and .125 <= age <= .150
+        elif label == "cross-lift":
+            ready = count == 2 and .022 <= age <= .046
+        elif label == "cross-contact":
+            ready = count == 2 and .062 <= age <= .16
+        elif label == "cross-smoke":
+            ready = count == 2 and .225 <= age <= .275
         elif label == "flurry-ready":
             last = self.shots[beat]["impact_delays_seconds"][-1]
             ready = count == 7 and (last - .20) <= now - start <= last - .045
@@ -515,7 +522,7 @@ class ComboReview:
         guide = self.range_guide()
         contact_visible = RANGES["has_contact_layer"](guide)
         require(guide.is_visible() and not prop(guide, "hidden_in_game")
-                and contact_visible == (label.endswith("-contact") or label == "jab-dust"),
+                and contact_visible == (label.endswith("-contact") or label in ("jab-dust", "cross-lift")),
                 f"Wrong physical range section at {label}")
         geometry = self.report["beats"][beat]["range_layers"]["geometry"]
         screen_corners = [self.screen_position(unreal.Vector(*point), f"{label} range corner {i + 1}", size)
@@ -531,6 +538,15 @@ class ComboReview:
             self.pending["attacker_animation_position_seconds"] = float(attacker.get_position())
             self.pending["hands_screen_px"] = {bone: self.screen_position(attacker.get_socket_location(bone), bone, size)
                                                 for bone in GATHER_HANDS}
+        if label in ("cross-lift", "cross-contact"):
+            wrists = {bone: attacker.get_socket_location(bone) for bone in GATHER_HANDS}
+            upper = wrists["hand_r"] + unreal.Vector(0, 0, 100)
+            self.pending["vertical_reference"] = {
+                "wrists_world_cm": {bone: coords(point) for bone, point in wrists.items()},
+                "wrists_screen_px": {bone: self.screen_position(point, bone, size) for bone, point in wrists.items()},
+                "right_wrist_plus_100_cm_world": coords(upper),
+                "right_wrist_plus_100_cm_screen": self.screen_position(upper, "right wrist vertical reference", size),
+            }
         if label == "flurry-held":
             self.pending["fall_geometry"] = self.hold_geometry(attacker, defender)
         self.command_clock = time.monotonic() + 22.0

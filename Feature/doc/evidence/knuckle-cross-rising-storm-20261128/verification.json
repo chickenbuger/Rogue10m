@@ -1,0 +1,209 @@
+{
+  "review": {
+    "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+    "inputs": [
+      {
+        "phase": "activate",
+        "command": "Input.+key K",
+        "world_seconds": 0.01666666753590107
+      },
+      {
+        "phase": "activate",
+        "command": "Input.-key K",
+        "world_seconds": 0.05000000260770321
+      },
+      {
+        "phase": "range_off_press",
+        "command": "Input.+key G",
+        "world_seconds": 9.620833835273515
+      },
+      {
+        "phase": "range_off_press",
+        "command": "Input.-key G",
+        "world_seconds": 9.637500502809417
+      },
+      {
+        "phase": "range_on_press",
+        "command": "Input.+key G",
+        "world_seconds": 9.970833853527438
+      },
+      {
+        "phase": "range_on_press",
+        "command": "Input.-key G",
+        "world_seconds": 9.987500521063339
+      },
+      {
+        "phase": "restore",
+        "command": "Input.+key K",
+        "world_seconds": 10.00416718859924
+      },
+      {
+        "phase": "restore",
+        "command": "Input.-key K",
+        "world_seconds": 10.037500523671042
+      }
+    ],
+    "passed": true,
+    "captures": 10,
+    "per_beat": [
+      {
+        "skill": "DA_Attack_Knuckle_Primary01",
+        "reactions": [
+          {
+            "world_seconds": 0.6166666988283396,
+            "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+            "phase_error_seconds": 0.0047264061868190765,
+            "motion_relative_error_seconds": 0.00472639687359333
+          }
+        ],
+        "range_pulses": [
+          0.6166666988283396
+        ]
+      },
+      {
+        "skill": "DA_Attack_Knuckle_Primary02",
+        "reactions": [
+          {
+            "world_seconds": 1.4666667431592941,
+            "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Heavy.A_KnuckleDefender_Heavy",
+            "phase_error_seconds": 0.0023809578269720078,
+            "motion_relative_error_seconds": 0.0023810043931007385
+          }
+        ],
+        "range_pulses": [
+          1.4666667431592941
+        ]
+      },
+      {
+        "skill": "DA_Attack_Knuckle_Primary03",
+        "reactions": [
+          {
+            "world_seconds": 2.4500001277774572,
+            "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+            "phase_error_seconds": 0.00483870692551136,
+            "motion_relative_error_seconds": 0.004838636144995689
+          },
+          {
+            "world_seconds": 2.5666668005287647,
+            "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+            "phase_error_seconds": 0.006505370140075684,
+            "motion_relative_error_seconds": 0.006505299359560013
+          },
+          {
+            "world_seconds": 2.683333473280072,
+            "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+            "phase_error_seconds": 0.008172063156962395,
+            "motion_relative_error_seconds": 0.008171992376446724
+          },
+          {
+            "world_seconds": 2.8000001460313797,
+            "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+            "phase_error_seconds": 0.009838726371526718,
+            "motion_relative_error_seconds": 0.009838655591011047
+          },
+          {
+            "world_seconds": 2.916666818782687,
+            "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+            "phase_error_seconds": 0.011505389586091042,
+            "motion_relative_error_seconds": 0.01150531880557537
+          },
+          {
+            "world_seconds": 3.816666865721345,
+            "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Fall.A_KnuckleDefender_Fall",
+            "phase_error_seconds": 0.01650545559823513,
+            "motion_relative_error_seconds": 0.01650538481771946
+          }
+        ],
+        "range_pulses": [
+          2.4500001277774572,
+          2.5666668005287647,
+          2.683333473280072,
+          2.8000001460313797,
+          2.916666818782687,
+          3.816666865721345
+        ]
+      }
+    ],
+    "range_toggle": {
+      "off_beat": 2,
+      "off_counts": [
+        16,
+        16
+      ],
+      "still_hidden_after_cut": 0,
+      "on_beat": 0,
+      "on_counts": [
+        16,
+        16
+      ]
+    },
+    "cross_range_cm": [
+      165,
+      88
+    ],
+    "samples": {
+      "cross-lift": {
+        "age_since_reaction_s": 0.03333333507180214,
+        "fov_deg": 43.0,
+        "basic_range_visible": true,
+        "hit_range_visible": true,
+        "hand_r_world_cm": [
+          -366.2444032263549,
+          1118.1685803280977,
+          119.77441575955389
+        ],
+        "hand_r_screen_px": [
+          658.2481936416185,
+          336.49920626170075
+        ]
+      },
+      "cross-contact": {
+        "age_since_reaction_s": 0.0670833368494641,
+        "fov_deg": 43.0,
+        "basic_range_visible": true,
+        "hit_range_visible": true,
+        "hand_r_world_cm": [
+          -359.50328615021556,
+          1124.1198673202375,
+          115.9263381720523
+        ],
+        "hand_r_screen_px": [
+          649.8516076589596,
+          338.78636232718895
+        ]
+      },
+      "cross-smoke": {
+        "age_since_reaction_s": 0.23416667891433463,
+        "fov_deg": 43.0,
+        "basic_range_visible": true,
+        "hit_range_visible": false,
+        "hand_r_world_cm": null,
+        "hand_r_screen_px": null
+      }
+    }
+  },
+  "start_hub": {
+    "result": "RESULT=MELEE_VFX_PASSED completed=17 failures=0",
+    "metrics": [
+      "frames=3263",
+      "failures=0",
+      "completed_skills=17",
+      "requested_captures=59",
+      "completed_captures=59"
+    ],
+    "cross_cases": [
+      "KNUCKLE_VOLUME FLIGHT case=6 skill=DA_Attack_Knuckle_Primary02 frame=1119 sim_age_s=0.050000",
+      "KNUCKLE_STEP RESULT case=6 skill=DA_Attack_Knuckle_Primary02 forward_cm=34.000000 peak_cm=34.000000 first_damage_s=0.116667 end_overlap=1 wall=0 wall_clearance_cm=-1.000000",
+      "MELEE_VFX CASE index=6 skill=DA_Attack_Knuckle_Primary02 miss=0 tier=1 damage_pulses=1 trail=1 range=1 impact=1 launch_spawns=1 launch_checked=1",
+      "KNUCKLE_VOLUME FLIGHT case=14 skill=DA_Attack_Knuckle_Primary02 frame=2974 sim_age_s=0.050000",
+      "MELEE_VFX CASE index=14 skill=DA_Attack_Knuckle_Primary02 miss=1 tier=1 damage_pulses=0 trail=1 range=1 impact=0 launch_spawns=1 launch_checked=1",
+      "KNUCKLE_STEP RESULT case=15 skill=DA_Attack_Knuckle_Primary02 forward_cm=7.240546 peak_cm=7.240546 first_damage_s=-1.000000 end_overlap=1 wall=1 wall_clearance_cm=0.759454",
+      "MELEE_VFX CASE index=15 skill=DA_Attack_Knuckle_Primary02 miss=1 tier=1 damage_pulses=0 trail=1 range=1 impact=0 launch_spawns=1 launch_checked=1",
+      "KNUCKLE_STEP RESULT case=16 skill=DA_Attack_Knuckle_Primary02 forward_cm=34.000000 peak_cm=34.000000 first_damage_s=-1.000000 end_overlap=0 wall=0 wall_clearance_cm=-1.000000",
+      "MELEE_VFX CASE index=16 skill=DA_Attack_Knuckle_Primary02 miss=1 tier=1 damage_pulses=0 trail=1 range=1 impact=0 launch_spawns=1 launch_checked=1"
+    ],
+    "errors": 0,
+    "preserved_saves": 8
+  },
+  "first_resume": "Process exited without creating an engine log. Rerun through the Unreal player process passed."
+}

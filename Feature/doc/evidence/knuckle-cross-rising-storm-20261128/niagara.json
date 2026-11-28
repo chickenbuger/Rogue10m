@@ -1,0 +1,47 @@
+{
+  "sha256": {
+    "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.uasset": "AF6D953225F23A96E1A93BD22D9C8314F48B85197107A6DFC5540B551CCE48DA",
+    "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.uasset": "A9582466EF4035123FD3D9DF86EAE42F0C8178F6DA1892899E5AC6D82CD5E1FD",
+    "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleCrossStorm.uasset": "CB6172D2A25DC88FEA2FAAA0377020DC4D4D4800B9D5654AA55BE6CC9FE4B7CB"
+  },
+  "cross": {
+    "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch": {
+      "compile": {
+        "status": "UpToDate",
+        "errors": 0,
+        "warnings": 0
+      },
+      "emitters": [
+        "StormStroke",
+        "DirectionalBurst",
+        "JadeCurrent"
+      ]
+    },
+    "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact": {
+      "compile": {
+        "status": "UpToDate",
+        "errors": 0,
+        "warnings": 0
+      },
+      "emitters": [
+        "ImpactCore",
+        "JadeSeal",
+        "ImpactHaze",
+        "GroundDustNear",
+        "GroundDustFar"
+      ]
+    }
+  },
+  "unchanged_jab_readback": {
+    "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabLaunch": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabImpact": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    }
+  }
+}
