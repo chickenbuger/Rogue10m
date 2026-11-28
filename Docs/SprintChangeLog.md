@@ -3937,3 +3937,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 세 권투 시퀀스에 타격 전 체중 이동과 몸통 가속을 넣고, 저장된 접촉 좌표를 SkillReview에 반영했다. 청백색 잔광, 금빛 명중 파편, 연무를 제작했다.
 - 두 Niagara 컴파일과 스택, SkillReview 발사·명중 16개, 실제 3인칭 전투 15개와 이미지 53장을 검증했다.
 - 구현과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-strike-presentation.md) · [결과](../Feature/doc/2026-11-28_knuckle-strike-presentation.md)
+
+### Sprint#39-1 — 너클 금백색 명중 섬광 강화
+
+- 너클 3연계의 청백색 발사 폭을 넓히고, 명중점에 금백색 섬광과 방사형 금빛 불티를 추가했다.
+- Niagara 두 개의 컴파일, SkillReview 효과 16개, 실제 3인칭 전투 15개와 렌더링 캡처 53장을 검증했다.
+- 구현과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-vfx-impact.md) · [결과](../Feature/doc/2026-11-28_knuckle-vfx-impact.md)

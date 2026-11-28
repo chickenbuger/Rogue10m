@@ -1,0 +1,278 @@
+{
+  "light": {
+    "RadiusScale": 2.549999952316284,
+    "DiffuseScale": 0.6399999856948853,
+    "SpecularScale": 0.1599999964237213,
+    "bAlphaScalesBrightness": true
+  },
+  "systems": {
+    "NS_KnuckleEnergy_Launch": {
+      "compilation": "UpToDate",
+      "errors": 0,
+      "warnings": 0,
+      "emitters": {
+        "DirectionalBurst": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 8
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.10000000149011612
+            },
+            "Lifetime Max": {
+              "value": 0.20999999344348907
+            },
+            "Color": {
+              "r": 0.6800000071525574,
+              "g": 2.0999999046325684,
+              "b": 4.650000095367432,
+              "a": 0.7400000095367432
+            }
+          },
+          "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStormFilaments.SM_KnuckleStormFilaments",
+          "renderer_scale": {
+            "x": 0.49,
+            "y": 0.59,
+            "z": 0.59
+          }
+        },
+        "JadeCurrent": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.2199999988079071
+            },
+            "Lifetime Max": {
+              "value": 0.25999999046325684
+            },
+            "Color": {
+              "r": 4.099999904632568,
+              "g": 2.200000047683716,
+              "b": 0.5099999904632568,
+              "a": 0.6600000262260437
+            }
+          },
+          "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleWuxiaCurrent.SM_KnuckleWuxiaCurrent",
+          "renderer_scale": {
+            "x": 0.67,
+            "y": 0.91,
+            "z": 0.91
+          }
+        },
+        "StormStroke": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.18000000715255737
+            },
+            "Lifetime Max": {
+              "value": 0.2199999988079071
+            },
+            "Color": {
+              "r": 2.200000047683716,
+              "g": 4.449999809265137,
+              "b": 7.099999904632568,
+              "a": 0.9399999976158142
+            }
+          },
+          "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStormFilaments.SM_KnuckleStormFilaments",
+          "renderer_scale": {
+            "x": 1.02,
+            "y": 1.43,
+            "z": 1.43
+          }
+        }
+      },
+      "sha256": "73df4d574c258e90decc6152d30db102c4d41fd1a3d42d023faee9e5dcb2a233"
+    },
+    "NS_KnuckleEnergy_Impact": {
+      "compilation": "UpToDate",
+      "errors": 0,
+      "warnings": 0,
+      "emitters": {
+        "DirectionalBurst": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 20
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.10000000149011612
+            },
+            "Lifetime Max": {
+              "value": 0.2199999988079071
+            },
+            "Color": {
+              "r": 5.349999904632568,
+              "g": 2.5999999046325684,
+              "b": 0.7400000095367432,
+              "a": 0.8899999856948853
+            }
+          },
+          "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleEnergyWisp.SM_KnuckleEnergyWisp",
+          "renderer_scale": {
+            "x": 0.33,
+            "y": 0.3,
+            "z": 0.3
+          }
+        },
+        "JadeSeal": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties",
+            "/Script/Niagara.NiagaraLightRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.17000000178813934
+            },
+            "Lifetime Max": {
+              "value": 0.20499999821186066
+            },
+            "Color": {
+              "r": 4,
+              "g": 2.200000047683716,
+              "b": 0.6600000262260437,
+              "a": 0.6600000262260437
+            },
+            "Scale Factor": {
+              "hlslExpression": "float3(1.0, lerp(0.63, 1.50, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.0)), lerp(0.63, 1.50, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.0)))"
+            }
+          },
+          "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleWuxiaSeal.SM_KnuckleWuxiaSeal",
+          "renderer_scale": {
+            "x": 0.86,
+            "y": 1.12,
+            "z": 1.12
+          }
+        },
+        "ImpactHaze": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 6
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.2199999988079071
+            },
+            "Lifetime Max": {
+              "value": 0.3100000023841858
+            },
+            "Color": {
+              "r": 0.30000001192092896,
+              "g": 0.36000001430511475,
+              "b": 0.4300000071525574,
+              "a": 0.6899999976158142
+            }
+          },
+          "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+          "renderer_scale": {
+            "x": 0.83,
+            "y": 0.72,
+            "z": 0.3
+          }
+        },
+        "ImpactCore": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.07100000232458115
+            },
+            "Lifetime Max": {
+              "value": 0.09000000357627869
+            },
+            "Color": {
+              "r": 7.199999809265137,
+              "g": 3.5999999046325684,
+              "b": 1,
+              "a": 0.949999988079071
+            }
+          },
+          "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+          "renderer_scale": {
+            "x": 0.24,
+            "y": 0.34,
+            "z": 0.34
+          }
+        },
+        "GoldSplinters": {
+          "renderers": [
+            "/Script/Niagara.NiagaraMeshRendererProperties"
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 7
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.08399999886751175
+            },
+            "Lifetime Max": {
+              "value": 0.16599999368190765
+            },
+            "Color": {
+              "r": 6.25,
+              "g": 3,
+              "b": 0.6200000047683716,
+              "a": 0.8600000143051147
+            }
+          },
+          "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStormFilaments.SM_KnuckleStormFilaments",
+          "renderer_scale": {
+            "x": 0.52,
+            "y": 0.52,
+            "z": 0.52
+          }
+        }
+      },
+      "sha256": "19cb1b871a8cb926d627ced54fbeb3a82a9230e5a3ab1e5d5bb44992e1ffb3e7"
+    }
+  }
+}
