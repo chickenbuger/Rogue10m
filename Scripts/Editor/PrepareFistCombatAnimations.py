@@ -173,6 +173,10 @@ def source_hashes():
 
 
 def main():
+    for _, _, path, _ in SPECS:
+        montage=require(path).get_editor_property('attack_montage')
+        if montage and montage.get_path_name().startswith('/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/'):
+            raise RuntimeError('Legacy fist authoring would replace the active Knuckle boxing montage: '+path)
     EVIDENCE.mkdir(parents=True,exist_ok=True)
     originals=source_hashes(); rows=[]; outputs=[]; lines=[]
     for name,style,path,new_delay in SPECS:

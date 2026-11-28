@@ -1,0 +1,96 @@
+{
+  "system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleBoxing_Impact",
+  "source": "/Game/Rogue10m/VFX/Monsters/NS_Monster_IronShell",
+  "sources_sha256_preserved": {
+    "/Game/Rogue10m/VFX/Monsters/NS_Monster_IronShell": "925b77b2e83e8a58199f9457b87058d895a031544cd4498074e88eb26758e296",
+    "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact": "189fd550b548b4d9284ae180be7ce12eb14fe60dc9b9e4e217277672d80da799"
+  },
+  "renderer_material": "/Niagara/DefaultAssets/DefaultSpriteMaterial.DefaultSpriteMaterial",
+  "emitter": "DirectionalBurst",
+  "simulation": "CPU local space",
+  "lifecycle": "once",
+  "spawn": "one burst",
+  "settings": {
+    "Spawn Count": {
+      "value": 5
+    },
+    "Lifetime Min": {
+      "value": 0.085
+    },
+    "Lifetime Max": {
+      "value": 0.105
+    },
+    "Color": {
+      "r": 4.8,
+      "g": 3.2,
+      "b": 1.9,
+      "a": 1
+    },
+    "Sprite Size Min": {
+      "x": 19.0,
+      "y": 26.0
+    },
+    "Sprite Size Max": {
+      "x": 28.0,
+      "y": 38.0
+    },
+    "Velocity Strength": {
+      "value": 235.0
+    },
+    "Cone Angle": {
+      "value": 105.0
+    },
+    "Cone Axis": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": 0.16
+    },
+    "Loop Duration": {
+      "value": 0.16
+    }
+  },
+  "compile": {
+    "aggregateStatus": "UpToDate",
+    "bIsCompiling": false,
+    "bIsStale": false,
+    "bHasErrors": false,
+    "bHasWarnings": false,
+    "scripts": [
+      {
+        "emitterName": "None",
+        "scriptName": "ENiagaraScriptUsage::SystemSpawnScript",
+        "lastCompileStatus": "UpToDate",
+        "errorSummary": "",
+        "compileEvents": []
+      },
+      {
+        "emitterName": "None",
+        "scriptName": "ENiagaraScriptUsage::SystemUpdateScript",
+        "lastCompileStatus": "UpToDate",
+        "errorSummary": "",
+        "compileEvents": []
+      },
+      {
+        "emitterName": "DirectionalBurst",
+        "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated",
+        "lastCompileStatus": "UpToDate",
+        "errorSummary": "",
+        "compileEvents": []
+      },
+      {
+        "emitterName": "DirectionalBurst",
+        "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript",
+        "lastCompileStatus": "UpToDate",
+        "errorSummary": "",
+        "compileEvents": []
+      }
+    ]
+  },
+  "stack_errors": 0,
+  "stack_warnings": 0,
+  "asset_sha256": "eced795d4b23c40a44cd22da4288785f6ce67c92051c875f64c2a6633bbf37c1",
+  "spawn_time_seconds": 0,
+  "system_duration_seconds": 0.16,
+  "system_delay_seconds": 0,
+  "size_by_speed_enabled": false
+}

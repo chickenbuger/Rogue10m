@@ -526,6 +526,8 @@ def reject_authored_fist_overwrite(paths):
     for path in paths:
         skill = unreal.EditorAssetLibrary.load_asset(path)
         montage = skill.get_editor_property("attack_montage") if skill else None
+        if montage and montage.get_path_name().startswith("/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/"):
+            raise RuntimeError("Legacy generator would replace the active Knuckle boxing montage: " + path)
         if montage and montage.get_path_name().startswith("/Game/Rogue10m/Animation/Combat/FistAuthored/"):
             raise RuntimeError(
                 "Legacy generator would overwrite dedicated fist combat: " + path

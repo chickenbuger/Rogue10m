@@ -120,11 +120,20 @@ private:
 			&& AnimInstance->Montage_IsPlaying(Skill->AttackMontage);
 	}
 
-	void ValidateFirstPersonBudget(const URogue10mAttackSkillData& Skill)
+	void ValidateFirstPersonBudget(const URogue10mAttackSkillData& Skill, bool bContactOnly = false)
 	{
 		Check(Skill.bEnableAttackEffects, TEXT("공격 파티클이 꺼져 있습니다."));
 		Check(Skill.bUseFirstPersonEffectOverrides, TEXT("1인칭 파티클 Override가 꺼져 있습니다."));
-		Check(Skill.CastEffect != nullptr && Skill.ImpactEffect != nullptr, TEXT("Cast/Impact Niagara가 없습니다."));
+		Check(Skill.ImpactEffect != nullptr, TEXT("Impact Niagara가 없습니다."));
+		if (bContactOnly)
+		{
+			Check(Skill.CastEffect == nullptr && Skill.AttackEffect.IsNull(),
+				TEXT("너클 기본 공격에 시전 Niagara 또는 레거시 시전 효과가 연결되어 있습니다."));
+		}
+		else
+		{
+			Check(Skill.CastEffect != nullptr, TEXT("Cast Niagara가 없습니다."));
+		}
 		Check(Skill.CastEffectScale * Skill.FirstPersonCastScaleMultiplier <= 0.0601f,
 			TEXT("1인칭 Cast 크기 상한을 초과했습니다."));
 		Check(Skill.ChargeEffectScale * Skill.FirstPersonChargeScaleMultiplier <= 0.0261f,
@@ -204,7 +213,7 @@ private:
 		if (Primary01.IsValid())
 		{
 			Check(Primary01->GetPathName().Contains(Style.AssetId), TEXT("다른 스타일의 Primary가 연결되었습니다."));
-			ValidateFirstPersonBudget(*Primary01);
+			ValidateFirstPersonBudget(*Primary01, Style.WeaponType == ERogue10mWeaponType::Knuckle);
 		}
 		if (Charged.IsValid())
 		{
@@ -242,8 +251,8 @@ private:
 	{
 		Combat->HandleAttackReleased(true);
 		bLastMontagePlaybackObserved = IsMontagePlaying(Primary01.Get());
-		Check(CountActiveFirstPersonEffects() >= 1,
-			TEXT("권사 기본 공격 시 1인칭 Cast Niagara가 생성되지 않았습니다."));
+		Check(CountActiveFirstPersonEffects() == 0,
+			TEXT("너클 기본 공격이 명중하기 전에 1인칭 손 부착 Niagara를 생성했습니다."));
 		FScreenshotRequest::RequestScreenshot(
 			FString::Printf(TEXT("ClassCombat_%s.png"), Styles[CurrentStyleIndex].AssetId),
 			false, false);

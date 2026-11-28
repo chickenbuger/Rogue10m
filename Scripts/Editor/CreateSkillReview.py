@@ -26,6 +26,7 @@ WEAPONS = {
 GROUP_PRIORITY = ("Knuckle", "Greatsword", "Common", "Unarmed", "Staff", "Bow")
 PHASE_NAMES = {"Cast": "시전", "Charge": "차징", "Impact": "타격", "Motion": "동작"}
 REPORT = Path(unreal.Paths.project_saved_dir()) / "SkillReview" / "stations.json"
+BOXING_CONTACT_TAG = "Rogue10m.BoxingReviewContacts"
 
 
 def get(obj, name):
@@ -83,11 +84,23 @@ def attack_cues(row, data, animation_rate):
             delay = float(get(data, "hit_start_delay_seconds")) / max(0.01, float(get(data, "animation_play_rate")))
             interval = max(0.01, float(get(data, "hit_interval")))
             times = [delay + index * interval for index in range(max(1, int(get(data, "hit_count"))))]
+        montage = get(data, "attack_montage")
+        boxing_tag = unreal.EditorAssetLibrary.get_metadata_tag(montage, BOXING_CONTACT_TAG) if montage else ""
+        boxing_contacts = json.loads(boxing_tag) if boxing_tag else []
+        if boxing_contacts and len(boxing_contacts) != len(times):
+            raise RuntimeError(f"Contact sample count differs for {row['name']}")
         for index, delay in enumerate(times):
+            if boxing_contacts:
+                sample = boxing_contacts[index]
+                if abs(float(sample["delay_seconds"]) - delay) > 0.002:
+                    raise RuntimeError(f"Contact sample timing differs for {row['name']}")
+                offset = unreal.Vector(*sample["offset_cm"])
+            else:
+                offset = unreal.Vector(-140.0, 0.0, 82.0)
             result.append(cue(impact, "Impact" if index == 0 else f"Impact{index + 1:02d}", delay,
                               max(0.01, float(get(data, "impact_effect_scale"))),
                               float(get(data, "impact_effect_emission_duration")),
-                              offset=unreal.Vector(-140.0, 0.0, 82.0), rotation=unreal.Rotator(yaw=180.0),
+                              offset=offset, rotation=unreal.Rotator(yaw=180.0),
                               dilation=float(get(data, "attack_effect_time_dilation"))))
     return result, None if result else "no_active_niagara_binding"
 
@@ -155,6 +168,14 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
     def add_skill(self, row, x, y, index):
         group = row["group"]
         station = self.spawn(self.station_class, row["name"], group, x, y, 15.0)
+        self.apply_presentation(station, row)
+        station.set_editor_property("initial_delay", 0.35 + (index % 7) * 0.10)
+        if group in self.weapons:
+            family, weapon_mesh = self.weapons[group]
+            self.add_weapon(station, group, family, weapon_mesh)
+        self.platform(f"{row['name']} Platform", group, x, y, 1.0, (3.85, 3.9, 0.24), self.platform_material)
+
+    def apply_presentation(self, station, row):
         clip = row["clip"]
         preview_mesh = self.preferred if not clip else VFX_REVIEW["matching_mesh"](clip, self.preferred)
         delay = max((float(get(entry, "delay")) for entry in row["cues"]), default=0.0)
@@ -164,16 +185,11 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
             "skill_name": row["name"], "skill_subtitle": format_card(row), "phase_cues": row["cues"],
             "preview_mesh": preview_mesh, "preview_animation": clip, "animation_play_rate": row["speed"],
             "cycle_interval": max(3.05, lead + max(delay + 0.35, motion_time) + 0.70),
-            "initial_delay": 0.35 + (index % 7) * 0.10,
         }.items():
             station.set_editor_property(name, value)
         component = get(station, "preview_mesh_component")
         component.set_skeletal_mesh_asset(preview_mesh)
         component.set_relative_rotation(unreal.Rotator(yaw=90.0), False, True)
-        if group in self.weapons:
-            family, weapon_mesh = self.weapons[group]
-            self.add_weapon(station, group, family, weapon_mesh)
-        self.platform(f"{row['name']} Platform", group, x, y, 1.0, (3.85, 3.9, 0.24), self.platform_material)
 
     def build(self, groups):
         self.cube = asset("/Engine/BasicShapes/Cube", unreal.StaticMesh)
@@ -239,8 +255,9 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
                 actor = matches.pop(0)
                 effects = [{"phase": str(get(entry, "phase")), "asset": object_path(get(entry, "system")),
                             "delay_seconds": float(get(entry, "delay"))} for entry in get(actor, "phase_cues")]
-                expected = [(str(get(entry, "phase")), object_path(get(entry, "system"))) for entry in row["cues"]]
-                if [(entry["phase"], entry["asset"]) for entry in effects] != expected:
+                expected = [(str(get(entry, "phase")), object_path(get(entry, "system")), float(get(entry, "delay")))
+                            for entry in row["cues"]]
+                if [(entry["phase"], entry["asset"], entry["delay_seconds"]) for entry in effects] != expected:
                     raise RuntimeError(f"Saved effects differ for {group} / {row['name']}")
                 output.append({"id": f"{group}/{row['id']}", "name": row["name"], "actor": actor.get_name(),
                                "group": group, "source": row["source"], "availability": row["availability"],

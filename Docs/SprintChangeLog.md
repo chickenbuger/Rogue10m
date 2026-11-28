@@ -3913,3 +3913,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 실제 무기 프로필과 스킬트리에서 전투 스킬 70개를 읽고 공용 이동기 2개를 포함해 `SkillReview`에 배치했다. 한글 이름과 애니메이션, 활성 시전·차징·타격 VFX를 스테이션별로 볼 수 있다.
 - Development Editor 빌드와 새 세션의 맵 재로드를 통과했다. 렌더링 PIE에서 스테이션 72개의 애니메이션이 움직이고 활성 Niagara 188개가 두 주기 이상 발동하는 것을 확인했다.
 - 맵 제작과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_skill-review.md) · [결과](../Feature/doc/2026-11-28_skill-review.md)
+
+### Sprint#35-1 — 너클 기본 연계 권투 모션
+
+- 연환권·붕권·백열난무를 기존 권투에서 가져온 왼잽, 오른손 스트레이트, 좌우 6연타로 바꿨다. 실제 공격과 SkillReview가 같은 몽타주와 짧은 명중 Niagara를 사용한다.
+- Development Editor 빌드와 저장본 재로드를 완료했다. SkillReview의 손 위치와 타격 8회, 720p 실제 전투 14개 케이스와 검증 이미지 46장을 확인했다.
+- 너클 기본 3연계의 작업과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-boxing.md) · [결과](../Feature/doc/2026-11-28_knuckle-boxing.md)

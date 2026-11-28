@@ -1,0 +1,358 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "skills": [
+    {
+      "name": "연환권",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Jab.A_KnuckleBoxing_Jab",
+      "source": [
+        "/Game/Rogue10m/Animation/Combat/Boxing/A_BoxingLeftJab_Appearance"
+      ],
+      "source_contact_seconds": 0.3333333333333333,
+      "duration": 1.0,
+      "before": {
+        "montage": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_Jab.AM_Knuckle_Jab",
+        "cast": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+        "impact": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+        "first_montage_contact": 0.15000000596046448,
+        "hit_count": 1,
+        "neutral_hit_interval": 0.07999999821186066,
+        "animation_play_rate": 1.340000033378601,
+        "hand_socket": "hand_r",
+        "off_hand": true,
+        "impact_scale": 0.19760000705718994,
+        "impact_duration": 0.08190000057220459
+      },
+      "after": {
+        "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Jab.AM_KnuckleBoxing_Jab",
+        "cast": null,
+        "impact": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleBoxing_Impact.NS_KnuckleBoxing_Impact",
+        "first_montage_contact": 0.15000000596046448,
+        "hit_count": 1,
+        "neutral_hit_interval": 0.07999999821186066,
+        "animation_play_rate": 1.340000033378601,
+        "hand_socket": "hand_l",
+        "off_hand": false,
+        "impact_scale": 0.2199999988079071,
+        "impact_duration": 0.10000000149011612
+      },
+      "review_contacts": [
+        {
+          "hand": "hand_l",
+          "delay_seconds": 0.11194030016720437,
+          "offset_cm": [
+            -71.10717938820274,
+            31.88762711237277,
+            121.35314368208009
+          ]
+        }
+      ],
+      "pose_contacts": [
+        {
+          "montage_seconds": 0.15000000596046448,
+          "hand": "hand_l",
+          "component_hand_cm": [
+            31.88762711237277,
+            71.10717938820274,
+            121.35314368208009
+          ],
+          "local_hand_cm": [
+            27.251073837280273,
+            2.1316282072803006E-14,
+            6.217248937900877E-14
+          ],
+          "component_guard_hand_cm": [
+            -11.522869562023548,
+            18.398952256926766,
+            121.83049633099293
+          ],
+          "forward_from_shoulder_cm": 51.18985023888366
+        }
+      ]
+    },
+    {
+      "name": "붕권",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_BodyStraight.A_KnuckleBoxing_BodyStraight",
+      "source": [
+        "/Game/Rogue10m/Animation/Combat/Boxing/A_BoxingRightJab_Appearance"
+      ],
+      "source_contact_seconds": 0.3333333333333333,
+      "duration": 1.0,
+      "before": {
+        "montage": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_BodyStraight.AM_Knuckle_BodyStraight",
+        "cast": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+        "impact": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+        "first_montage_contact": 0.1599999964237213,
+        "hit_count": 1,
+        "neutral_hit_interval": 0.07999999821186066,
+        "animation_play_rate": 1.399999976158142,
+        "hand_socket": "hand_r",
+        "off_hand": true,
+        "impact_scale": 0.22360000014305115,
+        "impact_duration": 0.09030000120401382
+      },
+      "after": {
+        "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_BodyStraight.AM_KnuckleBoxing_BodyStraight",
+        "cast": null,
+        "impact": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleBoxing_Impact.NS_KnuckleBoxing_Impact",
+        "first_montage_contact": 0.1599999964237213,
+        "hit_count": 1,
+        "neutral_hit_interval": 0.07999999821186066,
+        "animation_play_rate": 1.399999976158142,
+        "hand_socket": "hand_r",
+        "off_hand": false,
+        "impact_scale": 0.2800000011920929,
+        "impact_duration": 0.10000000149011612
+      },
+      "review_contacts": [
+        {
+          "hand": "hand_r",
+          "delay_seconds": 0.11428571367750362,
+          "offset_cm": [
+            -73.71651759847111,
+            -23.344412941347993,
+            117.21807073419825
+          ]
+        }
+      ],
+      "pose_contacts": [
+        {
+          "montage_seconds": 0.1599999964237213,
+          "hand": "hand_r",
+          "component_hand_cm": [
+            -23.344412941347993,
+            73.71651759847111,
+            117.21807073419825
+          ],
+          "local_hand_cm": [
+            -27.251073837280273,
+            -4.979128220838902E-10,
+            3.4799185755218787E-10
+          ],
+          "component_guard_hand_cm": [
+            8.890805610573768,
+            14.013387515664869,
+            124.017112152448
+          ],
+          "forward_from_shoulder_cm": 53.52272580238234
+        }
+      ]
+    },
+    {
+      "name": "백열난무",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry",
+      "source": [
+        "/Game/Rogue10m/Animation/Combat/Boxing/A_BoxingLeftJab_Appearance",
+        "/Game/Rogue10m/Animation/Combat/Boxing/A_BoxingRightJab_Appearance"
+      ],
+      "source_contact_seconds": 0.3333333333333333,
+      "duration": 1.6666666666666667,
+      "before": {
+        "montage": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Knuckle_HookFlurry.AM_Knuckle_HookFlurry",
+        "cast": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_Acceptance_Gain8.NS_KnuckleFlurry_Acceptance_Gain8",
+        "impact": "/Game/Rogue10m/VFX/Character/Combat/WeaponFantasy20261110/ActiveReadability/ActiveReadGain8A/NS_KnuckleFlurry_ConfirmedImpact_Gain8.NS_KnuckleFlurry_ConfirmedImpact_Gain8",
+        "first_montage_contact": 0.18000000715255737,
+        "hit_count": 6,
+        "neutral_hit_interval": 0.07500000298023224,
+        "animation_play_rate": 1.2400000095367432,
+        "hand_socket": "hand_r",
+        "off_hand": true,
+        "impact_scale": 0.30000001192092896,
+        "impact_duration": 0.09870000183582306
+      },
+      "after": {
+        "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.AM_KnuckleBoxing_Flurry",
+        "cast": null,
+        "impact": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleBoxing_Impact.NS_KnuckleBoxing_Impact",
+        "first_montage_contact": 0.18000000715255737,
+        "hit_count": 6,
+        "neutral_hit_interval": 0.11500000208616257,
+        "animation_play_rate": 1.2400000095367432,
+        "hand_socket": "hand_l",
+        "off_hand": true,
+        "impact_scale": 0.20000000298023224,
+        "impact_duration": 0.07999999821186066
+      },
+      "review_contacts": [
+        {
+          "hand": "hand_l",
+          "delay_seconds": 0.1451612949743479,
+          "offset_cm": [
+            -71.074651410706,
+            31.775178315137428,
+            121.31803155003288
+          ]
+        },
+        {
+          "hand": "hand_r",
+          "delay_seconds": 0.26016129497434787,
+          "offset_cm": [
+            -73.84777259117519,
+            -23.091508367327112,
+            116.91379413376835
+          ]
+        },
+        {
+          "hand": "hand_l",
+          "delay_seconds": 0.3751612949743479,
+          "offset_cm": [
+            -71.10581708959933,
+            31.80292080426902,
+            121.24468923694914
+          ]
+        },
+        {
+          "hand": "hand_r",
+          "delay_seconds": 0.4901612949743479,
+          "offset_cm": [
+            -73.87787783978601,
+            -23.162644835230225,
+            116.99708921698046
+          ]
+        },
+        {
+          "hand": "hand_l",
+          "delay_seconds": 0.6051612949743479,
+          "offset_cm": [
+            -71.11258589452225,
+            31.830282528900668,
+            121.30925411169729
+          ]
+        },
+        {
+          "hand": "hand_r",
+          "delay_seconds": 0.720161294974348,
+          "offset_cm": [
+            -73.86209387490666,
+            -23.14777718136107,
+            117.033678783789
+          ]
+        }
+      ],
+      "pose_contacts": [
+        {
+          "montage_seconds": 0.18000000715255737,
+          "hand": "hand_l",
+          "component_hand_cm": [
+            31.775178315137428,
+            71.074651410706,
+            121.31803155003288
+          ],
+          "local_hand_cm": [
+            27.251073837280273,
+            2.1316282072803006E-14,
+            6.217248937900877E-14
+          ],
+          "component_guard_hand_cm": [
+            -11.50673161196233,
+            18.423730213438027,
+            121.82938186452236
+          ],
+          "forward_from_shoulder_cm": 51.194135746841575
+        },
+        {
+          "montage_seconds": 0.3226000082492828,
+          "hand": "hand_r",
+          "component_hand_cm": [
+            -23.091508367327112,
+            73.84777259117519,
+            116.91379413376835
+          ],
+          "local_hand_cm": [
+            -27.25101089477539,
+            -1.4210854715202004E-14,
+            -1.4210854715202004E-14
+          ],
+          "component_guard_hand_cm": [
+            9.02188460530936,
+            14.125658608453023,
+            123.88278547389388
+          ],
+          "forward_from_shoulder_cm": 53.550835612278746
+        },
+        {
+          "montage_seconds": 0.4652000093460083,
+          "hand": "hand_l",
+          "component_hand_cm": [
+            31.80292080426902,
+            71.10581708959933,
+            121.24468923694914
+          ],
+          "local_hand_cm": [
+            27.251073837280273,
+            2.1316282072803006E-14,
+            6.217248937900877E-14
+          ],
+          "component_guard_hand_cm": [
+            -11.530648546158098,
+            18.443558901860243,
+            121.79921177230192
+          ],
+          "forward_from_shoulder_cm": 51.2006098624351
+        },
+        {
+          "montage_seconds": 0.6078000104427338,
+          "hand": "hand_r",
+          "component_hand_cm": [
+            -23.162644835230225,
+            73.87787783978601,
+            116.99708921698046
+          ],
+          "local_hand_cm": [
+            -27.25101089477539,
+            -1.4210854715202004E-14,
+            -1.4210854715202004E-14
+          ],
+          "component_guard_hand_cm": [
+            8.998539147763179,
+            14.078217932298928,
+            123.91180075134147
+          ],
+          "forward_from_shoulder_cm": 53.56745948541574
+        },
+        {
+          "montage_seconds": 0.7504000115394592,
+          "hand": "hand_l",
+          "component_hand_cm": [
+            31.830282528900668,
+            71.11258589452225,
+            121.30925411169729
+          ],
+          "local_hand_cm": [
+            27.251073837280273,
+            2.1316282072803006E-14,
+            6.217248937900877E-14
+          ],
+          "component_guard_hand_cm": [
+            -11.520522856923591,
+            18.42067199282308,
+            121.81623478890326
+          ],
+          "forward_from_shoulder_cm": 51.19793101642931
+        },
+        {
+          "montage_seconds": 0.8930000126361848,
+          "hand": "hand_r",
+          "component_hand_cm": [
+            -23.14777718136107,
+            73.86209387490666,
+            117.033678783789
+          ],
+          "local_hand_cm": [
+            -27.25101089477539,
+            -1.4210854715202004E-14,
+            -1.4210854715202004E-14
+          ],
+          "component_guard_hand_cm": [
+            8.979220953436421,
+            14.087457606619058,
+            123.91870678927054
+          ],
+          "forward_from_shoulder_cm": 53.55969271629815
+        }
+      ]
+    }
+  ]
+}
