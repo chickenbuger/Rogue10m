@@ -993,6 +993,33 @@ void ARogue10mPlayerController::ClientShowDamageIndicator_Implementation(
 	ShowDamageIndicatorAtLocation(WorldLocation, DamageAmount, bCriticalHit);
 }
 
+void ARogue10mPlayerController::PlayConfirmedKnuckleCameraImpulse(
+	ARogue10mCharacter* ExpectedPawn, float PeakFov, float PeakRoll)
+{
+	if (!HasAuthority() || !IsValid(ExpectedPawn) || ExpectedPawn != GetPawn()
+		|| !ExpectedPawn->IsThirdPersonGameplayActive() || ExpectedPawn->IsDead())
+	{
+		return;
+	}
+	if (IsLocalPlayerController())
+	{
+		ClientPlayConfirmedKnuckleCameraImpulse_Implementation(ExpectedPawn, PeakFov, PeakRoll);
+	}
+	else
+	{
+		ClientPlayConfirmedKnuckleCameraImpulse(ExpectedPawn, PeakFov, PeakRoll);
+	}
+}
+
+void ARogue10mPlayerController::ClientPlayConfirmedKnuckleCameraImpulse_Implementation(
+	ARogue10mCharacter* ExpectedPawn, float PeakFov, float PeakRoll)
+{
+	if (auto* Camera = Cast<ARogue10mCameraManager>(PlayerCameraManager))
+	{
+		Camera->PlayKnuckleImpact(ExpectedPawn, PeakFov, PeakRoll);
+	}
+}
+
 void ARogue10mPlayerController::InitializeDamageIndicatorPool()
 {
 	if (!IsLocalPlayerController() || !DamageIndicatorWidgetClass)

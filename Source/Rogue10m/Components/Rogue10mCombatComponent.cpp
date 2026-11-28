@@ -2277,6 +2277,14 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 	}
 	if (ARogue10mPlayerController* PlayerController = Cast<ARogue10mPlayerController>(Character->GetController()))
 	{
+		if (!Execution.bConfirmedKnuckleCameraSent && Execution.AcceptedWeaponType == ERogue10mWeaponType::Knuckle
+			&& PulseIndex == AllowedHits
+			&& (SkillData.ConfirmedImpactFovDegrees > 0.0f || !FMath::IsNearlyZero(SkillData.ConfirmedImpactRollDegrees)))
+		{
+			Execution.bConfirmedKnuckleCameraSent = true;
+			PlayerController->PlayConfirmedKnuckleCameraImpulse(
+				Character, SkillData.ConfirmedImpactFovDegrees, SkillData.ConfirmedImpactRollDegrees);
+		}
 		PlayerController->AddFloatingDamageNumber(&TargetActor, AppliedDamage, bCriticalHit);
 	}
 	UE_LOG(LogRogue10m, Verbose, TEXT("%s %d타: %s 피해 %.1f%s"),

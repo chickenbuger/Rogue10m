@@ -43,6 +43,7 @@
 #include "Rogue10mAttackSkillData.h"
 #include "Rogue10mAttributeSet.h"
 #include "Rogue10mBasicMonster.h"
+#include "Rogue10mCameraManager.h"
 #include "Rogue10mCharacter.h"
 #include "Rogue10mCharacterProfileSubsystem.h"
 #include "Rogue10mCombatComponent.h"
@@ -190,6 +191,9 @@ public:
   {
    KnuckleStepRows=TEXT("case,skill,frame,elapsed_s,montage_s,damage,forward_cm,lateral_cm,wall_clearance_cm,movement_mode,")
     TEXT("capsule_x,capsule_y,capsule_z,ball_l_x,ball_l_y,ball_l_z,ball_r_x,ball_r_y,ball_r_z\n");
+   KnuckleCameraRows=TEXT("case,skill,frame,elapsed_s,hit_age_s,pulse,damage,phase,component_fov_deg,base_pov_fov_deg,view_fov_deg,")
+    TEXT("view_roll_delta_deg,control_error_deg,view_forward_error_deg,view_location_error_cm,")
+    TEXT("aim_origin_error_cm,aim_forward_error_deg,screen_center_error_px,target_capsule_error_cm\n");
   }
   if(bShoulderBashAudit)
   {
@@ -1576,6 +1580,7 @@ private:
   bSawMeleeTrail=bSawMeleeRange=bSawMeleeImpact=bMotionRequested=bMotionCaptured=false;
   bLaunchFlightRequested=bLaunchFlightCaptured=bSawKnuckleVolumeImpact=false;
   bSawKnuckleGroundWake=bSawKnuckleHandGather=false;
+  KnuckleCamera=FKnuckleCameraObservation{};
   bCrushingLoadRequested=bCrushingLoadCaptured=false;
   CasePresentationTier=FirstTrailMeshFrame=INDEX_NONE;
   TrailTrianglesThisFrame=0;
@@ -1707,6 +1712,167 @@ private:
   }
   UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_STEP RESULT case=%d skill=%s forward_cm=%.6f peak_cm=%.6f first_damage_s=%.6f end_overlap=%d wall=%d wall_clearance_cm=%.6f"),
    Index,*Skill.GetName(),FinalTravel,KnuckleStepPeakTravel,KnuckleStepFirstDamageTime,bEndOverlap,bWall,bWall?KnuckleStepWallGapCm-FinalTravel:-1.);
+ }
+ struct FKnuckleCameraObservation
+ {
+  double InitialFov=0.,HitAt=-1.,FirstVisibleAt=-1.;
+  FQuat InitialControl=FQuat::Identity;
+  FVector InitialAimOffset=FVector::ZeroVector,InitialTargetCenter=FVector::ZeroVector;
+  FVector2D InitialTargetExtent=FVector2D::ZeroVector;
+  double PeakFov=0.,PeakRoll=0.,OutsideFov=0.,OutsideRoll=0.;
+  double MaxBaseFovError=0.,MaxControlError=0.,MaxViewForwardError=0.,MaxViewLocationError=0.;
+  double MaxAimOriginError=0.,MaxAimForwardError=0.,MaxScreenCenterError=0.,MaxTargetCapsuleError=0.;
+  int32 VisiblePeaks=0,QuietDamagePulses=0,SettledSamples=0,Samples=0,ProjectedSamples=0;
+  bool bVisible=false;
+ };
+ static double CameraDirectionErrorDegrees(const FVector& First,const FVector& Second)
+ {
+  return FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(First,Second),-1.,1.)));
+ }
+ void ObserveKnuckleCamera(const URogue10mAttackSkillData& Skill,double Now,double Damage)
+ {
+  auto& Observation=KnuckleCamera;
+  const auto* Manager=Cast<ARogue10mCameraManager>(Controller->PlayerCameraManager.Get());
+  const auto* Camera=Character->GetGameplayCameraComponent();
+  FMinimalViewInfo BaseView;
+  if(!Manager||!Camera||Controller->GetViewTarget()!=Character.Get()||!Manager->GetKnuckleAuditBaseView(BaseView)){return;}
+  const FMinimalViewInfo& View=Manager->GetCameraCacheView();
+  const FVector CameraLocation=Camera->GetComponentLocation();
+  const FVector CameraForward=Camera->GetForwardVector();
+  const double ComponentFov=Camera->FieldOfView;
+  const FQuat Control=Controller->GetControlRotation().Quaternion();
+  const FVector CapsuleCenter=Character->GetCapsuleComponent()->GetComponentLocation();
+  const FTransform Aim=Character->GetCombatViewTransform();
+  const auto* TargetCapsule=Target->GetCapsuleComponent();
+  const FVector TargetCenter=TargetCapsule->GetComponentLocation();
+  const FVector2D TargetExtent(TargetCapsule->GetScaledCapsuleRadius(),TargetCapsule->GetScaledCapsuleHalfHeight());
+  if(Observation.Samples++==0)
+  {
+   Observation.InitialFov=ComponentFov;
+   Observation.InitialControl=Control;
+   Observation.InitialAimOffset=Aim.GetLocation()-CapsuleCenter;
+   Observation.InitialTargetCenter=TargetCenter;
+   Observation.InitialTargetExtent=TargetExtent;
+  }
+  // The shoulder's world position and the aim can change during a real capsule step. Rebuild
+  // the current screen-center aim from the unmodified camera component instead of freezing it.
+  const FVector ExpectedAimOrigin=CapsuleCenter+Observation.InitialAimOffset;
+  FVector ExpectedAimTarget=CameraLocation+CameraForward*10000.;
+  FCollisionQueryParams Query(SCENE_QUERY_STAT(Rogue10mKnuckleCameraAim),true,Character.Get());
+  FHitResult Hit;
+  if(World->LineTraceSingleByChannel(Hit,CameraLocation,ExpectedAimTarget,ECC_Visibility,Query)
+   &&FVector::DotProduct(Hit.ImpactPoint-ExpectedAimOrigin,CameraForward)>10.)
+  {
+   ExpectedAimTarget=Hit.ImpactPoint;
+  }
+  const FVector ExpectedAimForward=(ExpectedAimTarget-ExpectedAimOrigin).GetSafeNormal(SMALL_NUMBER,CameraForward);
+  // The spring arm can update after the manager sampled it. Compare rendered values against
+  // the manager's source POV from the same evaluation, keeping combat checks on the live component.
+  const FVector BaseViewForward=BaseView.Rotation.Vector();
+  const double FovDelta=View.FOV-BaseView.FOV;
+  const double RollDelta=FRotator::NormalizeAxis(View.Rotation.Roll-BaseView.Rotation.Roll);
+  const double ControlError=FMath::RadiansToDegrees(Control.AngularDistance(Observation.InitialControl));
+  const double ViewForwardError=CameraDirectionErrorDegrees(View.Rotation.Vector(),BaseViewForward);
+  const double ViewLocationError=FVector::Distance(View.Location,BaseView.Location);
+  const double AimOriginError=FVector::Distance(Aim.GetLocation(),ExpectedAimOrigin);
+  const double AimForwardError=CameraDirectionErrorDegrees(Aim.GetRotation().GetForwardVector(),ExpectedAimForward);
+  const double CapsuleError=FMath::Max(FVector::Distance(TargetCenter,Observation.InitialTargetCenter),
+   FVector2D::Distance(TargetExtent,Observation.InitialTargetExtent));
+  double ScreenCenterError=-1.;
+  if(!bMeleeVfxLogicOnly)
+  {
+   int32 Width=0,Height=0;FVector2D ScreenPosition;
+   Controller->GetViewportSize(Width,Height);
+   if(Width>0&&Height>0&&Controller->ProjectWorldLocationToScreen(BaseView.Location+BaseViewForward*1000.,ScreenPosition))
+   {
+    ScreenCenterError=FVector2D::Distance(ScreenPosition,FVector2D(.5*Width,.5*Height));
+    ++Observation.ProjectedSamples;
+    Observation.MaxScreenCenterError=FMath::Max(Observation.MaxScreenCenterError,ScreenCenterError);
+   }
+  }
+  Observation.MaxBaseFovError=FMath::Max(Observation.MaxBaseFovError,FMath::Abs(ComponentFov-Observation.InitialFov));
+  Observation.MaxControlError=FMath::Max(Observation.MaxControlError,ControlError);
+  Observation.MaxViewForwardError=FMath::Max(Observation.MaxViewForwardError,ViewForwardError);
+  Observation.MaxViewLocationError=FMath::Max(Observation.MaxViewLocationError,ViewLocationError);
+  Observation.MaxAimOriginError=FMath::Max(Observation.MaxAimOriginError,AimOriginError);
+  Observation.MaxAimForwardError=FMath::Max(Observation.MaxAimForwardError,AimForwardError);
+  Observation.MaxTargetCapsuleError=FMath::Max(Observation.MaxTargetCapsuleError,CapsuleError);
+  const int32 FeedbackPulse=Index==7?6:1;
+  if(!IsMeleeMissCase()&&Damage>.01&&PulseCount==FeedbackPulse)
+  {
+   Observation.HitAt=Now;
+  }
+  const double Age=Now-Accepted;
+  const double HitAge=Observation.HitAt>=0.?Now-Observation.HitAt:-1.;
+  const bool bActive=FMath::Abs(FovDelta)>.035||FMath::Abs(RollDelta)>.018;
+  // Each precursor is at least 100ms old at acceptance. Its residual may last another
+  // 80ms but cannot account for the selected attack's later hit or settled frames.
+  const bool bPrecursorTail=!Chain.IsEmpty()&&Age<=.10&&Observation.HitAt<0.;
+  const bool bReactionWindow=Observation.HitAt>=0.&&HitAge<=.18+2./60.;
+  if(bReactionWindow)
+  {
+   if(bActive&&!Observation.bVisible)
+   {
+    ++Observation.VisiblePeaks;
+    if(Observation.FirstVisibleAt<0.){Observation.FirstVisibleAt=Now;}
+   }
+   Observation.bVisible=bActive;
+   Observation.PeakFov=FMath::Max(Observation.PeakFov,FovDelta);
+   if(FMath::Abs(RollDelta)>FMath::Abs(Observation.PeakRoll)){Observation.PeakRoll=RollDelta;}
+  }
+  else if(!bPrecursorTail)
+  {
+   Observation.OutsideFov=FMath::Max(Observation.OutsideFov,FMath::Abs(FovDelta));
+   Observation.OutsideRoll=FMath::Max(Observation.OutsideRoll,FMath::Abs(RollDelta));
+   if(Index==7&&Damage>.01&&PulseCount<FeedbackPulse&&!bActive){++Observation.QuietDamagePulses;}
+   if(!bActive&&(Observation.HitAt>=0.?HitAge>.18+2./60.:IsMeleeMissCase()&&Age>.30))
+   {
+    ++Observation.SettledSamples;
+   }
+  }
+  const TCHAR* Phase=bPrecursorTail?TEXT("precursor_tail"):bReactionWindow?TEXT("confirmed"):
+   Observation.HitAt>=0.?TEXT("settled"):TEXT("waiting");
+  KnuckleCameraRows+=FString::Printf(
+   TEXT("%d,%s,%d,%.6f,%.6f,%d,%.3f,%s,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n"),
+   Index,*Skill.GetName(),Frame,Age,HitAge,PulseCount,Damage,Phase,ComponentFov,BaseView.FOV,View.FOV,RollDelta,ControlError,
+   ViewForwardError,ViewLocationError,AimOriginError,AimForwardError,ScreenCenterError,CapsuleError);
+ }
+ void CheckKnuckleCameraRecovery()
+ {
+  const auto& Observation=KnuckleCamera;
+  const double ExpectedFov=Index==5?1.5:Index==6?3.:4.5;
+  const double ExpectedRoll=Index==5?-.45:Index==6?.75:1.05;
+  const double Onset=Observation.FirstVisibleAt-Observation.HitAt;
+  Check(Observation.Samples>20&&Observation.SettledSamples>=2,TEXT("knuckle_camera_has_live_and_recovered_view_samples"));
+  Check(Observation.MaxBaseFovError<.001&&Observation.MaxControlError<.01
+   &&Observation.MaxViewForwardError<.015&&Observation.MaxViewLocationError<.05
+   &&Observation.MaxAimOriginError<.05&&Observation.MaxAimForwardError<.015,
+   TEXT("knuckle_camera_render_pulse_preserves_control_pose_location_and_aim"));
+  if(!bMeleeVfxLogicOnly)
+  {
+   Check(Observation.ProjectedSamples>20&&Observation.MaxScreenCenterError<1.,
+    TEXT("knuckle_camera_render_pulse_preserves_actual_screen_center"));
+  }
+  Check(Observation.MaxTargetCapsuleError<.05,TEXT("knuckle_camera_fixture_target_capsule_unchanged"));
+  Check(Observation.OutsideFov<.035&&Observation.OutsideRoll<.018,TEXT("knuckle_camera_silent_on_misses_and_outside_confirmed_window"));
+  if(IsMeleeMissCase())
+  {
+   Check(Observation.HitAt<0.&&Observation.VisiblePeaks==0,TEXT("knuckle_camera_miss_has_no_confirmed_reaction"));
+  }
+  else
+  {
+   Check(Observation.HitAt>=0.&&Observation.FirstVisibleAt>=0.&&Onset>=0.&&Onset<=2./60.+.001&&Observation.VisiblePeaks==1
+    &&FMath::IsNearlyEqual(Observation.PeakFov,ExpectedFov,.12)&&FMath::IsNearlyEqual(Observation.PeakRoll,ExpectedRoll,.04),
+    TEXT("knuckle_camera_one_prompt_authored_fov_roll_pulse"));
+   if(Index==7){Check(Observation.QuietDamagePulses==5,TEXT("knuckle_camera_flurry_first_five_confirmed_pulses_are_quiet"));}
+  }
+  UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE CAMERA RESULT case=%d miss=%d visible_peaks=%d onset_s=%.6f peak_fov_deg=%.6f peak_roll_deg=%.6f ")
+   TEXT("outside_fov_deg=%.6f outside_roll_deg=%.6f quiet_damage_pulses=%d settled_frames=%d view_location_error_cm=%.6f ")
+   TEXT("aim_origin_error_cm=%.6f aim_forward_error_deg=%.6f center_error_px=%.6f target_capsule_error_cm=%.6f"),
+   Index,IsMeleeMissCase(),Observation.VisiblePeaks,Observation.FirstVisibleAt>=0.?Onset:-1.,Observation.PeakFov,
+   Observation.PeakRoll,Observation.OutsideFov,Observation.OutsideRoll,Observation.QuietDamagePulses,Observation.SettledSamples,
+   Observation.MaxViewLocationError,Observation.MaxAimOriginError,Observation.MaxAimForwardError,Observation.MaxScreenCenterError,
+   Observation.MaxTargetCapsuleError);
  }
  const UInstancedStaticMeshComponent* FindKnuckleGroundDebrisMesh() const
  {
@@ -2210,6 +2376,7 @@ private:
    UE_LOG(LogRogue10m,Display,TEXT("WEAPON3P DAMAGE skill=%s pulse=%d elapsed=%.6f expected=%.6f blade_target_cm=%.3f"),*Skill->GetName(),PulseCount,Now-Accepted,Expected,BladeDistance);
   }
   PreviousHealth=Health;
+  if(IsKnuckleGroundDebrisCase()&&Accepted>=0.){ObserveKnuckleCamera(*Skill,Now,Drop);}
   const bool bMeleeVfxReady=!bSwordTechniqueAudit&&bMeleeVfxRun&&Accepted>=0&&ObserveMeleeVfx(*Skill,Now,Drop);
   const TOptional<float> LaunchFlightAge=IsKnuckleVolumeCase()&&CanCheckRenderedLaunches()&&Accepted>=0
    ? ObserveKnuckleLaunch(*Skill):TOptional<float>();
@@ -2343,6 +2510,7 @@ private:
     Controller->SetControlRotation(EarthInitialLook);
    }
    if(IsKnuckleStepCase()){CheckKnuckleStepRecovery(*Skill);}
+   if(IsKnuckleGroundDebrisCase()){CheckKnuckleCameraRecovery();}
    if(bMeleeVfxRun&&!bSwordTechniqueAudit){CheckMeleeVfxRecovery();}
    bRecoveryRequested=true;if(!Capture(TEXT("recovery"))){Finish();return;}
   }
@@ -2420,6 +2588,8 @@ private:
   {
    Check(FFileHelper::SaveStringToFile(KnuckleStepRows,*(Output/TEXT("knuckle-combo-step.csv"))),
     TEXT("knuckle_step_capsule_and_feet_evidence_save_failed"));
+   Check(FFileHelper::SaveStringToFile(KnuckleCameraRows,*(Output/TEXT("knuckle-camera.csv"))),
+    TEXT("knuckle_camera_cached_pov_and_aim_evidence_save_failed"));
   }
   const FString Summary=FString::Printf(TEXT("frames=%d\nfailures=%d\ncompleted_skills=%d\nrequested_captures=%d\ncompleted_captures=%d\nrequire_authored_sword=%d\nauthored_sword_validated=%d\nsword_first_damage_checks=%d\nsword_first_damage_surface_gap_limit_cm=10\nNOTE=Third-person-only; validated M13 mastery fixture with automatic catalog grants. Production Primary is unchanged; legal loadout inputs or actual Primary combo precursors select each exact skill. Ready for a combo case is before its precursor chain, not the follow-up attack pose. Accepted bound-skill inputs and target health. Ready/recovery transitions wait for screenshot processing and non-empty files. after_first_damage is a deferred screenshot requested after health loss; captures.csv records request/processing times, not exact rendered contact timing. Montage samples count active instances only; component-local rendered-body hand travel must exceed 2cm. Ready rendered foot markers must be 0..30cm above the capsule bottom; attack foot gaps are recorded without a strict bound. The optional authored-sword gate checks five task-owned montage paths and positive hit delays, then signed blade-to-actual-capsule surface gap <=10cm on the first HP-drop observation only. Knuckle gap is -1 (not applicable) and is never gated. This is an abstract capsule intersection/timing proxy, not skeletal-mesh contact, physical collision or visual approval. montage_s, montage_source_s/path, target capsule and rendered body/weapon coordinates are cached in the same world-post-actor-tick callback as HP observation. Damage timers, source pose and retarget bone finalization can have different update order or pose age; this is not an exact contact-frame synchronization guarantee. Screenshots are deferred and can show a later pose. acceptance_cue and impact_residual require a matching same-world post-input component observed for at least two fixture frames and positive actual simulation age from FNiagaraSystemInstanceController::GetAge; desired age is never used. vfx-components.csv records cast and impact separately per component, including request-phase readbacks. Positive simulation age is numerical evidence only, not proof of visible particles or approved pixels.\n"),Frame,Failures,Index,CapturePaths.Num(),CompletedCaptures,bRequireAuthoredSword?1:0,AuthoredSwordValidated,SwordFirstDamageChecks);
   const FString MeleeSummary=FString::Printf(
@@ -2502,7 +2672,8 @@ private:
  FTransform KnuckleStepStartView=FTransform::Identity;
  FVector KnuckleStepStart=FVector::ZeroVector,KnuckleStepForward=FVector::ForwardVector;
  double KnuckleStepPeakTravel=0.,KnuckleStepFirstDamageTime=-1.;
- FString KnuckleStepRows;
+ FKnuckleCameraObservation KnuckleCamera;
+ FString KnuckleStepRows,KnuckleCameraRows;
   bool bSawKnuckleGroundWake=false,bSawKnuckleHandGather=false;
  uint32 CaseContactLaunchStart=0;
  int32 CaseGroundDebrisStart=0,PeakGroundDebrisCount=0,PeakGroundDebrisInstances=0;

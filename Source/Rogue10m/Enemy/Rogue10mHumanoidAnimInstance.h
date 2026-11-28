@@ -19,6 +19,7 @@ public:
  static float ResolveContactTime(float AuthoredContactSeconds, float LengthSeconds);
  static float CalculatePhaseRate(float ClipSeconds, float GameplaySeconds);
  void Configure(URogue10mMonsterAttackPatternProfile* Profile);
+ void ConfigurePreviewIdle(UAnimSequence* Sequence);
  float PlayPresentation(UAnimMontage* Montage, UAnimSequence* Sequence, float ContactSeconds = 0.f,
    float WindupSeconds = 0.f, bool bHoldFinalPose = false, float BlendInSeconds = -1.f);
  bool PlayLegacySequenceForWindow(UAnimSequence& Sequence, float GameplaySeconds);

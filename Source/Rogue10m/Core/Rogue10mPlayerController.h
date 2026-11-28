@@ -201,6 +201,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Rogue10m|Combat")
 	void AddFloatingDamageNumber(AActor* TargetActor, float DamageAmount, bool bCriticalHit = false);
 
+	void PlayConfirmedKnuckleCameraImpulse(ARogue10mCharacter* ExpectedPawn, float PeakFov, float PeakRoll);
+
 	UFUNCTION(BlueprintCallable, Category="Rogue10m|Combat")
 	void NotifyPlayerDamaged(float DamageAmount);
 
@@ -394,6 +396,9 @@ private:
 
 	UFUNCTION(Client, Reliable)
 	void ClientShowDamageIndicator(FVector WorldLocation, float DamageAmount, bool bCriticalHit);
+
+	UFUNCTION(Client, Unreliable)
+	void ClientPlayConfirmedKnuckleCameraImpulse(ARogue10mCharacter* ExpectedPawn, float PeakFov, float PeakRoll);
 
 	static constexpr int32 MenuWindowBaseZOrder = 50;
 	TArray<TWeakObjectPtr<URogue10mMenuWindowWidget>> MenuWindowStack;

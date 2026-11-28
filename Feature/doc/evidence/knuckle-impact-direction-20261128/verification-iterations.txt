@@ -1,0 +1,5 @@
+Initial SkillReview: A_CommonGroundedDefeat lowered the head but held an upright crouch.
+The authored backward fall adds torso and head-retreat gates to the final visible pose.
+Initial gameplay: the fixture compared the sprung component and cached POV from different evaluations.
+[2026.11.28-09.37.41:826][219]LogRogue10m: Display: KNUCKLE CAMERA RESULT case=5 miss=0 visible_peaks=1 onset_s=0.000000 peak_fov_deg=1.497810 peak_roll_deg=-0.449343 outside_fov_deg=0.000000 outside_roll_deg=0.000000 quiet_damage_pulses=0 settled_frames=30 view_location_error_cm=23.433261 aim_origin_error_cm=0.000000 aim_forward_error_deg=0.000001 center_error_px=45.538776 target_capsule_error_cm=0.000000
+Final gameplay compares the exact premodifier POV with the same frame's view.

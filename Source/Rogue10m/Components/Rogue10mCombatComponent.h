@@ -46,6 +46,7 @@ struct FRogue10mActiveAttackExecution
 	float ProjectileTravelDistance = 0.0f;
 	int32 CompletedPulses = 0;
 	bool bConfirmedCameraFeedbackSent = false;
+	bool bConfirmedKnuckleCameraSent = false;
 	bool bConfirmedKnuckleWakeSent = false;
 	bool bConfirmedKnuckleDebrisSent = false;
 	bool bBrawlerPresentation = false;

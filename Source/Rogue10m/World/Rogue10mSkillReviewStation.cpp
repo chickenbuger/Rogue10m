@@ -14,6 +14,7 @@
 #include "Rogue10m.h"
 #include "Rogue10mAdvanceTimeline.h"
 #include "Rogue10mAttackSkillData.h"
+#include "Rogue10mHumanoidAnimInstance.h"
 #include "Rogue10mMeleeVfxComponent.h"
 #include "Rogue10mMeleeVfxGeometry.h"
 #include "Styling/CoreStyle.h"
@@ -159,6 +160,7 @@ void ARogue10mSkillReviewStation::BeginPlay()
 	}
 	BuildPhaseComponents();
 	PrepareAdditivePlayback();
+	CreateDefender();
 	if (RangeAttackData && GetNetMode() != NM_DedicatedServer)
 	{
 		RangeVfx = NewObject<URogue10mMeleeVfxComponent>(this, NAME_None, RF_Transient);
@@ -283,6 +285,7 @@ void ARogue10mSkillReviewStation::StartCycle()
 	Timers.ClearTimer(RangePulseTimer);
 	Timers.ClearTimer(RangePulseEndTimer);
 	EndRangePulse();
+	ResetDefender();
 	if (PreviewStepDuration > 0.0)
 	{
 		Timers.ClearTimer(PreviewStepTimer);
@@ -523,6 +526,10 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 	}
 	Effect->Activate(true);
 	const bool bHasContactPresentation = RangeVfx && FindRangeLaunch();
+	if (bHasContactPresentation && DefenderMeshComponent && Cue.System == RangeAttackData->ImpactEffect)
+	{
+		PlayDefenderReaction();
+	}
 	const bool bShowFlurryAccents = bHasContactPresentation
 		&& RangeAttackData->HitMode != ERogue10mAttackHitMode::Single && RangeAttackData->HitCount > 1;
 	if (bShowFlurryAccents
@@ -569,4 +576,71 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 void ARogue10mSkillReviewStation::EndCue(int32 CueIndex)
 {
 	PhaseComponents[CueIndex]->Deactivate();
+}
+
+void ARogue10mSkillReviewStation::CreateDefender()
+{
+	if (!RangeAttackData || !PreviewDefenderMesh || GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	const USkeleton* Skeleton = PreviewDefenderMesh->GetSkeleton();
+	const auto IsCompatible = [Skeleton](const UAnimSequence* Sequence)
+	{
+		return Skeleton && Sequence && Sequence->GetSkeleton() == Skeleton && !Sequence->IsValidAdditive();
+	};
+	if (!IsCompatible(PreviewDefenderIdle) || !IsCompatible(PreviewDefenderHit)
+		|| (PreviewDefenderFinisher && !IsCompatible(PreviewDefenderFinisher)) || PreviewDefenderOffset.ContainsNaN())
+	{
+		UE_LOG(LogRogue10m, Warning, TEXT("%s has incompatible SkillReview defender assets."), *GetName());
+		return;
+	}
+
+	DefenderMeshComponent = NewObject<USkeletalMeshComponent>(this, TEXT("SkillReviewDefender"), RF_Transient);
+	DefenderMeshComponent->SetupAttachment(GetRootComponent());
+	DefenderMeshComponent->SetRelativeLocation(PreviewStartLocation + PreviewDefenderOffset);
+	const FQuat Facing = FQuat(FVector::UpVector, UE_PI) * PreviewMeshComponent->GetRelativeRotation().Quaternion();
+	DefenderMeshComponent->SetRelativeRotation(Facing);
+	DefenderMeshComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	DefenderMeshComponent->SetGenerateOverlapEvents(false);
+	DefenderMeshComponent->SetCanEverAffectNavigation(false);
+	DefenderMeshComponent->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+	DefenderMeshComponent->SetSkeletalMeshAsset(PreviewDefenderMesh);
+	DefenderMeshComponent->SetAnimInstanceClass(URogue10mHumanoidAnimInstance::StaticClass());
+	DefenderMeshComponent->RegisterComponent();
+	if (auto* Animation = Cast<URogue10mHumanoidAnimInstance>(DefenderMeshComponent->GetAnimInstance()))
+	{
+		Animation->ConfigurePreviewIdle(PreviewDefenderIdle);
+	}
+}
+
+void ARogue10mSkillReviewStation::ResetDefender()
+{
+	DefenderCyclePulse = 0;
+	if (DefenderMeshComponent)
+	{
+		if (auto* Animation = Cast<URogue10mHumanoidAnimInstance>(DefenderMeshComponent->GetAnimInstance()))
+		{
+			Animation->StopPresentation();
+		}
+	}
+}
+
+void ARogue10mSkillReviewStation::PlayDefenderReaction()
+{
+	auto* Animation = Cast<URogue10mHumanoidAnimInstance>(DefenderMeshComponent->GetAnimInstance());
+	if (!Animation)
+	{
+		return;
+	}
+	const int32 LastPulse = RangeAttackData->AuthoredContactTimes.IsEmpty()
+		? GetAttackPulseCount(*RangeAttackData) : RangeAttackData->AuthoredContactTimes.Num();
+	const bool bFinisher = PreviewDefenderFinisher && ++DefenderCyclePulse == LastPulse;
+	UAnimSequence* Reaction = bFinisher ? PreviewDefenderFinisher.Get() : PreviewDefenderHit.Get();
+	if (Animation->PlayPresentation(nullptr, Reaction, 0.0f, 0.0f, bFinisher, 0.025f) > 0.0f)
+	{
+		++DefenderReactionCount;
+		LastDefenderReactionTime = GetWorld()->GetTimeSeconds();
+		LastDefenderReactionAsset = Reaction;
+	}
 }

@@ -126,6 +126,12 @@ void URogue10mHumanoidAnimInstance::Configure(URogue10mMonsterAttackPatternProfi
  MovementSequence = Profile ? Profile->MovementAnimation.LoadSynchronous() : nullptr;
  AuthoredWalkSpeed = Profile ? Profile->AuthoredWalkSpeed : 0.f;
 }
+void URogue10mHumanoidAnimInstance::ConfigurePreviewIdle(UAnimSequence* Sequence)
+{
+ IdleSequence = Sequence;
+ MovementSequence = nullptr;
+ AuthoredWalkSpeed = 0.f;
+}
 float URogue10mHumanoidAnimInstance::GetMovementPlayRate(float Speed) const
 {
  // The sequence player applies the asset rate after applying the node rate.

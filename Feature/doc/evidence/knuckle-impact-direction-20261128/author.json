@@ -1,0 +1,94 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "defender_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple",
+  "idle": "/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+  "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+  "clip_sources": {
+    "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light": "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_01.MM_HitReact_Front_Lgt_01",
+    "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Heavy.A_KnuckleDefender_Heavy": "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Hvy_01.MM_HitReact_Front_Hvy_01",
+    "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Fall.A_KnuckleDefender_Fall": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Heavy.A_KnuckleDefender_Heavy"
+  },
+  "skills": [
+    {
+      "name": "연환권",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "offset_cm": [
+        -130,
+        12,
+        0
+      ],
+      "gameplay_fov_degrees": 1.5,
+      "gameplay_roll_degrees": -0.45,
+      "hit": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+      "fall": null,
+      "camera": {
+        "tag": "KnuckleFighterCamera01",
+        "eye_cm": [
+          50.0,
+          -1150.0,
+          470.0
+        ],
+        "aim_cm": [
+          365.0,
+          -470.0,
+          87.0
+        ],
+        "fov": 49.0
+      }
+    },
+    {
+      "name": "붕권",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "offset_cm": [
+        -147,
+        -4,
+        0
+      ],
+      "gameplay_fov_degrees": 3.0,
+      "gameplay_roll_degrees": 0.75,
+      "hit": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Heavy.A_KnuckleDefender_Heavy",
+      "fall": null,
+      "camera": {
+        "tag": "KnuckleFighterCamera02",
+        "eye_cm": [
+          50.0,
+          -680.0,
+          470.0
+        ],
+        "aim_cm": [
+          365.0,
+          0.0,
+          87.0
+        ],
+        "fov": 49.0
+      }
+    },
+    {
+      "name": "백열난무",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "offset_cm": [
+        -115,
+        0,
+        0
+      ],
+      "gameplay_fov_degrees": 4.5,
+      "gameplay_roll_degrees": 1.05,
+      "hit": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+      "fall": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Fall.A_KnuckleDefender_Fall",
+      "camera": {
+        "tag": "KnuckleFighterCamera03",
+        "eye_cm": [
+          50.0,
+          -210.0,
+          470.0
+        ],
+        "aim_cm": [
+          365.0,
+          470.0,
+          87.0
+        ],
+        "fov": 49.0
+      }
+    }
+  ]
+}

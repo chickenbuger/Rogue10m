@@ -332,6 +332,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Melee")
 	ERogue10mGroundDebrisStyle GroundDebrisStyle = ERogue10mGroundDebrisStyle::None;
 
+	/** Peak field-of-view widening on the confirmed final pulse of an opted-in third-person Knuckle attack. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Camera", meta=(ClampMin="0", ClampMax="6", Units="deg"))
+	float ConfirmedImpactFovDegrees = 0.0f;
+
+	/** Signed peak roll around the unchanged view ray on the confirmed final pulse. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Camera", meta=(ClampMin="-2", ClampMax="2", Units="deg"))
+	float ConfirmedImpactRollDegrees = 0.0f;
+
 	/** 공격 동작이 시작될 때 손 소켓에 재생할 UE 5.8 Niagara Cue입니다. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara")
 	TObjectPtr<UNiagaraSystem> CastEffect;

@@ -1,0 +1,1168 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "passed": true,
+  "input": "programmatic fixed-step PIE and LocalPlayer HighResShot",
+  "saved_cameras": {
+    "1": {
+      "name": "CameraActor_1",
+      "world_cm": [
+        50.0,
+        -1150.0,
+        470.0
+      ],
+      "rotation_degrees": [
+        -27.069954366506355,
+        65.14476286706352,
+        2.2964839874942877e-07
+      ],
+      "fov_degrees": 49.0
+    },
+    "2": {
+      "name": "CameraActor_2",
+      "world_cm": [
+        50.0,
+        -680.0,
+        470.0
+      ],
+      "rotation_degrees": [
+        -27.069954366506355,
+        65.14476286706352,
+        2.2964839874942877e-07
+      ],
+      "fov_degrees": 49.0
+    },
+    "3": {
+      "name": "CameraActor_3",
+      "world_cm": [
+        50.0,
+        -210.0,
+        470.0
+      ],
+      "rotation_degrees": [
+        -27.069954366506355,
+        65.14476286706352,
+        2.2964839874942877e-07
+      ],
+      "fov_degrees": 49.0
+    }
+  },
+  "reaction_checks": {
+    "Rogue10mSkillReviewStation_0": {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "events": [
+        {
+          "pulse": 1,
+          "impact_world_seconds": 0.4833333492279053,
+          "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+          "reaction_world_seconds": 0.483333358541131,
+          "reaction_duration_seconds": 0.699999988079071,
+          "authored_time_error_seconds": 0.004726374446748269,
+          "previous_pose_world_cm": {
+            "head": [
+              427.863627321731,
+              -455.96374468180386,
+              174.9655543553853
+            ],
+            "clavicle_l": [
+              422.84242848144316,
+              -459.83364408194916,
+              158.13097025493119
+            ],
+            "clavicle_r": [
+              421.6866714130943,
+              -457.1467844923678,
+              158.10911115359283
+            ],
+            "pelvis": [
+              418.8640606749531,
+              -459.62727679669695,
+              111.62877542367369
+            ]
+          },
+          "peak_pose_change_cm": 9.642433622539494,
+          "peak_pose_world_cm": {
+            "head": [
+              419.1180593523664,
+              -454.98656258491667,
+              171.02389452635038
+            ],
+            "clavicle_l": [
+              416.0423175379641,
+              -458.1388592096589,
+              153.71922285416247
+            ],
+            "clavicle_r": [
+              414.96977631268186,
+              -455.424236584368,
+              153.5296530316348
+            ],
+            "pelvis": [
+              420.6534254153379,
+              -457.9355525092209,
+              107.24399521312989
+            ]
+          }
+        }
+      ],
+      "attack_forward_xy": [
+        -1.0,
+        -0.0
+      ],
+      "standing_pose_world_cm": {
+        "head": [
+          427.863627321731,
+          -455.96374468180386,
+          174.9655543553853
+        ],
+        "clavicle_l": [
+          422.84242848144316,
+          -459.83364408194916,
+          158.13097025493119
+        ],
+        "clavicle_r": [
+          421.6866714130943,
+          -457.1467844923678,
+          158.10911115359283
+        ],
+        "pelvis": [
+          418.8640606749531,
+          -459.62727679669695,
+          111.62877542367369
+        ]
+      },
+      "defender_origin_world_cm": [
+        420.0,
+        -458.0,
+        15.0
+      ],
+      "defender_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple",
+      "range": {
+        "size_cm": [
+          165.0,
+          88.0
+        ],
+        "center_world_cm": [
+          445.5,
+          -470.0,
+          15.5
+        ]
+      },
+      "recovery": {
+        "age_seconds": 0.7333333808928728,
+        "observed_pose_world_cm": {
+          "head": [
+            427.84957832649076,
+            -456.368610936009,
+            175.12868295712317
+          ],
+          "clavicle_l": [
+            422.8662400108116,
+            -460.071143743106,
+            158.25064356209265
+          ],
+          "clavicle_r": [
+            421.7080465392942,
+            -457.38529265946795,
+            158.23456517505292
+          ],
+          "pelvis": [
+            418.85953257805795,
+            -459.8158115968457,
+            111.76633349153235
+          ]
+        }
+      }
+    },
+    "Rogue10mSkillReviewStation_1": {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+      "events": [
+        {
+          "pulse": 1,
+          "impact_world_seconds": 0.5833333730697632,
+          "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Heavy.A_KnuckleDefender_Heavy",
+          "reaction_world_seconds": 0.5833333637565374,
+          "reaction_duration_seconds": 0.800000011920929,
+          "authored_time_error_seconds": 0.002380960936449017,
+          "previous_pose_world_cm": {
+            "head": [
+              410.7865766413245,
+              -1.9037711992192117,
+              174.99207386208556
+            ],
+            "clavicle_l": [
+              405.8084908539549,
+              -5.799010293351472,
+              158.1490017263735
+            ],
+            "clavicle_r": [
+              404.6483419464226,
+              -3.114088008571496,
+              158.12229007126672
+            ],
+            "pelvis": [
+              401.8656357265657,
+              -5.653737821085997,
+              111.64578271718256
+            ]
+          },
+          "peak_pose_change_cm": 20.84761191623535,
+          "peak_pose_world_cm": {
+            "head": [
+              393.83757779997086,
+              2.6649033227269676,
+              163.90776942211417
+            ],
+            "clavicle_l": [
+              390.67024731043267,
+              2.4626352515346053,
+              146.43568802282957
+            ],
+            "clavicle_r": [
+              391.2206143629912,
+              5.331300806503323,
+              146.28300719076958
+            ],
+            "pelvis": [
+              397.8572641831298,
+              0.191000358655665,
+              100.26555563086731
+            ]
+          }
+        }
+      ],
+      "attack_forward_xy": [
+        -1.0,
+        -0.0
+      ],
+      "standing_pose_world_cm": {
+        "head": [
+          410.7865766413245,
+          -1.9037711992192117,
+          174.99207386208556
+        ],
+        "clavicle_l": [
+          405.8084908539549,
+          -5.799010293351472,
+          158.1490017263735
+        ],
+        "clavicle_r": [
+          404.6483419464226,
+          -3.114088008571496,
+          158.12229007126672
+        ],
+        "pelvis": [
+          401.8656357265657,
+          -5.653737821085997,
+          111.64578271718256
+        ]
+      },
+      "defender_origin_world_cm": [
+        403.0,
+        -4.0,
+        15.0
+      ],
+      "defender_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple",
+      "range": {
+        "size_cm": [
+          165.0,
+          88.0
+        ],
+        "center_world_cm": [
+          433.5,
+          0.0,
+          15.5
+        ]
+      },
+      "recovery": {
+        "age_seconds": 0.8333333674818277,
+        "observed_pose_world_cm": {
+          "head": [
+            410.9760245429581,
+            -2.5232834670727247,
+            175.09808462073107
+          ],
+          "clavicle_l": [
+            405.8767862433993,
+            -6.112385888915298,
+            158.24157314341775
+          ],
+          "clavicle_r": [
+            404.732227376544,
+            -3.4206756560348675,
+            158.22942003744453
+          ],
+          "pelvis": [
+            401.8384670609041,
+            -5.820772918099608,
+            111.753487724136
+          ]
+        }
+      }
+    },
+    "Rogue10mSkillReviewStation_2": {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "events": [
+        {
+          "pulse": 1,
+          "impact_world_seconds": 0.7166666984558105,
+          "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+          "reaction_world_seconds": 0.716666704043746,
+          "reaction_duration_seconds": 0.699999988079071,
+          "authored_time_error_seconds": 0.004838681183794186,
+          "previous_pose_world_cm": {
+            "head": [
+              442.79824105139926,
+              472.0269015846112,
+              175.01159774643355
+            ],
+            "clavicle_l": [
+              437.84765417584373,
+              468.1453552697682,
+              158.15350280984634
+            ],
+            "clavicle_r": [
+              436.6838204479198,
+              470.8287116534119,
+              158.12991790831595
+            ],
+            "pelvis": [
+              433.8420107257976,
+              468.3164935242561,
+              111.65862848457891
+            ]
+          },
+          "peak_pose_change_cm": 7.323127165162701,
+          "peak_pose_world_cm": {
+            "head": [
+              435.8653640192685,
+              471.99177620709065,
+              172.65317163091675
+            ],
+            "clavicle_l": [
+              432.63690220594,
+              469.1705379891276,
+              155.3491557202302
+            ],
+            "clavicle_r": [
+              431.4896096258068,
+              471.85729930610665,
+              155.20600979314642
+            ],
+            "pelvis": [
+              436.74744886644567,
+              469.9399719750574,
+              108.86746936510917
+            ]
+          }
+        },
+        {
+          "pulse": 2,
+          "impact_world_seconds": 0.8333333730697632,
+          "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+          "reaction_world_seconds": 0.8333333767950535,
+          "reaction_duration_seconds": 0.699999988079071,
+          "authored_time_error_seconds": 0.0065053537115842275,
+          "previous_pose_world_cm": {
+            "head": [
+              435.8653640192685,
+              471.99177620709065,
+              172.65317163091675
+            ],
+            "clavicle_l": [
+              432.63690220594,
+              469.1705379891276,
+              155.3491557202302
+            ],
+            "clavicle_r": [
+              431.4896096258068,
+              471.85729930610665,
+              155.20600979314642
+            ],
+            "pelvis": [
+              436.74744886644567,
+              469.9399719750574,
+              108.86746936510917
+            ]
+          },
+          "peak_pose_change_cm": 7.839071355004176,
+          "peak_pose_world_cm": {
+            "head": [
+              443.3703550505963,
+              473.8954895407889,
+              171.42760038793006
+            ],
+            "clavicle_l": [
+              435.82965109332565,
+              469.74568562984564,
+              155.95814962095278
+            ],
+            "clavicle_r": [
+              434.7576396075795,
+              472.4644432041843,
+              155.8372942458592
+            ],
+            "pelvis": [
+              432.0161408298363,
+              467.6992323048921,
+              109.34986876090989
+            ]
+          }
+        },
+        {
+          "pulse": 3,
+          "impact_world_seconds": 0.9500000476837158,
+          "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+          "reaction_world_seconds": 0.950000049546361,
+          "reaction_duration_seconds": 0.699999988079071,
+          "authored_time_error_seconds": 0.008172026239374297,
+          "previous_pose_world_cm": {
+            "head": [
+              435.8653640192685,
+              471.99177620709065,
+              172.65317163091675
+            ],
+            "clavicle_l": [
+              432.63690220594,
+              469.1705379891276,
+              155.3491557202302
+            ],
+            "clavicle_r": [
+              431.4896096258068,
+              471.85729930610665,
+              155.20600979314642
+            ],
+            "pelvis": [
+              436.74744886644567,
+              469.9399719750574,
+              108.86746936510917
+            ]
+          },
+          "peak_pose_change_cm": 7.839071355004176,
+          "peak_pose_world_cm": {
+            "head": [
+              443.3703550505963,
+              473.8954895407889,
+              171.42760038793006
+            ],
+            "clavicle_l": [
+              435.82965109332565,
+              469.74568562984564,
+              155.95814962095278
+            ],
+            "clavicle_r": [
+              434.7576396075795,
+              472.4644432041843,
+              155.8372942458592
+            ],
+            "pelvis": [
+              432.0161408298363,
+              467.6992323048921,
+              109.34986876090989
+            ]
+          }
+        },
+        {
+          "pulse": 4,
+          "impact_world_seconds": 1.0666667222976685,
+          "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+          "reaction_world_seconds": 1.0666667222976685,
+          "reaction_duration_seconds": 0.699999988079071,
+          "authored_time_error_seconds": 0.009838698767164367,
+          "previous_pose_world_cm": {
+            "head": [
+              435.8653640192685,
+              471.99177620709065,
+              172.65317163091675
+            ],
+            "clavicle_l": [
+              432.63690220594,
+              469.1705379891276,
+              155.3491557202302
+            ],
+            "clavicle_r": [
+              431.4896096258068,
+              471.85729930610665,
+              155.20600979314642
+            ],
+            "pelvis": [
+              436.74744886644567,
+              469.9399719750574,
+              108.86746936510917
+            ]
+          },
+          "peak_pose_change_cm": 7.839071355004176,
+          "peak_pose_world_cm": {
+            "head": [
+              443.3703550505963,
+              473.8954895407889,
+              171.42760038793006
+            ],
+            "clavicle_l": [
+              435.82965109332565,
+              469.74568562984564,
+              155.95814962095278
+            ],
+            "clavicle_r": [
+              434.7576396075795,
+              472.4644432041843,
+              155.8372942458592
+            ],
+            "pelvis": [
+              432.0161408298363,
+              467.6992323048921,
+              109.34986876090989
+            ]
+          }
+        },
+        {
+          "pulse": 5,
+          "impact_world_seconds": 1.183333396911621,
+          "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+          "reaction_world_seconds": 1.183333395048976,
+          "reaction_duration_seconds": 0.699999988079071,
+          "authored_time_error_seconds": 0.011505371294954436,
+          "previous_pose_world_cm": {
+            "head": [
+              435.8653640192685,
+              471.99177620709065,
+              172.65317163091675
+            ],
+            "clavicle_l": [
+              432.63690220594,
+              469.1705379891276,
+              155.3491557202302
+            ],
+            "clavicle_r": [
+              431.4896096258068,
+              471.85729930610665,
+              155.20600979314642
+            ],
+            "pelvis": [
+              436.74744886644567,
+              469.9399719750574,
+              108.86746936510917
+            ]
+          },
+          "peak_pose_change_cm": 8.626632696860929,
+          "peak_pose_world_cm": {
+            "head": [
+              443.92916323962544,
+              474.62074043172424,
+              171.0775825582466
+            ],
+            "clavicle_l": [
+              436.46192432438284,
+              469.9669269744417,
+              155.55568361167852
+            ],
+            "clavicle_r": [
+              435.3709711755686,
+              472.67747868890183,
+              155.4208206233744
+            ],
+            "pelvis": [
+              430.61855074321244,
+              467.0187608293188,
+              109.20470216700778
+            ]
+          }
+        },
+        {
+          "pulse": 6,
+          "impact_world_seconds": 2.0833334922790527,
+          "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Fall.A_KnuckleDefender_Fall",
+          "reaction_world_seconds": 2.0833334419876337,
+          "reaction_duration_seconds": 0.800000011920929,
+          "authored_time_error_seconds": 0.016505485735872405,
+          "previous_pose_world_cm": {
+            "head": [
+              443.1842170789604,
+              470.4135140355989,
+              174.88821093479834
+            ],
+            "clavicle_l": [
+              437.6415131309925,
+              467.2664879195087,
+              158.11375834371228
+            ],
+            "clavicle_r": [
+              436.5784202346037,
+              469.9913270478525,
+              158.1372507631125
+            ],
+            "pelvis": [
+              433.47818674793484,
+              468.09984409951,
+              111.61782197286811
+            ]
+          },
+          "peak_pose_change_cm": 190.25823576809645,
+          "peak_pose_world_cm": {
+            "head": [
+              309.356165623472,
+              476.40946841549487,
+              39.78714708891317
+            ],
+            "clavicle_l": [
+              326.6798172060683,
+              476.2575410992096,
+              35.87001840439389
+            ],
+            "clavicle_r": [
+              326.8284010209952,
+              479.1419222873176,
+              36.33232285701707
+            ],
+            "pelvis": [
+              373.13656271561786,
+              474.5242801502721,
+              41.1484724625583
+            ]
+          }
+        }
+      ],
+      "attack_forward_xy": [
+        -1.0,
+        -0.0
+      ],
+      "standing_pose_world_cm": {
+        "head": [
+          442.79824105139926,
+          472.0269015846112,
+          175.01159774643355
+        ],
+        "clavicle_l": [
+          437.84765417584373,
+          468.1453552697682,
+          158.15350280984634
+        ],
+        "clavicle_r": [
+          436.6838204479198,
+          470.8287116534119,
+          158.12991790831595
+        ],
+        "pelvis": [
+          433.8420107257976,
+          468.3164935242561,
+          111.65862848457891
+        ]
+      },
+      "defender_origin_world_cm": [
+        435.0,
+        470.0,
+        15.0
+      ],
+      "defender_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple",
+      "range": {
+        "size_cm": [
+          165.0,
+          88.0
+        ],
+        "center_world_cm": [
+          467.5,
+          470.0,
+          15.5
+        ]
+      },
+      "recovery": {
+        "age_seconds": 0.966666666790843,
+        "held_from_age_seconds": 0.8333333265036345,
+        "held_pose_world_cm": {
+          "head": [
+            309.3561652952771,
+            476.40946841549487,
+            39.78715946061317
+          ],
+          "clavicle_l": [
+            326.67981655350934,
+            476.25754109920956,
+            35.87002934158171
+          ],
+          "clavicle_r": [
+            326.82840040671806,
+            479.1419222873175,
+            36.332333781901156
+          ],
+          "pelvis": [
+            373.1365625001494,
+            474.52428015027203,
+            41.14847955282231
+          ]
+        },
+        "native_montage": {
+          "position_seconds": 0.7999500036239624,
+          "duration_seconds": 0.800000011920929
+        },
+        "head_drop_cm": 135.22443828582038,
+        "head_displaced_away_cm": 133.44207575612216,
+        "head_behind_pelvis_cm": 63.780397204872315,
+        "head_pelvis_vertical_split_cm": 1.3613200922091409
+      }
+    }
+  },
+  "screenshots": {
+    "jab-response": {
+      "file": "jab-response.png",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "phase": "response",
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 3.6153334863483906,
+      "cycle_start_seconds": 3.4180002212524414,
+      "age_after_final_impact_seconds": 0.08533327654004097,
+      "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+      "impacts_this_cycle": 1,
+      "attacker_montage_seconds": 0.26442670822143555,
+      "defender_native_montage": {
+        "position_seconds": 0.08533333986997604,
+        "duration_seconds": 0.699999988079071
+      },
+      "defender_pose_world_cm": {
+        "head": [
+          422.5213436666516,
+          -455.55584779503306,
+          172.72045161572566
+        ],
+        "clavicle_l": [
+          418.1631654014211,
+          -458.68528058908475,
+          155.77527895743782
+        ],
+        "clavicle_r": [
+          417.0368595441521,
+          -455.9896098605881,
+          155.6329700164242
+        ],
+        "pelvis": [
+          420.7548439033602,
+          -458.6226101251925,
+          109.130234405402
+        ]
+      },
+      "attacker_screen_px": {
+        "head": [
+          462.95953757225436,
+          223.49434145035283
+        ],
+        "pelvis": [
+          444.06360639450867,
+          303.52862801969326
+        ],
+        "ball_l": [
+          520.7689667630058,
+          412.09613008982575
+        ],
+        "ball_r": [
+          393.5351788294798,
+          412.63172624297954
+        ]
+      },
+      "defender_screen_px": {
+        "head": [
+          571.575686416185,
+          203.23848882578486
+        ],
+        "pelvis": [
+          574.103233381503,
+          302.8403624081941
+        ],
+        "ball_l": [
+          532.8240155346821,
+          439.5082085253456
+        ],
+        "ball_r": [
+          606.1427023121387,
+          422.09361274121545
+        ]
+      },
+      "camera": {
+        "name": "CameraActor_1",
+        "world_cm": [
+          50.0,
+          -1150.0,
+          470.0
+        ],
+        "rotation_degrees": [
+          -27.069954366506355,
+          65.14476286706352,
+          2.2964839874942877e-07
+        ],
+        "fov_degrees": 49.0
+      },
+      "file_finished_world_seconds": 3.6157501530542504
+    },
+    "cross-response": {
+      "file": "cross-response.png",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+      "phase": "response",
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 3.7224168185784947,
+      "cycle_start_seconds": 3.519333600997925,
+      "age_after_final_impact_seconds": 0.08533328815246932,
+      "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Heavy.A_KnuckleDefender_Heavy",
+      "impacts_this_cycle": 1,
+      "attacker_montage_seconds": 0.2843168079853058,
+      "defender_native_montage": {
+        "position_seconds": 0.08533333986997604,
+        "duration_seconds": 0.800000011920929
+      },
+      "defender_pose_world_cm": {
+        "head": [
+          399.64624323978666,
+          0.8443975949230982,
+          170.55686857167652
+        ],
+        "clavicle_l": [
+          395.02490985704145,
+          -0.1518543900782623,
+          153.7740443277657
+        ],
+        "clavicle_r": [
+          395.4764852057899,
+          2.717751803018113,
+          153.4321417155643
+        ],
+        "pelvis": [
+          402.8965489835056,
+          -5.2820798330121415,
+          108.05086801472953
+        ]
+      },
+      "attacker_screen_px": {
+        "head": [
+          482.88204479768785,
+          222.33194236931163
+        ],
+        "pelvis": [
+          460.75812861271675,
+          311.24016968335974
+        ],
+        "ball_l": [
+          529.2083634393064,
+          415.5990727156538
+        ],
+        "ball_r": [
+          407.1010657514451,
+          416.3763934016777
+        ]
+      },
+      "defender_screen_px": {
+        "head": [
+          593.0705382947976,
+          220.1570797406034
+        ],
+        "pelvis": [
+          586.2458453757225,
+          320.28118362075173
+        ],
+        "ball_l": [
+          542.4771947254335,
+          457.57322531141995
+        ],
+        "ball_r": [
+          616.7447164017341,
+          438.0213583669355
+        ]
+      },
+      "camera": {
+        "name": "CameraActor_2",
+        "world_cm": [
+          50.0,
+          -680.0,
+          470.0
+        ],
+        "rotation_degrees": [
+          -27.069954366506355,
+          65.14476286706352,
+          2.2964839874942877e-07
+        ],
+        "fov_degrees": 49.0
+      },
+      "file_finished_world_seconds": 3.7228334852843545
+    },
+    "flurry-prep": {
+      "file": "flurry-prep.png",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "phase": "prep",
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 4.954833472089376,
+      "cycle_start_seconds": 3.6210834980010986,
+      "age_after_final_impact_seconds": null,
+      "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+      "impacts_this_cycle": 5,
+      "attacker_montage_seconds": 1.6538528203964233,
+      "defender_native_montage": null,
+      "defender_pose_world_cm": {
+        "head": [
+          443.27640306478736,
+          472.4607503369301,
+          175.03290417395473
+        ],
+        "clavicle_l": [
+          438.1451763805455,
+          469.05383713655516,
+          158.1922877506509
+        ],
+        "clavicle_r": [
+          436.9847210718882,
+          471.7383748086031,
+          158.14681644717876
+        ],
+        "pelvis": [
+          434.2237329125716,
+          468.9216864370153,
+          111.70508053831782
+        ]
+      },
+      "attacker_screen_px": {
+        "head": [
+          419.6814261199422,
+          211.6831780358943
+        ],
+        "pelvis": [
+          408.5087382586705,
+          299.25011138212847
+        ],
+        "ball_l": [
+          488.4157333815029,
+          383.488035421767
+        ],
+        "ball_r": [
+          338.2339234104046,
+          419.60829774355557
+        ]
+      },
+      "defender_screen_px": {
+        "head": [
+          535.4073789739884,
+          200.85745534589213
+        ],
+        "pelvis": [
+          548.042675216763,
+          302.8765109717022
+        ],
+        "ball_l": [
+          506.89983742774564,
+          443.3993431829637
+        ],
+        "ball_r": [
+          580.6641076589596,
+          425.8047640048963
+        ]
+      },
+      "camera": {
+        "name": "CameraActor_3",
+        "world_cm": [
+          50.0,
+          -210.0,
+          470.0
+        ],
+        "rotation_degrees": [
+          -27.069954366506355,
+          65.14476286706352,
+          2.2964839874942877e-07
+        ],
+        "fov_degrees": 49.0
+      },
+      "file_finished_world_seconds": 4.955250138795236
+    },
+    "flurry-response": {
+      "file": "flurry-response.png",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "phase": "response",
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 5.2112501360534225,
+      "cycle_start_seconds": 3.6210834980010986,
+      "age_after_final_impact_seconds": 0.08533317819819786,
+      "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Fall.A_KnuckleDefender_Fall",
+      "impacts_this_cycle": 6,
+      "attacker_montage_seconds": 1.9718114137649536,
+      "defender_native_montage": {
+        "position_seconds": 0.08533333986997604,
+        "duration_seconds": 0.800000011920929
+      },
+      "defender_pose_world_cm": {
+        "head": [
+          430.4254338897018,
+          474.84439748819653,
+          170.62886891661927
+        ],
+        "clavicle_l": [
+          426.11539452573356,
+          473.8481455304094,
+          153.76341687489372
+        ],
+        "clavicle_r": [
+          426.57321820313047,
+          476.717751724052,
+          153.4299274910939
+        ],
+        "pelvis": [
+          434.8316216730275,
+          468.7179201613117,
+          108.19370171488157
+        ]
+      },
+      "attacker_screen_px": {
+        "head": [
+          437.2128115968208,
+          216.73043387276786
+        ],
+        "pelvis": [
+          416.15394689306356,
+          302.677491359447
+        ],
+        "ball_l": [
+          497.1814938583815,
+          378.2627200640841
+        ],
+        "ball_r": [
+          336.81622561416185,
+          423.6006382533482
+        ]
+      },
+      "defender_screen_px": {
+        "head": [
+          554.3723807803468,
+          209.79674449164747
+        ],
+        "pelvis": [
+          547.2904172687861,
+          308.05783038864485
+        ],
+        "ball_l": [
+          503.67444906069363,
+          442.2567650579637
+        ],
+        "ball_r": [
+          577.6515083092486,
+          424.30477581815234
+        ]
+      },
+      "camera": {
+        "name": "CameraActor_3",
+        "world_cm": [
+          50.0,
+          -210.0,
+          470.0
+        ],
+        "rotation_degrees": [
+          -27.069954366506355,
+          65.14476286706352,
+          2.2964839874942877e-07
+        ],
+        "fov_degrees": 49.0
+      },
+      "file_finished_world_seconds": 5.211666802759282
+    },
+    "flurry-held": {
+      "file": "flurry-held.png",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "phase": "held",
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 6.09700012661051,
+      "cycle_start_seconds": 3.6210834980010986,
+      "age_after_final_impact_seconds": 0.9710831687552854,
+      "reaction_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Fall.A_KnuckleDefender_Fall",
+      "impacts_this_cycle": 6,
+      "attacker_montage_seconds": 2.4352564811706543,
+      "defender_native_montage": {
+        "position_seconds": 0.7999500036239624,
+        "duration_seconds": 0.800000011920929
+      },
+      "defender_pose_world_cm": {
+        "head": [
+          309.3561652952771,
+          476.40946841549487,
+          39.78715946061317
+        ],
+        "clavicle_l": [
+          326.67981655350934,
+          476.25754109920956,
+          35.87002934158171
+        ],
+        "clavicle_r": [
+          326.82840040671806,
+          479.1419222873175,
+          36.332333781901156
+        ],
+        "pelvis": [
+          373.1365625001494,
+          474.52428015027203,
+          41.14847955282231
+        ]
+      },
+      "attacker_screen_px": {
+        "head": [
+          399.60447525289015,
+          172.76199692405314
+        ],
+        "pelvis": [
+          409.626174132948,
+          272.1744322886665
+        ],
+        "ball_l": [
+          444.8639812138728,
+          395.7523469002016
+        ],
+        "ball_r": [
+          421.5116510115607,
+          416.5153426069268
+        ]
+      },
+      "defender_screen_px": {
+        "head": [
+          719.3975343208092,
+          442.9198937481999
+        ],
+        "pelvis": [
+          632.8358923410404,
+          420.434322796659
+        ],
+        "ball_l": [
+          505.4983291184971,
+          371.98178058395735
+        ],
+        "ball_r": [
+          539.6030527456647,
+          391.2813416933684
+        ]
+      },
+      "camera": {
+        "name": "CameraActor_3",
+        "world_cm": [
+          50.0,
+          -210.0,
+          470.0
+        ],
+        "rotation_degrees": [
+          -27.069954366506355,
+          65.14476286706352,
+          2.2964839874942877e-07
+        ],
+        "fov_degrees": 49.0
+      },
+      "fall_geometry": {
+        "head_drop_cm": 135.22443828582038,
+        "head_displaced_away_cm": 133.44207575612216,
+        "head_behind_pelvis_cm": 63.780397204872315,
+        "head_pelvis_vertical_split_cm": 1.3613200922091409
+      },
+      "file_finished_world_seconds": 6.09741679331637
+    }
+  }
+}

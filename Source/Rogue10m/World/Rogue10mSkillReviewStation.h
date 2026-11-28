@@ -7,6 +7,7 @@
 
 class UNiagaraComponent;
 class UNiagaraSystem;
+class UAnimSequence;
 class URogue10mAttackSkillData;
 class URogue10mMeleeVfxComponent;
 class UWidgetComponent;
@@ -105,6 +106,33 @@ protected:
 	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review")
 	double LastRangePulseTime = -1.0;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review|Defender")
+	TObjectPtr<USkeletalMesh> PreviewDefenderMesh;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review|Defender")
+	TObjectPtr<UAnimSequence> PreviewDefenderIdle;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review|Defender")
+	TObjectPtr<UAnimSequence> PreviewDefenderHit;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review|Defender")
+	TObjectPtr<UAnimSequence> PreviewDefenderFinisher;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review|Defender", meta=(Units="cm"))
+	FVector PreviewDefenderOffset = FVector::ZeroVector;
+
+	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review|Defender")
+	TObjectPtr<USkeletalMeshComponent> DefenderMeshComponent;
+
+	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review|Defender")
+	int32 DefenderReactionCount = 0;
+
+	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review|Defender")
+	double LastDefenderReactionTime = -1.0;
+
+	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review|Defender")
+	TObjectPtr<UAnimSequence> LastDefenderReactionAsset;
+
 private:
 	void RefreshNameplate();
 	void BuildPhaseComponents();
@@ -119,6 +147,9 @@ private:
 	void EndRangePulse();
 	void PlayCue(int32 CueIndex);
 	void EndCue(int32 CueIndex);
+	void CreateDefender();
+	void ResetDefender();
+	void PlayDefenderReaction();
 
 	TArray<FTimerHandle> CueStartTimers;
 	TArray<FTimerHandle> CueEndTimers;
@@ -132,6 +163,7 @@ private:
 	FVector PreviewStepOffset = FVector::ZeroVector;
 	double PreviewStepDuration = 0.0;
 	float ChargeLeadIn = 0.0f;
+	int32 DefenderCyclePulse = 0;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> AdditivePlaybackAsset;
