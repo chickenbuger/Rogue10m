@@ -141,7 +141,8 @@ def update_layers(client, path, layers, *, verify_only, renderer_overrides=None)
         graph = topology(client, path, layer)
         loc, values = renderer(client, path, layer, graph, "before")
         mesh = values["Meshes"][0]
-        known_meshes = {source, changes.get("mesh", {}).get("refPath", source)}
+        previous_meshes = (source,) if isinstance(source, str) else source
+        known_meshes = {*previous_meshes, changes.get("mesh", {}).get("refPath", previous_meshes[0])}
         if mesh["mesh"]["refPath"] not in known_meshes:
             raise RuntimeError(f"Unexpected mesh on {path}/{layer}: {mesh['mesh']}")
         before[layer] = {"mesh": copy.deepcopy(mesh), "inputs": {}}

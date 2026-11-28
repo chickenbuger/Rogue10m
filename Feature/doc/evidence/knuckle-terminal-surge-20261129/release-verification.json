@@ -1,0 +1,311 @@
+{
+  "baseline_commit": "2956bd948638394ba3b729fcf4892100f11679e0",
+  "packages_sha256": {
+    "NS_KnuckleEnergy_FlurryFinisherLaunch": "cd69c8394dfa4d43276ebcae5e376aa61687182e929273aeccb54b8a3fd86f0b",
+    "SM_KnuckleFlurryTerminalSurge": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+    "M_KnuckleFlurryTerminalSurge": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623"
+  },
+  "mesh": {
+    "path": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTerminalSurge",
+    "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge.M_KnuckleFlurryTerminalSurge",
+    "vertices": 414,
+    "triangles": 816,
+    "min_cm": [
+      -2.0,
+      -33.599,
+      -68.0
+    ],
+    "max_cm": [
+      365.0,
+      31.168,
+      5.165
+    ],
+    "simple_collision_shapes": 0
+  },
+  "simulated_emitters": 11,
+  "adjusted_mesh_renderer_scales_xyz": {
+    "StormStroke": {
+      "x": 1.15,
+      "y": 1.46,
+      "z": 1.3
+    },
+    "TravelingFrontOuter": {
+      "x": 1.16,
+      "y": 2.78,
+      "z": 2.55
+    },
+    "PressureWake": {
+      "x": 1.57,
+      "y": 1.65,
+      "z": 1.42
+    },
+    "DistalFilaments": {
+      "x": 1.06,
+      "y": 1.28,
+      "z": 1.17
+    }
+  },
+  "storm_stroke_material_override": false,
+  "niagara_compile": {
+    "status": "UpToDate",
+    "errors": 0,
+    "warnings": 0
+  },
+  "review": {
+    "renderer": "D3D11 1280x720 fixed 60Hz PIE",
+    "captures": 18,
+    "damage_and_guide_pulses_per_beat": [
+      1,
+      1,
+      6
+    ],
+    "flurry_guide_cm": [
+      165,
+      88
+    ],
+    "final_strike_world_seconds": 5.583333624526858,
+    "final_strike_after_k_seconds": 5.533333621919155,
+    "final_strike_authored_and_observed_pose_seconds": [
+      1.8602000067710875,
+      1.868269920349121
+    ],
+    "final_strike_projection_max_error_px": 8.86113433949862e-05
+  },
+  "log_errors": {
+    "asset": 0,
+    "retune": 0,
+    "terminal-surge-60hz": 0
+  },
+  "paired_mask_method": "720p region x[540,1280), y[72,551), excluding the projected guide plus 9px. RGB blue B>=172 and B-R>=15 and B-G>=5, or pale B>=215 and min(R,G,B)>=182 and B>=R-4 and G>=R-7. 8-connected components.",
+  "paired_captures": {
+    "paired_run_names": [
+      "S83 Stage Focus",
+      "S84 Terminal Surge"
+    ],
+    "matched_18_camera_pose_guide_contact_timing_and_local_light": true,
+    "all_eight_numeric_gates": true,
+    "gates": {
+      "onset_has_no_distal_blue_or_pale": true,
+      "contact_connected_wave_broadens": true,
+      "release_distal_blue_or_pale_right_edge": true,
+      "release_distal_blue_or_pale_area_grows": true,
+      "release_has_right_edge_margin": true,
+      "recovery_distal_blue_or_pale_cleared": true,
+      "recovery_guide_edges_preserved": true,
+      "remote_floor_stays_within_two_luma": true
+    },
+    "distal_starts_at_720p_x": 1020,
+    "samples": {
+      "flurry-release-onset": {
+        "age_ms": 16.667,
+        "connected_blue_or_pale_pixels_s83_s84": [
+          3117,
+          4279
+        ],
+        "blue_or_pale_99_percentile_right_x_s83_s84": [
+          665,
+          715
+        ],
+        "furthest_blue_or_pale_right_x_s83_s84": [
+          675,
+          726
+        ],
+        "distal_blue_or_pale_pixels_s83_s84": [
+          0,
+          0
+        ],
+        "connected_strict_blue_pixels_s83_s84": [
+          27,
+          7
+        ],
+        "distal_strict_blue_pixels_s83_s84": [
+          0,
+          0
+        ],
+        "range_edge_samples_over_8_luma_s83_s84": [
+          [
+            12,
+            0,
+            8,
+            20
+          ],
+          [
+            12,
+            0,
+            8,
+            20
+          ]
+        ],
+        "remote_floor_signed_luma_delta": 0.0
+      },
+      "flurry-contact": {
+        "age_ms": 50.417,
+        "connected_blue_or_pale_pixels_s83_s84": [
+          15655,
+          23277
+        ],
+        "blue_or_pale_99_percentile_right_x_s83_s84": [
+          816,
+          952
+        ],
+        "furthest_blue_or_pale_right_x_s83_s84": [
+          842,
+          970
+        ],
+        "distal_blue_or_pale_pixels_s83_s84": [
+          0,
+          0
+        ],
+        "connected_strict_blue_pixels_s83_s84": [
+          1133,
+          2695
+        ],
+        "distal_strict_blue_pixels_s83_s84": [
+          0,
+          0
+        ],
+        "range_edge_samples_over_8_luma_s83_s84": [
+          [
+            15,
+            8,
+            19,
+            20
+          ],
+          [
+            15,
+            8,
+            19,
+            20
+          ]
+        ],
+        "remote_floor_signed_luma_delta": 0.0
+      },
+      "flurry-release": {
+        "age_ms": 100.833,
+        "connected_blue_or_pale_pixels_s83_s84": [
+          12233,
+          33305
+        ],
+        "blue_or_pale_99_percentile_right_x_s83_s84": [
+          1029,
+          1139
+        ],
+        "furthest_blue_or_pale_right_x_s83_s84": [
+          1058,
+          1183
+        ],
+        "distal_blue_or_pale_pixels_s83_s84": [
+          326,
+          8293
+        ],
+        "connected_strict_blue_pixels_s83_s84": [
+          1689,
+          10404
+        ],
+        "distal_strict_blue_pixels_s83_s84": [
+          91,
+          7354
+        ],
+        "range_edge_samples_over_8_luma_s83_s84": [
+          [
+            16,
+            18,
+            20,
+            20
+          ],
+          [
+            16,
+            18,
+            20,
+            20
+          ]
+        ],
+        "remote_floor_signed_luma_delta": 0.0
+      },
+      "flurry-follow-through": {
+        "age_ms": 167.917,
+        "connected_blue_or_pale_pixels_s83_s84": [
+          10,
+          12
+        ],
+        "blue_or_pale_99_percentile_right_x_s83_s84": [
+          884,
+          855
+        ],
+        "furthest_blue_or_pale_right_x_s83_s84": [
+          908,
+          856
+        ],
+        "distal_blue_or_pale_pixels_s83_s84": [
+          0,
+          0
+        ],
+        "connected_strict_blue_pixels_s83_s84": [
+          10,
+          12
+        ],
+        "distal_strict_blue_pixels_s83_s84": [
+          0,
+          0
+        ],
+        "range_edge_samples_over_8_luma_s83_s84": [
+          [
+            18,
+            20,
+            20,
+            20
+          ],
+          [
+            18,
+            20,
+            20,
+            20
+          ]
+        ],
+        "remote_floor_signed_luma_delta": 0.0
+      },
+      "flurry-ground": {
+        "age_ms": 201.667,
+        "connected_blue_or_pale_pixels_s83_s84": [
+          3,
+          5
+        ],
+        "blue_or_pale_99_percentile_right_x_s83_s84": [
+          828,
+          871
+        ],
+        "furthest_blue_or_pale_right_x_s83_s84": [
+          828,
+          871
+        ],
+        "distal_blue_or_pale_pixels_s83_s84": [
+          0,
+          0
+        ],
+        "connected_strict_blue_pixels_s83_s84": [
+          3,
+          5
+        ],
+        "distal_strict_blue_pixels_s83_s84": [
+          0,
+          0
+        ],
+        "range_edge_samples_over_8_luma_s83_s84": [
+          [
+            18,
+            20,
+            20,
+            20
+          ],
+          [
+            17,
+            20,
+            20,
+            20
+          ]
+        ],
+        "remote_floor_signed_luma_delta": -0.0742
+      }
+    }
+  }
+}

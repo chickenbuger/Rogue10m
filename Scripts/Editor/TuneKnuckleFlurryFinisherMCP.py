@@ -12,6 +12,8 @@ from TuneKnuckleJabDischargeMCP import (
 SYSTEM = f"{FOLDER}/NS_KnuckleEnergy_FlurryFinisherLaunch"
 SYSTEM_REF = {"refPath": object_path(SYSTEM)}
 STREAM = f"{FOLDER}/SM_KnuckleFlurryTravelingStream"
+SURGE_MESH = f"{FOLDER}/SM_KnuckleFlurryTerminalSurge"
+STREAM_TEMPLATE_MESHES = (object_path(STREAM), object_path(SURGE_MESH))
 FRONT = f"{FOLDER}/SM_KnuckleFlurryTravelingFront"
 PRESSURE_MESH = f"{FOLDER}/SM_KnuckleFlurryPressureWake"
 FILAMENT_MESH = f"{FOLDER}/SM_KnuckleFlurryDistalFilaments"
@@ -79,12 +81,12 @@ def wave_front(old_mesh, scale, position, pitch, yaw, roll, delay, lifetime, tin
             + expand(f"float3(1.0, {radial}, {radial})"))
 
 
-# Let the blue ribbon emerge before its bend reaches the floor. A CPU Niagara expression
+# Let the shaft unfold along the punch before the cross-section reaches its full width. A CPU Niagara expression
 # uses pow and saturate rather than the unsupported VectorVM smoothstep intrinsic.
-advance = "pow(saturate(Particles.NormalizedAge / 0.58), 0.86)"
-STREAM_SCALE = f"float3(lerp(0.23, 1.0, {advance}), lerp(0.58, 1.0, {advance}), lerp(0.19, 1.0, {advance}))"
+advance = "pow(saturate(Particles.NormalizedAge / 0.49), 0.86)"
+STREAM_SCALE = f"float3(lerp(0.24, 1.0, {advance}), lerp(0.40, 1.0, {advance}), lerp(0.28, 1.0, {advance}))"
 pressure_open = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)"
-PRESSURE_SCALE = (f"float3(lerp(0.72, 1.05, {pressure_open}), lerp(0.56, 1.0, {pressure_open}), "
+PRESSURE_SCALE = (f"float3(lerp(0.73, 1.12, {pressure_open}), lerp(0.56, 1.0, {pressure_open}), "
                   f"lerp(0.62, 1.0, {pressure_open}))")
 CORE_SCALE = (f"float3(lerp(0.54, 1.06, {pressure_open}), lerp(0.46, 1.0, {pressure_open}), "
               f"lerp(0.52, 1.0, {pressure_open}))")
@@ -113,8 +115,8 @@ def vapor(scale, delay, lifetime, tint, position, axis, speed, angle, growth):
 
 TUNING = {
     STREAM_LAYER: (
-        object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherStream"),
-        mesh_properties((1.09, 1.82, 1.30), asset=STREAM),
+        (object_path(STREAM), object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherStream")),
+        mesh_properties((1.15, 1.46, 1.30), asset=SURGE_MESH),
         burst(.008, .157, (2.65, 3.68, 5.05, .91))
         + drift((.99, 0, .02), 60, 3) + expand(STREAM_SCALE),
     ),
@@ -122,27 +124,27 @@ TUNING = {
                      .004, .102, (9.10, 7.30, 4.65, .94), 285, initial_radius=.54),
     MIDDLE: wave_front("SM_KnuckleStrikeCoil", (1.06, 2.20, 2.08), (85, -6, 6), -8, -4, -13,
                        .017, .121, (8.65, 5.65, 2.20, .93), 340, initial_radius=.61),
-    OUTER: wave_front("SM_KnuckleFlurryTravelingFront", (1.16, 2.78, 2.55), (151, 5, -4), -9, 5, 21,
-                      .033, .128, (7.35, 3.38, .76, .87), 390, initial_radius=.59),
+    OUTER: wave_front("SM_KnuckleFlurryTravelingFront", (1.16, 2.78, 2.55), (196, 5, -4), -9, 5, 21,
+                      .033, .128, (7.35, 3.38, .76, .87), 680, initial_radius=.59),
     PRESSURE: (
-        object_path(STREAM),
-        mesh_properties((1.0, 1.56, 1.42), asset=PRESSURE_MESH),
+        STREAM_TEMPLATE_MESHES,
+        mesh_properties((1.57, 1.65, 1.42), asset=PRESSURE_MESH),
         burst(.019, .140, (.56, 1.38, 3.25, .55))
         + local_offset((35, -12, 5)) + [NO_CONE_FALLOFF] + drift((1, 0, 0), 500, 0) + expand(PRESSURE_SCALE),
     ),
     CORE: (
-        object_path(STREAM),
+        STREAM_TEMPLATE_MESHES,
         mesh_properties((.90, 1.82, 1.55), 2, asset=PRESSURE_MESH),
         burst(.028, .094, (6.40, 5.10, 3.75, .62))
         + local_offset((44, 12, 12)) + [NO_CONE_FALLOFF]
         + drift((1, 0, 0), 430, 0) + expand(CORE_SCALE),
     ),
     FILAMENTS: (
-        object_path(STREAM),
-        mesh_properties((1.06, 1.22, 1.17), -6, asset=FILAMENT_MESH, pivot=(0, 0, 0)),
+        STREAM_TEMPLATE_MESHES,
+        mesh_properties((1.06, 1.28, 1.17), -6, asset=FILAMENT_MESH, pivot=(0, 0, 0)),
         burst(.052, .139, (7.25, 5.54, 2.92, .68))
-        + local_offset((149, 0, -2)) + [NO_CONE_FALLOFF]
-        + drift((1, 0, 0), 370, 0) + expand(f"float3(1.0, {FILAMENT_RADIUS}, {FILAMENT_RADIUS})"),
+        + local_offset((215, 0, -2)) + [NO_CONE_FALLOFF]
+        + drift((1, 0, 0), 560, 0) + expand(f"float3(1.0, {FILAMENT_RADIUS}, {FILAMENT_RADIUS})"),
     ),
     DUST: (
         SPHERE,
@@ -201,7 +203,7 @@ def main():
     if client.tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset",
                                  "tool_name": "IsPIERunning", "arguments": {}}, "pie-active") is not False:
         raise RuntimeError("Use an idle, isolated authoring editor")
-    for mesh in (STREAM, FRONT, PRESSURE_MESH, FILAMENT_MESH, DUST_MATERIAL):
+    for mesh in (SURGE_MESH, FRONT, PRESSURE_MESH, FILAMENT_MESH, DUST_MATERIAL):
         if not asset_tool(client, "exists", {"path": mesh}, f"exists-{mesh.rsplit('/', 1)[-1]}"):
             raise RuntimeError(f"Missing the local release dependency: {mesh}")
 
@@ -213,13 +215,14 @@ def main():
     verify_layout(client, current, current)
 
     overrides = {layer: {"FacingMode": "Default"} for layer in (NEAR, MIDDLE, OUTER, PRESSURE, CORE, FILAMENTS, DUST)}
+    overrides[STREAM_LAYER] = {"bOverrideMaterials": False}
     overrides.update({layer: {"FacingMode": "Default", "SortOrderHint": -1} for layer in VAPOR_LAYERS})
     overrides[UPPER_FILAMENTS] = {"FacingMode": "Default"}
     preflight = {"before": {}, "after": {}}
     for layer, source, template in ((OUTER, NEAR, OUTER_TEMPLATE), (PRESSURE, STREAM_LAYER, PRESSURE_TEMPLATE),
                                     (CORE, STREAM_LAYER, PRESSURE_TEMPLATE),
                                     (FILAMENTS, STREAM_LAYER, PRESSURE_TEMPLATE),
-                                    (DUST, None, DUST_TEMPLATE), (UPPER_FILAMENTS, None, FILAMENT_TEMPLATE),
+                                    (DUST, None, DUST_TEMPLATE), (UPPER_FILAMENTS, FILAMENTS, FILAMENT_TEMPLATE),
                                     (ROLLING_VAPOR, None, DUST_TEMPLATE), (TRAILING_VAPOR, None, DUST_TEMPLATE)):
         if layer in current:
             continue

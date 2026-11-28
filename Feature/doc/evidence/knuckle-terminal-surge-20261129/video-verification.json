@@ -1,0 +1,45 @@
+{
+  "native_viewport_px": [
+    773,
+    338
+  ],
+  "encoded_video_stream": {
+    "codec_name": "h264",
+    "width": 774,
+    "height": 338,
+    "r_frame_rate": "60/1",
+    "nb_frames": "403",
+    "nb_read_frames": "403"
+  },
+  "video_duration_seconds": 6.716667,
+  "mp4_sha256": "c1e146354f678d0b450f0d13d2197ecc5d3b15b5f2d6e2321b6e1343f58c124e",
+  "world_cycle_seconds": 6.733333684504032,
+  "unchanged_camera_data_rows": 398,
+  "unchanged_s83_packages": 2,
+  "skill_review_sha256": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+  "knuckle_flurry_package_sha256": "221600563e7e4919dfa5621c088a05bcfe19634127a8a60de79206e483675ef4",
+  "finisher_launch_sha256": "cd69c8394dfa4d43276ebcae5e376aa61687182e929273aeccb54b8a3fd86f0b",
+  "terminal_surge_mesh_sha256": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+  "terminal_surge_material_sha256": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+  "broad_top_band_check": {
+    "passed": true,
+    "frame_size_px": [
+      773,
+      338
+    ],
+    "sample_box_px": [
+      309,
+      0,
+      449,
+      41
+    ],
+    "near_black_all_rgb_lt": 12,
+    "boundary_row_fraction": 0.55,
+    "frames_checked": 403,
+    "maximum_near_black_row_share": 0.028953229398663696,
+    "worst_frame_flagged_rows": 0,
+    "flagged": {}
+  },
+  "visual_notes": "The isolated S83 corner wedge is still visible in some wide frames. The S84 shaft remains in frame.",
+  "log_errors": 0
+}

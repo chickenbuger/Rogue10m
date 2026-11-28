@@ -12,6 +12,7 @@ MATERIAL = DISCHARGE["MATERIAL"]
 FOLDER = DISCHARGE["FOLDER"]
 FRONT = "SM_KnuckleFlurryTravelingFront"
 STREAM = "SM_KnuckleFlurryTravelingStream"
+SURGE = "SM_KnuckleFlurryTerminalSurge"
 PRESSURE = "SM_KnuckleFlurryPressureWake"
 
 # X runs down the punch. The end settles close to the floor before the residual wake.
@@ -61,6 +62,23 @@ def stream_strokes():
     )
 
 
+def surge_strokes():
+    # Keep the first section on the fist, then carry a continuous oval section through the fronts.
+    # The asymmetric fins peel away from the body before the leading tip drops toward the floor.
+    center = (
+        (-2, 0, 0), (18, 0, 0), (39, -1, -2), (63, -4, -5), (91, -5, -8),
+        (123, -1, -11), (158, 4, -14), (194, 5, -17), (229, 1, -22),
+        (262, -4, -30), (294, -7, -42), (320, -5, -53), (344, 0, -63), (365, 4, -68),
+    )
+    stroke = DISCHARGE["path_stroke"]
+    body, segments, _ = stroke(center, 15.4, .22, taper=.74)
+    left = (center[3], (88, -14, -3), (121, -23, 2), (162, -30, -2),
+            (209, -29, -15), (252, -20, -32), (284, -15, -45), center[11])
+    right = (center[4], (125, 12, -5), (163, 23, -6), (203, 28, -12),
+             (242, 25, -23), (284, 13, -41), (315, 9, -53), center[12])
+    return (body, segments, .63), stroke(left, 4.6, .43), stroke(right, 3.8, 1.18)
+
+
 def pressure_shell(start, sweep, x_start, length, spread, rise, thickness, phase):
     """A closed, tapered crescent whose turning edge sweeps ahead of its root."""
     start = math.radians(start)
@@ -102,12 +120,15 @@ def build(unreal, name, strokes, material):
         expected = lower[0] >= -30 and upper[0] <= 31 and lower[1] < -50 and upper[1] > 45
     elif name == STREAM:
         expected = -8 < lower[0] <= 0 and 320 < upper[0] < 330 and -116 < lower[2] < -95 and upper[2] < 12
+    elif name == SURGE:
+        expected = (-6 < lower[0] <= 0 and 360 < upper[0] < 370 and -80 < lower[2] < -64
+                    and lower[1] < -30 and upper[1] > 28)
     else:
         expected = 10 < lower[0] < 30 and 155 < upper[0] < 180 and lower[1] < -60 and upper[1] > 50
     if not expected:
         raise RuntimeError(f"Unexpected forward or lateral bounds for {name}: {lower}, {upper}")
     GEOMETRY["author"](unreal, name, strokes, material)
-    return {"path": f"{FOLDER}/{name}", "material": MATERIAL, "vertices": len(vertices),
+    return {"path": f"{FOLDER}/{name}", "material": material.get_path_name(), "vertices": len(vertices),
             "triangles": len(faces), "min_cm": lower, "max_cm": upper}
 
 
@@ -124,6 +145,9 @@ def main():
     receipt = {name: build(unreal, name, strokes, material)
                for name, strokes in ((FRONT, front_strokes()), (STREAM, stream_strokes()),
                                      (PRESSURE, pressure_strokes()))}
+    energy_material = runpy.run_path(str(HERE / "PrepareKnuckleEnergyMaterial.py"))
+    surge_material = energy_material["author"](energy_material["SURGE_NAME"])
+    receipt[SURGE] = build(unreal, SURGE, surge_strokes(), surge_material)
     unreal.log(f"KNUCKLE_FLURRY_TRAVELING_MESHES_READY {receipt}")
     return receipt
 

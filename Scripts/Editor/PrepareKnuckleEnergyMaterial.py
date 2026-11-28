@@ -7,16 +7,18 @@ import unreal
 
 FOLDER = "/Game/Rogue10m/VFX/Character/Combat/Knuckle"
 NAME = "M_KnuckleEnergyVolume"
+SURGE_NAME = "M_KnuckleFlurryTerminalSurge"
 TAG = "Rogue10m.KnuckleEnergyVolumeVersion"
 VERSION = "1"
 IN_PROGRESS = "authoring"
 
 
-def author():
+def author(name=NAME):
     assets = unreal.EditorAssetLibrary
     graph = unreal.MaterialEditingLibrary
     usage = unreal.MaterialUsage.MATUSAGE_NIAGARA_MESH_PARTICLES
-    path = f"{FOLDER}/{NAME}"
+    rim_base, emissive_strength = {NAME: (.15, 2.2), SURGE_NAME: (.36, 2.0)}[name]
+    path = f"{FOLDER}/{name}"
     package_file = Path(__file__).resolve().parents[2] / "Content" / f"{path.removeprefix('/Game/')}.uasset"
     properties = {
         "blend_mode": unreal.BlendMode.BLEND_ADDITIVE,
@@ -42,7 +44,7 @@ def author():
         graph.delete_all_material_expressions(material)
     else:
         material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-            NAME, FOLDER, unreal.Material, unreal.MaterialFactoryNew())
+            name, FOLDER, unreal.Material, unreal.MaterialFactoryNew())
     if not material:
         raise RuntimeError(f"Cannot create {path}")
     assets.set_metadata_tag(material, TAG, IN_PROGRESS)
@@ -58,10 +60,10 @@ def author():
 
     particles = node(unreal.MaterialExpressionParticleColor, -850, -220)
     strength = node(unreal.MaterialExpressionScalarParameter, -850, -380,
-                    parameter_name="EmissiveStrength", default_value=2.2)
+                    parameter_name="EmissiveStrength", default_value=emissive_strength)
     emission = node(unreal.MaterialExpressionMultiply, -420, -280)
 
-    rim = node(unreal.MaterialExpressionFresnel, -850, -5, exponent=2.15, base_reflect_fraction=0.15)
+    rim = node(unreal.MaterialExpressionFresnel, -850, -5, exponent=2.15, base_reflect_fraction=rim_base)
     age = node(unreal.MaterialExpressionParticleRelativeTime, -1080, 235)
     remaining = node(unreal.MaterialExpressionOneMinus, -850, 235)
     fade = node(unreal.MaterialExpressionMultiply, -630, 125)
