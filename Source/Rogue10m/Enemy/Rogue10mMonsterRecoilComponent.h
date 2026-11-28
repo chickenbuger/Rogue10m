@@ -5,6 +5,7 @@
 
 class UPoseableMeshComponent;
 class USkeletalMeshComponent;
+struct FPoseSnapshot;
 
 /** Short torso recoil on a render-only copy of the live monster pose. */
 UCLASS(Transient)
@@ -16,6 +17,7 @@ public:
 	static constexpr float MaxPeakDegrees = 32.0f;
 	URogue10mMonsterRecoilComponent();
 	bool PlayRecoil(const FVector& DamageDirection, float PeakDegrees);
+	bool CaptureVisiblePose(FPoseSnapshot& Pose) const;
 	void StopRecoil();
 
 #if !UE_BUILD_SHIPPING

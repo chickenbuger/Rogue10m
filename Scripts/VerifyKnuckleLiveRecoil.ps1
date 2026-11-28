@@ -3,7 +3,8 @@ param(
     [ValidateRange(30,900)][int]$TimeoutSeconds = 240,
     [string]$EngineRoot = 'D:\Program Files\UE_5.8',
     [switch]$LogicOnly,
-    [switch]$SoftwareRender
+    [switch]$SoftwareRender,
+    [switch]$FinisherFall
 )
 
 $ErrorActionPreference = 'Stop'
@@ -43,6 +44,9 @@ $arguments = @(
 if ($LogicOnly) { $arguments += @('-NullRHI', '-RogueKnuckleRecoilLogicOnly') }
 else { $arguments += '-d3d11' }
 if ($SoftwareRender) { $arguments += @('-AllowSoftwareRendering', '-graphicsadapter=1') }
+if ($FinisherFall) { $arguments += '-RogueKnuckleFinisherFallQA' }
+$marker = if ($FinisherFall) { 'RESULT=KNUCKLE_LIVE_FINISHER_FALL_PASSED failures=0' }
+else { 'RESULT=KNUCKLE_LIVE_RECOIL_PASSED failures=0' }
 
 $process = $null
 $started = $null
@@ -67,15 +71,19 @@ try {
         }
     }
     if ($process.ExitCode -ne 0 -or $logCheck -ne 0 -or
-        -not (Select-String -LiteralPath $log -SimpleMatch 'RESULT=KNUCKLE_LIVE_RECOIL_PASSED failures=0' -Quiet)) {
+        -not (Select-String -LiteralPath $log -SimpleMatch $marker -Quiet)) {
         throw "Live recoil QA failed. Exit=$($process.ExitCode) LogCheck=$logCheck Evidence=$output"
     }
     if (-not $LogicOnly) {
-        $image = Join-Path $output 'azathor-torso-recoil.png'
-        $header = [IO.File]::ReadAllBytes($image)
-        if ($header.Length -lt 24 -or [Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($header, 16)) -ne 1280 -or
-            [Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($header, 20)) -ne 720) {
-            throw 'Capture should be a 1280x720 PNG.'
+        $names = if ($FinisherFall) { @('azathor-finisher-frontal.png', 'azathor-finisher-orthogonal.png') }
+        else { @('azathor-torso-recoil.png') }
+        foreach ($name in $names) {
+            $image = Join-Path $output $name
+            $header = [IO.File]::ReadAllBytes($image)
+            if ($header.Length -lt 24 -or [Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($header, 16)) -ne 1280 -or
+                [Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($header, 20)) -ne 720) {
+                throw "Capture should be a 1280x720 PNG: $image"
+            }
         }
     }
 } finally {

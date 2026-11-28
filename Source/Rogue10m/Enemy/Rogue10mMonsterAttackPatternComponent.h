@@ -88,7 +88,7 @@ public:
 	void PlayHitReaction();
 	void CaptureDeathStartPose(FPoseSnapshot& Pose) const;
 	bool ConsumeDeathStartPose(const UAnimInstance& Instance, FPoseSnapshot& Pose);
-	float PlayDeathPresentation(FPoseSnapshot&& StartPose);
+	float PlayDeathPresentation(FPoseSnapshot&& StartPose, const FVector& FinisherDirection = FVector::ZeroVector);
 #if WITH_EDITOR
 	void UseStockDeathForAudit() { bUseStockDeathForAudit = true; }
 #endif

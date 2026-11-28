@@ -21,6 +21,7 @@ class URogue10mMonsterRecoilComponent;
 class URogue10mVitalRegenerationComponent;
 class URogue10mMonsterLootComponent;
 class ARogue10mBasicMonster;
+struct FPoseSnapshot;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRogue10mMonsterDied, ARogue10mBasicMonster*, Monster);
 
@@ -181,7 +182,7 @@ private:
 	void StartMonsterAttackSequence();
 	void ExecuteMonsterAttackPulse();
 	bool IsTargetInsideAttackShape(const ARogue10mCharacter& Target, const URogue10mAttackSkillData& SkillData) const;
-	void Die();
+	void Die(const FVector& FinisherDirection, FPoseSnapshot&& FinisherStartPose);
 
 	TWeakObjectPtr<ARogue10mCharacter> TargetCharacter;
 	TWeakObjectPtr<AController> LastDamageInstigator;

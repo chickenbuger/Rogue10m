@@ -1,5 +1,6 @@
 #include "Rogue10mMonsterRecoilComponent.h"
 
+#include "Animation/PoseSnapshot.h"
 #include "Components/PoseableMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
@@ -133,6 +134,31 @@ bool URogue10mMonsterRecoilComponent::PlayRecoil(const FVector& DamageDirection,
 #if !UE_BUILD_SHIPPING
 	++RecoilCount;
 #endif
+	return true;
+}
+
+bool URogue10mMonsterRecoilComponent::CaptureVisiblePose(FPoseSnapshot& Pose) const
+{
+	const USkeletalMeshComponent* Source = SourceMesh.Get();
+	const USkeletalMesh* Asset = Source ? Source->GetSkeletalMeshAsset() : nullptr;
+	if (!bPresenting || !PresentationMesh || !PresentationMesh->IsRegistered() || !PresentationMesh->IsVisible()
+		|| !Asset || PresentationMesh->GetSkinnedAsset() != Asset)
+	{
+		return false;
+	}
+	const FReferenceSkeleton& Skeleton = Asset->GetRefSkeleton();
+	if (Skeleton.GetNum() <= 0 || PresentationMesh->BoneSpaceTransforms.Num() != Skeleton.GetNum())
+	{
+		return false;
+	}
+	Pose.SkeletalMeshName = Asset->GetFName();
+	Pose.LocalTransforms = PresentationMesh->BoneSpaceTransforms;
+	Pose.BoneNames.Reset(Skeleton.GetNum());
+	for (int32 Bone = 0; Bone < Skeleton.GetNum(); ++Bone)
+	{
+		Pose.BoneNames.Add(Skeleton.GetBoneName(Bone));
+	}
+	Pose.bIsValid = true;
 	return true;
 }
 

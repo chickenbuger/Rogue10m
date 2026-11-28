@@ -29,8 +29,8 @@ def rotate_about_x(vector, sine, cosine):
                          sine * vector.y + cosine * vector.z)
 
 
-def baked_root(time, local_root, model_bones):
-    pitch = math.radians(88.0) * ease(0.055, 0.585, time)
+def baked_root(time, local_root, model_bones, pitch_degrees=88.0):
+    pitch = math.radians(pitch_degrees) * ease(0.055, 0.585, time)
     sine, cosine = math.sin(pitch), math.cos(pitch)
     pelvis = model_bones["pelvis"]
     retreat = ease(0.10, 0.55, time)

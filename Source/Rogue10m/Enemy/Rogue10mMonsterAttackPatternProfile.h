@@ -201,4 +201,8 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Monster|Animation")
 	TSoftObjectPtr<UAnimSequence> DeathAnimation;
+
+	/** Optional in-place backward fall on a lethal directional finisher. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Monster|Animation")
+	TSoftObjectPtr<UAnimSequence> DirectionalFinisherDeathAnimation;
 };

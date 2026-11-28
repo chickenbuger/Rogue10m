@@ -23,6 +23,7 @@
 #include "Rogue10mRunCompletionComponent.h"
 #include "Engine/GameInstance.h"
 #include "Rogue10mHumanoidAnimInstance.h"
+#include "Rogue10mKnuckleFinisherDamageEvent.h"
 #include "Rogue10mMonsterDataAsset.h"
 #include "Rogue10mMonsterLootComponent.h"
 #include "Rogue10mMonsterAttackPatternComponent.h"
@@ -156,7 +157,28 @@ float ARogue10mBasicMonster::TakeDamage(
 	{
 		MonsterController->NotifyDamageStimulus(AggroSource, AppliedDamage);
 	}
-	AttributeSet->SetHealth(AttributeSet->GetHealth() - AppliedDamage);
+	const float PreviousHealth = AttributeSet->GetHealth();
+	FPoseSnapshot FinisherStartPose;
+	FVector FinisherDirection = FVector::ZeroVector;
+	const URogue10mMonsterAttackPatternProfile* CurrentProfile = AttackPatternComponent
+		? AttackPatternComponent->GetProfile() : nullptr;
+	if (PreviousHealth > 0.0f && AppliedDamage >= PreviousHealth && CurrentProfile
+		&& CurrentProfile->bUseHumanoidAnimInstance && !CurrentProfile->DirectionalFinisherDeathAnimation.IsNull()
+		&& DamageEvent.GetTypeID() == FRogue10mKnuckleFinisherDamageEvent::ClassID)
+	{
+		FinisherDirection = static_cast<const FRogue10mKnuckleFinisherDamageEvent&>(DamageEvent).Direction;
+		// The zero-health delegate can stop the attack before Die() sees its last posed frame.
+		if (!FinisherDirection.IsNearlyZero() && !FinisherDirection.ContainsNaN()
+			&& (!IsValid(KnuckleTargetRecoil) || !KnuckleTargetRecoil->CaptureVisiblePose(FinisherStartPose)))
+		{
+			if (USkeletalMeshComponent* VisualMesh = GetMesh(); VisualMesh && VisualMesh->GetSkeletalMeshAsset()
+				&& !VisualMesh->GetComponentSpaceTransforms().IsEmpty())
+			{
+				VisualMesh->SnapshotPose(FinisherStartPose);
+			}
+		}
+	}
+	AttributeSet->SetHealth(PreviousHealth - AppliedDamage);
 	UE_LOG(
 		LogRogue10m, Log, TEXT("%s ?쇳빐 %.1f, 泥대젰 %.1f / %.1f"),
 		*GetNameSafe(this), AppliedDamage, AttributeSet->GetHealth(), AttributeSet->GetMaxHealth());
@@ -173,7 +195,7 @@ float ARogue10mBasicMonster::TakeDamage(
 
 	if (AttributeSet->GetHealth() <= 0.0f)
 	{
-		Die();
+		Die(FinisherDirection, MoveTemp(FinisherStartPose));
 	}
 	else if (AttackPatternComponent)
 	{
@@ -396,7 +418,7 @@ bool ARogue10mBasicMonster::IsTargetInsideAttackShape(const ARogue10mCharacter& 
 	default: return false;
 	}
 }
-void ARogue10mBasicMonster::Die()
+void ARogue10mBasicMonster::Die(const FVector& FinisherDirection, FPoseSnapshot&& DeathStartPose)
 {
 	if (bIsDead)
 	{
@@ -404,8 +426,10 @@ void ARogue10mBasicMonster::Die()
 	}
 
 	StopConfirmedKnuckleTargetRecoil();
-	FPoseSnapshot DeathStartPose;
-	if (AttackPatternComponent) { AttackPatternComponent->CaptureDeathStartPose(DeathStartPose); }
+	if (AttackPatternComponent && !DeathStartPose.bIsValid)
+	{
+		AttackPatternComponent->CaptureDeathStartPose(DeathStartPose);
+	}
 	bIsDead = true;
 	OnDeathStarted();
 	if (AttackPatternComponent) AttackPatternComponent->CancelAttack();
@@ -469,7 +493,7 @@ void ARogue10mBasicMonster::Die()
 	GetCharacterMovement()->DisableMovement();
 	SetActorEnableCollision(false);
 	const float DeathPresentationSeconds = AttackPatternComponent
-		? AttackPatternComponent->PlayDeathPresentation(MoveTemp(DeathStartPose)) : 0.0f;
+		? AttackPatternComponent->PlayDeathPresentation(MoveTemp(DeathStartPose), FinisherDirection) : 0.0f;
 	if (ARogue10mGameMode* Mode = GetWorld() ? GetWorld()->GetAuthGameMode<ARogue10mGameMode>() : nullptr)
 	{
 		if (URogue10mRunCompletionComponent* Completion = Mode->GetRunCompletionComponent())

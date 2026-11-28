@@ -29,6 +29,7 @@
 #include "Rogue10mAttackResourceBudget.h"
 #include "Rogue10mBasicBrawlerComponent.h"
 #include "Rogue10mBasicMonster.h"
+#include "Rogue10mKnuckleFinisherDamageEvent.h"
 #include "Rogue10mHitFeedbackComponent.h"
 #include "Rogue10mAttackTargetInterface.h"
 #include "Rogue10mCharacter.h"
@@ -2183,10 +2184,10 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 	bool bCriticalHit = false;
 	URogue10mTraitRuntimeComponent* Traits = Character->GetTraitRuntimeComponent();
 	const float TraitMultiplier = Traits ? Traits->GetAttackDamageMultiplier(TargetActor, Execution.TraitDodgeBonus) : 1.0f;
-	const ARogue10mBasicMonster* MasteryTarget = Cast<ARogue10mBasicMonster>(&TargetActor);
+	const ARogue10mBasicMonster* TargetMonster = Cast<ARogue10mBasicMonster>(&TargetActor);
 	// Check life before damage so the killing hit still counts; training/dummy targets do not.
-	const bool bEligibleMasteryTarget = MasteryTarget && !MasteryTarget->IsDead() && !MasteryTarget->IsCombatTestInstance()
-		&& MasteryTarget->GetMonsterData() && MasteryTarget->GetMonsterData()->ExperienceReward > 0
+	const bool bEligibleMasteryTarget = TargetMonster && !TargetMonster->IsDead() && !TargetMonster->IsCombatTestInstance()
+		&& TargetMonster->GetMonsterData() && TargetMonster->GetMonsterData()->ExperienceReward > 0
 		&& !TargetActor.ActorHasTag(TEXT("TrainingTarget"));
 	const float RolledDamage = SkillData.RollDamage(GetOwnerAttributes(), bCriticalHit) * TraitMultiplier
 		* Execution.IdentityEffect.DamageMultiplier;
@@ -2198,8 +2199,19 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 		// Sample before damage callbacks can move the target, replace its collision or trigger ragdoll.
 		MeleeImpact = SampleMeleeImpact(*Character, TargetActor, SkillData, bSwordVfx, PulseIndex);
 	}
-	const float AppliedDamage = UGameplayStatics::ApplyDamage(
-		&TargetActor, RolledDamage, Character->GetController(), Character, UDamageType::StaticClass());
+	const bool bUseDirectionalFall = TargetMonster && SkillData.bUseDirectionalLethalFall
+		&& Execution.AcceptedWeaponType == ERogue10mWeaponType::Knuckle && AllowedHits > 1 && PulseIndex == AllowedHits;
+	float AppliedDamage;
+	if (bUseDirectionalFall && RolledDamage != 0.0f)
+	{
+		const FRogue10mKnuckleFinisherDamageEvent DamageEvent(DamageDirection);
+		AppliedDamage = TargetActor.TakeDamage(RolledDamage, DamageEvent, Character->GetController(), Character);
+	}
+	else
+	{
+		AppliedDamage = UGameplayStatics::ApplyDamage(
+			&TargetActor, RolledDamage, Character->GetController(), Character, UDamageType::StaticClass());
+	}
 	if (!FMath::IsFinite(AppliedDamage) || AppliedDamage <= 0.0f)
 	{
 		return false;

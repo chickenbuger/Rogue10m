@@ -1,8 +1,10 @@
 #if WITH_EDITOR && !UE_BUILD_SHIPPING
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
+#include "Animation/AnimSequence.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "CollisionQueryParams.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/PoseableMeshComponent.h"
@@ -10,6 +12,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
+#include "Engine/HitResult.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -29,6 +32,7 @@
 #include "Rogue10mCharacterProfileSubsystem.h"
 #include "Rogue10mCombatComponent.h"
 #include "Rogue10mCombatTestComponent.h"
+#include "Rogue10mGameState.h"
 #include "Rogue10mInventoryComponent.h"
 #include "Rogue10mItemDataAsset.h"
 #include "Rogue10mMonsterAttackPatternComponent.h"
@@ -46,6 +50,10 @@ static const FName ComboSkills[] = {
 	TEXT("DA_Attack_Knuckle_Primary01"), TEXT("DA_Attack_Knuckle_Primary02"), TEXT("DA_Attack_Knuckle_Primary03")
 };
 static constexpr int32 ExpectedComboHits[] = {1, 1, 6};
+static const FName FinisherFallClip(TEXT("A_HumanBoss_KnuckleFinisherFall"));
+static constexpr int32 JabDeathCase = 2;
+static constexpr int32 BlockedFallCase = 3;
+static constexpr int32 FallCaseCount = 4;
 
 class FRun : public TSharedFromThis<FRun>
 {
@@ -81,6 +89,11 @@ public:
 		}
 		World = &InWorld;
 		bLogicOnly = FParse::Param(Cmd, TEXT("RogueKnuckleRecoilLogicOnly"));
+		bFinisherFall = FParse::Param(Cmd, TEXT("RogueKnuckleFinisherFallQA"));
+		if (bFinisherFall)
+		{
+			ComboRows = TEXT("case,combo_frame,skill,confirmed_pulse,damage,new_recoil,total_recoils,degrees\n");
+		}
 		UE_LOG(LogRogue10m, Display, TEXT("KNUCKLE_LIVE_RECOIL_START map=%s output=%s logic_only=%d"),
 			*InWorld.GetMapName(), *Output, bLogicOnly);
 		Results += FString::Printf(TEXT("output=%s\n"), *Output);
@@ -144,7 +157,7 @@ private:
 	{
 		// A transient level surface avoids town geometry or slope changing either attack lock.
 		const FVector Origin = Player->GetActorLocation();
-		const FVector Surface(Origin.X, Origin.Y, Origin.Z + 1800.0);
+		Surface = FVector(Origin.X, Origin.Y, Origin.Z + 1800.0);
 		auto* Floor = World->SpawnActor<AActor>();
 		auto* Tile = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
 		if (!Floor || !Tile) return false;
@@ -171,6 +184,11 @@ private:
 		PlayerAnchor = Surface + FVector(0, 0, Player->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.0);
 		Player->SetActorLocation(PlayerAnchor, false, nullptr, ETeleportType::TeleportPhysics);
 		Controller->SetControlRotation(FRotator::ZeroRotator);
+		return SpawnAzathor(FVector::ForwardVector, 180.0);
+	}
+
+	bool SpawnAzathor(const FVector& Direction, double BossYaw)
+	{
 		auto* Tools = Controller->GetCombatTestComponent();
 		if (!Tools) return false;
 		Tools->SelectCreature(5);
@@ -185,8 +203,9 @@ private:
 			&& Pattern->GetProfile() == Data->AttackPatternProfile && Source->GetSkeletalMeshAsset() == Data->SkeletalMesh.Get();
 		if (!bRealAzathor) return false;
 		const double Distance = Player->GetCapsuleComponent()->GetScaledCapsuleRadius() + Capsule->GetScaledCapsuleRadius() + 14.0;
-		Monster->SetActorLocation(Surface + FVector(Distance, 0, Capsule->GetScaledCapsuleHalfHeight() + 2.0), false, nullptr, ETeleportType::TeleportPhysics);
-		Monster->SetActorRotation(FRotator(0, 180, 0));
+		Monster->SetActorLocation(Surface + Direction * Distance + FVector(0, 0, Capsule->GetScaledCapsuleHalfHeight() + 2.0),
+			false, nullptr, ETeleportType::TeleportPhysics);
+		Monster->SetActorRotation(FRotator(0, BossYaw, 0));
 		Source->bEnableUpdateRateOptimizations = false;
 		Source->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
 		if (Source->GetBoneIndex(LeftToe) == INDEX_NONE) LeftToe = FName(TEXT("foot_l"));
@@ -197,13 +216,13 @@ private:
 		}
 		if (!bLogicOnly)
 		{
-			auto* Camera = World->SpawnActor<ACameraActor>();
-			if (!Camera) return false;
-			const FVector Aim = Surface + FVector(Distance * .63, 0, 140);
-			const FVector Eye = Aim + FVector(-285, -465, 130);
+			if (!Camera.IsValid()) Camera = World->SpawnActor<ACameraActor>();
+			if (!Camera.IsValid()) return false;
+			const FVector Aim = Surface + Direction * (Distance * .63 + (bFinisherFall ? 34.0 : 0.0)) + FVector(0, 0, 140);
+			const FVector Eye = Aim + Direction.Rotation().RotateVector(FVector(-285, -465, 130));
 			Camera->SetActorLocationAndRotation(Eye, (Aim - Eye).Rotation());
 			Camera->GetCameraComponent()->SetFieldOfView(53.f);
-			Controller->SetViewTarget(Camera);
+			Controller->SetViewTarget(Camera.Get());
 		}
 		Results += FString::Printf(TEXT("monster=%s\nprofile=%s\nmesh=%s\nspacing_cm=%.3f\n"), *Data->GetPathName(),
 			*GetPathNameSafe(Pattern->GetProfile()), *GetPathNameSafe(Source->GetSkeletalMeshAsset()), Distance);
@@ -398,8 +417,18 @@ private:
 		ComboPreviousRecoil = Recoil ? Recoil->GetRecoilCount() : 0;
 		ComboPreviousHealth = Monster->GetRogueAttributeSet()->GetHealth();
 		ComboStartFrame = Frame;
-		Check(ComboPreviousRecoil == 1 && !Monster->GetAttackPatternComponent()->IsAttackActive(),
+		Check(ComboPreviousRecoil == (bFinisherFall ? 0 : 1) && !Monster->GetAttackPatternComponent()->IsAttackActive(),
 			TEXT("same_live_azathor_at_combo_baseline"));
+		if (bFinisherFall)
+		{
+			FallPlayerExperience = State->GetCurrentExperience();
+			FallPlayerGold = Player->GetInventoryComponent()->GetGold();
+			const auto* Run = World->GetGameState<ARogue10mGameState>();
+			FallRunPhase = Run ? static_cast<int32>(Run->GetRunPhase()) : INDEX_NONE;
+			FallSourceMesh = Monster->GetMesh();
+			RecordLivingFallPose();
+			if (FallCase == JabDeathCase) SeedLethalHealth();
+		}
 		SendComboPrimary();
 		Stage = 8;
 	}
@@ -412,6 +441,11 @@ private:
 		const float Health = Monster->GetRogueAttributeSet()->GetHealth();
 		const float Damage = ComboPreviousHealth - Health;
 		const int32 NewRecoil = RecoilCount - ComboPreviousRecoil;
+		if (bFinisherFall && Monster->IsDead())
+		{
+			BeginCorpseObservation(Damage, NewRecoil);
+			return;
+		}
 		if (Damage > .001f || NewRecoil != 0)
 		{
 			const FString PulseCheck = FString::Printf(TEXT("confirmed_damage_recoil_pair_%s_pulse_%d"),
@@ -423,6 +457,11 @@ private:
 		}
 		ComboPreviousHealth = Health;
 		ComboPreviousRecoil = RecoilCount;
+		if (bFinisherFall)
+		{
+			RecordLivingFallPose();
+			if (ComboStep == 2 && ComboDamagePulses[2] == 5 && !bFallHealthSeeded) SeedLethalHealth();
+		}
 
 		const int32 Pulse = ComboDamagePulses[ComboStep];
 		if (Pulse > 0)
@@ -435,6 +474,7 @@ private:
 				PulsePeak = FMath::Max(PulsePeak, Degrees);
 			}
 		}
+		if (bFinisherFall) ComboRows += FString::Printf(TEXT("%d,"), FallCase);
 		ComboRows += FString::Printf(TEXT("%d,%s,%d,%.4f,%d,%d,%.4f\n"), Frame - ComboStartFrame,
 			*ComboSkills[ComboStep].ToString(), Pulse, Damage, NewRecoil, RecoilCount, Degrees);
 		if (ComboStep < 2 && Pulse == ExpectedComboHits[ComboStep])
@@ -459,7 +499,15 @@ private:
 		}
 		const bool bSettled = ComboStep == 2 && Pulse >= ExpectedComboHits[2] && Recoil
 			&& World->GetTimeSeconds() - Recoil->GetLastRecoilTime() > .3 && FMath::IsNearlyZero(Degrees, .01f);
-		if (Failures || bSettled || Frame - ComboStartFrame > 240) FinishCombo(RecoilCount);
+		if (bFinisherFall)
+		{
+			if (Failures || Frame - ComboStartFrame > 240)
+			{
+				Check(false, TEXT("live_finisher_combo_did_not_reach_expected_lethal_contact"));
+				Finish();
+			}
+		}
+		else if (Failures || bSettled || Frame - ComboStartFrame > 240) FinishCombo(RecoilCount);
 	}
 
 	void FinishCombo(int32 RecoilCount)
@@ -492,10 +540,234 @@ private:
 		Finish();
 	}
 
+	void RecordLivingFallPose()
+	{
+		const auto* Source = Monster->GetMesh();
+		FallHeadBefore = Source->GetBoneTransform(NeckEnd).GetLocation();
+		FallActorBefore = Monster->GetActorTransform();
+		FallCapsuleBefore = Monster->GetCapsuleComponent()->GetComponentTransform();
+	}
+
+	void SeedLethalHealth()
+	{
+		const float PreviousLife = Monster->GetRogueAttributeSet()->GetHealth();
+		if (!Check(!Monster->IsDead() && PreviousLife > 1.f, TEXT("lethal_fixture_reduces_only_living_target_health"))) return;
+		Monster->GetRogueAttributeSet()->SetHealth(1.f);
+		ComboPreviousHealth = Monster->GetRogueAttributeSet()->GetHealth();
+		FallSeedFrame = Frame;
+		bFallHealthSeeded = Check(!Monster->IsDead() && FMath::IsNearlyEqual(ComboPreviousHealth, 1.f),
+			TEXT("health_seed_is_alive_and_not_counted_as_a_damage_pulse"));
+	}
+
+	FString FallCapturePath() const
+	{
+		return Output / (FallCase == 0 ? TEXT("azathor-finisher-frontal.png") : TEXT("azathor-finisher-orthogonal.png"));
+	}
+
+	void BeginCorpseObservation(float Damage, int32 NewRecoil)
+	{
+		const bool bExpectedRoute = FallCase != JabDeathCase
+			? ComboStep == 2 && ComboDamagePulses[0] == 1 && ComboDamagePulses[1] == 1 && ComboDamagePulses[2] == 5
+			: ComboStep == 0 && ComboDamagePulses[0] == 0;
+		Check(bExpectedRoute && bFallHealthSeeded && Frame > FallSeedFrame && Damage > .001f && NewRecoil == 0
+			&& Monster->GetRogueAttributeSet()->GetHealth() <= 0.f && Monster->IsCombatTestInstance(),
+			TEXT("actual_primary_damage_is_the_only_lethal_contact"));
+		++ComboDamagePulses[ComboStep];
+		ComboRows += FString::Printf(TEXT("%d,%d,%s,%d,%.4f,%d,%d,0\n"), FallCase, Frame - ComboStartFrame,
+			*ComboSkills[ComboStep].ToString(), ComboDamagePulses[ComboStep], Damage, NewRecoil, ComboPreviousRecoil + NewRecoil);
+		Results += FString::Printf(TEXT("fall_case=%d combo_accepted_pulses=%d,%d,%d health_seed_frame=%d lethal_frame=%d attack_direction=%s defender_forward=%s\n"),
+			FallCase, ComboDamagePulses[0], ComboDamagePulses[1], ComboDamagePulses[2], FallSeedFrame, Frame,
+			*FallDirection.ToCompactString(), *Monster->GetActorForwardVector().ToCompactString());
+		if (FallCase == 1)
+		{
+			Check(FMath::Abs(FVector::DotProduct(FallDirection, Monster->GetActorForwardVector())) < .1,
+				TEXT("second_target_yaw_is_orthogonal_to_the_accepted_attack"));
+		}
+		const auto* State = Player->GetPlayerState<ARogue10mPlayerState>();
+		const auto* Run = World->GetGameState<ARogue10mGameState>();
+		Check(State && State->GetCurrentExperience() == FallPlayerExperience && Player->GetInventoryComponent()->GetGold() == FallPlayerGold
+			&& (Run ? static_cast<int32>(Run->GetRunPhase()) : INDEX_NONE) == FallRunPhase && !Controller->IsRunResultVisible(),
+			TEXT("combat_test_adapter_keeps_original_reward_and_run_phase_gates"));
+		FallDeathFrame = Frame;
+		FallLifeSpan = Monster->GetLifeSpan();
+		Check(FallLifeSpan > 0.45f, TEXT("normal_corpse_lifespan_keeps_death_clip_visible"));
+		Stage = 9;
+		SampleCorpse();
+	}
+
+	void SampleCorpse()
+	{
+		const double Age = (Frame - FallDeathFrame) / 60.0;
+		const bool bOpenFinisherLanding = FallCase < JabDeathCase;
+		if (!Monster.IsValid())
+		{
+			Check(FMath::Abs(Age - FallLifeSpan) <= .065, TEXT("corpse_expires_at_normal_lifespan"));
+			if (bOpenFinisherLanding)
+			{
+				Check(bCorpseInvariant && bSawFinisherClip && bLanded, TEXT("authored_live_finisher_clip_lands_and_stays_noncolliding"));
+				Check(bObservedSettledPose && bSettledPoseMaintained,
+					TEXT("settled_finisher_keeps_both_toes_and_torso_low_through_expiry"));
+			}
+			else
+			{
+				Check(bCorpseInvariant && bSawStockDeathClip && !bSawFinisherClip,
+					FallCase == BlockedFallCase ? TEXT("blocked_lethal_flurry_uses_stock_azathor_death") : TEXT("ordinary_lethal_jab_uses_stock_azathor_death"));
+			}
+			if (bOpenFinisherLanding && !bLogicOnly)
+			{
+				Check(bFallCaptureRequested && IFileManager::Get().FileSize(*FallCapturePath()) > 0,
+					TEXT("azathor_landed_finisher_720p_capture_saved"));
+			}
+			Results += FString::Printf(TEXT("fall_case=%d lifespan=%.4f observed_expiry=%.4f landed=%d\n"),
+				FallCase, FallLifeSpan, Age, bLanded);
+			if (Failures || ++FallCase == FallCaseCount)
+			{
+				Finish();
+				return;
+			}
+			PrepareNextFallCase();
+			return;
+		}
+		const auto* Source = Monster->GetMesh();
+		const auto* Pattern = Monster->GetAttackPatternComponent();
+		const auto* Anim = Source->GetAnimInstance();
+		const auto* Montage = Anim ? Anim->GetCurrentActiveMontage() : nullptr;
+		const auto* Clip = Montage ? Montage->GetFirstAnimReference() : nullptr;
+		const auto* Recoil = Monster->FindComponentByClass<URogue10mMonsterRecoilComponent>();
+		bSawFinisherClip |= Clip && Clip->GetFName() == FinisherFallClip;
+		bSawStockDeathClip |= Clip && Clip == Pattern->GetProfile()->DeathAnimation.Get();
+		bCorpseInvariant &= Monster->IsDead() && !Monster->GetActorEnableCollision()
+			&& Monster->GetCharacterMovement()->MovementMode == MOVE_None && !Pattern->IsAttackActive()
+			&& Monster->GetActorTransform().Equals(FallActorBefore, .05)
+			&& Monster->GetCapsuleComponent()->GetComponentTransform().Equals(FallCapsuleBefore, .05)
+			&& Source == FallSourceMesh.Get() && Source->IsVisible() && !Source->bHiddenInGame
+			&& (!Recoil || FMath::IsNearlyZero(Recoil->GetCurrentRecoilDegrees(), .01f));
+		const FVector Head = Source->GetBoneTransform(NeckEnd).GetLocation();
+		const FVector Hip = Source->GetBoneTransform(Pelvis).GetLocation();
+		const FVector ChestPosition = Source->GetBoneTransform(Chest).GetLocation();
+		const FVector LeftFoot = Source->GetBoneTransform(LeftToe).GetLocation();
+		const FVector RightFoot = Source->GetBoneTransform(RightToe).GetLocation();
+		const FVector HeadDelta = Head - FallHeadBefore;
+		const double Away = FVector::DotProduct(HeadDelta, FallDirection);
+		if (bOpenFinisherLanding && Frame == FallDeathFrame)
+		{
+			const double HeadJump = HeadDelta.Size();
+			Results += FString::Printf(TEXT("fall_case=%d lethal_frame_head_jump_cm=%.4f along_hit_cm=%.4f world_delta_cm=%.4f,%.4f,%.4f\n"),
+				FallCase, HeadJump, Away, HeadDelta.X, HeadDelta.Y, HeadDelta.Z);
+			Check(HeadJump <= 4.0, TEXT("lethal_frame_preserves_head_world_position_across_mesh_heading_change"));
+		}
+		const double BehindHip = FVector::DotProduct(Head - Hip, FallDirection);
+		const double HeadDrop = FallHeadBefore.Z - Head.Z;
+		const double MinimumClearance = FMath::Min(FMath::Min(Head.Z, ChestPosition.Z), FMath::Min3(Hip.Z, LeftFoot.Z, RightFoot.Z)) - Surface.Z;
+		const double Vertical = FMath::Abs(Head.Z - Hip.Z);
+		const double HeadAboveFloor = Head.Z - Surface.Z;
+		const double HipAboveFloor = Hip.Z - Surface.Z;
+		const double LeftToeAboveFloor = LeftFoot.Z - Surface.Z;
+		const double RightToeAboveFloor = RightFoot.Z - Surface.Z;
+		const bool bGroundedPose = bOpenFinisherLanding && Age >= .4 && Away >= 24.0 && BehindHip >= 20.0
+			&& HeadDrop >= 30.0 && Vertical <= 38.0 && MinimumClearance >= -12.0 && HipAboveFloor <= 72.0;
+		if (!bLanded && bGroundedPose)
+		{
+			bLanded = true;
+			Results += FString::Printf(TEXT("fall_case=%d landed_s=%.4f head_drop_cm=%.3f head_away_cm=%.3f head_behind_hip_cm=%.3f floor_clearance_cm=%.3f\n"),
+				FallCase, Age, HeadDrop, Away, BehindHip, MinimumClearance);
+		}
+		if (bOpenFinisherLanding && Age >= .70)
+		{
+			const bool bSettledGrounded = bGroundedPose && FMath::Max(HeadAboveFloor, HipAboveFloor) <= 55.0
+				&& FMath::Max(LeftToeAboveFloor, RightToeAboveFloor) <= 44.0;
+			if (!bObservedSettledPose)
+			{
+				Results += FString::Printf(TEXT("fall_case=%d settled_s=%.4f head_cm=%.3f hip_cm=%.3f left_toe_cm=%.3f right_toe_cm=%.3f\n"),
+					FallCase, Age, HeadAboveFloor, HipAboveFloor, LeftToeAboveFloor, RightToeAboveFloor);
+			}
+			bObservedSettledPose = true;
+			bSettledPoseMaintained &= bSettledGrounded;
+			if (!bLogicOnly && !bFallCaptureRequested && bSettledPoseMaintained)
+			{
+				bFallCaptureRequested = true;
+				FScreenshotRequest::RequestScreenshot(FallCapturePath(), false, false);
+			}
+		}
+		FallRows += FString::Printf(TEXT("%d,%d,%.4f,%s,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%d\n"),
+			FallCase, Frame, Age, *GetPathNameSafe(Clip), HeadDrop, Away, BehindHip, Vertical, MinimumClearance,
+			HeadAboveFloor, HipAboveFloor, LeftToeAboveFloor, RightToeAboveFloor, bCorpseInvariant ? 1 : 0);
+	}
+
+	bool AddFallObstruction()
+	{
+		FActorSpawnParameters Params;
+		Params.ObjectFlags = RF_Transient;
+		auto* Wall = World->SpawnActor<AActor>(Params);
+		if (!Wall) return false;
+		auto* Shape = NewObject<UBoxComponent>(Wall, NAME_None, RF_Transient);
+		Wall->AddInstanceComponent(Shape);
+		Wall->SetRootComponent(Shape);
+		Shape->SetBoxExtent(FVector(10.0, 130.0, 85.0));
+		Shape->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		Shape->SetCollisionObjectType(ECC_WorldStatic);
+		Shape->SetCollisionResponseToAllChannels(ECR_Block);
+		Shape->SetGenerateOverlapEvents(false);
+		Shape->SetCanEverAffectNavigation(false);
+		Shape->RegisterComponent();
+		const FVector Center = Monster->GetActorLocation();
+		FVector WallPosition = Center + FallDirection * 96.0;
+		WallPosition.Z = Surface.Z + 85.0;
+		Wall->SetActorLocationAndRotation(WallPosition, FallDirection.Rotation());
+		FHitResult Obstruction, AttackPath;
+		const FCollisionObjectQueryParams WorldStatic(ECC_WorldStatic);
+		const FCollisionQueryParams Query(SCENE_QUERY_STAT(KnuckleFallFixtureObstruction), false);
+		const bool bBlocksLanding = World->LineTraceSingleByObjectType(Obstruction, Center, Center + FallDirection * 130.0, WorldStatic, Query)
+			&& Obstruction.GetComponent() == Shape;
+		const bool bClearPunch = !World->LineTraceSingleByObjectType(AttackPath, Player->GetActorLocation(), Center, WorldStatic, Query);
+		Results += FString::Printf(TEXT("blocked_case_wall_center_behind_cm=96.0 wall_first_contact_behind_cm=%.3f attack_path_clear=%d\n"),
+			Obstruction.Distance, bClearPunch);
+		return bBlocksLanding && bClearPunch && Obstruction.Distance >= 80.0 && Obstruction.Distance <= 110.0;
+	}
+
+	void PrepareNextFallCase()
+	{
+		Player->GetCharacterMovement()->StopMovementImmediately();
+		Player->SetActorLocation(PlayerAnchor, false, nullptr, ETeleportType::TeleportPhysics);
+		Player->GetRogueAttributeSet()->RestoreVitals();
+		FallDirection = FallCase == 1 ? FVector::RightVector : FVector::ForwardVector;
+		Player->SetActorRotation(FallDirection.Rotation());
+		Controller->SetControlRotation(FallDirection.Rotation());
+		Controller->GetCombatTestComponent()->ExecuteAction(ERogue10mCombatTestAction::Clear);
+		if (!Check(SpawnAzathor(FallDirection, FallCase == 1 ? 0.0 : 180.0), TEXT("fresh_actual_azathor_for_next_death_case")))
+		{
+			Finish();
+			return;
+		}
+		if (FallCase == BlockedFallCase && !Check(AddFallObstruction(), TEXT("worldstatic_wall_blocks_landing_but_keeps_attack_path_clear")))
+		{
+			Finish();
+			return;
+		}
+		ComboStep = 0;
+		ComboFollowupReadyFrame = 0;
+		for (int32 Index = 0; Index < UE_ARRAY_COUNT(ComboSkills); ++Index)
+		{
+			ComboDamagePulses[Index] = 0;
+			ComboRecoilPulses[Index] = 0;
+			ComboPeakDegrees[Index] = 0.0f;
+		}
+		bFallHealthSeeded = bFallCaptureRequested = bSawFinisherClip = bSawStockDeathClip = bLanded = false;
+		bCorpseInvariant = true;
+		bObservedSettledPose = false;
+		bSettledPoseMaintained = true;
+		ResumeFrame = Frame + 18;
+		Stage = 7;
+	}
+
 	void Tick(float Delta)
 	{
 		++Frame;
-		if (Frame > 900 || (Stage >= 2 && (!Player.IsValid() || !Monster.IsValid() || Monster->IsDead())))
+		const bool bObserveFallDeath = bFinisherFall && Stage >= 8;
+		const int32 MaxFrames = bFinisherFall ? 1200 : 900;
+		if (Frame > MaxFrames || (Stage >= 2 && (!Player.IsValid()
+			|| ((!Monster.IsValid() || Monster->IsDead()) && !bObserveFallDeath)
+			|| (!Monster.IsValid() && Stage == 8))))
 		{
 			Check(false, TEXT("live_test_timed_out_or_lost_actor"));
 			Finish();
@@ -519,8 +791,18 @@ private:
 		}
 		else if (Stage == 3 && Player->GetCombatComponent()->GetAttackCooldownRemaining() <= 0.f)
 		{
-			Check(BeginAttack(false), TEXT("authored_control_basic_windup_started"));
-			++Stage;
+			if (bFinisherFall)
+			{
+				Player->SetActorRotation(FallDirection.Rotation());
+				Controller->SetControlRotation(FallDirection.Rotation());
+				ResumeFrame = Frame + 12;
+				Stage = 7;
+			}
+			else
+			{
+				Check(BeginAttack(false), TEXT("authored_control_basic_windup_started"));
+				++Stage;
+			}
 		}
 		else if (Stage == 4) SampleAttack(false);
 		else if (Stage == 5 && Frame >= ResumeFrame)
@@ -533,6 +815,7 @@ private:
 			&& Player->GetCombatComponent()->GetAttackCooldownRemaining() <= 0.f
 			&& !Player->GetCombatComponent()->IsComboSequenceActive(World->GetTimeSeconds())) BeginCombo();
 		else if (Stage == 8) SampleCombo();
+		else if (Stage == 9) SampleCorpse();
 		if (Failures && Stage <= 4 && AttackFrame == 0) Finish();
 	}
 
@@ -547,12 +830,21 @@ private:
 		const FString ResultPath = Output / TEXT("results.txt");
 		Check(FFileHelper::SaveStringToFile(Rows, *FramePath) && IFileManager::Get().FileSize(*FramePath) > 0,
 			TEXT("frame_evidence_written"));
+		if (bFinisherFall)
+		{
+			const FString FallPath = Output / TEXT("fall-frames.csv");
+			const FString ComboPath = Output / TEXT("combo-frames.csv");
+			Check(FFileHelper::SaveStringToFile(FallRows, *FallPath) && IFileManager::Get().FileSize(*FallPath) > 0
+				&& FFileHelper::SaveStringToFile(ComboRows, *ComboPath) && IFileManager::Get().FileSize(*ComboPath) > 0,
+				TEXT("per_case_fall_and_real_combo_evidence_written"));
+		}
 		Check(FFileHelper::SaveStringToFile(Results, *ResultPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM)
 			&& IFileManager::Get().FileSize(*ResultPath) > 0, TEXT("results_evidence_written"));
 		UE_LOG(LogRogue10m, Display, TEXT("KNUCKLE_LIVE_RECOIL_EVIDENCE frames=%s bytes=%lld results=%s bytes=%lld"),
 			*IFileManager::Get().GetFilenameOnDisk(*FramePath), IFileManager::Get().FileSize(*FramePath),
 			*IFileManager::Get().GetFilenameOnDisk(*ResultPath), IFileManager::Get().FileSize(*ResultPath));
-		UE_LOG(LogRogue10m, Display, TEXT("RESULT=KNUCKLE_LIVE_RECOIL_%s failures=%d"), Failures ? TEXT("FAILED") : TEXT("PASSED"), Failures);
+		UE_LOG(LogRogue10m, Display, TEXT("RESULT=KNUCKLE_LIVE_%s_%s failures=%d"),
+			bFinisherFall ? TEXT("FINISHER_FALL") : TEXT("RECOIL"), Failures ? TEXT("FAILED") : TEXT("PASSED"), Failures);
 		FPlatformMisc::RequestExitWithStatus(false, Failures ? 1 : 0);
 	}
 
@@ -561,12 +853,17 @@ private:
 	TWeakObjectPtr<ARogue10mCharacter> Player;
 	TWeakObjectPtr<ARogue10mBasicMonster> Monster;
 	TWeakObjectPtr<UPhysicsAsset> SourceBody;
+	TWeakObjectPtr<ACameraActor> Camera;
+	TWeakObjectPtr<USkeletalMeshComponent> FallSourceMesh;
 	FDelegateHandle TickHandle;
 	FString Output, Results;
 	FString Rows = TEXT("case,attack_frame,world_s,pattern_state,montage_id,attack_count,montage_s,monster_damage,recoil_count,recoil_deg,chest_cm,head_cm,pelvis_cm,feet_cm\n");
 	FString ComboRows = TEXT("combo_frame,skill,confirmed_pulse,damage,new_recoil,total_recoils,degrees\n");
-	FVector PlayerAnchor = FVector::ZeroVector, LockedOrigin = FVector::ZeroVector, LockedDirection = FVector::ZeroVector;
-	FTransform CapsuleTransform, SourceRelativeTransform;
+	FString FallRows = TEXT("case,frame,fall_age_s,clip,head_drop_cm,away_cm,behind_hip_cm,vertical_split_cm,min_clearance_cm,head_from_floor_cm,hip_from_floor_cm,left_toe_from_floor_cm,right_toe_from_floor_cm,invariant\n");
+	FVector Surface = FVector::ZeroVector, PlayerAnchor = FVector::ZeroVector;
+	FVector LockedOrigin = FVector::ZeroVector, LockedDirection = FVector::ZeroVector;
+	FVector FallDirection = FVector::ForwardVector, FallHeadBefore = FVector::ZeroVector;
+	FTransform CapsuleTransform, SourceRelativeTransform, FallCapsuleBefore, FallActorBefore;
 	FCollisionResponseContainer CapsuleResponses, SourceResponses;
 	ECollisionEnabled::Type CapsuleCollision = ECollisionEnabled::NoCollision, SourceCollision = ECollisionEnabled::NoCollision;
 	const FName Chest = TEXT("spine_04"), NeckEnd = TEXT("head"), Pelvis = TEXT("pelvis");
@@ -579,7 +876,12 @@ private:
 	int32 ComboStep = 0, ComboStartFrame = 0, ComboPreviousRecoil = 0, ComboFollowupReadyFrame = 0, FlurryCaptureFrame = 0;
 	int32 ComboDamagePulses[UE_ARRAY_COUNT(ComboSkills)] = {}, ComboRecoilPulses[UE_ARRAY_COUNT(ComboSkills)] = {};
 	float ComboPreviousHealth = 0.f, ComboPeakDegrees[UE_ARRAY_COUNT(ComboSkills)] = {}, FlurryPulsePeaks[ExpectedComboHits[2]] = {};
-	bool bFinished = false, bLogicOnly = false, bRecoilInvariant = true, bMontageContinuous = true;
+	int32 FallCase = 0, FallSeedFrame = 0, FallDeathFrame = 0, FallPlayerGold = 0, FallRunPhase = INDEX_NONE;
+	float FallLifeSpan = 0.f, FallPlayerExperience = 0.f;
+	bool bFinished = false, bLogicOnly = false, bRecoilInvariant = true, bMontageContinuous = true, bFinisherFall = false;
+	bool bFallHealthSeeded = false, bFallCaptureRequested = false, bSawFinisherClip = false, bSawStockDeathClip = false;
+	bool bLanded = false, bCorpseInvariant = true;
+	bool bObservedSettledPose = false, bSettledPoseMaintained = true;
 };
 
 static FAutoConsoleCommand Command(TEXT("Rogue10m.TestKnuckleLiveRecoil"), TEXT("Verify live Azathor knuckle hit recoil in an isolated standalone StartHub"),

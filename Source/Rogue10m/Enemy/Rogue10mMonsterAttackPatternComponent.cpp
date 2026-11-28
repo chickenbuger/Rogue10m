@@ -17,6 +17,7 @@
 #include "Components/DecalComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/OverlapResult.h"
+#include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/DamageType.h"
@@ -49,6 +50,89 @@ constexpr ERogue10mMonsterAttackType BossSequence[] = {
 bool IsRequiredBasicMaterialMissing(const URogue10mMonsterAttackPatternProfile* Profile, const UMaterialInterface* Material)
 {
 	return Profile && Profile->bEnableBossPatterns && Profile->bRequireBasicTelegraph && !Material;
+}
+
+bool HasFinisherLanding(const ARogue10mBasicMonster& Monster, const FTransform& MeshTransform, const FVector& Direction)
+{
+	const UWorld* World = Monster.GetWorld();
+	const double Scale = MeshTransform.GetScale3D().GetAbsMax();
+	if (!World || !FMath::IsFinite(Scale) || Scale <= UE_SMALL_NUMBER)
+	{
+		return false;
+	}
+
+	// The authored Garret fall reaches past the pelvis. Check the whole occupied strip.
+	const double Reach = 160.0 * Scale;
+	const double HalfWidth = 56.0 * Scale;
+	const FVector Origin = MeshTransform.GetLocation();
+	const FVector Side = FVector::CrossProduct(FVector::UpVector, Direction) * HalfWidth;
+	const FVector Up = FVector::UpVector;
+	const FCollisionQueryParams Query(SCENE_QUERY_STAT(KnuckleFinisherLanding), false, &Monster);
+	const FCollisionObjectQueryParams Objects(ECC_WorldStatic);
+	const auto TraceGround = [&](const FVector& At, FHitResult& Hit)
+	{
+		return World->LineTraceSingleByObjectType(Hit, At + Up * (38.0 * Scale), At - Up * (38.0 * Scale), Objects, Query)
+			&& Hit.ImpactNormal.Z >= 0.94;
+	};
+	FHitResult Ground;
+	if (!TraceGround(Origin, Ground) || FMath::Abs(Ground.ImpactPoint.Z - Origin.Z) > 12.0 * Scale)
+	{
+		return false;
+	}
+	for (double Fraction : {0.5, 1.0})
+	{
+		for (double Lateral : {-1.0, 0.0, 1.0})
+		{
+			FHitResult Sample;
+			if (!TraceGround(Origin + Direction * (Reach * Fraction) + Side * Lateral, Sample)
+				|| FMath::Abs(Sample.ImpactPoint.Z - Ground.ImpactPoint.Z) > 8.0 * Scale)
+			{
+				return false;
+			}
+		}
+	}
+	const FVector SweepStart(Origin.X, Origin.Y, Ground.ImpactPoint.Z + 64.0 * Scale);
+	const FCollisionShape Shape = FCollisionShape::MakeBox(FVector(20.0 * Scale, HalfWidth, 48.0 * Scale));
+	return !World->SweepTestByObjectType(SweepStart, SweepStart + Direction * Reach,
+		Direction.ToOrientationQuat(), Objects, Shape, Query);
+}
+
+float PlayDirectionalFinisherFall(ARogue10mBasicMonster& Monster, URogue10mHumanoidAnimInstance& Anim,
+	UAnimSequence& Fall, const FVector& FinisherDirection, FPoseSnapshot&& StartPose)
+{
+	USkeletalMeshComponent* Mesh = Monster.GetMesh();
+	const USkeletalMesh* Asset = Mesh ? Mesh->GetSkeletalMeshAsset() : nullptr;
+	const FVector Direction = FinisherDirection.GetSafeNormal2D();
+	if (!Asset || !StartPose.bIsValid || StartPose.SkeletalMeshName != Asset->GetFName()
+		|| Fall.GetSkeleton() != Asset->GetSkeleton() || Fall.IsValidAdditive() || Fall.HasRootMotion()
+		|| Direction.ContainsNaN() || Direction.IsNearlyZero() || Asset->GetRefSkeleton().GetNum() <= 0)
+	{
+		return 0.0f;
+	}
+	const int32 RootIndex = StartPose.BoneNames.IndexOfByKey(Asset->GetRefSkeleton().GetBoneName(0));
+	const FTransform Before = Mesh->GetComponentTransform();
+	if (!StartPose.LocalTransforms.IsValidIndex(RootIndex) || !HasFinisherLanding(Monster, Before, Direction))
+	{
+		return 0.0f;
+	}
+
+	const double YawDelta = FMath::FindDeltaAngleDegrees(Monster.GetActorRotation().Yaw, (-Direction).Rotation().Yaw);
+	FTransform After = Before;
+	After.SetRotation(FRotator(0.0, YawDelta, 0.0).Quaternion() * Before.GetRotation());
+	FTransform& Root = StartPose.LocalTransforms[RootIndex];
+	// Rebase only the starting root so changing the dead mesh heading does not snap its visible pose.
+	Root.SetTranslation(After.InverseTransformPosition(Before.TransformPosition(Root.GetTranslation())));
+	Root.SetRotation((After.GetRotation().Inverse() * Before.GetRotation() * Root.GetRotation()).GetNormalized());
+	if (!Anim.PlayDeathFromPose(Fall, MoveTemp(StartPose)))
+	{
+		return 0.0f;
+	}
+
+	Mesh->SetWorldRotation(After.GetRotation());
+	// Evaluate the rebased pose before rendering can show old bones at the new heading.
+	Mesh->TickAnimation(0.0f, false);
+	Mesh->RefreshBoneTransforms();
+	return Positive(Fall.GetPlayLength(), 0.8f) + 0.18f;
 }
 }
 
@@ -812,7 +896,7 @@ bool URogue10mMonsterAttackPatternComponent::ConsumeDeathStartPose(const UAnimIn
 	return true;
 }
 
-float URogue10mMonsterAttackPatternComponent::PlayDeathPresentation(FPoseSnapshot&& StartPose)
+float URogue10mMonsterAttackPatternComponent::PlayDeathPresentation(FPoseSnapshot&& StartPose, const FVector& FinisherDirection)
 {
 	CancelAttack();
 	if (GetWorld()) GetWorld()->GetTimerManager().ClearTimer(LocomotionTimer);
@@ -821,7 +905,17 @@ float URogue10mMonsterAttackPatternComponent::PlayDeathPresentation(FPoseSnapsho
  if (Profile->bUseHumanoidAnimInstance)
  {
   if (auto* Anim = Cast<URogue10mHumanoidAnimInstance>(Monster->GetMesh()->GetAnimInstance()))
+  {
+   if (StartPose.bIsValid && !FinisherDirection.IsNearlyZero())
+   {
+    if (UAnimSequence* Fall = Profile->DirectionalFinisherDeathAnimation.LoadSynchronous())
+    {
+     const float Duration = PlayDirectionalFinisherFall(*Monster, *Anim, *Fall, FinisherDirection, MoveTemp(StartPose));
+     if (Duration > 0.0f) { return Duration; }
+    }
+   }
    return Anim->PlayPresentation(Profile->DeathMontage.LoadSynchronous(), Profile->DeathAnimation.LoadSynchronous(), 0.f, 0.f, true) + 0.05f;
+  }
   return 0.f;
  }
 	if (UAnimSequence* Animation = Profile->DeathAnimation.LoadSynchronous())

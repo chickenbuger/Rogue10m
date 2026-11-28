@@ -344,6 +344,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Melee", meta=(ClampMin="0", ClampMax="32", Units="deg"))
 	float ConfirmedTargetRecoilDegrees = 0.0f;
 
+	/** Request a directional death presentation when the final authored Knuckle contact is lethal. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Melee")
+	bool bUseDirectionalLethalFall = false;
+
 	/** 공격 동작이 시작될 때 손 소켓에 재생할 UE 5.8 Niagara Cue입니다. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara")
 	TObjectPtr<UNiagaraSystem> CastEffect;
