@@ -17,6 +17,7 @@ BOXING = DIRECTION["BOXING"]
 ENERGY = BOXING["ENERGY"]
 LEVEL, STATION_CLASS = BOXING["LEVEL"], BOXING["STATION_CLASS"]
 COMBO_CLASS = "/Script/Rogue10m.Rogue10mKnuckleComboReviewStation"
+MELEE_VFX_CLASS = "/Script/Rogue10m.Rogue10mMeleeVfxComponent"
 WIDTH, HEIGHT = BOXING["WIDTH"], BOXING["HEIGHT"]
 prop, coords, require = BOXING["prop"], BOXING["coords"], BOXING["require"]
 asset_path = BOXING["asset_path"]
@@ -25,6 +26,7 @@ POSE_BONES, VIEW_BONES = DIRECTION["POSE_BONES"], DIRECTION["VIEW_BONES"]
 SKILLS = tuple(f"DA_Attack_Knuckle_Primary{index:02d}" for index in (1, 2, 3))
 EXPECTED_HITS = (1, 1, 6)
 FLURRY_FINISHER_IMPACT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact"
+FLURRY_GROUND_HAZE = "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze"
 PHASE_TOLERANCE = .085
 FIXED_FRAME = 1.0 / 60.0
 PULSE_HOLD = .16
@@ -38,8 +40,10 @@ CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
             (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"),
             (2, "flurry-weight"), (2, "flurry-ready"), (2, "flurry-orbit-late"), (2, "flurry-release-onset"),
             (2, "flurry-contact"), (2, "flurry-release"), (2, "flurry-ground"),
-            (2, "flurry-scorch"), (2, "flurry-held"))
+            (2, "flurry-aftermath"), (2, "flurry-scorch"), (2, "flurry-held"))
 GROUND_SECTIONS = {"wake": ("MeleeVfxMesh", 3), "scorch": ("KnuckleGroundScorch", 0)}
+HAZE_CAPTURES = ("jab-dust", "cross-smoke", "flurry-release-onset", "flurry-contact", "flurry-release",
+                 "flurry-ground", "flurry-aftermath", "flurry-scorch", "flurry-held")
 
 
 def rotation_values(rotation):
@@ -149,6 +153,7 @@ class ComboReview:
         self.editor = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
         self.combo_class = unreal.load_class(None, COMBO_CLASS)
         self.station_class = unreal.load_class(None, STATION_CLASS)
+        self.melee_vfx_class = unreal.load_class(None, MELEE_VFX_CLASS)
         self.report = {"map": LEVEL, "input": "programmatic K and G press and release through the PIE PlayerController input path",
                        "keyboard": [], "beats": [], "camera_samples": [], "screenshots": {}}
         self.deadline = time.monotonic() + 175.0
@@ -237,7 +242,9 @@ class ComboReview:
         return {**planned, "activated_seconds": fired, "active_observed": bool(component.is_active())}
 
     def start(self):
-        require(self.combo_class and self.station_class, "Cannot load Knuckle combo and SkillReview classes")
+        require(self.combo_class and self.station_class and self.melee_vfx_class,
+                "Cannot load Knuckle combo, SkillReview or melee VFX classes")
+        require(unreal.EditorAssetLibrary.does_asset_exist(FLURRY_GROUND_HAZE), "Missing Flurry ground haze package")
         require(not self.levels.is_in_play_in_editor(), "This test requires its own PIE session")
         require(not unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages(), "Save the map before QA")
         world = self.editor.get_editor_world()
@@ -420,6 +427,17 @@ class ComboReview:
         require(bool(geometry["wake"]["triangles"]) == (label != "flurry-scorch"),
                 f"Rendered ground lightning has the wrong lifetime at {label}")
         return geometry
+
+    def ground_haze(self, label):
+        vfx = self.combo.get_component_by_class(self.melee_vfx_class)
+        require(vfx, f"Missing the production melee VFX component at {label}")
+        active = int(vfx.get_active_ground_haze_count())
+        require(0 <= active <= 5, f"Ground haze exceeds the component budget at {label}: {active}")
+        if label in ("jab-dust", "cross-smoke", "flurry-release-onset", "flurry-held"):
+            require(active == 0, f"Ground haze appeared outside its aftermath window at {label}: {active}")
+        elif label in ("flurry-ground", "flurry-aftermath"):
+            require(active > 0, f"Ground haze is missing from the aftermath at {label}")
+        return {"asset": FLURRY_GROUND_HAZE, "active_components": active}
 
     def guide_geometry(self, beat, start_location):
         shot = self.shots[beat]
@@ -681,6 +699,8 @@ class ComboReview:
             ready = count == 8 and .095 <= age <= .129
         elif label == "flurry-ground":
             ready = count == 8 and .200 <= age <= .234
+        elif label == "flurry-aftermath":
+            ready = count == 8 and .345 <= age <= .379
         elif label == "flurry-scorch":
             ready = count == 8 and .510 <= age <= .545
         elif label == "flurry-held":
@@ -736,8 +756,10 @@ class ComboReview:
             if label in ("flurry-release-onset", "flurry-contact"):
                 require(impact["active_observed"], f"The final impact was inactive at {label}")
             self.pending["impact"] = impact
-        if label in ("flurry-release", "flurry-ground", "flurry-scorch"):
+        if label in ("flurry-release", "flurry-ground", "flurry-aftermath", "flurry-scorch"):
             self.pending["ground_geometry"] = self.flurry_ground_geometry(label)
+        if label in HAZE_CAPTURES:
+            self.pending["ground_haze"] = self.ground_haze(label)
         if label == "flurry-held":
             self.pending["fall_geometry"] = self.hold_geometry(attacker, defender)
         self.command_clock = time.monotonic() + 22.0

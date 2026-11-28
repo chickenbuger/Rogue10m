@@ -8,6 +8,8 @@ class UAnimInstance;
 class UAnimMontage;
 class UInstancedStaticMeshComponent;
 class UMaterialInterface;
+class UNiagaraComponent;
+class UNiagaraSystem;
 class UProceduralMeshComponent;
 class URogue10mAttackSkillData;
 class USkeletalMeshComponent;
@@ -51,6 +53,9 @@ public:
 		ERogue10mHandGatherStyle Style = ERogue10mHandGatherStyle::Standard);
 	void EndHandGather(uint32 ExecutionId);
 
+	UFUNCTION(BlueprintPure, Category="Rogue10m|Visual")
+	int32 GetActiveGroundHazeCount() const;
+
 #if !UE_BUILD_SHIPPING
 	int32 GetActiveImpactCount() const;
 	int32 GetActiveRangeCount() const;
@@ -61,6 +66,7 @@ public:
 	int32 GetActiveGroundDebrisCount() const { return GroundFragments.Num(); }
 	int32 GetGroundDebrisSpawnCount() const { return GroundDebrisSpawnCount; }
 	double GetLastGroundDebrisSpawnTime() const { return LastGroundDebrisSpawnTime; }
+	TArray<FVector> GetGroundHazeAnchorPoints() const;
 #endif
 
 protected:
@@ -136,11 +142,21 @@ private:
 		FVector Right;
 	};
 
+	struct FGroundHazeAnchor
+	{
+		FVector Position;
+		FVector Scale;
+		double Delay = 0.0;
+		TWeakObjectPtr<UNiagaraComponent> Component;
+		bool bStarted = false;
+	};
+
 	struct FGroundWake
 	{
 		TArray<FVector> Path;
 		TArray<FGroundWakeBranch> Branches;
 		TArray<FGroundScorchEdges> ScorchEdges;
+		TArray<FGroundHazeAnchor, TInlineAllocator<5>> HazeAnchors;
 		FVector Direction = FVector::ZeroVector;
 		double Time = 0.0;
 	};
@@ -164,6 +180,9 @@ private:
 	static void AddTrailSample(FTrailTrack& Track, FTrailSample Sample, double MinimumSpeed);
 	void DrawCues(double Now);
 	void DrawGroundWakes(double Now, const FVector& Origin);
+	static void PlanGroundHaze(FGroundWake& Wake, const FVector& Origin, const FVector& Side, double Spread, double ForwardLimit);
+	void StartGroundHaze(FGroundWake& Wake, double Age);
+	static void StopGroundHaze(const FGroundWake& Wake);
 	void DrawGroundDebris(double Now);
 
 	UPROPERTY(EditDefaultsOnly, Category="Rogue10m|Visual")
@@ -171,6 +190,9 @@ private:
 
 	UPROPERTY(EditDefaultsOnly, Category="Rogue10m|Visual")
 	TObjectPtr<UMaterialInterface> GroundScorchMaterial;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Visual", meta=(AllowPrivateAccess="true"))
+	TObjectPtr<UNiagaraSystem> GroundHazeSystem;
 
 	UPROPERTY(EditDefaultsOnly, Category="Rogue10m|Visual")
 	TObjectPtr<UStaticMesh> GroundDebrisMesh;

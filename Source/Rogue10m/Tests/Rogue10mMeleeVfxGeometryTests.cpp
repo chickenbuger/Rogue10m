@@ -403,13 +403,53 @@ bool FRogue10mFinisherGroundWakeTest::RunTest(const FString& Parameters)
 		Open.Bounds.Max.X, Open.Bounds.GetSize().Y, Open.TriangleVertices.Num() / 3,
 		Side.Bounds.GetSize().Y, Break.Bounds.Max.X));
 
-	AdvanceWake(54);
+	const auto SampleHaze = [this, &HasFloorAt](const URogue10mMeleeVfxComponent& Vfx, const TCHAR* Label)
+	{
+		const TArray<FVector> Anchors = Vfx.GetGroundHazeAnchorPoints();
+		TestTrue(FString::Printf(TEXT("%s has between one and five ground haze anchors"), Label),
+			Anchors.Num() >= 1 && Anchors.Num() <= 5);
+		for (const FVector& Anchor : Anchors)
+		{
+			TestTrue(FString::Printf(TEXT("%s haze anchor is finite and on traced ground"), Label),
+				!Anchor.ContainsNaN() && HasFloorAt(Anchor, Anchor.Z));
+		}
+		return Anchors;
+	};
+	const TArray<FVector> FlatHaze = SampleHaze(*Flat, TEXT("Flat floor"));
+	const TArray<FVector> RepeatHaze = SampleHaze(*FlatRepeat, TEXT("Repeated flat floor"));
+	const TArray<FVector> LedgeHaze = SampleHaze(*Ledge, TEXT("Side ledge"));
+	const TArray<FVector> GapHaze = SampleHaze(*Gap, TEXT("Forward gap"));
+	TestTrue(TEXT("The same origin and trace produce the same ground haze anchors"), FlatHaze == RepeatHaze);
+	TestTrue(TEXT("Flat ground supports haze on both flanks"),
+		FlatHaze.ContainsByPredicate([](const FVector& Anchor) { return Anchor.Y > 1.0; })
+		&& FlatHaze.ContainsByPredicate([](const FVector& Anchor) { return Anchor.Y < -1.0; }));
+	for (const FVector& Anchor : LedgeHaze)
+	{
+		TestTrue(TEXT("The haze stays on the same upper surface beside an 18 cm ledge"),
+			FMath::Abs(Anchor.Y - LedgeOrigin.Y) <= LedgeHalfWidth + 0.05 && FMath::IsNearlyZero(Anchor.Z, 0.05));
+	}
+	for (const FVector& Anchor : GapHaze)
+	{
+		TestTrue(TEXT("The haze does not skip over the open gap to the far floor"),
+			Anchor.X - GapOrigin.X <= GapNearEdge + 0.05);
+	}
+	AddInfo(FString::Printf(TEXT("KNUCKLE_GROUND_HAZE_QA flat_anchors=%d ledge_anchors=%d gap_anchors=%d"),
+		FlatHaze.Num(), LedgeHaze.Num(), GapHaze.Num()));
+
+	TestTrue(TEXT("The repeated wake owner moves after releasing ground haze"),
+		FlatRepeat->GetOwner()->SetActorLocation(FlatOrigin + FVector(55.0, 100.0, 20.0)));
+	AdvanceWake(12);
+	TestTrue(TEXT("Ground haze keeps its original world anchors at 350ms after its owner moves"),
+		FlatRepeat->GetGroundHazeAnchorPoints() == RepeatHaze);
+	AdvanceWake(42);
 	for (const auto* Vfx : Components)
 	{
 		auto* Mesh = FindCueMesh(*Vfx);
 		const auto* Section = Mesh ? Mesh->GetProcMeshSection(GroundWakeSection) : nullptr;
 		TestTrue(TEXT("The gold wake clears and stops ticking after its lifetime"),
 			(!Section || Section->ProcIndexBuffer.IsEmpty()) && !Vfx->IsComponentTickEnabled());
+		TestTrue(TEXT("Ground haze clears its anchors and active components after its lifetime"),
+			Vfx->GetGroundHazeAnchorPoints().IsEmpty() && Vfx->GetActiveGroundHazeCount() == 0);
 	}
 	return !HasAnyErrors();
 }

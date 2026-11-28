@@ -216,6 +216,7 @@ try {
     $processed = @($captures | Where-Object event -eq 'processed')
     $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } elseif ($KnuckleJabDischarge) { 63 } elseif ($KnuckleComboStep) { 59 } elseif ($KnuckleVolume) { 53 } else { 46 }
     if ($KnuckleFinisherRelease) { $expectedCaptures += 8 }
+    if ($KnuckleFinisherImpact) { $expectedCaptures += 2 }
     if ($requests.Count -ne $expectedCaptures -or $processed.Count -ne $expectedCaptures -or
         ($expectedCaptures -gt 0 -and @($requests.file | Select-Object -Unique).Count -ne $expectedCaptures)) {
         throw "Expected $expectedCaptures unique requested and processed screenshots."
@@ -267,8 +268,8 @@ try {
     if ($KnuckleFinisherRelease) {
         $missCase = if ($KnuckleJabDischarge) { 18 } else { 17 }
         $checks = @(
-            @{ Case = 7; Miss = 0; Damage = 6; Impact = 1; Phase = 'launch_finisher_in_flight'; OrbitPhase = 'finisher_orbit_peak' },
-            @{ Case = $missCase; Miss = 1; Damage = 0; Impact = 0; Phase = 'launch_finisher_miss_in_flight'; OrbitPhase = 'finisher_orbit_miss_peak' }
+            @{ Case = 7; Miss = 0; Damage = 6; Impact = 1; Phase = 'launch_finisher_in_flight'; OrbitPhase = 'finisher_orbit_peak'; AftermathPhase = 'finisher_aftermath'; AftermathAnchor = 'sixth_damage' },
+            @{ Case = $missCase; Miss = 1; Damage = 0; Impact = 0; Phase = 'launch_finisher_miss_in_flight'; OrbitPhase = 'finisher_orbit_miss_peak'; AftermathPhase = 'finisher_miss_aftermath'; AftermathAnchor = 'last_launch' }
         )
         foreach ($check in $checks) {
             $capture = @($processed | Where-Object phase -eq $check.Phase)
@@ -302,6 +303,29 @@ try {
                     throw "Missing dedicated Flurry impact evidence for case $($check.Case)."
                 }
                 Write-Output $impactLine[0].Line
+                $hazeMarker = "KNUCKLE_FINISHER_GROUND_HAZE case=$($check.Case) miss=$($check.Miss) "
+                $hazeLine = @(Select-String -LiteralPath $log -SimpleMatch $hazeMarker)
+                if ($hazeLine.Count -ne 1 -or
+                    $hazeLine[0].Line -notmatch 'peak_sites=(?<sites>\d+) first_after_sixth=(?<delay>-?\d+\.\d+) remaining=0\s*$' -or
+                    ($check.Miss -and ([int]$Matches.sites -ne 0 -or [double]$Matches.delay -ge 0)) -or
+                    (-not $check.Miss -and ([int]$Matches.sites -le 0 -or [double]$Matches.delay -le 0))) {
+                    throw "Missing Flurry ground haze timing and cleanup evidence for case $($check.Case)."
+                }
+                $aftermathRequest = @($requests | Where-Object phase -eq $check.AftermathPhase)
+                $aftermathCapture = @($processed | Where-Object phase -eq $check.AftermathPhase)
+                $aftermathMarker = "KNUCKLE_FINISHER_AFTERMATH case=$($check.Case) miss=$($check.Miss) anchor=$($check.AftermathAnchor) "
+                $aftermathLine = @(Select-String -LiteralPath $log -SimpleMatch $aftermathMarker)
+                if ($aftermathRequest.Count -ne 1 -or $aftermathCapture.Count -ne 1 -or $aftermathLine.Count -ne 1 -or
+                    $aftermathLine[0].Line -notmatch 'frame=(?<frame>\d+) elapsed=(?<elapsed>\d+\.\d+) active_sites=(?<sites>\d+)\s*$' -or
+                    $aftermathRequest[0].file -ne $aftermathCapture[0].file -or
+                    [int]$aftermathRequest[0].fixture_frame -ne [int]$Matches.frame -or
+                    [double]$Matches.elapsed -lt .20 -or [double]$Matches.elapsed -gt .25 -or
+                    ($check.Miss -and [int]$Matches.sites -ne 0) -or (-not $check.Miss -and [int]$Matches.sites -le 0)) {
+                    throw "Missing timed Flurry aftermath capture for case $($check.Case)."
+                }
+                Write-Output $hazeLine[0].Line
+                Write-Output $aftermathLine[0].Line
+                Write-Output $aftermathCapture[0].file
             }
         }
     }

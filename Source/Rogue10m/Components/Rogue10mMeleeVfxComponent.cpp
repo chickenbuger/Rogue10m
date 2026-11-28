@@ -14,6 +14,9 @@
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
 #include "Math/RandomStream.h"
+#include "NiagaraComponent.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
 #include "ProceduralMeshComponent.h"
 #include "Rogue10mAttackSkillData.h"
 #include "Rogue10mMeleeVfxGeometry.h"
@@ -23,6 +26,7 @@ namespace
 {
 constexpr TCHAR MaterialPath[] = TEXT("/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability");
 constexpr TCHAR GroundScorchMaterialPath[] = TEXT("/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_KnuckleGroundScorch.M_KnuckleGroundScorch");
+constexpr TCHAR GroundHazeSystemPath[] = TEXT("/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze.NS_KnuckleEnergy_FlurryGroundHaze");
 constexpr TCHAR GroundDebrisMeshPath[] = TEXT("/Game/StarterContent/Props/SM_Rock.SM_Rock");
 constexpr int32 MaxTrails = 4;
 constexpr int32 MaxSamplesPerTrack = 24;
@@ -47,6 +51,9 @@ constexpr double GroundSurfaceDeviationCm = 5.0;
 constexpr double GroundWakeSampleSpacingCm = 22.0;
 constexpr int32 GroundWakeMaxBranchSteps = 8;
 constexpr int32 GroundWakeMaxSurfaceQueries = 320;
+constexpr double GroundHazeLiftCm = 17.0;
+constexpr double GroundHazeDuration = 0.76;
+constexpr double GroundHazeMaxStartLateness = 0.14;
 constexpr double EmphasizedRangeDuration = 0.60;
 constexpr int32 MaxGroundFragments = 48;
 constexpr double GroundFragmentSettleSeconds = 0.060;
@@ -436,9 +443,11 @@ URogue10mMeleeVfxComponent::URogue10mMeleeVfxComponent()
 
 	static ConstructorHelpers::FObjectFinderOptional<UMaterialInterface> Material(MaterialPath, LOAD_NoWarn);
 	static ConstructorHelpers::FObjectFinderOptional<UMaterialInterface> ScorchMaterial(GroundScorchMaterialPath, LOAD_NoWarn);
+	static ConstructorHelpers::FObjectFinderOptional<UNiagaraSystem> HazeSystem(GroundHazeSystemPath, LOAD_NoWarn);
 	static ConstructorHelpers::FObjectFinderOptional<UStaticMesh> DebrisMesh(GroundDebrisMeshPath, LOAD_NoWarn);
 	CueMaterial = Material.Get();
 	GroundScorchMaterial = ScorchMaterial.Get();
+	GroundHazeSystem = HazeSystem.Get();
 	GroundDebrisMesh = DebrisMesh.Get();
 }
 
@@ -1285,6 +1294,11 @@ void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVe
 		AddBranch(Index, -SideSign, Pattern.FRandRange(0.46f, 0.78f), false);
 	}
 
+	if (GroundHazeSystem)
+	{
+		PlanGroundHaze(Wake, Origin, Side, Spread, ForwardLimit);
+	}
+
 	if (!GroundScorchMaterial)
 	{
 		GroundScorchMaterial = LoadObject<UMaterialInterface>(nullptr, GroundScorchMaterialPath, nullptr, LOAD_NoWarn);
@@ -1332,10 +1346,105 @@ void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVe
 	Wake.Time = World->GetTimeSeconds();
 	if (GroundWakes.Num() == MaxRanges)
 	{
+		StopGroundHaze(GroundWakes[0]);
 		GroundWakes.RemoveAt(0, EAllowShrinking::No);
 	}
 	GroundWakes.Add(MoveTemp(Wake));
 	SetComponentTickEnabled(true);
+}
+
+void URogue10mMeleeVfxComponent::PlanGroundHaze(FGroundWake& Wake, const FVector& Origin,
+	const FVector& Side, double Spread, double ForwardLimit)
+{
+	struct FHazeSite
+	{
+		double Along;
+		double Side;
+		double Scale;
+		double Delay;
+	};
+	constexpr FHazeSite Sites[] = {
+		{0.27, -0.70, 1.11, 0.070}, {0.39, 0.64, 0.87, 0.092},
+		{0.52, -0.94, 1.03, 0.100}, {0.65, 0.85, 1.17, 0.120},
+		{0.78, -0.52, 0.82, 0.138}
+	};
+	const double FirstForward = FVector::DotProduct(Wake.Path[0] - Origin, Wake.Direction);
+	for (const FHazeSite& Site : Sites)
+	{
+		const double TargetForward = FMath::Lerp(FirstForward, ForwardLimit, Site.Along);
+		const double TargetSide = Spread * Site.Side;
+		const FVector* Best = nullptr;
+		double BestScore = TNumericLimits<double>::Max();
+		for (const FGroundWakeBranch& Branch : Wake.Branches)
+		{
+			for (int32 Index = 1; Index < Branch.Path.Num(); ++Index)
+			{
+				const FVector& Point = Branch.Path[Index];
+				const double Lateral = FVector::DotProduct(Point - Origin, Side);
+				const double Along = FVector::DotProduct(Point - Origin, Wake.Direction);
+				if (Lateral * FMath::Sign(Site.Side) < 12.0 || ForwardLimit - Along < 25.0)
+				{
+					continue;
+				}
+				const double Score = FMath::Square(Along - TargetForward) + FMath::Square(Lateral - TargetSide);
+				if (Score < BestScore)
+				{
+					Best = &Point;
+					BestScore = Score;
+				}
+			}
+		}
+		if (Best && !Wake.HazeAnchors.ContainsByPredicate([Best](const FGroundHazeAnchor& Anchor)
+			{ return FVector::DistSquared2D(Anchor.Position, *Best) < FMath::Square(28.0); }))
+		{
+			const double Clearance = ForwardLimit - FVector::DotProduct(*Best - Origin, Wake.Direction);
+			const FVector Scale(FMath::Min(Site.Scale, Clearance / 52.0), Site.Scale, Site.Scale);
+			Wake.HazeAnchors.Add({*Best - FVector::UpVector * GroundWakeLiftCm, Scale, Site.Delay, {}, false});
+		}
+	}
+}
+
+void URogue10mMeleeVfxComponent::StartGroundHaze(FGroundWake& Wake, double Age)
+{
+	for (FGroundHazeAnchor& Anchor : Wake.HazeAnchors)
+	{
+		if (Anchor.bStarted || Age < Anchor.Delay)
+		{
+			continue;
+		}
+		Anchor.bStarted = true;
+		if (Age - Anchor.Delay <= GroundHazeMaxStartLateness)
+		{
+			const FVector Center = Anchor.Position + FVector::UpVector * GroundHazeLiftCm;
+			Anchor.Component = UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+				this, GroundHazeSystem, Center, Wake.Direction.Rotation(), Anchor.Scale);
+		}
+	}
+}
+
+void URogue10mMeleeVfxComponent::StopGroundHaze(const FGroundWake& Wake)
+{
+	for (const FGroundHazeAnchor& Anchor : Wake.HazeAnchors)
+	{
+		if (UNiagaraComponent* Component = Anchor.Component.Get())
+		{
+			Component->DestroyComponent();
+		}
+	}
+}
+
+int32 URogue10mMeleeVfxComponent::GetActiveGroundHazeCount() const
+{
+	int32 Count = 0;
+	for (const FGroundWake& Wake : GroundWakes)
+	{
+		for (const FGroundHazeAnchor& Anchor : Wake.HazeAnchors)
+		{
+			const UNiagaraComponent* Component = Anchor.Component.Get();
+			Count += Component && Component->IsActive();
+		}
+	}
+	return Count;
 }
 
 bool URogue10mMeleeVfxComponent::EnsureGroundDebrisMesh()
@@ -1505,10 +1614,24 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 	SampleTrails(Now);
 	Ranges.RemoveAll([Now](const FRangeCue& Range) { return Now - Range.Time >= Range.Duration; });
 	Impacts.RemoveAll([Now](const FImpactCue& Impact) { return Now - Impact.Time >= ImpactDuration(Impact.Tier); });
+	for (FGroundWake& Wake : GroundWakes)
+	{
+		const double Age = Now - Wake.Time;
+		if (Age < GroundHazeDuration)
+		{
+			StartGroundHaze(Wake, Age);
+		}
+	}
 	GroundWakes.RemoveAll([Now](const FGroundWake& Wake)
 	{
-		const double Duration = Wake.ScorchEdges.IsEmpty() ? GroundWakeDuration : GroundScorchDuration;
-		return Now - Wake.Time >= GroundWakeDelay + Duration;
+		const double GroundDuration = GroundWakeDelay + (Wake.ScorchEdges.IsEmpty() ? GroundWakeDuration : GroundScorchDuration);
+		const double Duration = Wake.HazeAnchors.IsEmpty() ? GroundDuration : FMath::Max(GroundDuration, GroundHazeDuration);
+		if (Now - Wake.Time < Duration)
+		{
+			return false;
+		}
+		StopGroundHaze(Wake);
+		return true;
 	});
 	if (Now >= GatherEnd)
 	{
@@ -1529,6 +1652,10 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 void URogue10mMeleeVfxComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	SetComponentTickEnabled(false);
+	for (const FGroundWake& Wake : GroundWakes)
+	{
+		StopGroundHaze(Wake);
+	}
 	if (CueMesh)
 	{
 		CueMesh->DestroyComponent();
@@ -1553,6 +1680,19 @@ void URogue10mMeleeVfxComponent::EndPlay(const EEndPlayReason::Type EndPlayReaso
 }
 
 #if !UE_BUILD_SHIPPING
+TArray<FVector> URogue10mMeleeVfxComponent::GetGroundHazeAnchorPoints() const
+{
+	TArray<FVector> Points;
+	for (const FGroundWake& Wake : GroundWakes)
+	{
+		for (const FGroundHazeAnchor& Anchor : Wake.HazeAnchors)
+		{
+			Points.Add(Anchor.Position);
+		}
+	}
+	return Points;
+}
+
 int32 URogue10mMeleeVfxComponent::GetActiveImpactCount() const { return Impacts.Num(); }
 int32 URogue10mMeleeVfxComponent::GetActiveRangeCount() const { return Ranges.Num(); }
 

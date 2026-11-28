@@ -1,0 +1,141 @@
+{
+  "base_commit": "9128351ef9b3495f4808d0442567c38c1cc92789",
+  "unreal_editor_5_8_build": "Succeeded",
+  "authoring": {
+    "system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze",
+    "source": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact",
+    "sha256": "BD244D228A803713009F0FC6B9024C406917166267DAF9E6D39350DFE6ADD25D",
+    "emitters": [
+      {
+        "emitterName": "ImpactHaze",
+        "bEnabled": true,
+        "simTarget": "CPUSim",
+        "rendererClasses": [
+          {
+            "refPath": "/Script/Niagara.NiagaraMeshRendererProperties"
+          }
+        ]
+      }
+    ],
+    "compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "original_material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze",
+    "first_compile_failure": "VectorVM does not support float smoothstep(float, float, float)",
+    "first_log_errors": 9,
+    "retry_new_errors": 0,
+    "final_author_log_errors": 0
+  },
+  "review": {
+    "resolution_px": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "screenshots": 16,
+    "hit_reactions": 8,
+    "range_pulses": 8,
+    "range_size_cm": [
+      165.0,
+      88.0
+    ],
+    "after_final_hit": [
+      {
+        "label": "flurry-release-onset",
+        "age_ms": 16.667,
+        "active_sites": 0
+      },
+      {
+        "label": "flurry-contact",
+        "age_ms": 50.417,
+        "active_sites": 0
+      },
+      {
+        "label": "flurry-release",
+        "age_ms": 100.833,
+        "active_sites": 3
+      },
+      {
+        "label": "flurry-ground",
+        "age_ms": 201.25,
+        "active_sites": 5
+      },
+      {
+        "label": "flurry-aftermath",
+        "age_ms": 351.667,
+        "active_sites": 5
+      },
+      {
+        "label": "flurry-scorch",
+        "age_ms": 518.75,
+        "active_sites": 5
+      },
+      {
+        "label": "flurry-held",
+        "age_ms": 852.5,
+        "active_sites": 0
+      }
+    ],
+    "log_errors": 0
+  },
+  "native_geometry": {
+    "results": [
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+        "state": "Success",
+        "errors": 0
+      }
+    ],
+    "flat_anchors": 5,
+    "ledge_18_cm_anchors": 5,
+    "gap_44_cm_anchors": 3,
+    "world_anchor_after_owner_move_seconds": 0.35,
+    "all_effects_retired_at_seconds": 1.05,
+    "log_errors": 0
+  },
+  "start_hub": {
+    "programmatic_input_cases": 18,
+    "screenshots": 69,
+    "preserved_saves": 34,
+    "hit": {
+      "first_haze_after_sixth_damage_seconds": 0.083333,
+      "peak_haze_sites": 5,
+      "sites_at_200_ms": 5,
+      "remaining_at_recovery": 0
+    },
+    "miss": {
+      "damage_pulses": 0,
+      "peak_haze_sites": 0,
+      "sites_at_200_ms": 0,
+      "remaining_at_recovery": 0
+    },
+    "damage_times_seconds_since_acceptance": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "matches_baseline_contact_timing": true,
+    "wrist_pose_delta_at_sixth_damage_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_wrist_forward_loss_delta_at_plus_50_ms_cm": 0.0,
+    "log_errors": 0
+  }
+}
