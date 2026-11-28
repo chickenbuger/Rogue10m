@@ -1,0 +1,14 @@
+Initial asset authoring (author.log)
+AttributeError: module 'unreal' has no attribute 'MaterialExpressionMultiplyAdd'
+
+Asset authoring retry (author-retry.log)
+Replaced the unavailable expression with separate multiply and add nodes.
+Output log errors: 0
+KNUCKLE_REFERENCE43_MESHES_READY count=3
+KNUCKLE_ENERGY_APPLIED skills=3 stations=3 launch_cues=8 impact_cues=8
+KNUCKLE_REFERENCE43_ASSETS_DONE
+KNUCKLE_VOLUME_NIAGARA_SAVED /Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch
+KNUCKLE_VOLUME_NIAGARA_SAVED /Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact
+
+Editor build (knuckle-reference43-build.log)
+Result: Succeeded

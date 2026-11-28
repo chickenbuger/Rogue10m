@@ -3962,3 +3962,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 중심광, 원호, 불티, 연무를 순서대로 방출한다. 백열난무 마지막 명중은 지면을 타고 가는 금빛 잔광을 남긴다.
 - Editor 빌드와 Niagara 검사, SkillReview 타격 8회·효과 16개, 실제 3인칭 전투 15개·캡처 53장을 검증했다.
 - [설계](../Feature/architect/2026-11-28_knuckle-fighter-reference.md) · [결과](../Feature/doc/2026-11-28_knuckle-fighter-reference.md)
+
+### Sprint#43-1 — 너클 판정 범위와 백열난무 방전
+
+- **목표** 너클 발사 기운과 판정 경계를 동시에 읽을 수 있게 하고 백열난무의 마지막 타격과 바닥 방전을 선명하게 한다.
+- **변경** SkillReview에서 너클 3종의 판정 윤곽을 계속 표시하고 이름표에 치수를 넣었다. 백열난무가 두 손을 벌려 축기한 뒤 오른손을 내밀며, 명중 뒤 갈라지는 방전과 그을음이 남는다.
+- **검증** 세 스테이션의 전방 165cm, 가로 88cm 경계와 회복 뒤 지속을 확인했다. 실제 3인칭 전투 15건과 720p 캡처 53장을 통과했다.
+- **상태** Editor 빌드, SkillReview 렌더링, 전투 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-fighter-discharge.md) · [결과](../Feature/doc/2026-11-28_knuckle-fighter-discharge.md)

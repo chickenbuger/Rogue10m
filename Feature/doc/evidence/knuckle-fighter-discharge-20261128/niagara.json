@@ -1,0 +1,301 @@
+{
+  "NS_KnuckleEnergy_Launch": {
+    "compile": "UpToDate",
+    "errors": 0,
+    "warnings": 0,
+    "layers": {
+      "StormStroke": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStrikeArc.SM_KnuckleStrikeArc",
+        "scale_xyz": [
+          3.06,
+          3.35,
+          3.27
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume",
+        "inputs": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0
+          },
+          "Lifetime Min": {
+            "value": 0.14300000667572021
+          },
+          "Lifetime Max": {
+            "value": 0.1850000023841858
+          },
+          "Color": {
+            "r": 1.2200000286102295,
+            "g": 3.4200000762939453,
+            "b": 8.050000190734863,
+            "a": 0.8299999833106995
+          },
+          "Cone Axis": {
+            "x": 1,
+            "y": 0,
+            "z": 0.03999999910593033
+          }
+        }
+      },
+      "DirectionalBurst": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleEnergyWisp.SM_KnuckleEnergyWisp",
+        "scale_xyz": [
+          0.62,
+          0.17,
+          0.17
+        ],
+        "facing": "Velocity",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume",
+        "inputs": {
+          "Spawn Count": {
+            "value": 10
+          },
+          "Spawn Time": {
+            "value": 0.009999999776482582
+          },
+          "Lifetime Min": {
+            "value": 0.0820000022649765
+          },
+          "Lifetime Max": {
+            "value": 0.1459999978542328
+          },
+          "Color": {
+            "r": 0.5099999904632568,
+            "g": 2.3499999046325684,
+            "b": 6.75,
+            "a": 0.6600000262260437
+          },
+          "Cone Axis": {
+            "x": 1,
+            "y": 0,
+            "z": 0.03500000014901161
+          }
+        }
+      },
+      "JadeCurrent": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStrikeCoil.SM_KnuckleStrikeCoil",
+        "scale_xyz": [
+          2.01,
+          1.79,
+          1.89
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume",
+        "inputs": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0.01600000075995922
+          },
+          "Lifetime Min": {
+            "value": 0.16200000047683716
+          },
+          "Lifetime Max": {
+            "value": 0.2240000069141388
+          },
+          "Color": {
+            "r": 5.800000190734863,
+            "g": 2.7200000286102295,
+            "b": 0.38999998569488525,
+            "a": 0.7200000286102295
+          },
+          "Cone Axis": {
+            "x": 1,
+            "y": 0,
+            "z": 0.019999999552965164
+          }
+        }
+      }
+    },
+    "sha256": "3137ef8e1e7dd46c7d2aac09266fc3caf0bbf08731fbb23e5ef382ad44982a5a"
+  },
+  "NS_KnuckleEnergy_Impact": {
+    "compile": "UpToDate",
+    "errors": 0,
+    "warnings": 0,
+    "layers": {
+      "ImpactCore": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleImpactStar.SM_KnuckleImpactStar",
+        "scale_xyz": [
+          0.47,
+          0.46,
+          0.49
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume",
+        "inputs": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0
+          },
+          "Lifetime Min": {
+            "value": 0.04100000113248825
+          },
+          "Lifetime Max": {
+            "value": 0.06300000101327896
+          },
+          "Color": {
+            "r": 8.100000381469727,
+            "g": 6.800000190734863,
+            "b": 4.699999809265137,
+            "a": 0.9900000095367432
+          },
+          "Cone Axis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "DirectionalBurst": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleEnergyWisp.SM_KnuckleEnergyWisp",
+        "scale_xyz": [
+          0.82,
+          0.17,
+          0.17
+        ],
+        "facing": "Velocity",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume",
+        "inputs": {
+          "Spawn Count": {
+            "value": 17
+          },
+          "Spawn Time": {
+            "value": 0
+          },
+          "Lifetime Min": {
+            "value": 0.05400000140070915
+          },
+          "Lifetime Max": {
+            "value": 0.1120000034570694
+          },
+          "Color": {
+            "r": 2.0999999046325684,
+            "g": 3.700000047683716,
+            "b": 5.559999942779541,
+            "a": 0.8199999928474426
+          },
+          "Cone Axis": {
+            "x": -1,
+            "y": 0,
+            "z": 0.11999999731779099
+          }
+        }
+      },
+      "JadeSeal": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStrikeCoil.SM_KnuckleStrikeCoil",
+        "scale_xyz": [
+          2.32,
+          3.36,
+          3.68
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume",
+        "inputs": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0.017000000923871994
+          },
+          "Lifetime Min": {
+            "value": 0.1459999978542328
+          },
+          "Lifetime Max": {
+            "value": 0.19599999487400055
+          },
+          "Color": {
+            "r": 6.800000190734863,
+            "g": 3.2200000286102295,
+            "b": 0.3700000047683716,
+            "a": 0.7300000190734863
+          },
+          "Cone Axis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "Scale Factor": {
+            "hlslExpression": "float3(1.0, lerp(0.26, 1.50, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 3.5)), lerp(0.26, 1.50, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 3.5)))"
+          }
+        }
+      },
+      "GoldSplinters": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleEnergyWisp.SM_KnuckleEnergyWisp",
+        "scale_xyz": [
+          0.46,
+          0.12,
+          0.12
+        ],
+        "facing": "Velocity",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume",
+        "inputs": {
+          "Spawn Count": {
+            "value": 29
+          },
+          "Spawn Time": {
+            "value": 0.03099999949336052
+          },
+          "Lifetime Min": {
+            "value": 0.0949999988079071
+          },
+          "Lifetime Max": {
+            "value": 0.18799999356269836
+          },
+          "Color": {
+            "r": 5.400000095367432,
+            "g": 2.1700000762939453,
+            "b": 0.20000000298023224,
+            "a": 0.8799999952316284
+          },
+          "Cone Axis": {
+            "x": -1,
+            "y": 0,
+            "z": 0.18000000715255737
+          }
+        }
+      },
+      "ImpactHaze": {
+        "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+        "scale_xyz": [
+          2.49,
+          2.16,
+          0.66
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+        "inputs": {
+          "Spawn Count": {
+            "value": 6
+          },
+          "Spawn Time": {
+            "value": 0.03799999877810478
+          },
+          "Lifetime Min": {
+            "value": 0.12600000202655792
+          },
+          "Lifetime Max": {
+            "value": 0.18199999630451202
+          },
+          "Color": {
+            "r": 0.2800000011920929,
+            "g": 0.1899999976158142,
+            "b": 0.10999999940395355,
+            "a": 0.44999998807907104
+          },
+          "Cone Axis": {
+            "x": -1,
+            "y": 0,
+            "z": -0.46000000834465027
+          }
+        }
+      }
+    },
+    "sha256": "2b13075eb7e4693babe742d4b97e6490f2665a7822b16066c60ac6d382941eda"
+  }
+}

@@ -112,3 +112,14 @@ AnimationReview 옆에 VFXReview를 추가했다. Play에서 24개 이펙트를 
 ## Notion 요약 후보 — 너클 동작과 타격 연출
 
 권투 3연계에 두 주먹의 축기와 뚜렷한 마지막 오른손 타격을 넣었다. 충격의 중심광에서 금빛 불티와 지면 잔광으로 이어지는 순서를 전투와 SkillReview에 적용했다.
+
+## 너클 판정 범위와 백열난무 방전
+
+- SkillReview에서 연환권, 붕권, 백열난무의 전방 165cm와 가로 88cm 기본 판정을 민트색 윤곽으로 계속 표시한다. 이름표는 옆으로 옮기고 치수를 넣었다.
+- 백열난무 6타 직전 두 손의 가로 간격은 27.06cm에서 70.13cm로 넓어졌다. 주먹에서 뻗는 청백색 기운, 명중점의 백색 섬광, 바닥을 가르는 금빛 방전과 그을음을 적용했다.
+- 3인칭 프로그램 입력으로 전투 15건과 720p 캡처 53장을 확인했다. 붕권이 빗나가도 판정 윤곽을 볼 수 있다.
+- [SkillReview 범위 화면](20261128_KnuckleFighterDischarge/knuckle-attack-range.png) · [애니메이션 기록](20261128_KnuckleFighterDischarge/AnimationRecord.md) · [구현과 검증](../Feature/doc/2026-11-28_knuckle-fighter-discharge.md)
+
+## Notion 요약 후보 — 너클 판정과 타격 연출
+
+너클 3종의 기본 판정 윤곽을 SkillReview에 계속 표시하고 실제 치수를 이름표에 넣었다. 백열난무는 두 손을 벌려 마지막 타격을 준비하고, 명중 뒤 금빛 방전과 짧은 그을음을 남긴다.

@@ -1,0 +1,65 @@
+{
+  "meshes": {
+    "SM_KnuckleStrikeArc": {
+      "package": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStrikeArc",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume",
+      "axis": "local X runs from fist to target",
+      "strands": 10,
+      "vertices": 1044,
+      "triangles": 2048,
+      "bounds_min_cm": [
+        -67.0,
+        -14.9,
+        -15.4
+      ],
+      "bounds_max_cm": [
+        74.0,
+        17.6,
+        15.2
+      ],
+      "sha256": "e9d9c5fd1fbcc909305a683eadb330f6d9da29620a766cd814dd946f8c52a1d2"
+    },
+    "SM_KnuckleStrikeCoil": {
+      "package": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStrikeCoil",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume",
+      "axis": "thin separated arcs around local X",
+      "strands": 7,
+      "vertices": 598,
+      "triangles": 1168,
+      "bounds_min_cm": [
+        -25.079,
+        -49.834,
+        -37.594
+      ],
+      "bounds_max_cm": [
+        14.054,
+        52.704,
+        39.596
+      ],
+      "sha256": "db70e4f02adcfb4bfcfd708fca4957528e6dfc315ed7c4e59b4697f52a56eebc"
+    },
+    "SM_KnuckleImpactStar": {
+      "package": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleImpactStar",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume",
+      "axis": "radial rays begin at the impact pivot",
+      "strands": 18,
+      "vertices": 900,
+      "triangles": 1728,
+      "bounds_min_cm": [
+        -45.333,
+        -36.462,
+        -45.869
+      ],
+      "bounds_max_cm": [
+        30.833,
+        27.71,
+        41.195
+      ],
+      "sha256": "5690f333530cea3aae0e6bc58f483f96cda0782d22f8f46096b07b3e69751eee"
+    }
+  },
+  "ground_scorch_material": {
+    "package": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_KnuckleGroundScorch",
+    "sha256": "5e7cbdb82d6fb6871fb7d0f4c63c3af552b370a8724dc3c977633b213927be65"
+  }
+}

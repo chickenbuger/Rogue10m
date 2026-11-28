@@ -48,6 +48,9 @@ def main():
         sequence = AUTHOR["require_asset"](sequence_path, unreal.AnimSequence)
         times = {"ready": 0.0, "load": first * 0.40, "first_contact": first, "last_contact": last,
                  "recovery": montage.get_play_length() * 0.86}
+        if count > 1:
+            times["finisher_load"] = last - 0.5 * speed * float(get(skill, "hit_interval"))
+            times["finisher_follow_through"] = last + 0.062
         previous.append({"montage": montage, "sequence": sequence, "timing": times,
                          "poses": pose_samples(read_poses, sequence, times),
                          "anchors": json.loads(assets.get_metadata_tag(montage, contact_tag))})

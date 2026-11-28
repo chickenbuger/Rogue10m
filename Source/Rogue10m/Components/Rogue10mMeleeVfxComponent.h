@@ -27,6 +27,8 @@ public:
 	void EndTrail(uint32 ExecutionId);
 	void ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword,
 		bool bEmphasized = false, float DurationOverride = 0.0f, uint32 ExecutionId = 0);
+	/** Draw the fixed footprint of a review station without starting the cue tick. */
+	void SetReviewRange(const TArray<FVector>& WorldPolyline);
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
 	void ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double ReachCm);
 	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0);
@@ -100,11 +102,24 @@ private:
 		bool bReducedOverlay = false;
 	};
 
+	struct FGroundWakeBranch
+	{
+		TArray<FVector, TInlineAllocator<4>> Path;
+		int32 RootIndex = 0;
+		float Strength = 0.0f;
+	};
+
+	struct FGroundScorchEdges
+	{
+		FVector Left;
+		FVector Right;
+	};
+
 	struct FGroundWake
 	{
 		TArray<FVector> Path;
-		int32 ForkIndex = INDEX_NONE;
-		TOptional<FVector> ForkTip;
+		TArray<FGroundWakeBranch> Branches;
+		TArray<FGroundScorchEdges> ScorchEdges;
 		double Time = 0.0;
 	};
 
@@ -112,12 +127,22 @@ private:
 	void SampleTrails(double Now);
 	static void AddTrailSample(FTrailTrack& Track, FTrailSample Sample, double MinimumSpeed);
 	void DrawCues(double Now);
+	void DrawGroundWakes(double Now, const FVector& Origin);
 
 	UPROPERTY(EditDefaultsOnly, Category="Rogue10m|Visual")
 	TObjectPtr<UMaterialInterface> CueMaterial;
 
+	UPROPERTY(EditDefaultsOnly, Category="Rogue10m|Visual")
+	TObjectPtr<UMaterialInterface> GroundScorchMaterial;
+
 	UPROPERTY(Transient)
 	TObjectPtr<UProceduralMeshComponent> CueMesh;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UProceduralMeshComponent> ReviewRangeMesh;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UProceduralMeshComponent> GroundScorchMesh;
 
 	TArray<FTrail> Trails;
 	TArray<FRangeCue> Ranges;

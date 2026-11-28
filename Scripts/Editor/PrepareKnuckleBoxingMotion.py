@@ -16,6 +16,7 @@ CONTACT_FRAME = 40
 SOURCE_CONTACT = CONTACT_FRAME / RATE
 MOTION_REVISION_TAG = "Rogue10m.KnuckleBoxingMotionRevision"
 MOTION_REVISION = "4"
+FLURRY_MOTION_REVISION = "5"
 FLURRY_RETURN_FRACTION = 0.62
 FLURRY_FINISH_DRIVE = 1.43
 
@@ -185,8 +186,8 @@ class BoxingPoses:
         for side, leg in ankles.items():
             self.keep_ankle(sample, side, *leg)
 
-    def lift_guard(self, sample, height_cm):
-        if height_cm <= 1e-6:
+    def lift_guard(self, sample, height_cm, final_open):
+        if height_cm <= 1e-6 and final_open <= 1e-6:
             return
         math_library = unreal.MathLibrary
         for side in ("l", "r"):
@@ -194,7 +195,10 @@ class BoxingPoses:
             upper_arm = self.component(sample, bone)
             wrist = self.component(sample, f"hand_{side}")
             reach = wrist.translation - upper_arm.translation
-            lifted = reach + unreal.Vector(0.0, -0.38 * height_cm, height_cm)
+            # Manny's boxing clips face +Y. Open from the shoulders, then draw the right fist back.
+            shoulder_offset = (21.0, 4.0, 8.0) if side == "l" else (-21.0, -8.0, 14.0)
+            lifted = (reach + unreal.Vector(0.0, -0.38 * height_cm, height_cm)
+                      + unreal.Vector(*shoulder_offset) * final_open)
             # Rotate the arm from the shoulder so wrist and elbow chains retain their lengths.
             upper_arm.rotation = math_library.quat_find_between_vectors(reach, lifted) * upper_arm.rotation
             sample[bone] = math_library.make_relative_transform(upper_arm, self.component(sample, self.parents[bone]))
@@ -204,6 +208,7 @@ class BoxingPoses:
             return 1.0 if hand == "left" else -1.0
 
         is_flurry = len(contacts) > 1
+        final_open = 0.0
         if time <= contacts[0]:
             # Hold the gather briefly, then accelerate to the original contact clock.
             progress = time / contacts[0]
@@ -240,17 +245,19 @@ class BoxingPoses:
             incoming = self.source_pose(hands[index + 1], SOURCE_CONTACT - 0.22 * (1.0 - progress + 0.12 * gather))
             sample = blend_pose(outgoing, incoming, smoothstep(progress))
             is_final_transfer = index + 2 == len(contacts)
+            if is_final_transfer:
+                final_open = gather * gather
             release = smoothstep((progress - 0.42) / 0.58) * (FLURRY_FINISH_DRIVE if is_final_transfer else 1.0)
             recoil = 1.0 - smoothstep(progress / 0.52)
             drive = release + recoil
             load = (0.72 if is_final_transfer else 0.49) * gather
-            turn = turn_for(hands[index]) * recoil + turn_for(hands[index + 1]) * release
+            turn = turn_for(hands[index]) * (recoil + 0.48 * final_open) + turn_for(hands[index + 1]) * release
         # Capsule travel belongs to combat. Keep the same root and source foot path.
         sample["root"] = self.guard["root"]
         if load > 1e-6 or drive > 1e-6:
             self.add_weight(sample, load, drive, turn, tuning)
         guard = min(1.0, load + 0.30 * max(0.0, 1.0 - drive))
-        self.lift_guard(sample, tuning.guard_lift_cm * guard)
+        self.lift_guard(sample, tuning.guard_lift_cm * guard, final_open)
         return sample
 
 
@@ -381,6 +388,7 @@ def prepare_motions(skills, *, flurry_interval=None):
     dirty_assets = []
     unreal.EditorAssetLibrary.make_directory(OUTPUT)
     for name, previous, contacts, hands, frames, interval in jobs:
+        target_revision = FLURRY_MOTION_REVISION if name == "Flurry" else MOTION_REVISION
         sequence_path = f"{OUTPUT}/A_KnuckleBoxing_{name}"
         montage_path = f"{OUTPUT}/AM_KnuckleBoxing_{name}"
         sequence_exists = unreal.EditorAssetLibrary.does_asset_exist(sequence_path)
@@ -395,10 +403,10 @@ def prepare_motions(skills, *, flurry_interval=None):
             sequence = require_asset(sequence_path, unreal.AnimSequence)
             montage = require_asset(montage_path, unreal.AnimMontage)
             revision = unreal.EditorAssetLibrary.get_metadata_tag(sequence, MOTION_REVISION_TAG)
-            if revision != MOTION_REVISION:
+            if revision != target_revision:
                 source_tag = "; ".join(sources)
-                legacy = "2" if name == "Flurry" else ""
-                if (revision not in ("3", legacy) or previous != montage
+                accepted_revisions = ("2", "3", MOTION_REVISION) if name == "Flurry" else ("", "3")
+                if (revision not in accepted_revisions or previous != montage
                         or any(unreal.EditorAssetLibrary.get_metadata_tag(asset, "Rogue10m.Source") != source_tag
                                for asset in (sequence, montage))):
                     raise RuntimeError(f"Cannot rebake {name} without its installed legacy boxing provenance")
@@ -415,12 +423,12 @@ def prepare_motions(skills, *, flurry_interval=None):
                 unreal.EditorAssetLibrary.set_metadata_tag(asset, "Rogue10m.Source", "; ".join(sources))
                 unreal.EditorAssetLibrary.set_metadata_tag(asset, "Rogue10m.Usage", "Knuckle boxing; fixed capsule and aligned contacts")
                 if asset == sequence:
-                    unreal.EditorAssetLibrary.set_metadata_tag(asset, MOTION_REVISION_TAG, MOTION_REVISION)
+                    unreal.EditorAssetLibrary.set_metadata_tag(asset, MOTION_REVISION_TAG, target_revision)
                 dirty_assets.append(asset)
         result.append({"montage": montage, "sequence": sequence, "contact_times": contacts,
                        "hands": [f"hand_{hand[0]}" for hand in hands], "hit_interval": interval,
                        "sources": sources, "metrics": metrics, "duration": frames / RATE,
-                       "source_contact_seconds": SOURCE_CONTACT, "motion_revision": MOTION_REVISION})
+                       "source_contact_seconds": SOURCE_CONTACT, "motion_revision": target_revision})
     for asset in dirty_assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError(f"Could not save {asset.get_path_name()}")

@@ -80,7 +80,7 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
 	TArray<FRogue10mSkillReviewCue> PhaseCues;
 
-	/** Base melee footprint reviewed alongside the station's first launch. */
+	/** Base melee footprint displayed while playing the review map. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
 	TObjectPtr<URogue10mAttackSkillData> RangeAttackData;
 
@@ -104,6 +104,7 @@ private:
 	void BuildPhaseComponents();
 	void PrepareAdditivePlayback();
 	void BeginMotion();
+	const FRogue10mSkillReviewCue* FindRangeLaunch() const;
 	void ShowAttackRange();
 	void PlayCue(int32 CueIndex);
 	void EndCue(int32 CueIndex);

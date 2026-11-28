@@ -1,0 +1,439 @@
+{
+  "pose_positions": "Skeletal mesh component space, centimeters",
+  "skills": [
+    {
+      "name": "연환권",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Jab.AM_KnuckleBoxing_Jab",
+      "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Jab.A_KnuckleBoxing_Jab",
+      "source": [
+        "/Game/Rogue10m/Animation/Combat/Boxing/A_BoxingLeftJab_Appearance"
+      ],
+      "duration_seconds": 1.0,
+      "animation_play_rate": 1.340000033378601,
+      "contact_poses": [
+        {
+          "montage_seconds": 0.15000000596046448,
+          "hand": "hand_l",
+          "component_hand_cm": [
+            24.07532290609792,
+            83.67901926953672,
+            111.74733500403994
+          ],
+          "local_hand_cm": [
+            27.251073837280273,
+            2.1316282072803006e-14,
+            6.217248937900877e-14
+          ],
+          "component_guard_hand_cm": [
+            -11.545660157863907,
+            25.67546936385703,
+            117.18700946926782
+          ],
+          "forward_from_shoulder_cm": 52.41671514575332
+        }
+      ]
+    },
+    {
+      "name": "붕권",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_BodyStraight.AM_KnuckleBoxing_BodyStraight",
+      "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_BodyStraight.A_KnuckleBoxing_BodyStraight",
+      "source": [
+        "/Game/Rogue10m/Animation/Combat/Boxing/A_BoxingRightJab_Appearance"
+      ],
+      "duration_seconds": 1.0,
+      "animation_play_rate": 1.399999976158142,
+      "contact_poses": [
+        {
+          "montage_seconds": 0.1599999964237213,
+          "hand": "hand_r",
+          "component_hand_cm": [
+            -5.838515664225543,
+            89.88430673432347,
+            107.50223246476858
+          ],
+          "local_hand_cm": [
+            -27.251073837280273,
+            -4.979128220838902e-10,
+            3.4799185755218787e-10
+          ],
+          "component_guard_hand_cm": [
+            9.542508057355853,
+            24.63507048658672,
+            119.87511675294051
+          ],
+          "forward_from_shoulder_cm": 52.489101253333786
+        }
+      ]
+    },
+    {
+      "name": "백열난무",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.AM_KnuckleBoxing_Flurry",
+      "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry",
+      "source": [
+        "/Game/Rogue10m/Animation/Combat/Boxing/A_BoxingLeftJab_Appearance",
+        "/Game/Rogue10m/Animation/Combat/Boxing/A_BoxingRightJab_Appearance"
+      ],
+      "duration_seconds": 1.6666666666666667,
+      "animation_play_rate": 1.2400000095367432,
+      "contact_poses": [
+        {
+          "montage_seconds": 0.18000000715255737,
+          "hand": "hand_l",
+          "component_hand_cm": [
+            21.14675256244465,
+            84.48267856959686,
+            111.72781928925346
+          ],
+          "local_hand_cm": [
+            27.251073837280273,
+            2.1316282072803006e-14,
+            6.217248937900877e-14
+          ],
+          "component_guard_hand_cm": [
+            -12.111768653221446,
+            25.258077987926068,
+            117.24134315120413
+          ],
+          "forward_from_shoulder_cm": 52.778118038560656
+        },
+        {
+          "montage_seconds": 0.32260001083612444,
+          "hand": "hand_r",
+          "component_hand_cm": [
+            -12.132577461573904,
+            84.77723592825616,
+            107.18692148097709
+          ],
+          "local_hand_cm": [
+            -27.25101089477539,
+            -1.4210854715202004e-14,
+            -1.4210854715202004e-14
+          ],
+          "component_guard_hand_cm": [
+            8.891954826816004,
+            21.145258155445518,
+            119.61922241346204
+          ],
+          "forward_from_shoulder_cm": 52.9011177412532
+        },
+        {
+          "montage_seconds": 0.4652000145196915,
+          "hand": "hand_l",
+          "component_hand_cm": [
+            21.121592159624832,
+            84.55225482366569,
+            111.62995329252499
+          ],
+          "local_hand_cm": [
+            27.251073837280273,
+            2.1316282072803006e-14,
+            6.217248937900877e-14
+          ],
+          "component_guard_hand_cm": [
+            -12.142788255303465,
+            25.28232252921486,
+            117.20496522701399
+          ],
+          "forward_from_shoulder_cm": 52.78780290464893
+        },
+        {
+          "montage_seconds": 0.6078000182032586,
+          "hand": "hand_r",
+          "component_hand_cm": [
+            -12.135200564829981,
+            84.87786308901477,
+            107.21801145655697
+          ],
+          "local_hand_cm": [
+            -27.25101089477539,
+            -1.4210854715202004e-14,
+            -1.4210854715202004e-14
+          ],
+          "component_guard_hand_cm": [
+            8.858827032889362,
+            21.136868884370145,
+            119.63433722547083
+          ],
+          "forward_from_shoulder_cm": 52.931720470218636
+        },
+        {
+          "montage_seconds": 0.7504000218868256,
+          "hand": "hand_l",
+          "component_hand_cm": [
+            21.109284238926726,
+            84.6121178007048,
+            111.65432557114298
+          ],
+          "local_hand_cm": [
+            27.251073837280273,
+            2.1316282072803006e-14,
+            6.217248937900877e-14
+          ],
+          "component_guard_hand_cm": [
+            -12.13405300531618,
+            25.28293478362335,
+            117.20747359960944
+          ],
+          "forward_from_shoulder_cm": 52.80041655339376
+        },
+        {
+          "montage_seconds": 0.8930000255703927,
+          "hand": "hand_r",
+          "component_hand_cm": [
+            -7.448335244628007,
+            88.63130973387854,
+            103.09729060357155
+          ],
+          "local_hand_cm": [
+            -27.25101089477539,
+            -1.4210854715202004e-14,
+            -1.4210854715202004e-14
+          ],
+          "component_guard_hand_cm": [
+            8.637655872826116,
+            24.020415327285782,
+            117.91538632380667
+          ],
+          "forward_from_shoulder_cm": 52.01350183475222
+        }
+      ],
+      "poses_before": {
+        "finisher_load": {
+          "montage_seconds": 0.8217000237286092,
+          "position_cm": {
+            "root": [
+              -1.5122796297073364,
+              1.666412591934204,
+              90.76726531982422
+            ],
+            "pelvis": [
+              -1.83962155449005,
+              0.1251886455542004,
+              76.91357325829878
+            ],
+            "foot_l": [
+              34.12789913707989,
+              33.04360317045817,
+              21.279990916520752
+            ],
+            "foot_r": [
+              -40.02417807231114,
+              -40.264351372433026,
+              15.166574068390062
+            ],
+            "hand_l": [
+              8.220313529365729,
+              35.016768058194344,
+              111.98134632578756
+            ],
+            "hand_r": [
+              -18.83593167606918,
+              23.21757882838128,
+              113.92951368589009
+            ]
+          }
+        },
+        "finisher_contact": {
+          "montage_seconds": 0.8930000255703927,
+          "position_cm": {
+            "root": [
+              -1.5122796297073364,
+              1.666412591934204,
+              90.76726531982422
+            ],
+            "pelvis": [
+              -4.670099992502168,
+              11.872280463268192,
+              77.8927296942794
+            ],
+            "foot_l": [
+              41.20625926660277,
+              47.38355519716762,
+              21.793591145848488
+            ],
+            "foot_r": [
+              -47.41021105436971,
+              -32.40637490123447,
+              16.768207916797838
+            ],
+            "hand_l": [
+              8.637651703209137,
+              24.02040755298039,
+              117.91537901044957
+            ],
+            "hand_r": [
+              -7.448281120242887,
+              88.6313073160106,
+              103.09728228021211
+            ]
+          }
+        },
+        "finisher_follow_through": {
+          "montage_seconds": 0.9550000255703928,
+          "position_cm": {
+            "root": [
+              -1.5122796297073364,
+              1.666412591934204,
+              90.76726531982422
+            ],
+            "pelvis": [
+              -4.551761750794956,
+              11.164214784306798,
+              77.50332781176638
+            ],
+            "foot_l": [
+              36.98770779431788,
+              42.911430812607804,
+              22.845340395758253
+            ],
+            "foot_r": [
+              -46.28479834299406,
+              -32.50857555744015,
+              14.725534389152422
+            ],
+            "hand_l": [
+              11.072407079420465,
+              25.875323308090213,
+              114.1979371617249
+            ],
+            "hand_r": [
+              1.4798845279886574,
+              85.14837677332545,
+              97.79786053292965
+            ]
+          }
+        }
+      },
+      "poses_after": {
+        "finisher_load": {
+          "montage_seconds": 0.8217000237286092,
+          "position_cm": {
+            "root": [
+              -1.5122796297073364,
+              1.666412591934204,
+              90.76726531982422
+            ],
+            "pelvis": [
+              -0.8005134786512484,
+              0.12518871920287644,
+              76.91357308582752
+            ],
+            "foot_l": [
+              34.12793897682337,
+              33.04351026346086,
+              21.280050437306336
+            ],
+            "foot_r": [
+              -40.024309944082376,
+              -40.26412980311793,
+              15.166637650611985
+            ],
+            "hand_l": [
+              29.708868259580274,
+              38.96890802175034,
+              121.27931573578233
+            ],
+            "hand_r": [
+              -40.42423249589079,
+              9.46888763618121,
+              129.984371473103
+            ]
+          }
+        },
+        "finisher_contact": {
+          "montage_seconds": 0.8930000255703927,
+          "position_cm": {
+            "root": [
+              -1.5122796297073364,
+              1.666412591934204,
+              90.76726531982422
+            ],
+            "pelvis": [
+              -4.670099404875948,
+              11.872280870986986,
+              77.89272968709739
+            ],
+            "foot_l": [
+              41.20624129888446,
+              47.38358077927076,
+              21.793591951614708
+            ],
+            "foot_r": [
+              -47.410186132629285,
+              -32.40639631356493,
+              16.768206700939377
+            ],
+            "hand_l": [
+              8.637655872826116,
+              24.020415327285782,
+              117.91538632380667
+            ],
+            "hand_r": [
+              -7.448335244628007,
+              88.63130973387854,
+              103.09729060357155
+            ]
+          }
+        },
+        "finisher_follow_through": {
+          "montage_seconds": 0.9550000255703928,
+          "position_cm": {
+            "root": [
+              -1.5122796297073364,
+              1.666412591934204,
+              90.76726531982422
+            ],
+            "pelvis": [
+              -4.551761750794956,
+              11.164214784306798,
+              77.50332781176638
+            ],
+            "foot_l": [
+              36.98770779431788,
+              42.911430812607804,
+              22.845340395758253
+            ],
+            "foot_r": [
+              -46.28479834299406,
+              -32.50857555744015,
+              14.725534389152422
+            ],
+            "hand_l": [
+              11.072407079420465,
+              25.875323308090213,
+              114.1979371617249
+            ],
+            "hand_r": [
+              1.4798845279886574,
+              85.14837677332545,
+              97.79786053292965
+            ]
+          }
+        }
+      },
+      "sixth_anchor_before": {
+        "hand": "hand_r",
+        "delay_seconds": 0.7201613054051608,
+        "offset_cm": [
+          -88.6313073160106,
+          -7.448281120242887,
+          103.09728228021211
+        ]
+      },
+      "sixth_anchor_after": {
+        "hand": "hand_r",
+        "delay_seconds": 0.7201613054051608,
+        "offset_cm": [
+          -88.63130973387854,
+          -7.448335244628007,
+          103.09729060357155
+        ]
+      },
+      "sequence_sha256": "9df786f2c81d2ecccb2db78a8ef8c45771f41ef325625f5ba227cbd54467187d",
+      "montage_sha256": "085ebe63ad509a08967fc3fd305134a8384d0eae0f336beb7cc9f346698ce728"
+    }
+  ]
+}

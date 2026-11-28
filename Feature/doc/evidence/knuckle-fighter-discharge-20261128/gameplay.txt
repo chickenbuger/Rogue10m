@@ -1,0 +1,28 @@
+D3D11 720p, programmatic gameplay input
+Run KnuckleDischarge43
+Game output log errors: 0
+
+frames=2917
+failures=0
+completed_skills=15
+requested_captures=53
+completed_captures=53
+require_authored_sword=0
+authored_sword_validated=0
+sword_first_damage_checks=0
+NOTE=Actual third-person animation on a transient flat platform in StartHub, legal programmatic bindings and combo inputs, default camera, separate saves, M20 mastery with four paid Sword nodes. The same montage/weapon path is checked for each capstone against an in-range target and a position outside the query. A contact capture is deferred until after mesh sections report geometry. Four separate motion captures sample a frame after the trail appears. Capture mode: rendered PNGs. A capsule measurement is a collision proxy and visual quality requires inspecting the rendered PNGs.
+
+[2026.11.28-06.52.52:182][185]LogRogue10m: Display: KNUCKLE_VOLUME FLIGHT case=5 skill=DA_Attack_Knuckle_Primary01 frame=995 sim_age_s=0.050000
+[2026.11.28-06.52.52:851][225]LogRogue10m: Display: MELEE_VFX CASE index=5 skill=DA_Attack_Knuckle_Primary01 miss=0 tier=0 damage_pulses=1 trail=1 range=1 impact=1 launch_spawns=1 launch_checked=1
+[2026.11.28-06.52.54:203][296]LogRogue10m: Display: KNUCKLE_VOLUME FLIGHT case=6 skill=DA_Attack_Knuckle_Primary02 frame=1106 sim_age_s=0.050000
+[2026.11.28-06.52.54:858][336]LogRogue10m: Display: MELEE_VFX CASE index=6 skill=DA_Attack_Knuckle_Primary02 miss=0 tier=1 damage_pulses=1 trail=1 range=1 impact=1 launch_spawns=1 launch_checked=1
+[2026.11.28-06.52.56:162][409]LogRogue10m: Display: KNUCKLE_VOLUME FLIGHT case=7 skill=DA_Attack_Knuckle_Primary03 frame=1219 sim_age_s=0.050000
+[2026.11.28-06.52.57:151][478]LogRogue10m: Display: MELEE_VFX CASE index=7 skill=DA_Attack_Knuckle_Primary03 miss=0 tier=2 damage_pulses=6 trail=1 range=1 impact=1 launch_spawns=6 launch_checked=1
+[2026.11.28-06.53.19:147][ 66]LogRogue10m: Display: KNUCKLE_VOLUME FLIGHT case=14 skill=DA_Attack_Knuckle_Primary02 frame=2876 sim_age_s=0.050000
+[2026.11.28-06.53.19:774][106]LogRogue10m: Display: MELEE_VFX CASE index=14 skill=DA_Attack_Knuckle_Primary02 miss=1 tier=1 damage_pulses=0 trail=1 range=1 impact=0 launch_spawns=1 launch_checked=1
+[2026.11.28-06.53.19:975][107]LogRogue10m: Display: RESULT=MELEE_VFX_PASSED completed=15 failures=0
+
+KNUCKLE_ACCENTS case=5 hand_gather=0 ground_wake=0
+KNUCKLE_ACCENTS case=6 hand_gather=1 ground_wake=0
+KNUCKLE_ACCENTS case=7 hand_gather=1 ground_wake=1
+KNUCKLE_ACCENTS case=14 hand_gather=1 ground_wake=0

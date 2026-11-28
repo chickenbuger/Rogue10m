@@ -95,6 +95,7 @@ void ARogue10mSkillReviewStation::BeginPlay()
 		RangeVfx->RegisterComponent();
 	}
 	Super::BeginPlay();
+	ShowAttackRange();
 	RefreshNameplate();
 }
 
@@ -120,6 +121,15 @@ void ARogue10mSkillReviewStation::RefreshNameplate()
 		return;
 	}
 
+	const bool bShowBoxRange = FindRangeLaunch() && RangeAttackData->AttackShape == ERogue10mAttackShape::LinearBox;
+	const FText RangeText = bShowBoxRange ? FText::Format(
+		NSLOCTEXT("SkillReview", "BoxRange", "판정 범위 {0} × {1} cm"),
+		FText::AsNumber(RangeAttackData->AttackRange), FText::AsNumber(2.0f * RangeAttackData->BoxHalfWidth)) : FText();
+	// Keep the card beside the footprint so the entire edge remains visible from the aisle.
+	Nameplate->SetRelativeLocation(FVector(-184.0, bShowBoxRange ? 154.0 : 0.0, 56.0));
+	Nameplate->SetRelativeScale3D(FVector(bShowBoxRange ? 0.45 : 0.5));
+	Nameplate->SetDrawSize(FVector2D(480.0, bShowBoxRange ? 140.0 : 116.0));
+
 	Nameplate->SetSlateWidget(
 		SNew(SBorder)
 		.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
@@ -144,6 +154,14 @@ void ARogue10mSkillReviewStation::RefreshNameplate()
 				.Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), 18))
 				.ColorAndOpacity(FLinearColor(0.54f, 0.82f, 0.94f))
 				.Justification(ETextJustify::Center)
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+			[
+				SNew(STextBlock)
+				.Text(RangeText)
+				.Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), 20))
+				.ColorAndOpacity(FLinearColor(0.33f, 0.99f, 0.70f))
+				.Visibility(bShowBoxRange ? EVisibility::Visible : EVisibility::Collapsed)
 			]
 		]);
 	Nameplate->RequestRedraw();
@@ -223,21 +241,33 @@ void ARogue10mSkillReviewStation::StartCycle()
 
 void ARogue10mSkillReviewStation::BeginMotion()
 {
-	ShowAttackRange();
+	if (RangeVfx && RangeAttackData && RangeAttackData->SkillTreeTier > 1)
+	{
+		if (const FRogue10mSkillReviewCue* Launch = FindRangeLaunch())
+		{
+			RangeVfx->ShowHandGather(PreviewMeshComponent, Launch->Delay);
+		}
+	}
 	Super::StartCycle();
+}
+
+const FRogue10mSkillReviewCue* ARogue10mSkillReviewStation::FindRangeLaunch() const
+{
+	if (!RangeAttackData || !RangeAttackData->bEnableMeleeReadabilityVfx)
+	{
+		return nullptr;
+	}
+	return PhaseCues.FindByPredicate([this](const FRogue10mSkillReviewCue& Cue)
+	{
+		return Cue.Phase == TEXT("Launch") && Cue.System && Cue.System == RangeAttackData->ContactLaunchEffect
+			&& FMath::IsFinite(Cue.Delay);
+	});
 }
 
 void ARogue10mSkillReviewStation::ShowAttackRange()
 {
-	if (!RangeVfx || !RangeAttackData || !RangeAttackData->bEnableMeleeReadabilityVfx)
-	{
-		return;
-	}
-	const FRogue10mSkillReviewCue* Launch = PhaseCues.FindByPredicate([this](const FRogue10mSkillReviewCue& Cue)
-	{
-		return Cue.Phase == TEXT("Launch") && Cue.System == RangeAttackData->ContactLaunchEffect;
-	});
-	if (!Launch || !FMath::IsFinite(Launch->Delay))
+	const FRogue10mSkillReviewCue* Launch = FindRangeLaunch();
+	if (!RangeVfx || !Launch)
 	{
 		return;
 	}
@@ -254,11 +284,7 @@ void ARogue10mSkillReviewStation::ShowAttackRange()
 	}
 	const auto Outline = Rogue10m::MeleeVfx::MakeRangeOutline(*GetWorld(), this, RangeAttackData->AttackShape,
 		Query->Center, Query->Rotation, Query->Shape.GetExtent(), Forward, RangeAttackData->ArcAngleDegrees, Feet.Z);
-	RangeVfx->ShowRange(Outline, 0, false, true, FMath::Max(0.0f, Launch->Delay) + 0.75f);
-	if (RangeAttackData->SkillTreeTier > 1)
-	{
-		RangeVfx->ShowHandGather(PreviewMeshComponent, Launch->Delay);
-	}
+	RangeVfx->SetReviewRange(Outline);
 }
 
 void ARogue10mSkillReviewStation::PrepareAdditivePlayback()

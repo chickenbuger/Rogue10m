@@ -1,0 +1,230 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "input": "programmatic Play in Editor and staged camera",
+  "contacts": 8,
+  "cues": 16,
+  "max_phase_error_seconds": 0.018543837927320617,
+  "ground_range": {
+    "Rogue10mSkillReviewStation_0": {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "name": "연환권",
+      "shape": "<Rogue10mAttackShape.LINEAR_BOX: 0>",
+      "range_cm": 165.0,
+      "box_width_cm": 88.0,
+      "world_xy_size_cm": [
+        165.0,
+        88.0
+      ],
+      "world_center_cm": [
+        467.5,
+        -470.0,
+        15.5
+      ],
+      "persisted_after_recovery": true
+    },
+    "Rogue10mSkillReviewStation_1": {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "name": "붕권",
+      "shape": "<Rogue10mAttackShape.LINEAR_BOX: 0>",
+      "range_cm": 165.0,
+      "box_width_cm": 88.0,
+      "world_xy_size_cm": [
+        165.0,
+        88.00000000000001
+      ],
+      "world_center_cm": [
+        467.5,
+        7.105427357601002e-15,
+        15.5
+      ],
+      "persisted_after_recovery": true
+    },
+    "Rogue10mSkillReviewStation_2": {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "name": "백열난무",
+      "shape": "<Rogue10mAttackShape.LINEAR_BOX: 0>",
+      "range_cm": 165.0,
+      "box_width_cm": 88.0,
+      "world_xy_size_cm": [
+        165.0,
+        88.0
+      ],
+      "world_center_cm": [
+        467.5,
+        470.0,
+        15.5
+      ],
+      "persisted_after_recovery": true
+    }
+  },
+  "screenshots": {
+    "ready": {
+      "file": "ready.png",
+      "station": "붕권",
+      "request_world_seconds": 10.063018396496773,
+      "pulse": 1,
+      "cycle_start_seconds": 10.010401725769043,
+      "requested_montage_seconds": 0.0736633762717247,
+      "launch_fired_seconds": 7.069340229034424,
+      "impact_fired_seconds": 7.069340229034424,
+      "launch_age_seconds": 2.993678167462349,
+      "launch_active_during_capture": false,
+      "impact_active_during_capture": false,
+      "complete_world_seconds": 10.071018396876752
+    },
+    "contact": {
+      "file": "contact.png",
+      "station": "붕권",
+      "request_world_seconds": 10.138175996951759,
+      "pulse": 1,
+      "cycle_start_seconds": 10.010401725769043,
+      "requested_montage_seconds": 0.17888402938842773,
+      "launch_fired_seconds": 10.138175964355469,
+      "impact_fired_seconds": 10.138175964355469,
+      "launch_age_seconds": 3.259629011154175e-08,
+      "launch_active_during_capture": true,
+      "impact_active_during_capture": true,
+      "complete_world_seconds": 10.27186060231179,
+      "retained_as": "Feature/doc/evidence/knuckle-fighter-discharge-20261128/review-contact.png",
+      "sha256": "7e7abeb9bedddbe796a465cd1e990d21d0e6ed60c761b571342ca941726163e1"
+    },
+    "airborne": {
+      "file": "airborne.png",
+      "station": "붕권",
+      "request_world_seconds": 13.254384401254356,
+      "pulse": 1,
+      "cycle_start_seconds": 13.060665130615234,
+      "requested_montage_seconds": 0.2712073028087616,
+      "launch_fired_seconds": 13.182193756103516,
+      "impact_fired_seconds": 13.182193756103516,
+      "launch_age_seconds": 0.07219064515084028,
+      "launch_active_during_capture": true,
+      "impact_active_during_capture": true,
+      "complete_world_seconds": 13.255165117268916
+    },
+    "recovery": {
+      "file": "recovery.png",
+      "station": "붕권",
+      "request_world_seconds": 13.568973454734078,
+      "pulse": 1,
+      "cycle_start_seconds": 13.060665130615234,
+      "requested_montage_seconds": 0.7116320133209229,
+      "launch_fired_seconds": 13.182193756103516,
+      "impact_fired_seconds": 13.182193756103516,
+      "launch_age_seconds": 0.38677969863056205,
+      "launch_active_during_capture": false,
+      "impact_active_during_capture": false,
+      "complete_world_seconds": 13.610842152585974
+    },
+    "finisher_load": {
+      "pulse": 6,
+      "target_montage_seconds": 0.8217000237286092,
+      "requested_montage_seconds": 0.8011592626571655,
+      "world_hands_cm": {
+        "l": [
+          495.97294181871,
+          492.47743545872527,
+          126.33969944584011
+        ],
+        "r": [
+          531.7384778241835,
+          436.29368871470126,
+          139.34415243907605
+        ]
+      },
+      "hand_lateral_separation_cm": 56.183746744024006,
+      "fifth_launch_at_seconds": 16.821958541870117,
+      "sixth_launch_in_current_cycle": false,
+      "cycle_start_seconds": 16.20439910888672,
+      "file": "finisher_load.png",
+      "station": "백열난무",
+      "request_world_seconds": 16.850495855411282,
+      "complete_world_seconds": 16.85201534940279,
+      "retained_as": "Feature/doc/evidence/knuckle-fighter-discharge-20261128/review-finisher-load.png",
+      "sha256": "bf976fa614a367c7a6d8c9ee97df7c6495505802606fa7d61a3b81047a6c4773"
+    },
+    "flurry": {
+      "file": "flurry.png",
+      "station": "백열난무",
+      "request_world_seconds": 16.984523613442434,
+      "pulse": 6,
+      "cycle_start_seconds": 16.20439910888672,
+      "requested_montage_seconds": 0.9673537611961365,
+      "launch_fired_seconds": 16.92868995666504,
+      "impact_fired_seconds": 16.92868995666504,
+      "launch_age_seconds": 0.055833656777394935,
+      "launch_active_during_capture": true,
+      "impact_active_during_capture": true,
+      "complete_world_seconds": 16.985201991483336,
+      "retained_as": "Feature/doc/evidence/knuckle-fighter-discharge-20261128/review-flurry.png",
+      "sha256": "5bc218d1cd664fb6d63d471f3588aad3acaa1fb71301c9c32914c09d94fd2e49"
+    },
+    "afterglow": {
+      "pulse": 6,
+      "age_seconds": 0.28101504367077723,
+      "requested_montage_seconds": 1.246578574180603,
+      "MeleeVfxMesh": {
+        "center_cm": [
+          432.4362998567782,
+          468.34095568404496,
+          10.299999999999994
+        ],
+        "extent_cm": [
+          97.57995112873118,
+          49.16688633632987,
+          6.5
+        ],
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability"
+      },
+      "KnuckleGroundScorch": {
+        "center_cm": [
+          432.75,
+          472.81983369613954,
+          8.299999999999994
+        ],
+        "extent_cm": [
+          97.25,
+          52.84881730782908,
+          6.5
+        ],
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_KnuckleGroundScorch.M_KnuckleGroundScorch"
+      },
+      "file": "afterglow.png",
+      "station": "백열난무",
+      "request_world_seconds": 17.209705000335816,
+      "complete_world_seconds": 17.210478264314588,
+      "retained_as": "Feature/doc/evidence/knuckle-fighter-discharge-20261128/review-afterglow.png",
+      "sha256": "f6d841fce1e28248b306f72feb76eb709be97970fb755ab70e6c8ff9a9bc01bf"
+    },
+    "range": {
+      "file": "range.png",
+      "station": "붕권",
+      "range": {
+        "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+        "name": "붕권",
+        "shape": "<Rogue10mAttackShape.LINEAR_BOX: 0>",
+        "range_cm": 165.0,
+        "box_width_cm": 88.0,
+        "world_xy_size_cm": [
+          165.0,
+          88.00000000000001
+        ],
+        "world_center_cm": [
+          467.5,
+          7.105427357601002e-15,
+          15.5
+        ],
+        "persisted_after_recovery": true
+      },
+      "source_run": "render-final",
+      "retained_as": "DevLog/20261128_KnuckleFighterDischarge/knuckle-attack-range.png",
+      "sha256": "3299b30bd01f56b776630901a9a46c34fb45b1846d2c1787daad3a77e372ab83"
+    }
+  },
+  "log_scan": {
+    "log": "editor-verify.log",
+    "line_count": 2502,
+    "error_count": 0,
+    "result": "KNUCKLE_BOXING_REVIEW_PASSED stations=3 pulses=8 launch_cues=8 impact_cues=8"
+  }
+}
