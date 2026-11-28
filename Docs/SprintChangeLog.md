@@ -4298,3 +4298,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 Flurry 시퀀스의 RAW 204~255번 머리 회전과 제작 스크립트의 에셋 이력 검사를 보정했다.
 - **검증** 측면에서 상대 가슴 기준 수평 각도 차이 약 22° 감소. SkillReview 측면 9장, 일반 18장·403프레임, StartHub 18건·69장, 전투 지오메트리 3건을 확인했다.
 - **상태** Unreal 저작과 새 세션의 재로드, 실제 D3D11 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-spotting.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-spotting.md)
+
+### Sprint#91-1 — 백열난무 방출 뒤의 낮은 연무
+
+- **목표** 마지막 권격 뒤 금빛 지면 방전 주위의 연무가 낮게 이어지도록 한다.
+- **변경** 기존 명중 전용 Niagara의 메시 폭·높이·회갈색과 확산 방향을 조정했다.
+- **검증** 352ms의 가까운 연무 연결 타일 6→13개. SkillReview 18장·403프레임, StartHub 18건·69장과 전투 지오메트리 3건을 확인했다.
+- **상태** Unreal 저작, 새 세션의 Niagara 컴파일과 실제 D3D11 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-dust-wake.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-dust-wake.md)

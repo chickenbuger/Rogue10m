@@ -1,0 +1,433 @@
+{
+  "s90_base_commit": "0baef2c030391467d7df8981388da8bfff52945b",
+  "changed_package": "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze.uasset",
+  "s90_haze_sha256": "f0a8f7a3c7999dafd157675ec64f03c39a622636606bace5443df107ddff0a56",
+  "preserved_content_package_count": 22,
+  "editor_module_sha256": "1fb5fb28d5e1425c4379c7b7a365a5853e903f7a13dd7938915d9cf59dcccb65",
+  "candidates": {
+    "initial": {
+      "system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze",
+      "project_impact_source": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact",
+      "emitter": "ImpactHaze",
+      "sim": "CPU mesh, local space",
+      "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.M_KnuckleFlurryDriftingDust",
+      "mesh_scale_xyz": [
+        0.69,
+        0.99,
+        0.34
+      ],
+      "tint_rgba": [
+        0.185,
+        0.145,
+        0.119,
+        1.23
+      ],
+      "cone_axis_xyz": [
+        0.43,
+        0.18,
+        0.884
+      ],
+      "cone_angle_deg": 21,
+      "cone_speed_cm_per_s": 34,
+      "burst_start_s": 0.008,
+      "particle_lifetime_min_max_s": [
+        0.49,
+        0.56
+      ],
+      "burst_particles": 3,
+      "cold_compile": {
+        "status": "UpToDate",
+        "errors": 0,
+        "warnings": 0
+      },
+      "cold_readback_matches_save": true,
+      "sessions": {
+        "apply": {
+          "new_unreal_errors": 0,
+          "editor_closed_utc": "2026-11-28T22:58:33.367Z"
+        },
+        "verify": {
+          "new_unreal_errors": 0,
+          "editor_closed_utc": "2026-11-28T22:58:53.814Z"
+        },
+        "skill_review": {
+          "new_unreal_errors": 0,
+          "editor_closed_utc": "2026-11-28T22:59:35.019Z",
+          "result_utc": "2026-11-28T22:59:31.481Z"
+        }
+      },
+      "raster_observations": {
+        "flurry-follow-through": {
+          "age_ms": 167.917,
+          "haze_components": 5,
+          "retained_gold_pixels_s90_candidate": [
+            7355,
+            7424
+          ],
+          "mint_edge_counts_over_8_luma_s90_candidate": [
+            [
+              17,
+              18
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "largest_connected_darker_pixels": 335,
+          "largest_connected_brighter_pixels": 3028,
+          "maximum_remote_mean_absolute_luma_delta": 0.3581
+        },
+        "flurry-ground": {
+          "age_ms": 201.667,
+          "haze_components": 5,
+          "retained_gold_pixels_s90_candidate": [
+            7082,
+            7212
+          ],
+          "mint_edge_counts_over_8_luma_s90_candidate": [
+            [
+              17,
+              18
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "largest_connected_darker_pixels": 666,
+          "largest_connected_brighter_pixels": 3755,
+          "maximum_remote_mean_absolute_luma_delta": 0.4822
+        },
+        "flurry-aftermath": {
+          "age_ms": 352.083,
+          "haze_components": 5,
+          "retained_gold_pixels_s90_candidate": [
+            2591,
+            2737
+          ],
+          "mint_edge_counts_over_8_luma_s90_candidate": [
+            [
+              15,
+              15
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "largest_connected_darker_pixels": 1281,
+          "largest_connected_brighter_pixels": 4775,
+          "maximum_remote_mean_absolute_luma_delta": 0.4735
+        }
+      },
+      "raster_gates": {
+        "mint_guide_readability": true,
+        "gold_ground_lighting_retained": true,
+        "remote_stage_luma_preserved": true,
+        "visible_local_aftershock_change": true
+      },
+      "package_sha256": "2a0c049e820b06f9ab2da090154e2cb278d752d354d21be3b70130171e5bdb8c",
+      "visual_assessment": "Broader and warmer, but faint on the bright review slab."
+    },
+    "accepted_wide": {
+      "system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze",
+      "project_impact_source": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact",
+      "emitter": "ImpactHaze",
+      "sim": "CPU mesh, local space",
+      "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.M_KnuckleFlurryDriftingDust",
+      "mesh_scale_xyz": [
+        0.69,
+        1.18,
+        0.36
+      ],
+      "tint_rgba": [
+        0.22,
+        0.173,
+        0.136,
+        1.39
+      ],
+      "cone_axis_xyz": [
+        0.43,
+        0.18,
+        0.884
+      ],
+      "cone_angle_deg": 21,
+      "cone_speed_cm_per_s": 34,
+      "burst_start_s": 0.008,
+      "particle_lifetime_min_max_s": [
+        0.49,
+        0.56
+      ],
+      "burst_particles": 3,
+      "cold_compile": {
+        "status": "UpToDate",
+        "errors": 0,
+        "warnings": 0
+      },
+      "cold_readback_matches_save": true,
+      "sessions": {
+        "apply": {
+          "new_unreal_errors": 0,
+          "editor_closed_utc": "2026-11-28T23:00:40.564Z"
+        },
+        "verify": {
+          "new_unreal_errors": 0,
+          "editor_closed_utc": "2026-11-28T23:01:00.599Z"
+        },
+        "skill_review": {
+          "new_unreal_errors": 0,
+          "editor_closed_utc": "2026-11-28T23:01:40.163Z",
+          "result_utc": "2026-11-28T23:01:37.603Z"
+        }
+      },
+      "raster_observations": {
+        "flurry-follow-through": {
+          "age_ms": 167.917,
+          "haze_components": 5,
+          "retained_gold_pixels_s90_candidate": [
+            7355,
+            7434
+          ],
+          "mint_edge_counts_over_8_luma_s90_candidate": [
+            [
+              17,
+              16
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "largest_connected_darker_pixels": 663,
+          "largest_connected_brighter_pixels": 4233,
+          "maximum_remote_mean_absolute_luma_delta": 0.2406
+        },
+        "flurry-ground": {
+          "age_ms": 201.667,
+          "haze_components": 5,
+          "retained_gold_pixels_s90_candidate": [
+            7082,
+            7263
+          ],
+          "mint_edge_counts_over_8_luma_s90_candidate": [
+            [
+              17,
+              17
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "largest_connected_darker_pixels": 915,
+          "largest_connected_brighter_pixels": 4564,
+          "maximum_remote_mean_absolute_luma_delta": 0.3103
+        },
+        "flurry-aftermath": {
+          "age_ms": 352.083,
+          "haze_components": 5,
+          "retained_gold_pixels_s90_candidate": [
+            2591,
+            2874
+          ],
+          "mint_edge_counts_over_8_luma_s90_candidate": [
+            [
+              15,
+              15
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "largest_connected_darker_pixels": 2071,
+          "largest_connected_brighter_pixels": 7772,
+          "maximum_remote_mean_absolute_luma_delta": 0.3562
+        }
+      },
+      "raster_gates": {
+        "mint_guide_readability": true,
+        "gold_ground_lighting_retained": true,
+        "remote_stage_luma_preserved": true,
+        "visible_local_aftershock_change": true
+      },
+      "package_sha256": "ceaa8b4a1ba736cfee86f88143cd472fa4bd6ff6a1c01f8698a02bb351348862",
+      "visual_assessment": "Low warm banks read more clearly around the gold branching path."
+    }
+  },
+  "local_particle_bounds": {
+    "forward_cm": 49.6876,
+    "existing_forward_clearance_cap_cm": 52.0,
+    "forward_calculation": "50*.69*1.04 + 34*.56*cos(acos(.43/length(.43,.18,.884))-21deg)",
+    "maximum_mesh_lateral_radius_cm_s90_wide": [
+      57.915,
+      90.034
+    ],
+    "maximum_mesh_vertical_radius_cm_s90_wide": [
+      21.2,
+      18.9
+    ],
+    "basis": "Engine sphere of 50cm local radius. Lateral/vertical radii are mesh-only. C++ retains the sampled world anchors and per-site scale."
+  },
+  "integrated_review": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "captures": 18,
+    "beat_counts": [
+      {
+        "skill": "DA_Attack_Knuckle_Primary01",
+        "reaction_count": 1,
+        "range_pulses": 1
+      },
+      {
+        "skill": "DA_Attack_Knuckle_Primary02",
+        "reaction_count": 1,
+        "range_pulses": 1
+      },
+      {
+        "skill": "DA_Attack_Knuckle_Primary03",
+        "reaction_count": 6,
+        "range_pulses": 6
+      }
+    ],
+    "physical_flurry_range_cm": [
+      165,
+      88
+    ],
+    "haze_active_components_by_capture": {
+      "jab-dust": 0,
+      "cross-smoke": 0,
+      "flurry-drive": 0,
+      "flurry-release-onset": 0,
+      "flurry-contact": 0,
+      "flurry-release": 3,
+      "flurry-follow-through": 5,
+      "flurry-ground": 5,
+      "flurry-aftermath": 5,
+      "flurry-scorch": 5,
+      "flurry-held": 0
+    },
+    "paired_living_launch_particle_counts_by_capture": {
+      "flurry-release-onset": {
+        "DirectionalBurst": 1,
+        "JadeCurrent": 0,
+        "StormStroke": 1,
+        "TravelingFrontOuter": 0,
+        "PressureWake": 0,
+        "ReleaseCore": 1,
+        "DistalFilaments": 0,
+        "AirborneDust": 0,
+        "UpperFilaments": 0,
+        "RollingVapor": 0,
+        "TrailingVapor": 0
+      },
+      "flurry-contact": {
+        "DirectionalBurst": 1,
+        "JadeCurrent": 1,
+        "StormStroke": 1,
+        "TravelingFrontOuter": 1,
+        "PressureWake": 1,
+        "ReleaseCore": 1,
+        "DistalFilaments": 0,
+        "AirborneDust": 0,
+        "UpperFilaments": 0,
+        "RollingVapor": 0,
+        "TrailingVapor": 0
+      },
+      "flurry-release": {
+        "DirectionalBurst": 0,
+        "JadeCurrent": 1,
+        "StormStroke": 1,
+        "TravelingFrontOuter": 1,
+        "PressureWake": 1,
+        "ReleaseCore": 0,
+        "DistalFilaments": 1,
+        "AirborneDust": 2,
+        "UpperFilaments": 1,
+        "RollingVapor": 2,
+        "TrailingVapor": 2
+      },
+      "flurry-follow-through": {
+        "DirectionalBurst": 0,
+        "JadeCurrent": 0,
+        "StormStroke": 0,
+        "TravelingFrontOuter": 0,
+        "PressureWake": 0,
+        "ReleaseCore": 0,
+        "DistalFilaments": 1,
+        "AirborneDust": 2,
+        "UpperFilaments": 1,
+        "RollingVapor": 2,
+        "TrailingVapor": 2
+      },
+      "flurry-ground": {
+        "DirectionalBurst": 0,
+        "JadeCurrent": 0,
+        "StormStroke": 0,
+        "TravelingFrontOuter": 0,
+        "PressureWake": 0,
+        "ReleaseCore": 0,
+        "DistalFilaments": 0,
+        "AirborneDust": 2,
+        "UpperFilaments": 0,
+        "RollingVapor": 2,
+        "TrailingVapor": 2
+      }
+    },
+    "shared_pose_camera_range_cues_light_gold_geometry_and_launch_match": true
+  }
+}

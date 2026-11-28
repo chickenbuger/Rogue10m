@@ -1,0 +1,260 @@
+{
+  "method": "Matched fixed age 720p only. Compare neutral unsaturated pixel pairs away from the projected guide (8px margin). An 11px tile needs spatially coherent moderate darkening to score. RGB warmth is R minus B corrected with remote control. Regions measure change relative to S90, not a segmentation of the entire smoke.",
+  "resolution_px": [
+    1280,
+    720
+  ],
+  "roi_xyxy": {
+    "flurry-ground": {
+      "near_bank": [
+        630,
+        508,
+        921,
+        605
+      ],
+      "far_bank": [
+        660,
+        360,
+        919,
+        437
+      ],
+      "outer_near_check": [
+        715,
+        553,
+        842,
+        583
+      ],
+      "clear_slab_check": [
+        545,
+        551,
+        683,
+        581
+      ]
+    },
+    "flurry-aftermath": {
+      "near_bank": [
+        675,
+        520,
+        959,
+        611
+      ],
+      "far_bank": [
+        725,
+        390,
+        946,
+        467
+      ],
+      "outer_near_check": [
+        745,
+        566,
+        887,
+        600
+      ],
+      "clear_slab_check": [
+        570,
+        580,
+        713,
+        603
+      ]
+    },
+    "flurry-scorch": {
+      "near_bank": [
+        675,
+        520,
+        959,
+        611
+      ],
+      "far_bank": [
+        725,
+        390,
+        946,
+        467
+      ],
+      "outer_near_check": [
+        745,
+        566,
+        887,
+        600
+      ],
+      "clear_slab_check": [
+        570,
+        580,
+        713,
+        603
+      ]
+    },
+    "flurry-held": {
+      "near_bank": [
+        675,
+        520,
+        959,
+        611
+      ],
+      "far_bank": [
+        725,
+        390,
+        946,
+        467
+      ],
+      "outer_near_check": [
+        745,
+        566,
+        887,
+        600
+      ],
+      "clear_slab_check": [
+        570,
+        580,
+        713,
+        603
+      ]
+    }
+  },
+  "remote_xyxy": {
+    "off_stage": [
+      1088,
+      140,
+      1220,
+      250
+    ],
+    "untouched_slab": [
+      125,
+      535,
+      230,
+      590
+    ]
+  },
+  "protection_gates": {
+    "matched_attack_pose_camera_and_range": true,
+    "stable_remote_luma": true,
+    "projected_mint_edges_retained": true,
+    "projected_outline_contrast_retained": true,
+    "no_late_clean_control_haze": true
+  },
+  "visual_evidence_flags": {
+    "early_and_mid_connected": true,
+    "warmth_in_early_or_mid_coherent_bank": true,
+    "late_bank_is_less_prominent_than_mid": true
+  },
+  "measurements": {
+    "flurry-ground": {
+      "age_ms": 201.66667725425214,
+      "active_ground_haze_s90_s91": [
+        5,
+        5
+      ],
+      "largest_connected_near_bank_tiles_s90_self_pilot_final": [
+        0,
+        2,
+        5
+      ],
+      "final_near_bank": {
+        "warm_translucent_darkening_pixels": 1221,
+        "largest_connected_tiles": 5,
+        "largest_connected_bbox_ltrb": [
+          652,
+          563,
+          707,
+          574
+        ],
+        "largest_connected_median_y_delta": -17.38671875,
+        "largest_connected_median_warmth_delta": 9.0
+      },
+      "final_far_bank": {
+        "warm_translucent_darkening_pixels": 4,
+        "largest_connected_tiles": 0,
+        "largest_connected_bbox_ltrb": null,
+        "largest_connected_median_y_delta": null,
+        "largest_connected_median_warmth_delta": null
+      }
+    },
+    "flurry-aftermath": {
+      "age_ms": 352.0833517832216,
+      "active_ground_haze_s90_s91": [
+        5,
+        5
+      ],
+      "largest_connected_near_bank_tiles_s90_self_pilot_final": [
+        0,
+        6,
+        13
+      ],
+      "final_near_bank": {
+        "warm_translucent_darkening_pixels": 1391,
+        "largest_connected_tiles": 13,
+        "largest_connected_bbox_ltrb": [
+          675,
+          586,
+          741,
+          611
+        ],
+        "largest_connected_median_y_delta": -12.0390625,
+        "largest_connected_median_warmth_delta": 8.0
+      },
+      "final_far_bank": {
+        "warm_translucent_darkening_pixels": 193,
+        "largest_connected_tiles": 0,
+        "largest_connected_bbox_ltrb": null,
+        "largest_connected_median_y_delta": null,
+        "largest_connected_median_warmth_delta": null
+      }
+    },
+    "flurry-scorch": {
+      "age_ms": 519.1666938480921,
+      "active_ground_haze_s90_s91": [
+        5,
+        5
+      ],
+      "largest_connected_near_bank_tiles_s90_self_pilot_final": [
+        0,
+        2,
+        5
+      ],
+      "final_near_bank": {
+        "warm_translucent_darkening_pixels": 940,
+        "largest_connected_tiles": 5,
+        "largest_connected_bbox_ltrb": [
+          697,
+          597,
+          730,
+          611
+        ],
+        "largest_connected_median_y_delta": -5.29296875,
+        "largest_connected_median_warmth_delta": 5.0
+      },
+      "final_far_bank": {
+        "warm_translucent_darkening_pixels": 1,
+        "largest_connected_tiles": 0,
+        "largest_connected_bbox_ltrb": null,
+        "largest_connected_median_y_delta": null,
+        "largest_connected_median_warmth_delta": null
+      }
+    },
+    "flurry-held": {
+      "age_ms": 852.9167112719733,
+      "active_ground_haze_s90_s91": [
+        0,
+        0
+      ],
+      "largest_connected_near_bank_tiles_s90_self_pilot_final": [
+        0,
+        0,
+        0
+      ],
+      "final_near_bank": {
+        "warm_translucent_darkening_pixels": 0,
+        "largest_connected_tiles": 0,
+        "largest_connected_bbox_ltrb": null,
+        "largest_connected_median_y_delta": null,
+        "largest_connected_median_warmth_delta": null
+      },
+      "final_far_bank": {
+        "warm_translucent_darkening_pixels": 0,
+        "largest_connected_tiles": 0,
+        "largest_connected_bbox_ltrb": null,
+        "largest_connected_median_y_delta": null,
+        "largest_connected_median_warmth_delta": null
+      }
+    }
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "baseline_capture": "native-s90-spotting",
+  "candidate_capture": "native-s91-dust-wake",
+  "runtime_exact": [
+    "map",
+    "input",
+    "keyboard",
+    "beats",
+    "camera_samples",
+    "frame_requests",
+    "saved_shots",
+    "review_focus",
+    "camera_before_k",
+    "finisher_light_before_k",
+    "pair",
+    "camera_side_sign",
+    "finisher_hold",
+    "flurry_camera_curve",
+    "cycle_seconds",
+    "exact_sample_span_seconds",
+    "frame_total",
+    "frame_size_px",
+    "frames_per_beat",
+    "scoped_game_capture_indices",
+    "loop_reset_world_seconds",
+    "spotting_samples"
+  ],
+  "unchanged_hit_count": 8,
+  "unchanged_range_pulse_count": 8,
+  "immutable_packages": {
+    "base_commit": "0baef2c030391467d7df8981388da8bfff52945b",
+    "packages_sha256": {
+      "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset": "4d64801cb3a458c2cc9844bb6628b9dedabb98872ab5eef70946adb048152754",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.uasset": "1fc806bbf10cb633026be455ba9c4574f826b93aa0d95e0e544c3b73a3eac4c1",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.uasset": "bdf38a611019eb1501f8a09bab8abeea0a4fb510acedafd225eabf9ff1c2520c",
+      "Content/Rogue10m/Maps/Preview/SkillReview.umap": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.uasset": "3078cd83c04063f37edd34f0ead02d163ae12d25ba452bb6b12d67a90bb12290",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.uasset": "3cd5be3fd506274903d2b5e8cd60413c47575e1643bf8bb35727b1a6cf0f0766",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryRollingSurge.uasset": "c08b8339ac60f98a06dd18f28f34a6361dce86c950450192783a8ceb2551c8c2",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge.uasset": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.uasset": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.uasset": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.uasset": "ffbbcf33d0052f6343898b5470566e5ba74e611674008cdc0c21d2e7bf43e98d",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.uasset": "69fe64f54e5007f62c556fe2ecfa9c890cb526ab05e8acebe9963b0b7aa03b1c",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.uasset": "fe77721265ae0a5675c7c882e6a2d4903b5097a6eb4599e88e860b67f25e738f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.uasset": "411417cb530b2902ed142c40daee95c9d061ae2a55881d5dbe6a1981b6159598",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments.uasset": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFocusedFlash.uasset": "b56baae8c587f9756e14f029a8e5c78762b63d34f4135cca08cdc3adab9c606e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureFront.uasset": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.uasset": "4c6ebec9efb9512ad6c2f23acc90af12b5c240c90be9d10e9dfb503743bdf863",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryRollingSurge.uasset": "f82bce3457f186ee86648cd55a9d65609f5f4df9e4c7958d07754c24de4b6430",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTerminalSurge.uasset": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.uasset": "7cc7c0c3d5e59718a31587f502e98668713c861f762e2757bf79c4b29d4f8f90",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream.uasset": "76c504d497573d57ecb6d7b7a3406d0f64dd55abb8773b665e747e9e5025a0d4"
+    }
+  },
+  "editor_module_sha256": "1fb5fb28d5e1425c4379c7b7a365a5853e903f7a13dd7938915d9cf59dcccb65",
+  "package_sha256": {
+    "flurry_package_sha256": "bdf38a611019eb1501f8a09bab8abeea0a4fb510acedafd225eabf9ff1c2520c",
+    "cross_launch_sha256": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+    "cross_impact_sha256": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+    "finisher_launch_sha256": "69fe64f54e5007f62c556fe2ecfa9c890cb526ab05e8acebe9963b0b7aa03b1c",
+    "distal_filaments_mesh_sha256": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+    "skill_review_package_sha256": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+    "terminal_surge_mesh_sha256": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+    "terminal_surge_material_sha256": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+    "pressure_front_mesh_sha256": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312",
+    "finisher_impact_sha256": "ffbbcf33d0052f6343898b5470566e5ba74e611674008cdc0c21d2e7bf43e98d",
+    "focused_flash_mesh_sha256": "b56baae8c587f9756e14f029a8e5c78762b63d34f4135cca08cdc3adab9c606e",
+    "rolling_surge_mesh_sha256": "f82bce3457f186ee86648cd55a9d65609f5f4df9e4c7958d07754c24de4b6430",
+    "rolling_surge_material_sha256": "c08b8339ac60f98a06dd18f28f34a6361dce86c950450192783a8ceb2551c8c2",
+    "ground_haze_sha256": "ceaa8b4a1ba736cfee86f88143cd472fa4bd6ff6a1c01f8698a02bb351348862"
+  },
+  "original_haze_sha256": "f0a8f7a3c7999dafd157675ec64f03c39a622636606bace5443df107ddff0a56",
+  "ground_haze": {
+    "first_live": {
+      "world_seconds": 5.666666962206364,
+      "reaction_age_seconds": 0.08333333767950535,
+      "active_sites": 1
+    },
+    "last_live": {
+      "world_seconds": 6.300000328570604,
+      "reaction_age_seconds": 0.716666704043746,
+      "active_sites": 1
+    },
+    "cleanup": {
+      "world_seconds": 6.450000336393714,
+      "reaction_age_seconds": 0.8666667118668556,
+      "active_sites": 0
+    },
+    "same_view_patch_samples": [
+      {
+        "file": "frame_0343.png",
+        "reaction_age_seconds": 0.20000001043081284,
+        "live_haze_sites": 5,
+        "patches": {
+          "wake_lateral_ground": {
+            "delta_red_minus_blue_median": 0.0,
+            "absolute_luma_delta_mean": 4.049928652258257,
+            "warmer_non_gold_pixels": 966,
+            "largest_warmer_cluster": {
+              "pixels": 570,
+              "bbox_ltrb": [
+                411,
+                240,
+                439,
+                268
+              ],
+              "x_p95": 435,
+              "x_p99": 438,
+              "height_p05_to_p95_px": 22
+            },
+            "gold_s90_s91_pixels": [
+              953,
+              1002
+            ]
+          },
+          "wake_near_body": {
+            "delta_red_minus_blue_median": 1,
+            "absolute_luma_delta_mean": 6.2475630151497565,
+            "warmer_non_gold_pixels": 1569,
+            "largest_warmer_cluster": {
+              "pixels": 428,
+              "bbox_ltrb": [
+                394,
+                233,
+                439,
+                253
+              ],
+              "x_p95": 434,
+              "x_p99": 438,
+              "height_p05_to_p95_px": 16
+            },
+            "gold_s90_s91_pixels": [
+              1116,
+              1178
+            ]
+          },
+          "stage_side_control": {
+            "delta_red_minus_blue_median": 0.0,
+            "absolute_luma_delta_mean": 0.14902602242997845,
+            "warmer_non_gold_pixels": 0,
+            "largest_warmer_cluster": {
+              "pixels": 0,
+              "bbox_ltrb": null,
+              "x_p95": null,
+              "x_p99": null,
+              "height_p05_to_p95_px": 0
+            },
+            "gold_s90_s91_pixels": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "file": "frame_0352.png",
+        "reaction_age_seconds": 0.35000001825392246,
+        "live_haze_sites": 5,
+        "patches": {
+          "wake_lateral_ground": {
+            "delta_red_minus_blue_median": 1,
+            "absolute_luma_delta_mean": 6.291522817017669,
+            "warmer_non_gold_pixels": 2160,
+            "largest_warmer_cluster": {
+              "pixels": 1304,
+              "bbox_ltrb": [
+                411,
+                235,
+                461,
+                268
+              ],
+              "x_p95": 456,
+              "x_p99": 459,
+              "height_p05_to_p95_px": 29
+            },
+            "gold_s90_s91_pixels": [
+              391,
+              425
+            ]
+          },
+          "wake_near_body": {
+            "delta_red_minus_blue_median": 9.0,
+            "absolute_luma_delta_mean": 9.598510985452371,
+            "warmer_non_gold_pixels": 2997,
+            "largest_warmer_cluster": {
+              "pixels": 1221,
+              "bbox_ltrb": [
+                381,
+                228,
+                461,
+                253
+              ],
+              "x_p95": 454,
+              "x_p99": 459,
+              "height_p05_to_p95_px": 18
+            },
+            "gold_s90_s91_pixels": [
+              426,
+              476
+            ]
+          },
+          "stage_side_control": {
+            "delta_red_minus_blue_median": 0.0,
+            "absolute_luma_delta_mean": 0.3020340393197907,
+            "warmer_non_gold_pixels": 3,
+            "largest_warmer_cluster": {
+              "pixels": 1,
+              "bbox_ltrb": [
+                678,
+                196,
+                678,
+                196
+              ],
+              "x_p95": 678,
+              "x_p99": 678,
+              "height_p05_to_p95_px": 0
+            },
+            "gold_s90_s91_pixels": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "file": "frame_0362.png",
+        "reaction_age_seconds": 0.5166666936129332,
+        "live_haze_sites": 5,
+        "patches": {
+          "wake_lateral_ground": {
+            "delta_red_minus_blue_median": 2.0,
+            "absolute_luma_delta_mean": 3.26124609375,
+            "warmer_non_gold_pixels": 2421,
+            "largest_warmer_cluster": {
+              "pixels": 1783,
+              "bbox_ltrb": [
+                411,
+                217,
+                463,
+                268
+              ],
+              "x_p95": 458,
+              "x_p99": 462,
+              "height_p05_to_p95_px": 46
+            },
+            "gold_s90_s91_pixels": [
+              20,
+              30
+            ]
+          },
+          "wake_near_body": {
+            "delta_red_minus_blue_median": 4.0,
+            "absolute_luma_delta_mean": 3.4618812008504025,
+            "warmer_non_gold_pixels": 2698,
+            "largest_warmer_cluster": {
+              "pixels": 2178,
+              "bbox_ltrb": [
+                381,
+                207,
+                463,
+                253
+              ],
+              "x_p95": 455,
+              "x_p99": 461,
+              "height_p05_to_p95_px": 39
+            },
+            "gold_s90_s91_pixels": [
+              20,
+              29
+            ]
+          },
+          "stage_side_control": {
+            "delta_red_minus_blue_median": 0.0,
+            "absolute_luma_delta_mean": 0.2614957246460449,
+            "warmer_non_gold_pixels": 0,
+            "largest_warmer_cluster": {
+              "pixels": 0,
+              "bbox_ltrb": null,
+              "x_p95": null,
+              "x_p99": null,
+              "height_p05_to_p95_px": 0
+            },
+            "gold_s90_s91_pixels": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "file": "frame_0383.png",
+        "reaction_age_seconds": 0.8666667118668556,
+        "live_haze_sites": 0,
+        "patches": {
+          "wake_lateral_ground": {
+            "delta_red_minus_blue_median": 0.0,
+            "absolute_luma_delta_mean": 0.3349253201674403,
+            "warmer_non_gold_pixels": 81,
+            "largest_warmer_cluster": {
+              "pixels": 29,
+              "bbox_ltrb": [
+                430,
+                217,
+                440,
+                224
+              ],
+              "x_p95": 439,
+              "x_p99": 440,
+              "height_p05_to_p95_px": 5
+            },
+            "gold_s90_s91_pixels": [
+              0,
+              0
+            ]
+          },
+          "wake_near_body": {
+            "delta_red_minus_blue_median": 0,
+            "absolute_luma_delta_mean": 0.4178025265957447,
+            "warmer_non_gold_pixels": 118,
+            "largest_warmer_cluster": {
+              "pixels": 35,
+              "bbox_ltrb": [
+                405,
+                215,
+                416,
+                222
+              ],
+              "x_p95": 416,
+              "x_p99": 416,
+              "height_p05_to_p95_px": 5
+            },
+            "gold_s90_s91_pixels": [
+              0,
+              0
+            ]
+          },
+          "stage_side_control": {
+            "delta_red_minus_blue_median": 0.0,
+            "absolute_luma_delta_mean": 0.2042335141582025,
+            "warmer_non_gold_pixels": 0,
+            "largest_warmer_cluster": {
+              "pixels": 0,
+              "bbox_ltrb": null,
+              "x_p95": null,
+              "x_p99": null,
+              "height_p05_to_p95_px": 0
+            },
+            "gold_s90_s91_pixels": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "haze_patches_xyxy_px": {
+    "wake_lateral_ground": [
+      411,
+      217,
+      527,
+      269
+    ],
+    "wake_near_body": [
+      381,
+      207,
+      498,
+      254
+    ],
+    "stage_side_control": [
+      581,
+      174,
+      695,
+      231
+    ]
+  },
+  "viewport_crops": [
+    {
+      "crop_ffmpeg_whxy": "16:16:20:20",
+      "min_average_luma": 65.3672,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    },
+    {
+      "crop_ffmpeg_whxy": "572:46:92:13",
+      "min_average_luma": 83.7385,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    }
+  ],
+  "horizon_max_near_black_row_share": 0.028953229398663696,
+  "video": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 774,
+        "height": 338,
+        "r_frame_rate": "60/1",
+        "nb_frames": "403",
+        "nb_read_frames": "403"
+      }
+    ],
+    "format": {
+      "duration": "6.716667",
+      "size": "2590639"
+    },
+    "sha256": "114ed4f51dcf060344817610318f548d506981f3adc84cf62501435745fd4c8a"
+  },
+  "log_errors": 0,
+  "broad_top_band_check": {
+    "passed": true,
+    "frame_size_px": [
+      773,
+      338
+    ],
+    "sample_box_px": [
+      309,
+      0,
+      449,
+      41
+    ],
+    "near_black_all_rgb_lt": 12,
+    "boundary_row_fraction": 0.55,
+    "frames_checked": 403,
+    "maximum_near_black_row_share": 0.028953229398663696,
+    "worst_frame_flagged_rows": 0,
+    "flagged": {}
+  }
+}

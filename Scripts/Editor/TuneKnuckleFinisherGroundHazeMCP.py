@@ -18,24 +18,24 @@ LAYER = "ImpactHaze"
 EMITTER_STATE = ("EmitterUpdateScript", "EmitterState")
 GROWTH = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.4)"
 SHAPE = "saturate((Particles.Lifetime - 0.49) / 0.07)"
-FORWARD_GROWTH = f"lerp(0.67, 1.08, {GROWTH}) * lerp(0.86, 1.0, {SHAPE})"
-SIDE_GROWTH = f"lerp(0.54, 1.35, {GROWTH}) * lerp(1.10, 0.92, {SHAPE})"
-HEIGHT_GROWTH = f"lerp(0.82, 1.06, {GROWTH}) * lerp(0.84, 1.0, {SHAPE})"
+FORWARD_GROWTH = f"lerp(0.68, 1.04, {GROWTH}) * lerp(0.86, 1.0, {SHAPE})"
+SIDE_GROWTH = f"lerp(0.57, 1.40, {GROWTH}) * lerp(1.09, 0.93, {SHAPE})"
+HEIGHT_GROWTH = f"lerp(0.85, 1.05, {GROWTH}) * lerp(0.86, 1.0, {SHAPE})"
 SCALE = f"float3({FORWARD_GROWTH}, {SIDE_GROWTH}, {HEIGHT_GROWTH})"
 ALPHA = (
     "saturate(Particles.NormalizedAge / 0.11) "
-    "* lerp(1.0, 0.60, pow(saturate((Particles.NormalizedAge - 0.42) / 0.58), 1.7))"
+    "* lerp(1.0, 0.67, pow(saturate((Particles.NormalizedAge - 0.42) / 0.58), 1.7))"
 )
 TUNING = {
     LAYER: (
-        SPHERE, mesh_properties((0.72, 0.78, 0.40), pivot=(0, 0, 0)),
+        SPHERE, mesh_properties((0.69, 1.18, 0.36), pivot=(0, 0, 0)),
         [(*BURST, "Spawn Count", INTEGER, {"value": 3}),
          (*EMITTER_STATE, "Loop Duration", FLOAT, {"value": 0.58}),
          (*INITIALIZE, "Position Offset", VECTOR, vector((0.0, 0.0, 0.0))),
          (UPDATE, "ScaleColor", "Scale Alpha", EXPRESSION, {"hlslExpression": ALPHA})]
-        + planned_inputs(0.008, (0.49, 0.56), (0.125, 0.114, 0.103, 1.45))
+        + planned_inputs(0.008, (0.49, 0.56), (0.220, 0.173, 0.136, 1.39))
         # At the longest lifetime, forward radius plus cone travel fits the site's 52 cm clearance.
-        + drift((0.32, 0.16, 0.934), 36.0, 21.0)
+        + drift((0.43, 0.18, 0.884), 34.0, 21.0)
         + expand(SCALE),
     ),
 }
