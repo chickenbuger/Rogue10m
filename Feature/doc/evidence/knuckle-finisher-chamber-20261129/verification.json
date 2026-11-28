@@ -1,0 +1,180 @@
+{
+  "baseline_commit": "32ef0854ed5f9dc6c69a86b2cb9e22a3a389b70a",
+  "source_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry",
+  "edited_bone": "upperarm_r",
+  "raw_start_peak_end_frames": [
+    171,
+    193,
+    214
+  ],
+  "authored_contacts_seconds": [
+    0.18000000715255737,
+    0.32260001083612444,
+    0.4652000145196915,
+    0.6078000182032586,
+    0.7504000218868256,
+    1.8602000067710875
+  ],
+  "peak_offset_component_cm": [
+    -2.197536243131246,
+    -6.118888957948009,
+    -8.78360360636853
+  ],
+  "max_shoulder_correction_deg": 24.76081708727095,
+  "max_offset_step_cm_per_raw_frame": 1.0040040232503353,
+  "wrist_path_samples_component_cm": {
+    "171": {
+      "before": [
+        -40.20360983352673,
+        4.958299967594741,
+        131.89564335190624
+      ],
+      "after": [
+        -40.20360983352673,
+        4.958299967594741,
+        131.89564335190624
+      ]
+    },
+    "183": {
+      "before": [
+        -40.36166533669319,
+        6.469655334847243,
+        131.3037919463996
+      ],
+      "after": [
+        -42.225930098047854,
+        3.1800715704605373,
+        126.82964183986462
+      ]
+    },
+    "193": {
+      "before": [
+        -39.90639861098101,
+        12.120997627345508,
+        128.19831319919192
+      ],
+      "after": [
+        -42.103934854112254,
+        6.002108669397499,
+        119.41470959282339
+      ]
+    },
+    "204": {
+      "before": [
+        -39.65254396885299,
+        15.15117411987146,
+        126.46075708280311
+      ],
+      "after": [
+        -41.00942527073781,
+        12.890915551326632,
+        122.81032103838537
+      ]
+    },
+    "214": {
+      "before": [
+        -41.26718125530752,
+        22.25419648927967,
+        124.01960346348369
+      ],
+      "after": [
+        -41.26718125530752,
+        22.25419648927967,
+        124.01960346348369
+      ]
+    }
+  },
+  "exact_marker_position_deltas_cm": [
+    7.421179622439149E-06,
+    1.4501596670693553E-05,
+    5.210911719824347E-06,
+    1.5445696295517855E-05,
+    7.4265436256786285E-06,
+    1.724821895744287E-05,
+    6.174524023953511E-06,
+    7.445555168200371E-06,
+    2.172996749944725E-05
+  ],
+  "initial_failed_candidate_max_correction_deg": 34.73,
+  "baseline_pose_fingerprint": "9be230af51bc376c603a2974a3938bb9b4f655924f4d896f263c8b11603521ac",
+  "saved_pose_fingerprint": "1c03aab3d76b57364268433e368b1175406f4af20fc39b8b6d9701a21395f1fa",
+  "fresh_asset_and_weight_receipts_verified": true,
+  "review": {
+    "captures": 14,
+    "range_size_cm": [
+      165.0,
+      88.0
+    ],
+    "prep_source_seconds": 1.6125179529190063,
+    "prep_wrist_forward_delta_cm": -6.104487082158414,
+    "prep_wrist_height_delta_cm": -8.792265879674062,
+    "prep_left_hand_matches": true,
+    "prep_pelvis_matches": true,
+    "prep_max_toe_delta_cm": 0.001399988356637609,
+    "new_log_errors": 0
+  },
+  "start_hub": {
+    "cases": 18,
+    "captures": 65,
+    "prep_samples": {
+      "before_window": {
+        "source_seconds": 1.412361,
+        "acceptance_age_seconds": 1.116667,
+        "hand_r_delta_aim_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hand_l_delta_aim_cm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "peak": {
+        "source_seconds": 1.602081,
+        "acceptance_age_seconds": 1.266667,
+        "hand_r_delta_aim_cm": [
+          -8.364332427689101,
+          0.44516068908707795,
+          -11.020999999999958
+        ],
+        "hand_l_delta_aim_cm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "after_window": {
+        "source_seconds": 1.812881,
+        "acceptance_age_seconds": 1.433333,
+        "hand_r_delta_aim_cm": [
+          6.982912769826263E-05,
+          0.0009975589671180375,
+          -0.0009999999999763531
+        ],
+        "hand_l_delta_aim_cm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "damage_times_seconds": [
+        0.15,
+        0.266667,
+        0.383333,
+        0.483333,
+        0.6,
+        1.483333
+      ]
+    },
+    "damage_times_match": true,
+    "final_damage_wrist_distance_cm": 0.001732050807543983,
+    "finisher_receipts": [
+      "case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch"
+    ],
+    "existing_saves_preserved": 24,
+    "new_log_errors": 0
+  }
+}

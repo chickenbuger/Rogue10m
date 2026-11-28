@@ -21,6 +21,8 @@ MONTAGE = f"{FOLDER}/AM_KnuckleBoxing_Flurry"
 SKILL = "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03"
 TAG = "Rogue10m.KnuckleFinisherWeightTransfer"
 VERSION = "1"
+CHAMBER_TAG = "Rogue10m.KnuckleFinisherChamber"
+CHAMBER_VERSION = "1"
 RATE = 120
 FRAMES = 316
 WINDOW = range(160, 270)
@@ -271,7 +273,12 @@ def main(*, apply=False, report_path=None):
                "lead_plant_runtime_seconds_relative_to_contact": [PLANT_START / PLAY_RATE, PLANT_END / PLAY_RATE],
                "selected_bones": list(bones)}
     if tag:
-        require(tag == f"{VERSION}:{digest(sampled_keys(sequence, poses, bones), bones)}",
+        fingerprint = digest(sampled_keys(sequence, poses, bones), bones)
+        base_version, _, base_fingerprint = tag.partition(":")
+        chamber = assets.get_metadata_tag(sequence, CHAMBER_TAG)
+        chamber_matches = (base_version == VERSION and len(base_fingerprint) == 64
+                           and chamber == f"{CHAMBER_VERSION}:{base_fingerprint}:{fingerprint}")
+        require(tag == f"{VERSION}:{fingerprint}" or chamber_matches,
                 "Previously authored Flurry keys do not match their receipt")
         receipt["status"] = "verified"
     else:

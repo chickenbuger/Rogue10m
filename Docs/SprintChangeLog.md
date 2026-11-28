@@ -4109,3 +4109,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 재질을 적용한 원호 3겹을 전용 Niagara의 한 파티클에 연결했다. 타격 방향을 따라 확장해 청백색 줄기와 지면 방전으로 이어진다.
 - **검증** SkillReview 720p 14장과 165×88cm 판정, StartHub 프로그램 입력 18건·65장, 기존 피해 시각 6개와 판정 밖 무피해를 확인했다.
 - **상태** Niagara 저장과 새 프로세스의 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-release-rings.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-release-rings.md)
+
+### Sprint#64-1 — 백열난무 마지막 축기의 오른주먹 회수
+
+- **목표** 왼손을 앞으로 둔 상태에서 오른주먹을 끌어당겼다가 마지막 타격으로 잇는다.
+- **변경** 기존 권투 시퀀스의 오른쪽 윗팔 회전 한 트랙에서 마지막 접촉 약 351~62ms 전을 편집했다.
+- **검증** SkillReview 14장과 StartHub 프로그램 입력 18건·65장을 확인했다. 리뷰에서 오른손의 후퇴와 하강을 대조했고 기존 피해 시각과 165×88cm 범위를 확인했다.
+- **상태** 시퀀스 저장, 새 세션 재로딩 및 통합 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-chamber.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-chamber.md)
