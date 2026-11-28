@@ -74,6 +74,7 @@ protected:
 
 	bool StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence);
 	void StopLinkedBeats();
+	void ToggleReviewRange();
 	double GetLinkedBeatDuration(double ContactHold) const;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
@@ -172,6 +173,7 @@ private:
 	double PreviewStepDuration = 0.0;
 	float ChargeLeadIn = 0.0f;
 	int32 DefenderCyclePulse = 0;
+	bool bReviewRangeVisible = true;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> AdditivePlaybackAsset;

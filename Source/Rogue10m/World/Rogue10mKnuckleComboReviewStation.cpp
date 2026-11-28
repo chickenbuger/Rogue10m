@@ -27,6 +27,8 @@ void ARogue10mKnuckleComboReviewStation::EnableInput(APlayerController* PlayerCo
 	{
 		InputComponent->BindKey(EKeys::K, IE_Pressed, this, &ThisClass::OnReviewKeyPressed);
 		InputComponent->BindKey(EKeys::K, IE_Released, this, &ThisClass::OnReviewKeyReleased);
+		InputComponent->BindKey(EKeys::G, IE_Pressed, this, &ThisClass::OnRangeKeyPressed).bConsumeInput = false;
+		InputComponent->BindKey(EKeys::G, IE_Released, this, &ThisClass::OnRangeKeyReleased).bConsumeInput = false;
 		bCameraInputBound = true;
 	}
 }
@@ -43,6 +45,22 @@ void ARogue10mKnuckleComboReviewStation::OnReviewKeyPressed()
 void ARogue10mKnuckleComboReviewStation::OnReviewKeyReleased()
 {
 	bReviewKeyHeld = false;
+}
+
+void ARogue10mKnuckleComboReviewStation::OnRangeKeyPressed()
+{
+	const APlayerController* Controller = Viewer.Get();
+	bRangeKeyHeld = Controller && Controller->GetViewTarget() == this;
+}
+
+void ARogue10mKnuckleComboReviewStation::OnRangeKeyReleased()
+{
+	const APlayerController* Controller = Viewer.Get();
+	if (bRangeKeyHeld && Controller && Controller->GetViewTarget() == this)
+	{
+		ToggleReviewRange();
+	}
+	bRangeKeyHeld = false;
 }
 
 void ARogue10mKnuckleComboReviewStation::ToggleKnuckleReviewCamera()
@@ -115,6 +133,7 @@ void ARogue10mKnuckleComboReviewStation::LeaveReviewCamera()
 	}
 	Viewer.Reset();
 	PreviousViewTarget.Reset();
+	bRangeKeyHeld = false;
 	ActiveBeatIndex = INDEX_NONE;
 	BeatStartTime = -1.0;
 	StopLinkedBeats();

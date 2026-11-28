@@ -249,7 +249,7 @@ bool IsValidRangeOutline(const TArray<FVector>& Outline)
 }
 
 void DrawReviewRange(FCueGeometry& Geometry, const TArray<FVector>& Outline, const FLinearColor& Tint,
-	float EdgeAlpha, float FillAlpha, double Lift)
+	float EdgeAlpha, float FillAlpha, double EdgeWidth, double Lift)
 {
 	FVector Center = FVector::ZeroVector;
 	for (const FVector& Point : Outline)
@@ -266,12 +266,43 @@ void DrawReviewRange(FCueGeometry& Geometry, const TArray<FVector>& Outline, con
 	{
 		const FVector A = Outline[Index] + Offset;
 		const FVector B = Outline[(Index + 1) % Outline.Num()] + Offset;
-		const double InsetA = FMath::Min(0.12, 4.0 / FMath::Max(1.0, FVector::Distance(A, Center)));
-		const double InsetB = FMath::Min(0.12, 4.0 / FMath::Max(1.0, FVector::Distance(B, Center)));
+		const double InsetA = FMath::Min(0.16, EdgeWidth / FMath::Max(1.0, FVector::Distance(A, Center)));
+		const double InsetB = FMath::Min(0.16, EdgeWidth / FMath::Max(1.0, FVector::Distance(B, Center)));
 		const FVector InnerA = FMath::Lerp(A, Center, InsetA);
 		const FVector InnerB = FMath::Lerp(B, Center, InsetB);
 		Geometry.Quad(A, InnerA, B, InnerB, Edge, Fill, Edge, Fill);
 		Geometry.Quad(InnerA, Center, InnerB, Center, Fill, Fill, Fill, Fill);
+	}
+}
+
+void DrawReviewDirection(FCueGeometry& Geometry, const TArray<FVector>& Outline, const FVector& Direction,
+	const FLinearColor& Tint)
+{
+	if (Outline.Num() != 4 || Direction.IsNearlyZero())
+	{
+		return;
+	}
+	// The review uses a flat, unpitched box for directional attacks and projectile paths.
+	const FVector Center = (Outline[0] + Outline[2]) * 0.5;
+	const FVector Side = FVector::CrossProduct(FVector::UpVector, Direction);
+	const FVector Corner = Outline[0] - Center;
+	const double HalfLength = FMath::Abs(FVector::DotProduct(Corner, Direction));
+	const double HalfWidth = FMath::Abs(FVector::DotProduct(Corner, Side));
+	const double Arm = FMath::Min3(14.0, HalfLength * 0.18, HalfWidth * 0.32);
+	if (Arm < 1.0)
+	{
+		return;
+	}
+	const double LineWidth = FMath::Min(2.5, Arm * 0.25);
+	for (const double Placement : {-0.20, 0.38})
+	{
+		const FVector Tip = Center + Direction * (HalfLength * Placement);
+		for (const double Sign : {-1.0, 1.0})
+		{
+			const FVector Tail = Tip - Direction * Arm + Side * (Sign * Arm * 0.7);
+			const FVector CrossLine = FVector::CrossProduct(FVector::UpVector, (Tip - Tail).GetSafeNormal());
+			Geometry.Streak(Tail, Tip, CrossLine * LineWidth, Tint, 0.62f, 0.78f);
+		}
 	}
 }
 }
@@ -391,7 +422,8 @@ void URogue10mMeleeVfxComponent::ShowRange(const TArray<FVector>& WorldPolyline,
 	SetComponentTickEnabled(true);
 }
 
-void URogue10mMeleeVfxComponent::SetReviewRange(const TArray<FVector>& WorldPolyline, bool bProjectile)
+void URogue10mMeleeVfxComponent::SetReviewRange(const TArray<FVector>& WorldPolyline, bool bProjectile,
+	const FVector& Direction)
 {
 	AActor* Owner = GetOwner();
 	if (!Owner || !CueMaterial || !IsValidRangeOutline(WorldPolyline))
@@ -404,10 +436,25 @@ void URogue10mMeleeVfxComponent::SetReviewRange(const TArray<FVector>& WorldPoly
 		ReviewRangeMesh->SetMaterial(0, CueMaterial);
 		ReviewRangeMesh->RegisterComponent();
 	}
+	else if (ReviewRangeMesh->GetNumSections() > 1)
+	{
+		// A hidden section still contributes to bounds until its previous footprint is cleared.
+		ReviewRangeMesh->ClearMeshSection(1);
+		ReviewRangeMesh->SetMeshSectionVisible(1, false);
+	}
 	FCueGeometry Geometry(ReviewRangeMesh->GetComponentLocation());
-	const FLinearColor Tint = bProjectile ? FLinearColor(0.24f, 0.69f, 1.0f) : FLinearColor(0.10f, 0.92f, 0.64f);
-	DrawReviewRange(Geometry, WorldPolyline, Tint, bProjectile ? 0.40f : 0.73f, bProjectile ? 0.075f : 0.17f, 0.0);
+	const FLinearColor Tint = bProjectile ? FLinearColor(0.14f, 0.60f, 0.82f) : FLinearColor(0.035f, 0.76f, 0.47f);
+	DrawReviewRange(Geometry, WorldPolyline, Tint, 0.83f, 0.025f, 7.0, 0.0);
+	DrawReviewDirection(Geometry, WorldPolyline, Direction, Tint);
 	Geometry.Submit(*ReviewRangeMesh, 0);
+}
+
+void URogue10mMeleeVfxComponent::SetReviewRangeVisible(bool bVisible)
+{
+	if (ReviewRangeMesh)
+	{
+		ReviewRangeMesh->SetVisibility(bVisible);
+	}
 }
 
 void URogue10mMeleeVfxComponent::ShowReviewRangePulse(const TArray<FVector>& WorldPolyline)
@@ -418,7 +465,7 @@ void URogue10mMeleeVfxComponent::ShowReviewRangePulse(const TArray<FVector>& Wor
 	}
 	ReviewRangeMesh->SetMaterial(1, CueMaterial);
 	FCueGeometry Geometry(ReviewRangeMesh->GetComponentLocation());
-	DrawReviewRange(Geometry, WorldPolyline, FLinearColor(1.0f, 0.72f, 0.20f), 0.92f, 0.38f, 0.15);
+	DrawReviewRange(Geometry, WorldPolyline, FLinearColor(0.07f, 0.31f, 0.98f), 0.96f, 0.10f, 9.0, 0.15);
 	Geometry.Submit(*ReviewRangeMesh, 1);
 	ReviewRangeMesh->SetMeshSectionVisible(1, true);
 }

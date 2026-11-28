@@ -31,7 +31,8 @@ public:
 	void ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword,
 		bool bEmphasized = false, float DurationOverride = 0.0f, uint32 ExecutionId = 0);
 	/** Draw the fixed footprint of a review station without starting the cue tick. */
-	void SetReviewRange(const TArray<FVector>& WorldPolyline, bool bProjectile);
+	void SetReviewRange(const TArray<FVector>& WorldPolyline, bool bProjectile, const FVector& Direction);
+	void SetReviewRangeVisible(bool bVisible);
 	void ShowReviewRangePulse(const TArray<FVector>& WorldPolyline);
 	void HideReviewRangePulse();
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);

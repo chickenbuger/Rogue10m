@@ -58,6 +58,8 @@ protected:
 private:
 	void OnReviewKeyPressed();
 	void OnReviewKeyReleased();
+	void OnRangeKeyPressed();
+	void OnRangeKeyReleased();
 	void BeginBeat(int32 Index);
 	void AdvanceBeat();
 	void LeaveReviewCamera();
@@ -67,4 +69,5 @@ private:
 	FTimerHandle NextBeatTimer;
 	bool bCameraInputBound = false;
 	bool bReviewKeyHeld = false;
+	bool bRangeKeyHeld = false;
 };

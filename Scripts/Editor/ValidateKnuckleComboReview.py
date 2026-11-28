@@ -12,6 +12,7 @@ import unreal
 
 
 DIRECTION = runpy.run_path(str(Path(__file__).with_name("ValidateKnuckleImpactDirection.py")))
+RANGES = runpy.run_path(str(Path(__file__).with_name("ValidateSkillReviewRanges.py")))
 BOXING = DIRECTION["BOXING"]
 LEVEL, STATION_CLASS = BOXING["LEVEL"], BOXING["STATION_CLASS"]
 COMBO_CLASS = "/Script/Rogue10m.Rogue10mKnuckleComboReviewStation"
@@ -23,7 +24,10 @@ POSE_BONES, VIEW_BONES = DIRECTION["POSE_BONES"], DIRECTION["VIEW_BONES"]
 SKILLS = tuple(f"DA_Attack_Knuckle_Primary{index:02d}" for index in (1, 2, 3))
 EXPECTED_HITS = (1, 1, 6)
 PHASE_TOLERANCE = .085
-CAPTURES = ((0, "jab-contact"), (1, "cross-contact"), (2, "flurry-ready"), (2, "flurry-ground"), (2, "flurry-held"))
+FIXED_FRAME = 1.0 / 60.0
+PULSE_HOLD = .16
+CAPTURES = ((0, "jab-contact"), (1, "cross-contact"), (2, "flurry-ready"),
+            (2, "flurry-contact"), (2, "flurry-ground"), (2, "flurry-held"))
 
 
 def rotation_values(rotation):
@@ -58,7 +62,7 @@ class ComboReview:
         self.editor = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
         self.combo_class = unreal.load_class(None, COMBO_CLASS)
         self.station_class = unreal.load_class(None, STATION_CLASS)
-        self.report = {"map": LEVEL, "input": "programmatic K press and release through the PIE PlayerController input path",
+        self.report = {"map": LEVEL, "input": "programmatic K and G press and release through the PIE PlayerController input path",
                        "keyboard": [], "beats": [], "camera_samples": [], "screenshots": {}}
         self.deadline = time.monotonic() + 175.0
         self.handle = None
@@ -70,7 +74,7 @@ class ComboReview:
         self.command_clock = None
         self.capture_index = 0
         self.beat = -1
-        self.key_down = False
+        self.pressed_key = None
         self.mode = "initialize"
 
     def config(self, combo):
@@ -82,6 +86,10 @@ class ComboReview:
             require(source.get_class() == self.station_class, "Combo references a derived or unrelated station")
             data = prop(source, "range_attack_data")
             require(data and data.get_name() == SKILLS[index], f"Wrong source order for beat {index}")
+            require(prop(data, "attack_shape") == unreal.Rogue10mAttackShape.LINEAR_BOX, f"{SKILLS[index]} no longer uses a rectangular hit query")
+            reach = float(prop(data, "attack_range"))
+            half_width = float(prop(data, "box_half_width"))
+            require(abs(reach - 165.0) < .01 and abs(half_width - 44.0) < .01, f"{SKILLS[index]} changed its committed attack dimensions")
             montage = prop(source, "preview_animation")
             require(isinstance(montage, unreal.AnimMontage) and montage == prop(data, "attack_montage"),
                     f"Stale boxing animation in {SKILLS[index]}")
@@ -100,6 +108,7 @@ class ComboReview:
                          "rotation": rotation_values(unreal.MathLibrary.find_look_at_rotation(eye, aim)),
                          "impact_delays_seconds": [lead + delay for delay in impacts],
                          "range_delays_seconds": [lead + delay for delay in range_delays(source, data, montage, EXPECTED_HITS[index])],
+                         "range_size_cm": [reach, 2.0 * half_width],
                          "step_cm": float(prop(data, "grounded_combo_step_distance")),
                          "hit_asset": asset_path(prop(source, "preview_defender_hit")),
                          "finisher_asset": asset_path(prop(source, "preview_defender_finisher"))})
@@ -151,17 +160,71 @@ class ComboReview:
         self.command_clock = time.monotonic() + 5.0
         self.set_review_key(True)
 
-    def set_review_key(self, pressed):
-        if pressed == self.key_down:
-            return
-        self.key_down = pressed
-        command = "Input.+key K" if pressed else "Input.-key K"
+    def set_review_key(self, pressed, key="K"):
+        if pressed:
+            require(self.pressed_key is None, f"Key {self.pressed_key} was not released before {key}")
+            self.pressed_key = key
+        else:
+            if self.pressed_key is None:
+                return
+            key, self.pressed_key = self.pressed_key, None
+        command = f"Input.{'+key' if pressed else '-key'} {key}"
         self.report["keyboard"].append({"phase": self.mode, "command": command,
                                        "world_seconds": float(unreal.GameplayStatics.get_time_seconds(self.world))})
         unreal.SystemLibrary.execute_console_command(self.world, command, self.controller)
 
     def counts(self):
         return (int(prop(self.combo, "defender_reaction_count")), int(prop(self.combo, "range_pulse_count")))
+
+    def range_guide(self):
+        guides = RANGES["find_guides"](self.combo)
+        require(len(guides) == 1, f"Expected one combined attack guide, found {len(guides)}")
+        guide = guides[0]
+        require(guide.get_num_sections() >= 1 and guide.is_mesh_section_visible(0)
+                and guide.get_material(0) and guide.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION,
+                "Attack guide lacks an independent noncolliding neutral section")
+        return guide
+
+    def guide_geometry(self, beat, start_location):
+        shot = self.shots[beat]
+        forward = self.combo.get_actor_forward_vector()
+        yaw = math.atan2(-forward.y, -forward.x)
+        forward = unreal.Vector(math.cos(yaw), math.sin(yaw), 0.0)
+        side = unreal.Vector(-forward.y, forward.x, 0.0)
+        anchor = unreal.Vector(*start_location) + forward * shot["step_cm"] + unreal.Vector(0, 0, .5)
+        reach, width = shot["range_size_cm"]
+        corners = [anchor + forward * distance + side * (edge * width * .5)
+                   for distance, edge in ((0, -1), (reach, -1), (reach, 1), (0, 1))]
+        center, extent, _radius = unreal.SystemLibrary.get_component_bounds(self.range_guide())
+        expected = [[select(getattr(point, axis) for point in corners) for axis in ("x", "y")] for select in (min, max)]
+        measured = [coords(center - extent)[:2], coords(center + extent)[:2]]
+        require(max(abs(a - b) for lhs, rhs in zip(expected, measured) for a, b in zip(lhs, rhs)) < .8
+                and abs(center.z - anchor.z) < .35 and extent.z < .35,
+                f"{SKILLS[beat]} range bounds do not match beat movement plus Data Asset reach: {measured}, expected {expected}")
+        return {"data_size_cm": shot["range_size_cm"], "start_world_cm": start_location, "corners_world_cm": [coords(p) for p in corners],
+                "expected_bounds_xy_cm": expected, "measured_bounds_xy_cm": measured,
+                "measured_center_z_cm": float(center.z), "measured_extent_z_cm": float(extent.z)}
+
+    def sample_guide(self, beat, now, row):
+        guide = self.range_guide()
+        require(guide.is_visible() and not prop(guide, "hidden_in_game"), f"Default range guide became hidden in beat {beat}")
+        active = RANGES["has_contact_layer"](guide)
+        if not row["range_layers"]["pulses"]:
+            require(not active, f"Contact fill carried into beat {beat} before its own contact")
+            row["range_layers"]["neutral_before_first_contact"] = True
+            return
+        pulse = row["range_layers"]["pulses"][-1]
+        age = now - pulse["world_seconds"]
+        hold = pulse["hold_seconds"]
+        if active:
+            require(guide.get_material(1) and age <= hold + FIXED_FRAME + .002,
+                    f"Contact fill in beat {beat} pulse {pulse['index']} exceeds its timed window ({age:.4f} vs {hold:.4f}s)")
+            require("first_hidden_world_seconds" not in pulse, f"Contact fill reappeared without beat {beat} issuing a pulse")
+            pulse.setdefault("first_visible_world_seconds", now)
+            pulse["contact_material"] = asset_path(guide.get_material(1))
+        elif "first_visible_world_seconds" in pulse:
+            require(age >= hold - FIXED_FRAME - .002, f"Contact fill in beat {beat} pulse {pulse['index']} ended early ({age:.4f}s)")
+            pulse.setdefault("first_hidden_world_seconds", now)
 
     def players(self):
         attacker = prop(self.combo, "preview_mesh_component")
@@ -216,6 +279,12 @@ class ComboReview:
             for index, row in enumerate(self.report["beats"]):
                 require(len(row["reactions"]) == len(row["range_pulses"]) == EXPECTED_HITS[index],
                         f"Incorrect reactions or range pulses in beat {index}: {row}")
+                layers = row["range_layers"]
+                require(layers.get("neutral_before_first_contact")
+                        and len(layers["pulses"]) == EXPECTED_HITS[index]
+                        and all("first_visible_world_seconds" in pulse and "first_hidden_world_seconds" in pulse
+                                for pulse in layers["pulses"]),
+                        f"Not all {SKILLS[index]} contact layers appeared and cleared between contacts: {layers}")
                 for hit, pulse in zip(row["reactions"], row["range_pulses"]):
                     require(abs(hit["world_seconds"] - pulse) <= .09, f"Reaction is off range contact in beat {index}")
             self.reset_baseline = counts
@@ -232,8 +301,11 @@ class ComboReview:
             require(asset_path(data) == self.shots[beat]["skill"] and
                     asset_path(prop(self.combo, "preview_animation")) == self.shots[beat]["montage"],
                     f"Actual combo playback differs from saved original at beat {beat}")
+            range_layers = {"geometry": self.guide_geometry(beat, locations[0]), "pulses": [],
+                            "neutral_material": asset_path(self.range_guide().get_material(0))}
             self.report["beats"].append({"index": beat, "skill": data.get_name(), "start_seconds": start,
-                                         "reactions": [], "range_pulses": [], "range_phase_errors_seconds": []})
+                                         "reactions": [], "range_pulses": [], "range_phase_errors_seconds": [],
+                                         "range_layers": range_layers})
             if beat == 0:
                 self.starting_locations = locations
                 self.standing = DIRECTION["pose"](defender, POSE_BONES)
@@ -267,10 +339,14 @@ class ComboReview:
             stamp = float(prop(self.combo, "last_range_pulse_time"))
             pulse = len(row["range_pulses"])
             require(pulse < EXPECTED_HITS[beat], f"Unscheduled range pulse in {SKILLS[beat]}")
-            error = stamp - start - self.shots[beat]["range_delays_seconds"][pulse]
+            schedule = self.shots[beat]["range_delays_seconds"]
+            error = stamp - start - schedule[pulse]
             require(abs(error) <= PHASE_TOLERANCE, f"Range pulse {pulse + 1} in {SKILLS[beat]} missed its saved contact by {error:.3f}s")
             row["range_pulses"].append(stamp)
             row["range_phase_errors_seconds"].append(error)
+            hold = min(PULSE_HOLD, .55 * (schedule[pulse + 1] - schedule[pulse])) if pulse + 1 < len(schedule) else PULSE_HOLD
+            row["range_layers"]["pulses"].append({"index": pulse + 1, "world_seconds": stamp, "hold_seconds": hold})
+        self.sample_guide(beat, now, row)
         self.previous_counts = counts
         if now - start >= .033:
             self.report["camera_samples"].append(self.camera(beat, attacker, defender, now))
@@ -288,17 +364,15 @@ class ComboReview:
         self.report["loop_reset"] = {"component_drift_cm": self.reset_distances,
                                      "defender_head_cm_above_pelvis": head_above_pelvis}
 
-    def screen_positions(self, mesh):
-        size = self.controller.get_viewport_size()
-        require(min(size) > 0, "PIE viewport has no size")
-        positions = {}
-        for bone in VIEW_BONES:
-            point = self.controller.project_world_location_to_screen(mesh.get_socket_location(bone))
-            require(point is not None, f"Could not project {bone}")
-            x, y = float(point.x) * WIDTH / size[0], float(point.y) * HEIGHT / size[1]
-            require(6 <= x <= WIDTH - 6 and 6 <= y <= HEIGHT - 6, f"Camera crops {bone} at ({x:.1f}, {y:.1f})")
-            positions[bone] = [x, y]
-        return positions
+    def screen_position(self, world_point, label, size):
+        point = self.controller.project_world_location_to_screen(world_point)
+        require(point is not None, f"Could not project {label}")
+        x, y = float(point.x) * WIDTH / size[0], float(point.y) * HEIGHT / size[1]
+        require(6 <= x <= WIDTH - 6 and 6 <= y <= HEIGHT - 6, f"Camera crops {label} at ({x:.1f}, {y:.1f})")
+        return [x, y]
+
+    def screen_positions(self, mesh, size):
+        return {bone: self.screen_position(mesh.get_socket_location(bone), bone, size) for bone in VIEW_BONES}
 
     def capture(self, now, beat, attacker, defender):
         if self.pending:
@@ -312,9 +386,9 @@ class ComboReview:
             self.capture_index += 1
             unreal.GameplayStatics.set_global_time_dilation(self.world, self.initial_dilation)
         if self.capture_index == len(CAPTURES):
-            self.mode = "restore"
+            self.mode = "range_off_press"
             self.command_clock = time.monotonic() + 5.0
-            self.set_review_key(True)
+            self.set_review_key(True, "G")
             return
         target, label = CAPTURES[self.capture_index]
         if beat != target:
@@ -325,6 +399,8 @@ class ComboReview:
         if label == "flurry-ready":
             last = self.shots[beat]["impact_delays_seconds"][-1]
             ready = count == 7 and (last - .20) <= now - start <= last - .045
+        elif label == "flurry-contact":
+            ready = count == 8 and .035 <= age <= .065
         elif label == "flurry-ground":
             ready = count == 8 and .20 <= age <= .43
         elif label == "flurry-held":
@@ -334,11 +410,21 @@ class ComboReview:
         if not ready:
             return
         actual_camera = self.camera(beat, attacker, defender, now)
-        attacker_screen, defender_screen = self.screen_positions(attacker), self.screen_positions(defender)
+        size = self.controller.get_viewport_size()
+        require(min(size) > 0, "PIE viewport has no size")
+        attacker_screen, defender_screen = self.screen_positions(attacker, size), self.screen_positions(defender, size)
         require(abs(attacker_screen["pelvis"][0] - defender_screen["pelvis"][0]) > 32.0,
                 f"The camera doesn't separate the fighter pair in {label}")
+        guide = self.range_guide()
+        contact_visible = RANGES["has_contact_layer"](guide)
+        require(guide.is_visible() and not prop(guide, "hidden_in_game")
+                and contact_visible == label.endswith("-contact"), f"Wrong physical range section at {label}")
+        geometry = self.report["beats"][beat]["range_layers"]["geometry"]
+        screen_corners = [self.screen_position(unreal.Vector(*point), f"{label} range corner {i + 1}", size)
+                          for i, point in enumerate(geometry["corners_world_cm"])]
         self.pending = {"file": f"{label}.png", "camera": actual_camera, "beat_elapsed_seconds": now - start,
                         "last_reaction_age_seconds": age, "defender_reactions_this_cycle": count,
+                        "range": {"neutral_visible": True, "contact_visible": contact_visible, "corners_px": screen_corners},
                         "attacker_screen_px": attacker_screen, "defender_screen_px": defender_screen}
         if label == "flurry-held":
             self.pending["fall_geometry"] = self.hold_geometry(attacker, defender)
@@ -346,6 +432,34 @@ class ComboReview:
         unreal.GameplayStatics.set_global_time_dilation(self.world, .025)
         filename = (self.output / f"{label}.png").as_posix()
         unreal.SystemLibrary.execute_console_command(self.world, f'HighResShot {WIDTH}x{HEIGHT} filename="{filename}"', self.controller)
+
+    def sample_range_toggle(self):
+        require(time.monotonic() < self.command_clock, f"G did not finish the range toggle at {self.mode}")
+        require(self.controller.get_view_target() == self.combo, "G changed the production K camera")
+        if self.mode.endswith("_press"):
+            self.set_review_key(False)
+            self.mode = self.mode.removesuffix("_press")
+            return
+        guide = self.range_guide()
+        visible = guide.is_visible() and not prop(guide, "hidden_in_game")
+        beat = int(prop(self.combo, "active_beat_index"))
+        if self.mode == "range_off":
+            if "range_toggle" not in self.report:
+                if visible:
+                    return
+                self.report["range_toggle"] = {"off_beat": beat, "off_counts": self.counts()}
+            require(not visible, "Range guide became visible again without G")
+            if beat == self.report["range_toggle"]["off_beat"]:
+                return
+            self.report["range_toggle"]["still_hidden_after_cut"] = beat
+            self.mode = "range_on_press"
+            self.command_clock = time.monotonic() + 5.0
+            self.set_review_key(True, "G")
+        elif visible:
+            self.report["range_toggle"].update(on_beat=beat, on_counts=self.counts())
+            self.mode = "restore"
+            self.command_clock = time.monotonic() + 5.0
+            self.set_review_key(True)
 
     def tick(self, _delta):
         if self.in_tick:
@@ -365,6 +479,9 @@ class ComboReview:
                     return
                 self.set_review_key(False)
                 self.mode = "numeric"
+            if self.mode.startswith("range_"):
+                self.sample_range_toggle()
+                return
             if self.mode == "restore":
                 require(time.monotonic() < self.command_clock, "K did not restore the original view target")
                 if self.controller.get_view_target() == self.previous_view:
@@ -396,7 +513,7 @@ class ComboReview:
 
     def finish(self, error=None):
         active_world = self.world and self.editor.get_game_world() == self.world
-        if active_world and self.key_down:
+        if active_world and self.pressed_key:
             self.set_review_key(False)
         if active_world and self.pending:
             unreal.GameplayStatics.set_global_time_dilation(self.world, self.initial_dilation)

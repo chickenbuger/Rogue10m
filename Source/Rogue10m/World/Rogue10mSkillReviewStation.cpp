@@ -527,7 +527,11 @@ void ARogue10mSkillReviewStation::BuildAttackRange()
 		return;
 	}
 	const URogue10mAttackSkillData& Attack = *RangeAttackData;
-	RangeVfx->SetReviewRange(RangeFootprint, Attack.AttackShape == ERogue10mAttackShape::Projectile);
+	const bool bProjectile = Attack.AttackShape == ERogue10mAttackShape::Projectile;
+	const bool bDirectional = bProjectile || Attack.AttackShape == ERogue10mAttackShape::LinearBox;
+	RangeVfx->SetReviewRange(RangeFootprint, bProjectile,
+		bDirectional ? -GetActorForwardVector().GetSafeNormal2D() : FVector::ZeroVector);
+	RangeVfx->SetReviewRangeVisible(bReviewRangeVisible);
 
 	// Locked-target continuations deal damage again without evaluating a new spatial query.
 	const int32 QueryCount = Attack.HitMode == ERogue10mAttackHitMode::MultiHit ? 1 : GetAttackPulseCount(Attack);
@@ -549,6 +553,15 @@ void ARogue10mSkillReviewStation::BuildAttackRange()
 		const bool bUsesFinalInterval = Index + 1 == QueryCount && Attack.AttackMontage
 			&& Attack.AttackShape != ERogue10mAttackShape::Projectile && Attack.FinalHitInterval > 0.0f;
 		RangePulseDelays.Add(RangePulseDelays.Last() + (bUsesFinalInterval ? FMath::Max(0.01f, Attack.FinalHitInterval) : Interval));
+	}
+}
+
+void ARogue10mSkillReviewStation::ToggleReviewRange()
+{
+	bReviewRangeVisible = !bReviewRangeVisible;
+	if (RangeVfx)
+	{
+		RangeVfx->SetReviewRangeVisible(bReviewRangeVisible);
 	}
 }
 
@@ -580,8 +593,16 @@ void ARogue10mSkillReviewStation::ShowRangePulse(int32 PulseIndex)
 	}
 	LastRangePulseTime = GetWorld()->GetTimeSeconds();
 	++RangePulseCount;
-	GetWorldTimerManager().SetTimer(RangePulseEndTimer, this, &ThisClass::EndRangePulse, ReviewRangePulseHold, false);
-	ScheduleRangePulse(PulseIndex + 1);
+	const int32 NextPulse = PulseIndex + 1;
+	float Hold = ReviewRangePulseHold;
+	if (RangePulseDelays.IsValidIndex(NextPulse))
+	{
+		// Leave visible space between consecutive queries, even on the fast flurry hits.
+		const double Gap = RangePulseDelays[NextPulse] - RangePulseDelays[PulseIndex];
+		Hold = FMath::Clamp(static_cast<float>(Gap * 0.55), 0.001f, ReviewRangePulseHold);
+	}
+	GetWorldTimerManager().SetTimer(RangePulseEndTimer, this, &ThisClass::EndRangePulse, Hold, false);
+	ScheduleRangePulse(NextPulse);
 }
 
 void ARogue10mSkillReviewStation::EndRangePulse()
