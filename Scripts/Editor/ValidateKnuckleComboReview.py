@@ -1063,10 +1063,14 @@ class ComboReview:
         if label in ORBIT_CAPTURES:
             self.pending["flurry_orbit"].update(orbit_timing)
             self.pending["finisher_light"] = self.charged_light(label, attacker)
-        if label in ("flurry-release-onset", "flurry-contact", "flurry-release"):
+        show_launch_light = label in ("flurry-release-onset", "flurry-contact", "flurry-release")
+        sample_fading_launch = self.capture_finisher_sim_cache and label in (
+            "flurry-follow-through", "flurry-ground", "flurry-aftermath")
+        if show_launch_light or sample_fading_launch:
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
             launch = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "launches")
-            self.pending["finisher_light"] = self.released_light(label, now, launch)
+            if show_launch_light:
+                self.pending["finisher_light"] = self.released_light(label, now, launch)
             if self.capture_finisher_sim_cache:
                 component = prop(self.combo, "phase_components")[launch["cue_index"]]
                 launch["sim_cache"] = self.finisher_sim_cache(component)

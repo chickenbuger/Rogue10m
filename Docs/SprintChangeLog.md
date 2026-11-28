@@ -4228,3 +4228,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 끝 권격의 기존 Niagara 곡면 두 겹을 넓히고 전방 이동과 색을 조정했다. 주변 원호와 가지도 확대했다.
 - **검증** 50ms 백청색 투영 폭 약 115→179px. SkillReview 720p 18장과 연속 403프레임, 타격·범위 각 8회, StartHub 18건·69장, 전투 기하 자동화 3건을 확인했다.
 - **상태** 전용 Niagara 저장 후 새 에디터에서 렌더 확인 완료. [설계](../Feature/architect/2026-11-29_knuckle-expanding-wave.md) · [결과](../Feature/doc/2026-11-29_knuckle-expanding-wave.md)
+
+### Sprint#81-1 — 백열난무 마지막 파동의 공중 연무
+
+- **목표** 파동 끝의 잔류를 지면 방전 위 여러 높이에서 읽히게 한다.
+- **변경** 기존 전방 Niagara에 서로 다른 높이의 연무 두 층과 작은 금빛 가지를 더했다. 연무의 위치는 고정 60Hz에서 확인했다.
+- **검증** SkillReview 타격과 범위 각 8회, 720p 18장·연속 영상 403프레임, StartHub 명중·빗나감 포함 18건·69장 및 전투 기하 자동화 3건을 확인했다.
+- **상태** Niagara 저장 뒤 별도 에디터의 실제 렌더 검증을 마쳤다. [설계](../Feature/architect/2026-11-29_knuckle-rolling-vapor.md) · [결과](../Feature/doc/2026-11-29_knuckle-rolling-vapor.md)

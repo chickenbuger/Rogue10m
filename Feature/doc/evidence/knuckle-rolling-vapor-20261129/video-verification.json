@@ -1,0 +1,53 @@
+{
+  "matched_fixed_60fps_frames": 403,
+  "unchanged_live_camera_samples": 398,
+  "protected_content_packages": 16,
+  "release_niagara_sha256_s80_s81": [
+    "e5ed107e2fd119a23f578214db3f2161109004edd7b944ba24f05a431564bd87",
+    "2d81dd238b74dd7e68c16fc49afb1a5a923b553358781b687fd2dcc1929b88db"
+  ],
+  "loop_seconds": 6.733333684504032,
+  "frame_counts": [
+    102,
+    51,
+    250
+  ],
+  "range_sizes_cm": [
+    [
+      165.0,
+      88.0
+    ],
+    [
+      165.0,
+      88.0
+    ],
+    [
+      165.0,
+      88.0
+    ]
+  ],
+  "local_light_and_combat_timing_match": true,
+  "video": {
+    "filename": "skill-review-knuckle-s81-rolling-vapor.mp4",
+    "sha256": "c12b2471b1f49f7be24d1449afdae7b1ee13185dc185db0630ba2d00eecc857e",
+    "bytes": 2532972,
+    "encoded_seconds": 6.716667,
+    "stream": {
+      "codec_name": "h264",
+      "width": 774,
+      "height": 338,
+      "r_frame_rate": "60/1",
+      "nb_frames": "403",
+      "nb_read_frames": "403"
+    },
+    "source_png_size_px": [
+      773,
+      338
+    ],
+    "wrong_view_indices": [
+      [],
+      []
+    ]
+  },
+  "canonical_render_evidence": "review-paired.json"
+}

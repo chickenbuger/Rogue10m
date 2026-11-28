@@ -25,15 +25,21 @@ OUTER = "TravelingFrontOuter"
 PRESSURE = "PressureWake"
 CORE = "ReleaseCore"
 FILAMENTS = "DistalFilaments"
+UPPER_FILAMENTS = "UpperFilaments"
 DUST = "AirborneDust"
+ROLLING_VAPOR = "RollingVapor"
+TRAILING_VAPOR = "TrailingVapor"
+VAPOR_LAYERS = (ROLLING_VAPOR, TRAILING_VAPOR)
 OUTER_TEMPLATE = f"{object_path(SYSTEM)}:{NEAR}"
 PRESSURE_TEMPLATE = f"{object_path(SYSTEM)}:{STREAM_LAYER}_0"
 DUST_TEMPLATE = f"{object_path(DUST_SYSTEM)}:ImpactHaze_0"
+FILAMENT_TEMPLATE = f"{object_path(SYSTEM)}:{FILAMENTS}_0"
 BASE_LAYERS = (STREAM_LAYER, NEAR, MIDDLE)
 TRAVELING_LAYERS = (*BASE_LAYERS, OUTER)
 PRESSURE_LAYERS = (*TRAVELING_LAYERS, PRESSURE)
 CORE_LAYERS = (*PRESSURE_LAYERS, CORE)
-LAYERS = (*CORE_LAYERS, FILAMENTS, DUST)
+DISTAL_LAYERS = (*CORE_LAYERS, FILAMENTS, DUST)
+LAYERS = (*DISTAL_LAYERS, UPPER_FILAMENTS, *VAPOR_LAYERS)
 BOOL = "/Script/Niagara.NiagaraBool"
 ENUM = "/Script/NiagaraEditor.NiagaraExt_StackInputData_Enum"
 SIMULATION_SPACE = {
@@ -87,6 +93,24 @@ DUST_SPREAD = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)"
 DUST_SCALE = (f"float3(lerp(0.62, 1.20, {DUST_SPREAD}), lerp(0.71, 1.45, {DUST_SPREAD}), "
               f"lerp(0.60, 1.04, {DUST_SPREAD}))")
 DUST_ALPHA = "saturate(Particles.NormalizedAge / 0.19) * (1.0 - 0.52 * Particles.NormalizedAge)"
+VAPOR_ALPHA = ("saturate(Particles.NormalizedAge / 0.16) "
+               "* (1.0 - 0.94 * pow(saturate((Particles.NormalizedAge - 0.52) / 0.48), 1.4))")
+ROLLING_SCALE = (f"float3(lerp(0.68, 1.15, {DUST_SPREAD}), lerp(0.60, 1.46, {DUST_SPREAD}), "
+                 f"lerp(0.52, 1.14, {DUST_SPREAD}))")
+TRAILING_SCALE = (f"float3(lerp(0.75, 1.24, {DUST_SPREAD}), lerp(0.68, 1.44, {DUST_SPREAD}), "
+                  f"lerp(0.59, 1.04, {DUST_SPREAD}))")
+
+
+def vapor(scale, delay, lifetime, tint, position, axis, speed, angle, growth):
+    return (
+        SPHERE, mesh_properties(scale, pivot=(0, 0, 0)),
+        [(*BURST, "Spawn Count", INTEGER, {"value": 2})]
+        + planned_inputs(delay, lifetime, tint) + local_offset(position)
+        + drift(axis, speed, angle) + expand(growth)
+        + [(UPDATE, "ScaleColor", "Scale Alpha", EXPRESSION, {"hlslExpression": VAPOR_ALPHA})],
+    )
+
+
 TUNING = {
     STREAM_LAYER: (
         object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherStream"),
@@ -129,6 +153,19 @@ TUNING = {
         + drift((.97, .05, .20), 142, 27) + expand(DUST_SCALE)
         + [(UPDATE, "ScaleColor", "Scale Alpha", EXPRESSION, {"hlslExpression": DUST_ALPHA})],
     ),
+    UPPER_FILAMENTS: (
+        object_path(FILAMENT_MESH),
+        mesh_properties((0.70, 0.74, 0.69), -12, asset=FILAMENT_MESH, pivot=(0, 0, 0)),
+        burst(.068, .128, (5.00, 3.70, 2.25, .53))
+        + local_offset((170, 30, 30)) + [NO_CONE_FALLOFF] + drift((.97, .12, .17), 340, 0)
+        + expand(f"float3(1.0, {FILAMENT_RADIUS}, {FILAMENT_RADIUS})"),
+    ),
+    # The earlier lobe climbs along the blue crest; the flatter lobe rolls
+    # into its lee from the other side without moving the terrain haze.
+    ROLLING_VAPOR: vapor((1.56, 1.34, .94), .061, (.157, .183), (.09, .12, .17, 1.08),
+                         (160, -30, -15), (.97, -.16, .20), 198, 25, ROLLING_SCALE),
+    TRAILING_VAPOR: vapor((1.64, 1.45, .76), .086, (.167, .185), (.14, .11, .085, 1.02),
+                          (202, 30, -42), (.93, .25, .15), 182, 24, TRAILING_SCALE),
 }
 
 
@@ -170,17 +207,20 @@ def main():
 
     current = emitters(client, "initial-emitters")
     allowed_layouts = (set(BASE_LAYERS), set(TRAVELING_LAYERS), set(PRESSURE_LAYERS), set(CORE_LAYERS),
-                       set((*CORE_LAYERS, FILAMENTS)), set(LAYERS))
+                       set((*CORE_LAYERS, FILAMENTS)), set(DISTAL_LAYERS), set(LAYERS))
     if set(current) not in allowed_layouts:
         raise RuntimeError(f"Unexpected final Flurry emitter set: {list(current)}")
     verify_layout(client, current, current)
 
     overrides = {layer: {"FacingMode": "Default"} for layer in (NEAR, MIDDLE, OUTER, PRESSURE, CORE, FILAMENTS, DUST)}
+    overrides.update({layer: {"FacingMode": "Default", "SortOrderHint": -1} for layer in VAPOR_LAYERS})
+    overrides[UPPER_FILAMENTS] = {"FacingMode": "Default"}
     preflight = {"before": {}, "after": {}}
     for layer, source, template in ((OUTER, NEAR, OUTER_TEMPLATE), (PRESSURE, STREAM_LAYER, PRESSURE_TEMPLATE),
                                     (CORE, STREAM_LAYER, PRESSURE_TEMPLATE),
                                     (FILAMENTS, STREAM_LAYER, PRESSURE_TEMPLATE),
-                                    (DUST, None, DUST_TEMPLATE)):
+                                    (DUST, None, DUST_TEMPLATE), (UPPER_FILAMENTS, None, FILAMENT_TEMPLATE),
+                                    (ROLLING_VAPOR, None, DUST_TEMPLATE), (TRAILING_VAPOR, None, DUST_TEMPLATE)):
         if layer in current:
             continue
         if args.verify_only:
@@ -198,10 +238,11 @@ def main():
     if set(final) != set(LAYERS):
         raise RuntimeError(f"Unexpected release layer set: {list(final)}")
     verify_layout(client, final, LAYERS)
-    _, dust_properties = renderer(client, SYSTEM, DUST, topology(client, SYSTEM, DUST), "wake")
-    materials = [member["explicitMat"]["refPath"] for member in dust_properties["OverrideMaterials"]]
-    if not dust_properties["bOverrideMaterials"] or materials != [object_path(DUST_MATERIAL)]:
-        raise RuntimeError(f"Incorrect Niagara haze material on the release wake: {materials}")
+    for layer in (DUST, *VAPOR_LAYERS):
+        _, dust_properties = renderer(client, SYSTEM, layer, topology(client, SYSTEM, layer), "wake")
+        materials = [member["explicitMat"]["refPath"] for member in dust_properties["OverrideMaterials"]]
+        if not dust_properties["bOverrideMaterials"] or materials != [object_path(DUST_MATERIAL)]:
+            raise RuntimeError(f"Incorrect Niagara haze material on {layer}: {materials}")
     layers = {name: row for name, row in TUNING.items() if name not in preflight["after"]}
     report = update_layers(client, SYSTEM, layers, verify_only=args.verify_only, renderer_overrides=overrides)
     for state in preflight:
@@ -210,7 +251,7 @@ def main():
     if not args.verify_only and not asset_tool(client, "save_assets", {"asset_paths": [SYSTEM]}, "save-system"):
         raise RuntimeError(f"Failed to save {SYSTEM}")
     args.report.write_text(json.dumps({SYSTEM: report}, indent=2) + "\n", encoding="utf-8")
-    print(f"KNUCKLE_FLURRY_FINISHER_NIAGARA_READY fronts=3 distal_filaments=1 airy_wakes=1 report={args.report}")
+    print(f"KNUCKLE_FLURRY_FINISHER_NIAGARA_READY fronts=3 distal_filaments=2 airy_wakes=3 report={args.report}")
 
 
 if __name__ == "__main__":

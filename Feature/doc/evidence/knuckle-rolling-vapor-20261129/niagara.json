@@ -1,0 +1,239 @@
+{
+  "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch",
+  "compared_git_commit": "746c81c60c25acf20005f374a8fc1730f3387c61",
+  "source_sha256": "E5ED107E2FD119A23F578214DB3F2161109004EDD7B944BA24F05A431564BD87",
+  "pilot_sha256": "F7B5CC2B4A2F37354945EAA5B69A8A286C4943D0E86F53D933BDBFCE1446E7FA",
+  "saved_sha256": "2D81DD238B74DD7E68C16FC49AFB1A5A923B553358781B687FD2DCC1929B88DB",
+  "compilation": {
+    "status": "UpToDate",
+    "errors": 0,
+    "warnings": 0
+  },
+  "renderer_count": 11,
+  "original_eight_emitters_match": true,
+  "added_layers": {
+    "UpperFilaments": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments.SM_KnuckleFlurryDistalFilaments",
+      "mesh_scale": [
+        0.7,
+        0.74,
+        0.69
+      ],
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume",
+      "sort_order_hint": 0,
+      "local_space": true,
+      "bounds_mode": "Dynamic",
+      "sim_target": "CPUSim",
+      "inputs": {
+        "Spawn Count": {
+          "value": 1
+        },
+        "Spawn Time": {
+          "value": 0.06800000369548798
+        },
+        "Lifetime Min": {
+          "value": 0.12800000607967377
+        },
+        "Lifetime Max": {
+          "value": 0.12800000607967377
+        },
+        "Color": {
+          "r": 5,
+          "g": 3.700000047683716,
+          "b": 2.25,
+          "a": 0.5299999713897705
+        },
+        "UsePositionOffset": {
+          "value": -1
+        },
+        "Position Offset Coordinate Space": {
+          "enum": {
+            "refPath": "/Script/Niagara.ENiagaraCoordinateSpace"
+          },
+          "enumName": "ENiagaraCoordinateSpace::Simulation",
+          "displayName": "Simulation"
+        },
+        "Position Offset": {
+          "x": 170,
+          "y": 30,
+          "z": 30
+        },
+        "Module.Use Velocity Falloff On Cone Axis": {
+          "value": 0
+        },
+        "Cone Axis": {
+          "x": 0.9700000286102295,
+          "y": 0.11999999731779099,
+          "z": 0.17000000178813934
+        },
+        "Velocity Strength": {
+          "value": 340
+        },
+        "Cone Angle": {
+          "value": 0
+        },
+        "Initial Mesh Scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "Scale Factor": {
+          "hlslExpression": "float3(1.0, lerp(0.66, 1.04, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)), lerp(0.66, 1.04, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)))"
+        }
+      }
+    },
+    "RollingVapor": {
+      "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+      "mesh_scale": [
+        1.56,
+        1.34,
+        0.94
+      ],
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.M_KnuckleFlurryDriftingDust",
+      "sort_order_hint": -1,
+      "local_space": true,
+      "bounds_mode": "Dynamic",
+      "sim_target": "CPUSim",
+      "inputs": {
+        "Spawn Count": {
+          "value": 2
+        },
+        "Spawn Time": {
+          "value": 0.061000000685453415
+        },
+        "Lifetime Min": {
+          "value": 0.15700000524520874
+        },
+        "Lifetime Max": {
+          "value": 0.18299999833106995
+        },
+        "Color": {
+          "r": 0.09000000357627869,
+          "g": 0.11999999731779099,
+          "b": 0.17000000178813934,
+          "a": 1.0800000429153442
+        },
+        "UsePositionOffset": {
+          "value": -1
+        },
+        "Position Offset Coordinate Space": {
+          "enum": {
+            "refPath": "/Script/Niagara.ENiagaraCoordinateSpace"
+          },
+          "enumName": "ENiagaraCoordinateSpace::Simulation",
+          "displayName": "Simulation"
+        },
+        "Position Offset": {
+          "x": 160,
+          "y": -30,
+          "z": -15
+        },
+        "Cone Axis": {
+          "x": 0.9700000286102295,
+          "y": -0.1599999964237213,
+          "z": 0.20000000298023224
+        },
+        "Velocity Strength": {
+          "value": 198
+        },
+        "Cone Angle": {
+          "value": 25
+        },
+        "Initial Mesh Scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "Scale Factor": {
+          "hlslExpression": "float3(lerp(0.68, 1.15, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)), lerp(0.60, 1.46, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)), lerp(0.52, 1.14, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)))"
+        },
+        "Scale Alpha": {
+          "hlslExpression": "saturate(Particles.NormalizedAge / 0.16) * (1.0 - 0.94 * pow(saturate((Particles.NormalizedAge - 0.52) / 0.48), 1.4))"
+        }
+      },
+      "pilot_color": {
+        "r": 0.2199999988079071,
+        "g": 0.24500000476837158,
+        "b": 0.28999999165534973,
+        "a": 0.8799999952316284
+      }
+    },
+    "TrailingVapor": {
+      "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+      "mesh_scale": [
+        1.64,
+        1.45,
+        0.76
+      ],
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.M_KnuckleFlurryDriftingDust",
+      "sort_order_hint": -1,
+      "local_space": true,
+      "bounds_mode": "Dynamic",
+      "sim_target": "CPUSim",
+      "inputs": {
+        "Spawn Count": {
+          "value": 2
+        },
+        "Spawn Time": {
+          "value": 0.0860000029206276
+        },
+        "Lifetime Min": {
+          "value": 0.16699999570846558
+        },
+        "Lifetime Max": {
+          "value": 0.1850000023841858
+        },
+        "Color": {
+          "r": 0.14000000059604645,
+          "g": 0.10999999940395355,
+          "b": 0.08500000089406967,
+          "a": 1.0199999809265137
+        },
+        "UsePositionOffset": {
+          "value": -1
+        },
+        "Position Offset Coordinate Space": {
+          "enum": {
+            "refPath": "/Script/Niagara.ENiagaraCoordinateSpace"
+          },
+          "enumName": "ENiagaraCoordinateSpace::Simulation",
+          "displayName": "Simulation"
+        },
+        "Position Offset": {
+          "x": 202,
+          "y": 30,
+          "z": -42
+        },
+        "Cone Axis": {
+          "x": 0.9300000071525574,
+          "y": 0.25,
+          "z": 0.15000000596046448
+        },
+        "Velocity Strength": {
+          "value": 182
+        },
+        "Cone Angle": {
+          "value": 24
+        },
+        "Initial Mesh Scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "Scale Factor": {
+          "hlslExpression": "float3(lerp(0.75, 1.24, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)), lerp(0.68, 1.44, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)), lerp(0.59, 1.04, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)))"
+        },
+        "Scale Alpha": {
+          "hlslExpression": "saturate(Particles.NormalizedAge / 0.16) * (1.0 - 0.94 * pow(saturate((Particles.NormalizedAge - 0.52) / 0.48), 1.4))"
+        }
+      },
+      "pilot_color": {
+        "r": 0.25,
+        "g": 0.2150000035762787,
+        "b": 0.17599999904632568,
+        "a": 0.8399999737739563
+      }
+    }
+  },
+  "authoring_log_errors": 0
+}
