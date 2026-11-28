@@ -25,6 +25,7 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void StartCycle();
 	virtual void PlayPreviewAnimation();
+	virtual bool ShouldLoopAutomatically() const { return true; }
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="VFX Review")
 	TObjectPtr<UNiagaraComponent> EffectComponent;

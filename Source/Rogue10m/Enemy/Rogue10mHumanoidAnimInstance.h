@@ -25,7 +25,7 @@ public:
  bool PlayLegacySequenceForWindow(UAnimSequence& Sequence, float GameplaySeconds);
  bool PlayDeathFromPose(UAnimSequence& Sequence, FPoseSnapshot&& StartPose);
  void BeginRecovery(float RecoverySeconds);
- void StopPresentation();
+ void StopPresentation(float BlendOutSeconds = 0.1f);
  UAnimSequence* GetIdleSequence() const { return IdleSequence; }
  UAnimSequence* GetMovementSequence() const { return MovementSequence; }
  float GetMovementPlayRate(float Speed) const;

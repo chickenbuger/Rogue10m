@@ -54,6 +54,10 @@ void ARogue10mVFXReviewStation::BeginPlay()
 	EffectComponent->SetRelativeScale3D(EffectScale);
 	EffectComponent->SetAsset(EffectSystem);
 
+	if (!ShouldLoopAutomatically())
+	{
+		return;
+	}
 	const float Interval = FMath::Max3(0.1f, CycleInterval, EffectDelay + 0.1f);
 	const float FirstDelay = InitialDelay > 0.0f ? InitialDelay : Interval;
 	GetWorldTimerManager().SetTimer(CycleTimer, this, &ThisClass::StartCycle, Interval, true, FirstDelay);

@@ -135,7 +135,8 @@ class SkillReviewCheck:
         controller = game.get_player_controller(world, 0)
         if not controller or not game.get_player_pawn(world, 0):
             return
-        actors = game.get_all_actors_of_class(world, self.station_class)
+        actors = [actor for actor in game.get_all_actors_of_class(world, self.station_class)
+                  if actor.get_class() == self.station_class]
         require({actor.get_name() for actor in actors} == set(self.report["stations"]),
                 "The PIE roster differs from the saved map.")
         camera_rows = [actor for actor in game.get_all_actors_of_class(world, unreal.CameraActor)

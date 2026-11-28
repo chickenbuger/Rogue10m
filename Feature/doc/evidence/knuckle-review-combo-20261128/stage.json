@@ -1,0 +1,114 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "folder": "Skill Review/Knuckle/Combo",
+  "station": "Rogue10mKnuckleComboReviewStation_0",
+  "station_tag": "KnuckleComboReviewStation",
+  "location_cm": [
+    -220.0,
+    1120.0,
+    15.0
+  ],
+  "defender_offset_cm": [
+    -155.0,
+    4.0,
+    0.0
+  ],
+  "attacker_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+  "defender_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple",
+  "sources": [
+    {
+      "name": "연환권",
+      "actor": "Rogue10mSkillReviewStation_0",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Jab.AM_KnuckleBoxing_Jab"
+    },
+    {
+      "name": "붕권",
+      "actor": "Rogue10mSkillReviewStation_1",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_BodyStraight.AM_KnuckleBoxing_BodyStraight"
+    },
+    {
+      "name": "백열난무",
+      "actor": "Rogue10mSkillReviewStation_2",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.AM_KnuckleBoxing_Flurry"
+    }
+  ],
+  "shots": [
+    {
+      "eye_cm": [
+        -420.0,
+        -635.0,
+        380.0
+      ],
+      "aim_cm": [
+        -125.0,
+        -10.0,
+        92.0
+      ],
+      "field_of_view": 44.0
+    },
+    {
+      "eye_cm": [
+        -390.0,
+        -585.0,
+        325.0
+      ],
+      "aim_cm": [
+        -138.0,
+        -4.0,
+        94.0
+      ],
+      "field_of_view": 43.0
+    },
+    {
+      "eye_cm": [
+        -470.0,
+        -730.0,
+        425.0
+      ],
+      "aim_cm": [
+        -170.0,
+        0.0,
+        84.0
+      ],
+      "field_of_view": 48.0
+    }
+  ],
+  "platform": {
+    "actor": "StaticMeshActor_114",
+    "location_cm": [
+      -285.0,
+      1120.0,
+      1.0
+    ],
+    "scale": [
+      6.0,
+      5.0,
+      0.24
+    ],
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "material": "/Game/Rogue10m/World/OpenWorld/RecoveredTerrain20261119/Caves/MI_CaveStoneFloor.MI_CaveStoneFloor"
+  },
+  "attachments": [
+    {
+      "actor": "StaticMeshActor_115",
+      "socket": "hand_l",
+      "mesh": "/Game/Weapons/Starter20261110/SM_StarterKnuckle.SM_StarterKnuckle"
+    },
+    {
+      "actor": "StaticMeshActor_116",
+      "socket": "hand_r",
+      "mesh": "/Game/Weapons/Starter20261110/SM_StarterKnuckle.SM_StarterKnuckle"
+    }
+  ],
+  "placed_actors": [
+    "Rogue10mKnuckleComboReviewStation_0",
+    "StaticMeshActor_114",
+    "StaticMeshActor_115",
+    "StaticMeshActor_116"
+  ],
+  "map_saved": true,
+  "rerun_map_saved": false
+}

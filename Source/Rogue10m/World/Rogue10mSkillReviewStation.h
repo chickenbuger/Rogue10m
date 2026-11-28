@@ -72,6 +72,10 @@ protected:
 	virtual void StartCycle() override;
 	virtual void PlayPreviewAnimation() override;
 
+	bool StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence);
+	void StopLinkedBeats();
+	double GetLinkedBeatDuration(double ContactHold) const;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
 	FText SkillName;
 
@@ -135,6 +139,9 @@ protected:
 
 private:
 	void RefreshNameplate();
+	void PrepareReviewBeat();
+	void StartReviewBeat(bool bResetDefenderPose, float DefenderBlendOutSeconds);
+	void ClearLinkedBeat(bool bPreserveParticles);
 	void BuildPhaseComponents();
 	void PrepareAdditivePlayback();
 	void BeginMotion();
@@ -148,7 +155,7 @@ private:
 	void PlayCue(int32 CueIndex);
 	void EndCue(int32 CueIndex);
 	void CreateDefender();
-	void ResetDefender();
+	void ResetDefender(bool bStopPresentation, float BlendOutSeconds);
 	void PlayDefenderReaction();
 
 	TArray<FTimerHandle> CueStartTimers;
@@ -159,6 +166,7 @@ private:
 	FTimerHandle RangePulseEndTimer;
 	TArray<double> RangePulseDelays;
 	TArray<FVector> RangeFootprint;
+	FVector StageMeshOrigin = FVector::ZeroVector;
 	FVector PreviewStartLocation = FVector::ZeroVector;
 	FVector PreviewStepOffset = FVector::ZeroVector;
 	double PreviewStepDuration = 0.0;
@@ -170,4 +178,7 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<URogue10mMeleeVfxComponent> RangeVfx;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UNiagaraComponent>> PreviousBeatEffects;
 };

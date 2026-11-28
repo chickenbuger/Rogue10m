@@ -148,7 +148,24 @@ void ARogue10mSkillReviewStation::OnConstruction(const FTransform& Transform)
 
 void ARogue10mSkillReviewStation::BeginPlay()
 {
-	PreviewStartLocation = PreviewMeshComponent->GetRelativeLocation();
+	StageMeshOrigin = PreviewMeshComponent->GetRelativeLocation();
+	PreviewStartLocation = StageMeshOrigin;
+	if (ShouldLoopAutomatically())
+	{
+		PrepareReviewBeat();
+	}
+	Super::BeginPlay();
+	RefreshNameplate();
+}
+
+void ARogue10mSkillReviewStation::PrepareReviewBeat()
+{
+	PreviewStepDuration = 0.0;
+	PreviewStepOffset = FVector::ZeroVector;
+	ChargeLeadIn = 0.0f;
+	AdditivePlaybackAsset = nullptr;
+	RangePulseDelays.Reset();
+	RangeFootprint.Reset();
 	const double StepDistance = GetReviewStepDistance(RangeAttackData);
 	if (StepDistance > 0.0 && PreviewAnimation && PreviewMesh && PreviewAnimation->GetSkeleton() == PreviewMesh->GetSkeleton()
 		&& FMath::IsFinite(AnimationPlayRate) && AnimationPlayRate > 0.0f)
@@ -160,15 +177,126 @@ void ARogue10mSkillReviewStation::BeginPlay()
 	}
 	BuildPhaseComponents();
 	PrepareAdditivePlayback();
-	CreateDefender();
+	if (!DefenderMeshComponent)
+	{
+		CreateDefender();
+	}
 	if (RangeAttackData && GetNetMode() != NM_DedicatedServer)
 	{
-		RangeVfx = NewObject<URogue10mMeleeVfxComponent>(this, NAME_None, RF_Transient);
-		RangeVfx->RegisterComponent();
+		if (!RangeVfx)
+		{
+			RangeVfx = NewObject<URogue10mMeleeVfxComponent>(this, NAME_None, RF_Transient);
+			RangeVfx->RegisterComponent();
+		}
 		BuildAttackRange();
 	}
-	Super::BeginPlay();
+}
+
+bool ARogue10mSkillReviewStation::StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence)
+{
+	if (!Source.PreviewAnimation || !Source.RangeAttackData || !Source.PreviewDefenderMesh
+		|| !PreviewMesh || Source.PreviewMesh != PreviewMesh || Source.PreviewAnimation->GetSkeleton() != PreviewMesh->GetSkeleton()
+		|| (DefenderMeshComponent && Source.PreviewDefenderMesh != PreviewDefenderMesh))
+	{
+		return false;
+	}
+	ClearLinkedBeat(!bStartOfSequence);
+	if (bStartOfSequence)
+	{
+		PreviewMeshComponent->SetRelativeLocation(StageMeshOrigin);
+	}
+	PreviewStartLocation = PreviewMeshComponent->GetRelativeLocation();
+	PreviewAnimation = Source.PreviewAnimation;
+	AnimationPlayRate = Source.AnimationPlayRate;
+	PhaseCues = Source.PhaseCues;
+	RangeAttackData = Source.RangeAttackData;
+	PreviewDefenderMesh = Source.PreviewDefenderMesh;
+	PreviewDefenderIdle = Source.PreviewDefenderIdle;
+	PreviewDefenderHit = Source.PreviewDefenderHit;
+	PreviewDefenderFinisher = Source.PreviewDefenderFinisher;
+	SkillName = Source.SkillName;
+	PrepareReviewBeat();
+	StartReviewBeat(bStartOfSequence, 0.0f);
 	RefreshNameplate();
+	return true;
+}
+
+double ARogue10mSkillReviewStation::GetLinkedBeatDuration(double ContactHold) const
+{
+	const float Rate = FMath::Max(0.01f, AnimationPlayRate);
+	const double MotionDuration = PreviewAnimation
+		? PreviewAnimation->GetPlayLength() / (Rate * FMath::Max(0.01f, PreviewAnimation->RateScale)) : 0.0;
+	double LastCue = 0.0;
+	for (const FRogue10mSkillReviewCue& Cue : PhaseCues)
+	{
+		if (Cue.System && FMath::IsFinite(Cue.Delay))
+		{
+			LastCue = FMath::Max(LastCue, static_cast<double>(Cue.Delay));
+		}
+	}
+	return ChargeLeadIn + FMath::Max(MotionDuration, LastCue + ContactHold);
+}
+
+void ARogue10mSkillReviewStation::ClearLinkedBeat(bool bPreserveParticles)
+{
+	FTimerManager& Timers = GetWorldTimerManager();
+	Timers.ClearTimer(MotionStartTimer);
+	Timers.ClearTimer(PreviewStepTimer);
+	Timers.ClearTimer(RangePulseTimer);
+	Timers.ClearTimer(RangePulseEndTimer);
+	EndRangePulse();
+	for (FTimerHandle& Timer : CueStartTimers)
+	{
+		Timers.ClearTimer(Timer);
+	}
+	for (FTimerHandle& Timer : CueEndTimers)
+	{
+		Timers.ClearTimer(Timer);
+	}
+	for (UNiagaraComponent* Effect : PhaseComponents)
+	{
+		if (!Effect)
+		{
+			continue;
+		}
+		if (bPreserveParticles && Effect->IsActive())
+		{
+			Effect->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
+			Effect->Deactivate();
+			PreviousBeatEffects.Add(Effect);
+		}
+		else
+		{
+			Effect->DestroyComponent();
+		}
+	}
+	if (!bPreserveParticles)
+	{
+		for (UNiagaraComponent* Effect : PreviousBeatEffects)
+		{
+			Effect->DestroyComponent();
+		}
+		PreviousBeatEffects.Reset();
+		if (RangeVfx)
+		{
+			RangeVfx->DestroyComponent();
+			RangeVfx = nullptr;
+		}
+	}
+	PhaseComponents.Reset();
+	CueStartTimers.Reset();
+	CueEndTimers.Reset();
+}
+
+void ARogue10mSkillReviewStation::StopLinkedBeats()
+{
+	ClearLinkedBeat(false);
+	ResetDefender(true, 0.0f);
+	PreviewMeshComponent->SetRelativeLocation(StageMeshOrigin);
+	if (UAnimSingleNodeInstance* Instance = PreviewMeshComponent->GetSingleNodeInstance())
+	{
+		Instance->SetPlaying(false);
+	}
 }
 
 void ARogue10mSkillReviewStation::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -245,7 +373,7 @@ void ARogue10mSkillReviewStation::BuildPhaseComponents()
 	PhaseComponents.SetNum(PhaseCues.Num());
 	CueStartTimers.SetNum(PhaseCues.Num());
 	CueEndTimers.SetNum(PhaseCues.Num());
-	CueActivationCounts.SetNumZeroed(PhaseCues.Num());
+	CueActivationCounts.Init(0, PhaseCues.Num());
 	LastCueActivationTimes.Init(-1.0f, PhaseCues.Num());
 	if (PreviewMeshComponent->GetSkeletalMeshAsset() != PreviewMesh)
 	{
@@ -270,7 +398,9 @@ void ARogue10mSkillReviewStation::BuildPhaseComponents()
 		{
 			PhaseComponent->SetupAttachment(GetRootComponent());
 		}
-		PhaseComponent->SetRelativeLocationAndRotation(Cue.Offset, Cue.Rotation);
+		const FVector BeatOriginOffset = PhaseComponent->GetAttachParent() == GetRootComponent()
+			? PreviewStartLocation - StageMeshOrigin : FVector::ZeroVector;
+		PhaseComponent->SetRelativeLocationAndRotation(Cue.Offset + BeatOriginOffset, Cue.Rotation);
 		PhaseComponent->SetRelativeScale3D(Cue.Scale);
 		PhaseComponent->SetAsset(Cue.System);
 		PhaseComponent->SetCustomTimeDilation(FMath::Max(0.1f, Cue.TimeDilation));
@@ -281,11 +411,16 @@ void ARogue10mSkillReviewStation::BuildPhaseComponents()
 
 void ARogue10mSkillReviewStation::StartCycle()
 {
+	StartReviewBeat(true, 0.1f);
+}
+
+void ARogue10mSkillReviewStation::StartReviewBeat(bool bResetDefenderPose, float DefenderBlendOutSeconds)
+{
 	FTimerManager& Timers = GetWorldTimerManager();
 	Timers.ClearTimer(RangePulseTimer);
 	Timers.ClearTimer(RangePulseEndTimer);
 	EndRangePulse();
-	ResetDefender();
+	ResetDefender(bResetDefenderPose, DefenderBlendOutSeconds);
 	if (PreviewStepDuration > 0.0)
 	{
 		Timers.ClearTimer(PreviewStepTimer);
@@ -521,7 +656,7 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 		if (Effect->GetAttachParent() == GetRootComponent())
 		{
 			// Capture the live shift at contact and keep the detached effect there until the next cue.
-			Effect->SetRelativeLocation(Cue.Offset + PreviewMeshComponent->GetRelativeLocation() - PreviewStartLocation);
+			Effect->SetRelativeLocation(Cue.Offset + PreviewMeshComponent->GetRelativeLocation() - StageMeshOrigin);
 		}
 	}
 	Effect->Activate(true);
@@ -614,14 +749,14 @@ void ARogue10mSkillReviewStation::CreateDefender()
 	}
 }
 
-void ARogue10mSkillReviewStation::ResetDefender()
+void ARogue10mSkillReviewStation::ResetDefender(bool bStopPresentation, float BlendOutSeconds)
 {
 	DefenderCyclePulse = 0;
-	if (DefenderMeshComponent)
+	if (bStopPresentation && DefenderMeshComponent)
 	{
 		if (auto* Animation = Cast<URogue10mHumanoidAnimInstance>(DefenderMeshComponent->GetAnimInstance()))
 		{
-			Animation->StopPresentation();
+			Animation->StopPresentation(BlendOutSeconds);
 		}
 	}
 }

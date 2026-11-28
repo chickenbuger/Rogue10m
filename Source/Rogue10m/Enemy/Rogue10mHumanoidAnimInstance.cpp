@@ -208,11 +208,11 @@ void URogue10mHumanoidAnimInstance::BeginRecovery(float RecoverySeconds)
  Montage_SetPlayRate(PresentationMontage,
   CalculatePhaseRate(PresentationMontage->GetPlayLength() - PresentationContactSeconds, RecoverySeconds));
 }
-void URogue10mHumanoidAnimInstance::StopPresentation()
+void URogue10mHumanoidAnimInstance::StopPresentation(float BlendOutSeconds)
 {
  if (PresentationMontage)
  {
-  Montage_Stop(0.1f, PresentationMontage);
+  Montage_Stop(BlendOutSeconds, PresentationMontage);
   GetProxyOnGameThread<FHumanoidAnimProxy>().CancelMovingAttackBlend();
  }
  PresentationMontage = nullptr;

@@ -239,7 +239,8 @@ class KnuckleBoxingReview:
         controller = game.get_player_controller(world, 0)
         if not controller or not game.get_player_pawn(world, 0):
             return
-        self.all_stations = {actor.get_name(): actor for actor in game.get_all_actors_of_class(world, self.station_class)}
+        self.all_stations = {actor.get_name(): actor for actor in game.get_all_actors_of_class(world, self.station_class)
+                             if actor.get_class() == self.station_class}
         self.stations = {name: self.all_stations[name] for name in self.report["stations"]}
         cameras = [actor for actor in game.get_all_actors_of_class(world, unreal.CameraActor)
                    if actor.get_actor_label() == OVERVIEW]
