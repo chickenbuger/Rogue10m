@@ -192,13 +192,31 @@ void ARogue10mSkillReviewStation::PrepareReviewBeat()
 	}
 }
 
-bool ARogue10mSkillReviewStation::StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence)
+bool ARogue10mSkillReviewStation::StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence,
+	UAnimSequence* OpeningAnimation)
 {
 	if (!Source.PreviewAnimation || !Source.RangeAttackData || !Source.PreviewDefenderMesh
 		|| !PreviewMesh || Source.PreviewMesh != PreviewMesh || Source.PreviewAnimation->GetSkeleton() != PreviewMesh->GetSkeleton()
 		|| (DefenderMeshComponent && Source.PreviewDefenderMesh != PreviewDefenderMesh))
 	{
 		return false;
+	}
+	const FRogue10mSkillReviewCue* OpeningLaunch = nullptr;
+	float OpeningSeconds = 0.0f;
+	if (OpeningAnimation)
+	{
+		OpeningLaunch = Source.FindRangeLaunch();
+		if (!OpeningLaunch || OpeningAnimation->GetSkeleton() != PreviewMesh->GetSkeleton()
+			|| OpeningAnimation->IsValidAdditive() || OpeningAnimation->HasRootMotion()
+			|| !FMath::IsFinite(OpeningAnimation->RateScale) || OpeningAnimation->RateScale <= 0.0f)
+		{
+			return false;
+		}
+		OpeningSeconds = OpeningAnimation->GetPlayLength() / OpeningAnimation->RateScale;
+		if (!FMath::IsFinite(OpeningSeconds) || OpeningSeconds <= 0.0f)
+		{
+			return false;
+		}
 	}
 	ClearLinkedBeat(!bStartOfSequence);
 	if (bStartOfSequence)
@@ -216,6 +234,18 @@ bool ARogue10mSkillReviewStation::StartLinkedBeat(const ARogue10mSkillReviewStat
 	PreviewDefenderFinisher = Source.PreviewDefenderFinisher;
 	SkillName = Source.SkillName;
 	PrepareReviewBeat();
+	if (OpeningAnimation)
+	{
+		// Keep the authored attack's motion clock and contact offsets together after the introduction.
+		LastCycleStartTime = -1.0;
+		PreviewMeshComponent->PlayAnimation(OpeningAnimation, false);
+		ChargeLeadIn += OpeningSeconds;
+		if (RangeVfx)
+		{
+			RangeVfx->ShowHandGather(PreviewMeshComponent, ChargeLeadIn + OpeningLaunch->Delay, 0,
+				ERogue10mHandGatherStyle::Opening);
+		}
+	}
 	StartReviewBeat(bStartOfSequence, 0.0f);
 	RefreshNameplate();
 	return true;
@@ -295,6 +325,10 @@ void ARogue10mSkillReviewStation::StopLinkedBeats()
 	PreviewMeshComponent->SetRelativeLocation(StageMeshOrigin);
 	if (UAnimSingleNodeInstance* Instance = PreviewMeshComponent->GetSingleNodeInstance())
 	{
+		if (LastCycleStartTime < 0.0)
+		{
+			Instance->SetPosition(0.0f, false);
+		}
 		Instance->SetPlaying(false);
 	}
 }

@@ -26,7 +26,10 @@ EXPECTED_HITS = (1, 1, 6)
 PHASE_TOLERANCE = .085
 FIXED_FRAME = 1.0 / 60.0
 PULSE_HOLD = .16
-CAPTURES = ((0, "jab-contact"), (1, "cross-contact"), (2, "flurry-ready"),
+OPENING_GATHER_SECONDS = .450
+GATHER_HANDS = ("hand_l", "hand_r")
+GATHER_FEET = ("ball_l", "ball_r")
+CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (1, "cross-contact"), (2, "flurry-ready"),
             (2, "flurry-contact"), (2, "flurry-ground"), (2, "flurry-held"))
 
 
@@ -81,6 +84,14 @@ class ComboReview:
         sources, views = prop(combo, "combo_sources"), prop(combo, "shot_views")
         require(len(sources) == len(views) == 3, "Saved combo must use three sources and three shots")
         require(len({source.get_name() for source in sources if source}) == 3, "Duplicate original source")
+        gather = prop(combo, "opening_gather_animation")
+        mesh = prop(combo, "preview_mesh")
+        require(isinstance(gather, unreal.AnimSequence) and mesh and prop(gather, "skeleton") == prop(mesh, "skeleton"),
+                "The opening gather must be a compatible authored animation sequence")
+        gather_seconds = float(gather.get_play_length())
+        gather_keys = int(unreal.AnimationLibrary.get_num_keys(gather))
+        require(abs(gather_seconds - OPENING_GATHER_SECONDS) <= .001 and gather_keys == 55,
+                f"Expected a .450-second opening gather with 55 sampled keys, got {gather_seconds:.5f}s and {gather_keys}")
         rows = []
         for index, (source, shot) in enumerate(zip(sources, views)):
             require(source.get_class() == self.station_class, "Combo references a derived or unrelated station")
@@ -98,6 +109,8 @@ class ComboReview:
             impacts = [float(prop(effect, "delay")) for effect in effects if str(prop(effect, "phase")).startswith("Impact")]
             require(len(impacts) == EXPECTED_HITS[index], f"Wrong original impact schedule in {SKILLS[index]}")
             lead = max(0.0, *(-float(prop(effect, "delay")) for effect in effects if prop(effect, "system")))
+            if index == 0:
+                lead += gather_seconds
             transform = combo.get_actor_transform()
             eye = unreal.MathLibrary.transform_location(transform, prop(shot, "eye"))
             aim = unreal.MathLibrary.transform_location(transform, prop(shot, "aim"))
@@ -106,6 +119,9 @@ class ComboReview:
             rows.append({"source": source.get_name(), "skill": asset_path(data), "montage": asset_path(montage),
                          "eye_cm": coords(eye), "aim_cm": coords(aim), "fov": fov,
                          "rotation": rotation_values(unreal.MathLibrary.find_look_at_rotation(eye, aim)),
+                         "motion_lead_seconds": lead,
+                         "opening_gather_asset": asset_path(gather) if index == 0 else None,
+                         "opening_gather_sampled_keys": gather_keys if index == 0 else None,
                          "impact_delays_seconds": [lead + delay for delay in impacts],
                          "range_delays_seconds": [lead + delay for delay in range_delays(source, data, montage, EXPECTED_HITS[index])],
                          "range_size_cm": [reach, 2.0 * half_width],
@@ -175,6 +191,69 @@ class ComboReview:
 
     def counts(self):
         return (int(prop(self.combo, "defender_reaction_count")), int(prop(self.combo, "range_pulse_count")))
+
+    def opening_gather_geometry(self, attacker):
+        meshes = [component for component in self.combo.get_components_by_class(unreal.ProceduralMeshComponent)
+                  if component.get_name().startswith("MeleeVfxMesh") and component.is_visible()
+                  and not prop(component, "hidden_in_game")]
+        if len(meshes) != 1:
+            return None
+        mesh = meshes[0]
+        if mesh.get_num_sections() <= 4 or not mesh.is_mesh_section_visible(4) or not mesh.get_material(4):
+            return None
+        center, extent, _radius = unreal.SystemLibrary.get_component_bounds(mesh)
+        hands = {bone: coords(attacker.get_socket_location(bone)) for bone in GATHER_HANDS}
+        middle, radius = coords(center), coords(extent)
+        if sorted(radius)[-2] < 5.0 or max(radius) > 115.0:
+            return None
+        anchored = all(all(abs(value - coordinate) <= span + 8.0 for value, coordinate, span in zip(hand, middle, radius))
+                       for hand in hands.values())
+        if not anchored:
+            return None
+        return {"name": mesh.get_name(), "center_world_cm": middle, "half_extent_cm": radius,
+                "hands_world_cm": hands, "material": asset_path(mesh.get_material(4))}
+
+    def sample_opening_gather(self, now, start, motion_start, counts, attacker, row):
+        record = row.setdefault("opening_gather", {"pose_samples": [], "cue_frames": 0})
+        if motion_start >= start - .001:
+            if "motion_started_seconds" in record:
+                return
+            elapsed = motion_start - start
+            require(abs(elapsed - self.shots[0]["motion_lead_seconds"]) <= FIXED_FRAME + .004,
+                    f"Jab started {elapsed:.5f}s after its gather started")
+            samples = record["pose_samples"]
+            require(len(samples) >= 12 and record["cue_frames"] >= 6, "Did not observe the opening animation and its actual wrist VFX")
+            first = samples[0]
+            last = samples[-1]
+            motion = {bone: max(math.dist(sample["hands_local_to_pelvis_cm"][bone], first["hands_local_to_pelvis_cm"][bone])
+                                for sample in samples) for bone in GATHER_HANDS}
+            feet = {bone: max(math.dist(sample["feet_world_cm"][bone], first["feet_world_cm"][bone])
+                              for sample in samples) for bone in GATHER_FEET}
+            widen = max(sample["hand_separation_cm"] for sample in samples) - first["hand_separation_cm"]
+            positions = [sample["animation_position_seconds"] for sample in samples]
+            require(min(motion.values()) >= 5.0 and widen >= 8.0, f"Opening did not widen and move both hands: {motion}, spread {widen:.2f}cm")
+            require(max(feet.values()) < 5.0, f"Opening gather slid a planted foot: {feet}")
+            require(last["animation_position_seconds"] - first["animation_position_seconds"] >= .28
+                    and all(a <= b + .001 for a, b in zip(positions, positions[1:])),
+                    "Opening pose changed without a continuously advancing gather animation")
+            record.update(motion_started_seconds=motion_start, measured_motion_lead_seconds=elapsed,
+                          max_hand_travel_cm=motion, max_foot_drift_cm=feet, max_hand_separation_gain_cm=widen)
+            return
+        require(counts == self.start_counts, "Opening gather fired a damage/range cue before the real Jab began")
+        elapsed = now - start
+        if elapsed < FIXED_FRAME * .7:
+            return
+        pelvis = attacker.get_socket_location("pelvis")
+        left, right = (attacker.get_socket_location(bone) for bone in GATHER_HANDS)
+        record["pose_samples"].append({"elapsed_seconds": elapsed, "animation_position_seconds": float(attacker.get_position()),
+                                       "hands_local_to_pelvis_cm": dict(zip(GATHER_HANDS, (coords(left - pelvis), coords(right - pelvis)))),
+                                       "feet_world_cm": {bone: coords(attacker.get_socket_location(bone)) for bone in GATHER_FEET},
+                                       "hand_separation_cm": (left - right).length()})
+        if .10 <= elapsed <= .37:
+            guide = self.opening_gather_geometry(attacker)
+            if guide:
+                record["cue_frames"] += 1
+                record["last_cue_geometry"] = guide
 
     def range_guide(self):
         guides = RANGES["find_guides"](self.combo)
@@ -287,6 +366,8 @@ class ComboReview:
                         f"Not all {SKILLS[index]} contact layers appeared and cleared between contacts: {layers}")
                 for hit, pulse in zip(row["reactions"], row["range_pulses"]):
                     require(abs(hit["world_seconds"] - pulse) <= .09, f"Reaction is off range contact in beat {index}")
+            require("motion_started_seconds" in self.report["beats"][0]["opening_gather"],
+                    "The opening gather did not hand off to the real Jab")
             self.reset_baseline = counts
             self.mode = "reset"
             self.report["loop_reset_world_seconds"] = now
@@ -322,6 +403,9 @@ class ComboReview:
                                                  expected_attacker_advance_cm=expected_step)
         self.last_locations = locations
         row = self.report["beats"][beat]
+        motion_start = float(prop(self.combo, "last_cycle_start_time"))
+        if beat == 0:
+            self.sample_opening_gather(now, start, motion_start, counts, attacker, row)
         changes = tuple(value - previous for value, previous in zip(counts, self.previous_counts))
         require(all(delta in (0, 1) for delta in changes), f"Dropped or repeated a fixed-step pulse: {changes}")
         if changes[0]:
@@ -334,7 +418,11 @@ class ComboReview:
             delay = self.shots[beat]["impact_delays_seconds"][pulse - 1]
             error = stamp - start - delay
             require(abs(error) <= PHASE_TOLERANCE, f"Impact pulse {pulse} in {SKILLS[beat]} missed its saved cue by {error:.3f}s")
-            row["reactions"].append({"world_seconds": stamp, "asset": clip, "phase_error_seconds": error})
+            motion_error = stamp - motion_start - (delay - self.shots[beat]["motion_lead_seconds"])
+            require(motion_start >= start - .001 and abs(motion_error) <= 2 * FIXED_FRAME + .004,
+                    f"{SKILLS[beat]} impact {pulse} moved relative to the original attack: {motion_error:.4f}s")
+            row["reactions"].append({"world_seconds": stamp, "asset": clip, "phase_error_seconds": error,
+                                     "motion_relative_error_seconds": motion_error})
         if changes[1]:
             stamp = float(prop(self.combo, "last_range_pulse_time"))
             pulse = len(row["range_pulses"])
@@ -342,8 +430,12 @@ class ComboReview:
             schedule = self.shots[beat]["range_delays_seconds"]
             error = stamp - start - schedule[pulse]
             require(abs(error) <= PHASE_TOLERANCE, f"Range pulse {pulse + 1} in {SKILLS[beat]} missed its saved contact by {error:.3f}s")
+            motion_error = stamp - motion_start - (schedule[pulse] - self.shots[beat]["motion_lead_seconds"])
+            require(motion_start >= start - .001 and abs(motion_error) <= 2 * FIXED_FRAME + .004,
+                    f"{SKILLS[beat]} range pulse {pulse + 1} moved relative to the original attack: {motion_error:.4f}s")
             row["range_pulses"].append(stamp)
             row["range_phase_errors_seconds"].append(error)
+            row.setdefault("range_motion_relative_errors_seconds", []).append(motion_error)
             hold = min(PULSE_HOLD, .55 * (schedule[pulse + 1] - schedule[pulse])) if pulse + 1 < len(schedule) else PULSE_HOLD
             row["range_layers"]["pulses"].append({"index": pulse + 1, "world_seconds": stamp, "hold_seconds": hold})
         self.sample_guide(beat, now, row)
@@ -396,7 +488,10 @@ class ComboReview:
         count = self.counts()[0] - self.reset_baseline[0]
         age = now - float(prop(self.combo, "last_defender_reaction_time"))
         start = float(prop(self.combo, "beat_start_time"))
-        if label == "flurry-ready":
+        if label == "jab-gather":
+            ready = count == 0 and self.counts()[1] == self.reset_baseline[1] and .185 <= now - start <= .315 \
+                and float(prop(self.combo, "last_cycle_start_time")) < start
+        elif label == "flurry-ready":
             last = self.shots[beat]["impact_delays_seconds"][-1]
             ready = count == 7 and (last - .20) <= now - start <= last - .045
         elif label == "flurry-contact":
@@ -426,6 +521,13 @@ class ComboReview:
                         "last_reaction_age_seconds": age, "defender_reactions_this_cycle": count,
                         "range": {"neutral_visible": True, "contact_visible": contact_visible, "corners_px": screen_corners},
                         "attacker_screen_px": attacker_screen, "defender_screen_px": defender_screen}
+        if label == "jab-gather":
+            gather = self.opening_gather_geometry(attacker)
+            require(gather is not None, "Gather capture has no bounded procedural geometry at both wrist sockets")
+            self.pending["opening_gather"] = gather
+            self.pending["attacker_animation_position_seconds"] = float(attacker.get_position())
+            self.pending["hands_screen_px"] = {bone: self.screen_position(attacker.get_socket_location(bone), bone, size)
+                                                for bone in GATHER_HANDS}
         if label == "flurry-held":
             self.pending["fall_geometry"] = self.hold_geometry(attacker, defender)
         self.command_clock = time.monotonic() + 22.0

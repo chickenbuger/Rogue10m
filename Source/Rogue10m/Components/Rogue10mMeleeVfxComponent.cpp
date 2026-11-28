@@ -305,6 +305,38 @@ void DrawReviewDirection(FCueGeometry& Geometry, const TArray<FVector>& Outline,
 		}
 	}
 }
+
+void DrawOpeningPalmGlow(FCueGeometry& Geometry, const FVector& Palm, const FVector& Forward,
+	const FVector& Side, double Radius, double Phase, float Alpha)
+{
+	const FLinearColor Core = Opacity(FLinearColor(0.80f, 0.92f, 1.0f), 0.37f * Alpha);
+	const FLinearColor Aura = Opacity(FLinearColor(0.16f, 0.43f, 1.0f), 0.13f * Alpha);
+	const FLinearColor Clear = Opacity(Aura, 0.0f);
+	// Intersect soft layers around the wrist so the glow has visible depth around the core.
+	for (int32 Layer = 0; Layer < 3; ++Layer)
+	{
+		const double Turn = Phase + Layer * (UE_DOUBLE_PI / 3.0);
+		const FVector Axis = Forward * FMath::Cos(Turn) + Side * FMath::Sin(Turn);
+		const FVector Lift = (FVector::UpVector * 0.88 + FVector::CrossProduct(FVector::UpVector, Axis) * 0.34)
+			.GetSafeNormal();
+		const FVector Center = Palm + Axis * ((Layer - 1) * 4.0);
+		const auto Point = [&](int32 Index)
+		{
+			const double Angle = Index * (UE_DOUBLE_PI / 6.0);
+			const double Envelope = Radius * (0.93 + 0.065 * FMath::Sin(3.0 * Angle + Turn));
+			return Center + (Axis * FMath::Cos(Angle) + Lift * (0.82 * FMath::Sin(Angle))) * Envelope;
+		};
+		for (int32 Segment = 0; Segment < 12; ++Segment)
+		{
+			const FVector OuterA = Point(Segment);
+			const FVector OuterB = Point(Segment + 1);
+			const FVector InnerA = FMath::Lerp(Center, OuterA, 0.38);
+			const FVector InnerB = FMath::Lerp(Center, OuterB, 0.38);
+			Geometry.Quad(Center, InnerA, Center, InnerB, Core, Aura, Core, Aura);
+			Geometry.Quad(InnerA, OuterA, InnerB, OuterB, Aura, Clear, Aura, Clear);
+		}
+	}
+}
 }
 
 URogue10mMeleeVfxComponent::URogue10mMeleeVfxComponent()
@@ -793,9 +825,11 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 		const double Duration = GatherEnd - GatherStart;
 		const float Progress = static_cast<float>((Now - GatherStart) / Duration);
 		const bool bSustained = Duration > 0.24;
+		const bool bOpening = GatherStyle == ERogue10mHandGatherStyle::Opening;
+		const double SizeScale = bOpening ? 1.35 : 1.0;
 		const float Alpha = FMath::SmoothStep(0.0f, bSustained ? 0.21f : 0.50f, Progress)
 			* (1.0f - FMath::SmoothStep(bSustained ? 0.91f : 0.78f, 1.0f, Progress));
-		const double Radius = FMath::Lerp(bSustained ? 29.0 : 24.0, bSustained ? 13.0 : 9.0,
+		const double Radius = SizeScale * FMath::Lerp(bSustained ? 29.0 : 24.0, bSustained ? 13.0 : 9.0,
 			static_cast<double>(Progress));
 		const FLinearColor Blue(0.16f, 0.44f, 1.0f);
 		const FName Hands[] = {TEXT("hand_l"), TEXT("hand_r")};
@@ -805,10 +839,15 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 			const double SideSign = Hand == 0 ? 1.0 : -1.0;
 			const double Sweep = SideSign * (Progress * (bSustained ? 17.0 : 4.6) + 0.4);
 			const FVector Axis = Mesh->GetForwardVector() * SideSign;
+			if (bOpening)
+			{
+				DrawOpeningPalmGlow(GatherGeometry, Center, Axis, Mesh->GetRightVector(), Radius * 1.06,
+					Sweep * 0.37, Alpha);
+			}
 			const auto OnSpiral = [&](double Angle)
 			{
 				return Center + Radius * (Axis * FMath::Cos(Angle) + FVector::UpVector * FMath::Sin(Angle))
-					+ Mesh->GetRightVector() * (Angle - Sweep) * 1.9;
+					+ Mesh->GetRightVector() * (Angle - Sweep) * (1.9 * SizeScale);
 			};
 			for (int32 Segment = 0; Segment < 8; ++Segment)
 			{
@@ -816,9 +855,9 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 				const FVector B = OnSpiral(Sweep + (Segment + 1) * 0.28);
 				const FVector Side = FVector::CrossProduct(B - A, CameraPoint - A).GetSafeNormal();
 				const float Along = (Segment + 1) / 8.0f;
-				const float ArcAlpha = Alpha * Along;
-				GatherGeometry.Streak(A, B, Side * 3.2, Blue, ArcAlpha * 0.29f, ArcAlpha * 0.37f);
-				GatherGeometry.Streak(A, B, Side * 0.94, FLinearColor(0.55f, 0.77f, 1.0f),
+				const float ArcAlpha = Alpha * Along * (bOpening ? 0.67f : 1.0f);
+				GatherGeometry.Streak(A, B, Side * (3.2 * SizeScale), Blue, ArcAlpha * 0.29f, ArcAlpha * 0.37f);
+				GatherGeometry.Streak(A, B, Side * (0.94 * SizeScale), FLinearColor(0.55f, 0.77f, 1.0f),
 					ArcAlpha * 0.75f, ArcAlpha * 0.83f);
 				if (Segment >= 5)
 				{
@@ -833,7 +872,7 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 			if (bSustained)
 			{
 				const float Glow = Alpha * (0.57f + 0.43f * FMath::SmoothStep(0.25f, 0.88f, Progress));
-				const double FlareReach = FMath::Lerp(10.0, 24.0, static_cast<double>(Glow));
+				const double FlareReach = SizeScale * FMath::Lerp(10.0, 24.0, static_cast<double>(Glow));
 				const FVector PalmForward = Mesh->GetRightVector();
 				for (int32 Ray = 0; Ray < 5; ++Ray)
 				{
@@ -961,7 +1000,8 @@ void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Orig
 	}
 }
 
-void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId)
+void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact,
+	uint32 ExecutionId, ERogue10mHandGatherStyle Style)
 {
 	if (!Mesh || !FMath::IsFinite(SecondsToContact) || SecondsToContact < 0.035
 		|| !Mesh->DoesSocketExist(TEXT("hand_l")) || !Mesh->DoesSocketExist(TEXT("hand_r")) || !EnsureMesh())
@@ -970,6 +1010,7 @@ void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, do
 	}
 	GatheringHands = Mesh;
 	GatheringExecutionId = ExecutionId;
+	GatherStyle = Style;
 	GatherEnd = GetWorld()->GetTimeSeconds() + SecondsToContact;
 	const double LeadWindow = SecondsToContact > 0.24 ? 0.94 : 0.18;
 	GatherStart = GatherEnd - FMath::Min(SecondsToContact, LeadWindow);

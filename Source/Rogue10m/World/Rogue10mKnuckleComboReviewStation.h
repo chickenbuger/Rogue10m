@@ -43,6 +43,9 @@ protected:
 	UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Skill Review|Combo")
 	TArray<FRogue10mKnuckleReviewShot> ShotViews;
 
+	UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Skill Review|Combo")
+	TObjectPtr<UAnimSequence> OpeningGatherAnimation;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Skill Review|Combo")
 	TObjectPtr<UCameraComponent> ReviewCamera;
 

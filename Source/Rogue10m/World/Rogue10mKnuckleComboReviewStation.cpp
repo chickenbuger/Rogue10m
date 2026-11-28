@@ -1,5 +1,6 @@
 #include "Rogue10mKnuckleComboReviewStation.h"
 
+#include "Animation/AnimSequence.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/InputComponent.h"
@@ -92,9 +93,10 @@ void ARogue10mKnuckleComboReviewStation::BeginBeat(int32 Index)
 	const FRogue10mKnuckleReviewShot& Shot = ShotViews[Index];
 	const FVector Eye = GetActorTransform().TransformPosition(Shot.Eye);
 	const FVector Aim = GetActorTransform().TransformPosition(Shot.Aim);
+	UAnimSequence* OpeningAnimation = Index == 0 ? OpeningGatherAnimation.Get() : nullptr;
 	if (!Controller || !IsValid(ComboSources[Index]) || ComboSources[Index] == this
 		|| Eye.ContainsNaN() || Aim.ContainsNaN() || Eye.Equals(Aim) || !FMath::IsFinite(Shot.FieldOfView)
-		|| !StartLinkedBeat(*ComboSources[Index], Index == 0))
+		|| !StartLinkedBeat(*ComboSources[Index], Index == 0, OpeningAnimation))
 	{
 		LeaveReviewCamera();
 		return;

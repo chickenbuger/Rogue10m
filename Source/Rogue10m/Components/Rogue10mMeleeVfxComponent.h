@@ -12,6 +12,12 @@ class UProceduralMeshComponent;
 class USkeletalMeshComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
+
+enum class ERogue10mHandGatherStyle : uint8
+{
+	Standard,
+	Opening
+};
 enum class ERogue10mGroundDebrisStyle : uint8;
 
 /** Short, world-space presentation of melee motion, query range and confirmed impact. */
@@ -38,7 +44,8 @@ public:
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
 	void ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double AttackReachCm);
 	void ShowGroundDebris(const FVector& Contact, const FVector& AttackForward, double FallbackFeetZ, ERogue10mGroundDebrisStyle Style);
-	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0);
+	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0,
+		ERogue10mHandGatherStyle Style = ERogue10mHandGatherStyle::Standard);
 	void EndHandGather(uint32 ExecutionId);
 
 #if !UE_BUILD_SHIPPING
@@ -184,6 +191,7 @@ private:
 	TWeakObjectPtr<USkeletalMeshComponent> GatheringHands;
 	double GatherStart = 0.0;
 	double GatherEnd = 0.0;
+	ERogue10mHandGatherStyle GatherStyle = ERogue10mHandGatherStyle::Standard;
 	uint32 GatheringExecutionId = 0;
 #if !UE_BUILD_SHIPPING
 	int32 GroundDebrisSpawnCount = 0;

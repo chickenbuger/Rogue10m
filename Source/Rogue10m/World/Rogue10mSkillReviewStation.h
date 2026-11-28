@@ -72,7 +72,7 @@ protected:
 	virtual void StartCycle() override;
 	virtual void PlayPreviewAnimation() override;
 
-	bool StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence);
+	bool StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence, UAnimSequence* OpeningAnimation);
 	void StopLinkedBeats();
 	void ToggleReviewRange();
 	double GetLinkedBeatDuration(double ContactHold) const;
