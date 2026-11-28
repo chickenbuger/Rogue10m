@@ -1,0 +1,53 @@
+{
+  "sample_frames_matched": 403,
+  "camera_numeric_rows_matched": 398,
+  "frames_per_beat": [
+    102,
+    51,
+    250
+  ],
+  "protected_content_packages": 16,
+  "release_asset_s79_s80_sha256": [
+    "e0dcd8dcac3679cc8ef500384af6616f5ccba719afa54f47513886fe24049027",
+    "e5ed107e2fd119a23f578214db3f2161109004edd7b944ba24f05a431564bd87"
+  ],
+  "loop_seconds": 6.733333684504032,
+  "matched_light_per_frame": true,
+  "range_sizes_cm": [
+    [
+      165.0,
+      88.0
+    ],
+    [
+      165.0,
+      88.0
+    ],
+    [
+      165.0,
+      88.0
+    ]
+  ],
+  "video": {
+    "filename": "skill-review-knuckle-s80-expanding-wave.mp4",
+    "sha256": "33f9d53dcede74d27dc28764bd2483a9b1a40835485e3993ca523b80c96e1508",
+    "bytes": 2530886,
+    "duration_seconds": 6.716667,
+    "stream": {
+      "codec_name": "h264",
+      "width": 774,
+      "height": 338,
+      "r_frame_rate": "60/1",
+      "nb_frames": "403",
+      "nb_read_frames": "403"
+    },
+    "source_png_size_px": [
+      773,
+      338
+    ],
+    "wrong_view_indices": [
+      [],
+      []
+    ]
+  },
+  "canonical_render_evidence": "review-paired.json"
+}

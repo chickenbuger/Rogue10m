@@ -96,26 +96,26 @@ TUNING = {
     ),
     NEAR: wave_front("SM_KnuckleFlurryFinisherRings", (1.00, 1.16, 1.02), (20, 0, 1), -6, -8, 12,
                      .004, .102, (9.10, 7.30, 4.65, .94), 285, initial_radius=.54),
-    MIDDLE: wave_front("SM_KnuckleStrikeCoil", (1.06, 1.96, 1.88), (85, -6, 6), -8, -4, -13,
+    MIDDLE: wave_front("SM_KnuckleStrikeCoil", (1.06, 2.20, 2.08), (85, -6, 6), -8, -4, -13,
                        .017, .121, (8.65, 5.65, 2.20, .93), 340, initial_radius=.61),
-    OUTER: wave_front("SM_KnuckleFlurryTravelingFront", (1.16, 2.38, 2.25), (151, 5, -4), -9, 5, 21,
+    OUTER: wave_front("SM_KnuckleFlurryTravelingFront", (1.16, 2.78, 2.55), (151, 5, -4), -9, 5, 21,
                       .033, .128, (7.35, 3.38, .76, .87), 390, initial_radius=.59),
     PRESSURE: (
         object_path(STREAM),
-        mesh_properties((1.0, 1.0, 1.0), asset=PRESSURE_MESH),
-        burst(.019, .140, (.57, 1.27, 3.24, .64))
-        + [NO_CONE_FALLOFF] + drift((1, 0, 0), 250, 0) + expand(PRESSURE_SCALE),
+        mesh_properties((1.0, 1.56, 1.42), asset=PRESSURE_MESH),
+        burst(.019, .140, (.56, 1.38, 3.25, .55))
+        + local_offset((35, -12, 5)) + [NO_CONE_FALLOFF] + drift((1, 0, 0), 500, 0) + expand(PRESSURE_SCALE),
     ),
     CORE: (
         object_path(STREAM),
-        mesh_properties((.90, 1.35, 1.19), 2, asset=PRESSURE_MESH),
-        burst(.028, .094, (7.50, 5.85, 3.40, .72))
-        + local_offset((28, 0, 9)) + [NO_CONE_FALLOFF]
-        + drift((1, 0, 0), 360, 0) + expand(CORE_SCALE),
+        mesh_properties((.90, 1.82, 1.55), 2, asset=PRESSURE_MESH),
+        burst(.028, .094, (6.40, 5.10, 3.75, .62))
+        + local_offset((44, 12, 12)) + [NO_CONE_FALLOFF]
+        + drift((1, 0, 0), 430, 0) + expand(CORE_SCALE),
     ),
     FILAMENTS: (
         object_path(STREAM),
-        mesh_properties((1.06, 1.05, 1.06), -6, asset=FILAMENT_MESH, pivot=(0, 0, 0)),
+        mesh_properties((1.06, 1.22, 1.17), -6, asset=FILAMENT_MESH, pivot=(0, 0, 0)),
         burst(.052, .139, (7.25, 5.54, 2.92, .68))
         + local_offset((149, 0, -2)) + [NO_CONE_FALLOFF]
         + drift((1, 0, 0), 370, 0) + expand(f"float3(1.0, {FILAMENT_RADIUS}, {FILAMENT_RADIUS})"),
