@@ -53,14 +53,15 @@ bool URogue10mTechniqueMotionComponent::DoesMontageContinue(const ARogue10mChara
 }
 
 bool URogue10mTechniqueMotionComponent::StartAdvance(uint32 ExecutionId, const FVector& Direction,
-	double Distance, double Duration, double ContactDelay, UAnimInstance* AnimInstance, UAnimMontage* Montage, int32 MontageInstanceId)
+	double Distance, double Duration, double ContactDelay, UAnimInstance* AnimInstance, UAnimMontage* Montage,
+	int32 MontageInstanceId, bool bEaseTravel)
 {
 	auto* Owner = Cast<ARogue10mCharacter>(GetOwner());
 	const FVector Planar = FVector(Direction.X, Direction.Y, 0.0).GetSafeNormal();
 	if (!ExecutionId || !Owner || Planar.IsNearlyZero() || Planar.ContainsNaN()
 		|| !CanStart(*Owner, Distance, Duration, ContactDelay)
 		|| !DoesMontageContinue(*Owner, AnimInstance, Montage, MontageInstanceId)
-		|| !Timeline.Begin(Distance, Duration, ContactDelay, GetWorld()->GetTimeSeconds())) { return false; }
+		|| !Timeline.Begin(Distance, Duration, ContactDelay, GetWorld()->GetTimeSeconds(), bEaseTravel)) { return false; }
 	Character = Owner; LockedDirection = Planar; ActiveExecutionId = ExecutionId;
 	AcceptedAnimInstance = AnimInstance; AcceptedMontage = Montage; AcceptedMontageInstanceId = MontageInstanceId;
 	const uint64 StartedGeneration = ++Generation;

@@ -6,6 +6,7 @@ param(
     [switch]$RequireAuthoredSword,
     [switch]$LogicOnly,
     [switch]$KnuckleVolume,
+    [switch]$KnuckleComboStep,
     [switch]$CapstoneBrace,
     [switch]$CapstoneBraceRender,
     [ValidateSet('HumanMale','HumanFemale','DwarfMale','DwarfFemale','OrcMale','OrcFemale')][string]$SwordEquipAppearance,
@@ -20,6 +21,8 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($CapstoneBraceRender -and $LogicOnly) { throw 'Capstone brace rendering requires D3D11.' }
 if ($CapstoneBraceRender) { $CapstoneBrace = $true }
+if ($KnuckleComboStep -and ($CapstoneBrace -or $RequireAuthoredSword)) { throw 'The Knuckle combo step requires the full volume fixture.' }
+if ($KnuckleComboStep) { $KnuckleVolume = $true }
 if ($CapstoneBrace -and $RequireAuthoredSword) { throw 'Choose a single fixture mode.' }
 if ($SwordEquipAppearance -and ($CapstoneBrace -or $RequireAuthoredSword)) { throw 'Choose a single fixture mode.' }
 if ($SwordEquipWalking -and -not $SwordEquipAppearance) { throw 'Choose the character profile for the walking test.' }
@@ -67,6 +70,7 @@ if ($LogicOnly) { $argsList += @('-nullrhi', '-RogueMeleeVfxLogicOnly') }
 else { $argsList += '-d3d11' }
 if ($RequireAuthoredSword) { $argsList += '-RogueRequireAuthoredSword' }
 if ($KnuckleVolume) { $argsList += '-RogueKnuckleVolumeQA' }
+if ($KnuckleComboStep) { $argsList += '-RogueKnuckleComboStepQA' }
 if ($CapstoneBrace) { $argsList += '-RogueCapstoneBraceQA' }
 if ($CapstoneBraceRender) { $argsList += '-RogueCapstoneBraceRender' }
 if ($softwareRender) { $argsList += @('-AllowSoftwareRendering', '-graphicsadapter=1') }
@@ -102,7 +106,7 @@ try {
     }
     $result = if ($ShoulderBash) { 'SHOULDER_BASH' } elseif ($BreakingKick) { 'BREAKING_KICK' } elseif ($CapstoneBraceRender) { 'CAPSTONE_BRACE_RENDER' } elseif ($CapstoneBrace) { 'CAPSTONE_BRACE' }
     elseif ($LogicOnly) { 'MELEE_VFX_LOGIC' } else { 'MELEE_VFX' }
-    $expectedCases = if ($focusedKnuckle) { 1 } elseif ($CapstoneBraceRender) { 2 } elseif ($CapstoneBrace) { 4 } elseif ($KnuckleVolume) { 15 } else { 14 }
+    $expectedCases = if ($focusedKnuckle) { 1 } elseif ($CapstoneBraceRender) { 2 } elseif ($CapstoneBrace) { 4 } elseif ($KnuckleComboStep) { 17 } elseif ($KnuckleVolume) { 15 } else { 14 }
     $expected = if ($SwordEquipAppearance) { "RESULT=SWORD_EQUIP_POSE_PASSED appearance=$SwordEquipAppearance frames=88 failures=0" }
     else { "RESULT=${result}_PASSED completed=$expectedCases failures=0" }
     if ($process.ExitCode -ne 0 -or $logCheck -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch $expected -Quiet)) {
@@ -199,7 +203,7 @@ try {
     $captures = @(Import-Csv -LiteralPath (Join-Path $output 'captures.csv'))
     $requests = @($captures | Where-Object event -eq 'request')
     $processed = @($captures | Where-Object event -eq 'processed')
-    $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } elseif ($KnuckleVolume) { 53 } else { 46 }
+    $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } elseif ($KnuckleComboStep) { 59 } elseif ($KnuckleVolume) { 53 } else { 46 }
     if ($requests.Count -ne $expectedCaptures -or $processed.Count -ne $expectedCaptures -or
         ($expectedCaptures -gt 0 -and @($requests.file | Select-Object -Unique).Count -ne $expectedCaptures)) {
         throw "Expected $expectedCaptures unique requested and processed screenshots."
@@ -207,6 +211,15 @@ try {
     foreach ($capture in $processed) {
         if ([long]$capture.bytes -lt 1024 -or (Get-Item -LiteralPath $capture.file).Length -ne [long]$capture.bytes) {
             throw "Invalid rendered capture: $($capture.file)"
+        }
+    }
+    if ($KnuckleComboStep) {
+        $steps = @(Import-Csv -LiteralPath (Join-Path $output 'knuckle-combo-step.csv'))
+        foreach ($case in @('5', '6', '15', '16')) {
+            if (@($steps | Where-Object case -eq $case).Count -lt 8) { throw "Missing travel and foot samples for combo step case $case." }
+            $marker = @(Select-String -LiteralPath $log -SimpleMatch "KNUCKLE_STEP RESULT case=$case ")
+            if ($marker.Count -ne 1) { throw "Missing unique combo step result for case $case." }
+            Write-Output $marker[0].Line
         }
     }
     if ($KnuckleVolume -and -not $LogicOnly) {

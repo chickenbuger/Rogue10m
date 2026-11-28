@@ -50,6 +50,7 @@ struct FRogue10mActiveAttackExecution
 	bool bBrawlerPresentation = false;
 	int32 MeleeVfxTier = INDEX_NONE;
 	bool bAdvanceEndpointContact = false;
+	bool bGroundedComboStepContact = false;
 	bool bAuthoredContactSequence = false;
 	ERogue10mAttackHitMode AcceptedHitMode = ERogue10mAttackHitMode::Single;
 	ERogue10mWeaponType AcceptedWeaponType = ERogue10mWeaponType::Unarmed;
@@ -243,7 +244,7 @@ private:
 	void StartAttackHitSequence(const URogue10mAttackSkillData& SkillData, float AcceptedAnimationRate = 0.0f,
 		UAnimInstance* AcceptedAdvanceAnim = nullptr, int32 AcceptedMontageId = INDEX_NONE,
 		const TArray<float>* AcceptedContactTimes = nullptr, double AcceptedMontageStartedAt = -1.0,
-		float AcceptedRecoveryEndTime = -1.0f);
+		float AcceptedRecoveryEndTime = -1.0f, const TOptional<FQuat>& GroundedComboStepRotation = {});
 	void HandleAuthoredContactTimer(uint32 ExecutionId, uint64 ArmGeneration, int32 ExpectedContact);
 	void ReleaseAuthoredRecoveryAction(const FRogue10mActiveAttackExecution& Execution);
 	bool HasActiveAuthoredContacts() const;

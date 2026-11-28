@@ -28,7 +28,9 @@ public:
 	void ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword,
 		bool bEmphasized = false, float DurationOverride = 0.0f, uint32 ExecutionId = 0);
 	/** Draw the fixed footprint of a review station without starting the cue tick. */
-	void SetReviewRange(const TArray<FVector>& WorldPolyline);
+	void SetReviewRange(const TArray<FVector>& WorldPolyline, bool bProjectile);
+	void ShowReviewRangePulse(const TArray<FVector>& WorldPolyline);
+	void HideReviewRangePulse();
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
 	void ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double AttackReachCm);
 	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0);
@@ -38,8 +40,8 @@ public:
 	int32 GetActiveImpactCount() const;
 	int32 GetActiveRangeCount() const;
 	int32 GetTrailSampleCount() const;
-	TOptional<FVector> GetLastImpactPoint() const;
-	const TArray<FVector>* GetLastRangeOutline() const;
+	TOptional<FVector> GetLastImpactPoint(double EarliestTime = -1.0) const;
+	const TArray<FVector>* GetLastRangeOutline(double EarliestTime = -1.0) const;
 	int32 GetLastPresentationTier() const;
 #endif
 

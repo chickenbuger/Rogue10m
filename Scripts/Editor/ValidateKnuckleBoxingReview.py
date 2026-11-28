@@ -214,6 +214,21 @@ class KnuckleBoxingReview:
                 "impact": asset_path(impact),
                 "index": index, "contacts": contacts, "effective_rate": effective_rate,
                 "montage_length_seconds": montage.get_play_length(), "samples": []}
+            step_distance = float(prop(skill, "grounded_combo_step_distance"))
+            if step_distance > 0:
+                require(index in (1, 2) and prop(actor, "range_attack_data") == skill,
+                        f"Step preview has an unexpected range binding on {row['id']}")
+                duration = (float(prop(skill, "hit_start_delay_seconds"))
+                            * float(prop(skill, "grounded_combo_step_duration_fraction"))
+                            / max(0.01, float(prop(actor, "animation_play_rate"))))
+                require(0 < duration < timing[0][1], f"Step preview does not finish before contact on {row['id']}")
+                self.report["stations"][actor.get_name()]["preview_step"] = {
+                    "distance_cm": step_distance, "duration_seconds": duration,
+                    "base_mesh_location_local_cm": coords(mesh.get_relative_transform().translation),
+                    "reach_cm": float(prop(skill, "attack_range")),
+                    "width_cm": 2 * float(prop(skill, "box_half_width")),
+                    "observed_intermediate_position": False,
+                }
         self.handle = unreal.register_slate_post_tick_callback(self.tick)
         self.levels.editor_request_begin_play()
         self.pie_requested = True
@@ -234,6 +249,31 @@ class KnuckleBoxingReview:
                                     if self.report["stations"][name]["index"] == 2))
         controller.set_view_target_with_blend(self.camera, 0.0)
 
+    def sample_preview_step(self, station, row, mesh):
+        step = row["preview_step"]
+        base = unreal.MathLibrary.transform_location(station.get_actor_transform(),
+                                                     unreal.Vector(*step["base_mesh_location_local_cm"]))
+        forward = station.get_actor_forward_vector() * -1.0
+        displacement = mesh.get_world_location() - base
+        travel = sum(a * b for a, b in zip(coords(displacement), coords(forward)))
+        require(-0.1 <= travel <= step["distance_cm"] + 0.1 and (displacement - forward * travel).length() < 0.1,
+                f"Preview step left its planar track on {row['id']}")
+        if 0.1 < travel < step["distance_cm"] - 0.1:
+            step["observed_intermediate_position"] = True
+        guides = [component for component in station.get_components_by_class(unreal.ProceduralMeshComponent)
+                  if component.get_name().startswith("SkillReviewAttackRange")]
+        require(len(guides) == 1, f"Expected a persistent contact footprint on {row['id']}")
+        center, extent, _radius = unreal.SystemLibrary.get_component_bounds(guides[0])
+        expected_center = base + forward * (step["distance_cm"] + step["reach_cm"] * 0.5)
+        expected_width = abs(forward.x) * step["reach_cm"] + abs(forward.y) * step["width_cm"]
+        expected_depth = abs(forward.y) * step["reach_cm"] + abs(forward.x) * step["width_cm"]
+        require(math.hypot(center.x - expected_center.x, center.y - expected_center.y) < 0.5
+                and math.hypot(2 * extent.x - expected_width, 2 * extent.y - expected_depth) < 0.5,
+                f"Contact footprint differs from the stepped position on {row['id']}")
+        step.setdefault("range_center_world_cm", coords(center))
+        step.setdefault("range_size_world_xy_cm", [2 * extent.x, 2 * extent.y])
+        return travel, displacement
+
     def sample(self, now):
         for name, station in self.stations.items():
             row = self.report["stations"][name]
@@ -244,9 +284,15 @@ class KnuckleBoxingReview:
                 continue
             palms = {side: (mesh.get_socket_location(f"hand_{side}") + mesh.get_socket_location(f"middle_01_{side}")) * 0.5
                      for side in ("l", "r")}
+            step = row.get("preview_step")
+            travel, displacement = self.sample_preview_step(station, row, mesh) if step else (0.0, unreal.Vector())
             if len(row["samples"]) < 420:
-                row["samples"].append({"world_seconds": now, "cycle_start_seconds": start,
-                    "montage_seconds": position, "palm_world_cm": {side: coords(p) for side, p in palms.items()}})
+                sample = {"world_seconds": now, "cycle_start_seconds": start,
+                          "montage_seconds": position, "palm_world_cm": {side: coords(p) for side, p in palms.items()}}
+                if step:
+                    sample["preview_step_cm"] = travel
+                    sample["ball_world_cm"] = {side: coords(mesh.get_socket_location(f"ball_{side}")) for side in ("l", "r")}
+                row["samples"].append(sample)
             counts = prop(station, "cue_activation_counts")
             times = prop(station, "last_cue_activation_times")
             components = prop(station, "phase_components")
@@ -262,19 +308,28 @@ class KnuckleBoxingReview:
                 phase_error = float(at) - start - contact["cue_delay_seconds"]
                 effect_location = effect.get_world_location()
                 expected_location = unreal.MathLibrary.transform_location(station.get_actor_transform(),
-                    unreal.Vector(*planned["anchor_station_local_cm"]))
+                    unreal.Vector(*planned["anchor_station_local_cm"])) + displacement
                 anchor_error = (effect_location - expected_location).length()
+                if step:
+                    require(abs(travel - step["distance_cm"]) < 0.25 and anchor_error < 0.25,
+                            f"{planned['phase']} did not fire from the stepped endpoint on {row['id']}")
                 palm_distance = (effect_location - palms[contact["hand"][-1]]).length()
                 facing_dot = -sum(a * b for a, b in zip(coords(effect.get_forward_vector()),
                                                         coords(station.get_actor_forward_vector())))
                 require(facing_dot >= 0.999, f"{planned['phase']} faces away from the rendered strike on {row['id']}")
-                firings.append({"count": int(count), "cue_at_seconds": float(at), "phase_error_seconds": phase_error,
-                    "sample_delay_seconds": now - at, "montage_seconds": position, "anchor_world_error_cm": anchor_error,
-                    "anchor_to_pie_palm_cm": palm_distance, "forward_facing_dot": facing_dot,
-                    "active_observed": bool(effect.is_active())})
+                firing = {"count": int(count), "cue_at_seconds": float(at), "phase_error_seconds": phase_error,
+                          "sample_delay_seconds": now - at, "montage_seconds": position, "anchor_world_error_cm": anchor_error,
+                          "anchor_to_pie_palm_cm": palm_distance, "forward_facing_dot": facing_dot,
+                          "active_observed": bool(effect.is_active())}
+                if step:
+                    firing["preview_step_cm"] = travel
+                firings.append(firing)
 
     def verified(self):
         for row in self.report["stations"].values():
+            step = row.get("preview_step")
+            if step and not step["observed_intermediate_position"]:
+                return False
             for contact in row["contacts"]:
                 launch, impact = map(verified_firings, contact["effects"])
                 if sum(abs(at - impact[count]) <= 0.01 for count, at in launch.items() if count in impact) < 2:

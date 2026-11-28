@@ -15,6 +15,8 @@ AUTHOR = BOXING["AUTHOR"]
 REPORT = Path(unreal.Paths.project_saved_dir()) / "KnuckleStrikePresentation" / "motion.json"
 BONES = ("root", "pelvis", "foot_l", "foot_r", "hand_l", "hand_r")
 HEEL_PROXY_BACK_CM = 8.0
+COMBO_STEP_DISTANCES_CM = (22.0, 34.0)
+COMBO_STEP_DURATION_FRACTION = 0.80
 
 
 def component_bone(pose, bone):
@@ -91,6 +93,38 @@ def pose_sample_times(timing):
     return times
 
 
+def configure_combo_steps(skills):
+    get = BOXING["get"]
+    changed = []
+    for skill, distance in zip(skills[:2], COMBO_STEP_DISTANCES_CM, strict=True):
+        if not get(skill, "enable_combo") or int(get(skill, "hit_count")) != 1:
+            raise RuntimeError(f"Grounded step requires a single-hit combo opening: {skill.get_path_name()}")
+        settings = {
+            "grounded_combo_step_distance": distance,
+            "grounded_combo_step_duration_fraction": COMBO_STEP_DURATION_FRACTION,
+        }
+        if all(math.isclose(float(get(skill, key)), value, abs_tol=1e-5) for key, value in settings.items()):
+            continue
+        for key, value in settings.items():
+            skill.set_editor_property(key, value)
+        changed.append(skill)
+    return changed
+
+
+def compose_combo_feet(samples, timing, step):
+    first_contact = timing["montage_seconds"][0]
+    world_feet = {}
+    for stage, row in samples.items():
+        capsule = AUTHOR["combo_capsule_travel"](row["montage_seconds"], first_contact, step)
+        world_feet[stage] = {
+            "montage_seconds": row["montage_seconds"],
+            "nominal_capsule_travel_cm": capsule,
+            "position_cm": {bone: [point[0], point[1] + capsule, point[2]]
+                            for bone, point in row["position_cm"].items()},
+        }
+    return world_feet
+
+
 def main():
     _, _, skills, _, names, _ = BOXING["load_review_scope"]()
     get = BOXING["get"]
@@ -111,6 +145,7 @@ def main():
                          "poses": poses, "foot_poses": foot_poses, "heel_offsets": heel_offsets,
                          "anchors": json.loads(assets.get_metadata_tag(montage, contact_tag))})
 
+    step_skills = configure_combo_steps(skills)
     motions = AUTHOR["prepare_motions"](skills, charge_finisher=True)
     rows = []
     for name, skill, motion, before in zip(names, skills, motions, previous):
@@ -143,9 +178,14 @@ def main():
                      "contact_timing_before": before["timing"], "contact_timing_after": timing,
                      "poses_before": before["poses"], "poses_after": poses,
                      "foot_poses_before": before["foot_poses"], "foot_poses_after": foot_poses,
+                     "combo_step": motion["combo_step"]._asdict(),
+                     "feet_with_nominal_capsule_travel": compose_combo_feet(foot_poses, timing, motion["combo_step"]),
                      "heel_proxy_local_cm": {side: AUTHOR["vector"](offset) for side, offset in before["heel_offsets"].items()},
                      "anchors_before": before["anchors"], "anchors_after": anchors, "contact_poses": motion["metrics"]})
 
+    for skill in step_skills:
+        if not assets.save_loaded_asset(skill, only_if_is_dirty=False):
+            raise RuntimeError(f"Could not save grounded combo step on {path(skill)}")
     ENERGY["main"]()
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps({"foot_pose_space": "Skeletal mesh component space, centimeters",

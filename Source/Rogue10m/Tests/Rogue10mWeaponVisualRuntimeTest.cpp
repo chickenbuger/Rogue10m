@@ -9,6 +9,7 @@
 #include "AssetCompilingManager.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "CollisionQueryParams.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -17,6 +18,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Engine/SkeletalMesh.h"
@@ -47,6 +49,7 @@
 #include "Rogue10mInventoryComponent.h"
 #include "Rogue10mItemDataAsset.h"
 #include "Rogue10mMeleeVfxComponent.h"
+#include "Rogue10mMeleeVfxGeometry.h"
 #include "Rogue10mPlayerController.h"
 #include "Rogue10mPlayerState.h"
 #include "Rogue10mProgressionSaveGame.h"
@@ -74,7 +77,8 @@ public:
   World=W; FString Label=TEXT("Weapon3P");FParse::Value(FCommandLine::Get(),TEXT("RogueWeaponLabel="),Label);
   bMeleeVfxRun=FParse::Param(FCommandLine::Get(),TEXT("RogueMeleeVfxRun"));
   bMeleeVfxLogicOnly=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueMeleeVfxLogicOnly"));
-  bKnuckleVolumeAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleVolumeQA"));
+  bKnuckleComboStepAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleComboStepQA"));
+  bKnuckleVolumeAudit=bMeleeVfxRun&&(bKnuckleComboStepAudit||FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleVolumeQA")));
   bBreakingKickAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueBreakingKickQA"));
   bBreakingKickAuthored=bBreakingKickAudit&&FParse::Param(FCommandLine::Get(),TEXT("RogueBreakingKickAuthored"));
   bShoulderBashAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueShoulderBashQA"));
@@ -181,6 +185,11 @@ public:
    TechniqueViewport->bDisableWorldRendering=true;
   }
   if(bBreakingKickAudit){BreakingKickPoseRows=TEXT("frame,world_s,montage_s,damage,mesh,bone,x,y,z,actor_x,actor_y,actor_z,toe_capsule_gap_cm\n");}
+  if(bKnuckleComboStepAudit)
+  {
+   KnuckleStepRows=TEXT("case,skill,frame,elapsed_s,montage_s,damage,forward_cm,lateral_cm,wall_clearance_cm,movement_mode,")
+    TEXT("capsule_x,capsule_y,capsule_z,ball_l_x,ball_l_y,ball_l_z,ball_r_x,ball_r_y,ball_r_z\n");
+  }
   if(bShoulderBashAudit)
   {
    ShoulderBashPoseRows=TEXT("frame,world_s,montage_s,source_s,damage,source_path,mesh,bone,x,y,z,actor_x,actor_y,actor_z,")
@@ -197,6 +206,10 @@ private:
  void Check(bool B,const TCHAR* Reason){if(!B){++Failures;UE_LOG(LogRogue10m,Error,TEXT("WEAPON3P FAIL skill=%d frame=%d %s"),Index,Frame,*FString(Reason));}}
  static constexpr int32 TechniqueCount=4;
  static constexpr int32 KnuckleVolumeMissIndex=14;
+ static constexpr int32 KnuckleStepWallIndex=15;
+ static constexpr int32 KnuckleStepMissIndex=16;
+ static constexpr double KnuckleStepWallGapCm=8.;
+ static constexpr double KnuckleStepEdgeMarginCm=12.;
  static constexpr double GuardBreakDistances[]={85.,110.,140.};
  static constexpr double CrushingEdgeDistance=205.;
  static constexpr int32 GuardBreakCaseCount=UE_ARRAY_COUNT(GuardBreakDistances)+1;
@@ -207,11 +220,15 @@ private:
   bool IsFocusedKnuckleCase() const {return bBreakingKickAudit||bShoulderBashAudit;}
   int32 FocusedKnuckleCaseIndex() const {return bShoulderBashAudit?ShoulderBashIndex:BreakingKickIndex;}
  bool IsSwordCase() const {return bSwordTechniqueAudit||Index<5||(Index>=10&&Index<12);}
+ bool IsKnuckleStepWallCase() const {return bKnuckleComboStepAudit&&Index==KnuckleStepWallIndex;}
+ bool IsKnuckleStepForwardMiss() const {return bKnuckleComboStepAudit&&Index==KnuckleStepMissIndex;}
+ bool IsKnuckleStepCase() const {return bKnuckleComboStepAudit&&(Index==5||Index==6||IsKnuckleStepWallCase()||IsKnuckleStepForwardMiss());}
  bool IsMeleeMissCase() const
  {
   if(bSwordGuardBreakAudit){return Index==GuardBreakCaseCount-1;}
   return bSwordTechniqueAudit?Index>=TechniqueCount:
-   bMeleeVfxRun&&(Index==11||Index==13||(bKnuckleVolumeAudit&&Index==KnuckleVolumeMissIndex));
+   bMeleeVfxRun&&(Index==11||Index==13||(bKnuckleVolumeAudit&&Index==KnuckleVolumeMissIndex)
+    ||IsKnuckleStepWallCase()||IsKnuckleStepForwardMiss());
  }
  bool IsMeleeMotionCase() const {return !bSwordTechniqueAudit&&bMeleeVfxRun&&(Index==0||Index==5||Index==10||Index==12);}
  bool IsKnuckleVolumeCase() const {return bKnuckleVolumeAudit&&((Index>=5&&Index<=7)||Index==KnuckleVolumeMissIndex);}
@@ -240,7 +257,9 @@ private:
   PendingCaptureSkill=Skills.IsValidIndex(Index)&&Skills[Index].IsValid()?Skills[Index]->GetName():TEXT("setup");
   if(bCapstoneBraceRender){PendingCaptureSkill=BraceCaseNames[Index];}
   if(bCapstoneReleaseRender){PendingCaptureSkill=TEXT("capstone");}
-  if(IsMeleeMissCase()){PendingCaptureSkill+=TEXT("_Outside");}
+  if(IsKnuckleStepWallCase()){PendingCaptureSkill+=TEXT("_Wall");}
+  else if(IsKnuckleStepForwardMiss()){PendingCaptureSkill+=TEXT("_ForwardOutside");}
+  else if(IsMeleeMissCase()){PendingCaptureSkill+=TEXT("_Outside");}
   PendingCapturePhase=Phase;
   // A unique file cannot be mistaken for a successful capture left by an earlier run.
   PendingCapturePath=FPaths::ConvertRelativePathToFull(Images/(PendingCaptureSkill+TEXT("_")+Phase+TEXT("_")+CaptureRunId+TEXT(".png")));
@@ -412,6 +431,14 @@ private:
    }
    const TWeakObjectPtr<URogue10mAttackSkillData> Straight=Skills[6];
    Skills.Add(Straight);
+   if(bKnuckleComboStepAudit)
+   {
+    if(!FMath::IsNearlyEqual(Skills[5]->GroundedComboStepDistance,22.f,.001f)
+     ||!FMath::IsNearlyEqual(Straight->GroundedComboStepDistance,34.f,.001f)
+     ||Skills[7]->GroundedComboStepDistance!=0.f){return false;}
+    Skills.Add(Straight); // A frontal obstacle is installed after the real Jab precursor.
+    Skills.Add(Straight); // A forward miss beyond the full Cross step and box.
+   }
   }
   return true;
  }
@@ -1363,6 +1390,7 @@ private:
  }
  void Next()
  {
+  if(KnuckleStepWall.IsValid()){KnuckleStepWall->Destroy();KnuckleStepWall.Reset();}
   if(Index>=Skills.Num()||(IsFocusedKnuckleCase()&&Index>FocusedKnuckleCaseIndex())){Finish();return;}
   auto* C=Character->GetCombatComponent();C->CancelBoundSkillInput();C->CancelCombatVisuals();
   if(!bSwordTechniqueAudit&&!IsFocusedKnuckleCase()){Character->RestoreEquippedWeaponType(IsSwordCase()?ERogue10mWeaponType::GreatSword:ERogue10mWeaponType::Knuckle);}
@@ -1377,6 +1405,8 @@ private:
   FVector Forward=CombatView.GetRotation().GetForwardVector();Forward.Z=0;Forward.Normalize();
   auto* Skill=Skills[Index].Get();
   const FVector Right=FVector::CrossProduct(FVector::UpVector,Forward);
+  const bool bKnuckleVolumeMiss=bKnuckleVolumeAudit&&Index==KnuckleVolumeMissIndex;
+  const bool bRequireKnuckleCrossChain=bKnuckleComboStepAudit&&(Index==6||bKnuckleVolumeMiss||IsKnuckleStepWallCase()||IsKnuckleStepForwardMiss());
   FVector TargetOffset=Forward*110.;
   if(bCrushingEdge&&!IsMeleeMissCase()&&Skill->GetFName()==TEXT("DA_Hybrid_GreatSword_CrushingSlash"))
   {
@@ -1390,12 +1420,24 @@ private:
   {
    TargetOffset=Forward*(Skill->CircleForwardOffset-0.40*Skill->AttackRange)+Right*55.;
   }
-  if(IsMeleeMissCase())
+  // Place the wall and forward miss after Jab, using the aim at Cross input.
+  if(IsMeleeMissCase()&&!IsKnuckleStepWallCase()&&!IsKnuckleStepForwardMiss())
   {
    const double Radius=Target->GetCapsuleComponent()->GetScaledCapsuleRadius();
    switch(Skill->AttackShape)
    {
-    case ERogue10mAttackShape::LinearBox: TargetOffset+=Right*(Skill->BoxHalfWidth+Radius+30.);break;
+    case ERogue10mAttackShape::LinearBox:
+    {
+     FVector MissDirection=Right;
+     if(bKnuckleVolumeMiss)
+     {
+      // Keep the lateral miss off the shoulder camera's aim ray through the step.
+      const auto* Camera=Character->GetGameplayCameraComponent();
+      if(Camera&&FVector::DotProduct(Camera->GetComponentLocation()-CombatView.GetLocation(),Right)>0.){MissDirection=-Right;}
+     }
+     TargetOffset+=MissDirection*(Skill->BoxHalfWidth+Radius+30.);
+     break;
+    }
     case ERogue10mAttackShape::Arc: TargetOffset=Right*150.-Forward*40.;break;
     default: TargetOffset=Forward*(Skill->AttackRange+Skill->CircleForwardOffset+Radius+30.);break;
    }
@@ -1426,11 +1468,15 @@ private:
   else if(Skill!=Basic)
   {
    bool bAssigned=false;
-   const ERogue10mAttackInputSlot Preferred[]={ERogue10mAttackInputSlot::Primary,ERogue10mAttackInputSlot::QSkill,ERogue10mAttackInputSlot::ESkill,ERogue10mAttackInputSlot::Special,ERogue10mAttackInputSlot::ChargedSpecial};
-   for(auto Slot:{Preferred[Index%5],ERogue10mAttackInputSlot::QSkill,ERogue10mAttackInputSlot::ESkill,ERogue10mAttackInputSlot::Special,ERogue10mAttackInputSlot::MouseChord,ERogue10mAttackInputSlot::ChargedSpecial})
+   const bool bForceKnuckleCombo=bRequireKnuckleCrossChain||(bKnuckleComboStepAudit&&Index==7);
+   if(!bForceKnuckleCombo)
    {
-    if(C->CanEquipSkillInSlot(Skill,Slot))
-    {CaseSlot=Slot;bAssigned=C->AssignSkillToInputSlot(Skill,Slot);Check(bAssigned&&C->GetEquippedSkill(Slot)==Skill,TEXT("fixture_legal_slot_assignment_failed"));break;}
+    const ERogue10mAttackInputSlot Preferred[]={ERogue10mAttackInputSlot::Primary,ERogue10mAttackInputSlot::QSkill,ERogue10mAttackInputSlot::ESkill,ERogue10mAttackInputSlot::Special,ERogue10mAttackInputSlot::ChargedSpecial};
+    for(auto Slot:{Preferred[Index%5],ERogue10mAttackInputSlot::QSkill,ERogue10mAttackInputSlot::ESkill,ERogue10mAttackInputSlot::Special,ERogue10mAttackInputSlot::MouseChord,ERogue10mAttackInputSlot::ChargedSpecial})
+    {
+     if(C->CanEquipSkillInSlot(Skill,Slot))
+     {CaseSlot=Slot;bAssigned=C->AssignSkillToInputSlot(Skill,Slot);Check(bAssigned&&C->GetEquippedSkill(Slot)==Skill,TEXT("fixture_legal_slot_assignment_failed"));break;}
+    }
    }
    if(!bAssigned)
    {
@@ -1448,6 +1494,15 @@ private:
    }
   }
   UE_LOG(LogRogue10m,Display,TEXT("WEAPON3P ROUTE skill=%s slot=%s path=%s precursors=%d policy=%s"),*Skill->GetName(),*UEnum::GetValueAsString(CaseSlot),Chain.IsEmpty()?TEXT("production_binding"):TEXT("production_primary_combo"),FMath::Max(0,Chain.Num()-1),*UEnum::GetValueAsString(Skill->AllowedSlotPolicy));
+  if(bRequireKnuckleCrossChain)
+  {
+   Check(Chain.Num()==2&&Chain[0]==Skills[5]&&Chain[1]==Skills[6],TEXT("knuckle_step_cross_requires_actual_primary_combo"));
+  }
+  if(bKnuckleComboStepAudit&&Index==7)
+  {
+   Check(Chain.Num()==3&&Chain[0]==Skills[5]&&Chain[1]==Skills[6]&&Chain[2]==Skills[7],
+    TEXT("knuckle_step_flurry_requires_actual_three_move_primary_combo"));
+  }
   if(Failures){Finish();return;}
   if(GShaderCompilingManager){GShaderCompilingManager->FinishAllCompilation();}
   CaseStartedAt=World->GetTimeSeconds();Accepted=-1;AttackSent=false;ChargeReleased=false;PulseCount=0;MontageSamples=0;
@@ -1514,6 +1569,132 @@ private:
   if(IsVfxCase()){Check(Skill->CastEffect&&Skill->ImpactEffect&&Skill->CastEffect!=Skill->ImpactEffect,TEXT("vfx_distinct_cast_and_impact_assets_required"));}
   Uses=Character->GetPlayerState<ARogue10mPlayerState>()->GetSkillUseCount(Skills[Index]->GetFName());PreviousHealth=Target->GetRogueAttributeSet()->GetHealth();
  }
+ bool KnuckleStepOverlapsTarget(const URogue10mAttackSkillData& Skill,const FTransform& View) const
+ {
+  const FQuat Rotation=View.GetRotation();
+  const auto Query=Rogue10m::MeleeVfx::ResolveMeleeQuery(Skill,View.GetLocation(),Rotation.GetForwardVector(),Rotation,1.f);
+  if(!Query){return false;}
+  TArray<FOverlapResult> Overlaps;
+  const FCollisionObjectQueryParams Objects(Target->GetCapsuleComponent()->GetCollisionObjectType());
+  FCollisionQueryParams Params(SCENE_QUERY_STAT(Rogue10mKnuckleStepQA),false,Character.Get());
+  World->OverlapMultiByObjectType(Overlaps,Query->Center,Query->Rotation,Objects,Query->Shape,Params);
+  return Overlaps.ContainsByPredicate([this](const FOverlapResult& Result){return Result.GetActor()==Target.Get();});
+ }
+ void PrepareKnuckleStepInput(const URogue10mAttackSkillData& Skill)
+ {
+  const auto* Capsule=Character->GetCapsuleComponent();
+  KnuckleStepStart=Capsule->GetComponentLocation();
+  KnuckleStepStartView=Character->GetCombatViewTransform();
+  KnuckleStepForward=KnuckleStepStartView.GetRotation().GetForwardVector().GetSafeNormal2D();
+  KnuckleStepPeakTravel=0.;
+  KnuckleStepFirstDamageTime=-1.;
+  bKnuckleStepMovedBeforeHit=false;
+  const bool bWall=IsKnuckleStepWallCase();
+  Check(Skill.AttackShape==ERogue10mAttackShape::LinearBox&&Character->GetCharacterMovement()->MovementMode==MOVE_Walking
+   &&KnuckleStepForward.IsNormalized(),TEXT("knuckle_step_requires_grounded_box_and_finite_aim"));
+  Check(Character->GetMesh()->GetBoneIndex(TEXT("ball_l"))!=INDEX_NONE
+   &&Character->GetMesh()->GetBoneIndex(TEXT("ball_r"))!=INDEX_NONE,TEXT("knuckle_step_visible_toe_bones_required"));
+  if(bWall)
+  {
+   FActorSpawnParameters Spawn;
+   Spawn.ObjectFlags|=RF_Transient;
+   const FVector Extent(12.,54.,116.);
+   const FVector Center=KnuckleStepStart+KnuckleStepForward*(Capsule->GetScaledCapsuleRadius()+KnuckleStepWallGapCm+Extent.X);
+   const FQuat Rotation=KnuckleStepForward.Rotation().Quaternion();
+   auto* Wall=World->SpawnActor<AActor>(AActor::StaticClass(),FTransform(Rotation,Center),Spawn);
+   Check(Wall!=nullptr,TEXT("knuckle_step_front_wall_actor_required"));
+   if(!Wall){return;}
+   auto* Shape=NewObject<UBoxComponent>(Wall,NAME_None,RF_Transient);
+   Wall->AddInstanceComponent(Shape);
+   Wall->SetRootComponent(Shape);
+   Shape->SetBoxExtent(Extent);
+   Shape->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+   Shape->SetCollisionObjectType(ECC_WorldStatic);
+   Shape->SetCollisionResponseToAllChannels(ECR_Block);
+   Shape->SetGenerateOverlapEvents(false);
+   Shape->SetCanEverAffectNavigation(false);
+   Shape->RegisterComponent();
+   Wall->SetActorTransform(FTransform(Rotation,Center),false,nullptr,ETeleportType::TeleportPhysics);
+   KnuckleStepWall=Wall;
+   if(CanCheckRenderedLaunches())
+   {
+    auto* Cube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
+    Check(Cube!=nullptr,TEXT("knuckle_step_front_wall_visible_cube_required"));
+    if(Cube)
+    {
+     auto* Display=NewObject<UStaticMeshComponent>(Wall,NAME_None,RF_Transient);
+     Wall->AddInstanceComponent(Display);
+     Display->SetupAttachment(Shape);
+     Display->SetStaticMesh(Cube);
+     Display->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+     Display->SetRelativeScale3D(Extent/50.);
+     Display->RegisterComponent();
+    }
+   }
+  }
+  const double Distance=bWall?110.:Skill.AttackRange+Target->GetCapsuleComponent()->GetScaledCapsuleRadius()
+   +KnuckleStepEdgeMarginCm+(IsKnuckleStepForwardMiss()?Skill.GroundedComboStepDistance:0.);
+  Target->SetActorLocation(KnuckleStepStart+KnuckleStepForward*Distance,false,nullptr,ETeleportType::TeleportPhysics);
+  const bool bStartsInRange=KnuckleStepOverlapsTarget(Skill,KnuckleStepStartView);
+  Check(bStartsInRange==bWall,TEXT("knuckle_step_fixture_uses_required_initial_range_placement"));
+  UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_STEP SETUP case=%d skill=%s target_forward_cm=%.3f base_overlap=%d wall=%d"),
+   Index,*Skill.GetName(),Distance,bStartsInRange,bWall);
+ }
+ void RecordKnuckleStepSample(double Elapsed,float MontageTime,double Damage)
+ {
+  const FVector Location=Character->GetCapsuleComponent()->GetComponentLocation();
+  const FVector Delta=Location-KnuckleStepStart;
+  const double Forward=FVector::DotProduct(Delta,KnuckleStepForward);
+  const double Lateral=(Delta-KnuckleStepForward*Forward).Size2D();
+  const double WallClearance=IsKnuckleStepWallCase()?KnuckleStepWallGapCm-Forward:-1.;
+  const auto* Body=Character->GetMesh();
+  const FVector Left=Body->GetSocketLocation(TEXT("ball_l")),Right=Body->GetSocketLocation(TEXT("ball_r"));
+  Check(!Location.ContainsNaN()&&!Left.ContainsNaN()&&!Right.ContainsNaN()
+   &&Lateral<=1.&&Forward>=-.25,TEXT("knuckle_step_stays_on_expected_planar_line"));
+  if(IsKnuckleStepWallCase()){Check(WallClearance>=-.25,TEXT("knuckle_step_capsule_must_not_cross_wall_plane"));}
+  KnuckleStepPeakTravel=FMath::Max(KnuckleStepPeakTravel,Forward);
+  bKnuckleStepMovedBeforeHit|=PulseCount==0&&Damage<=.01&&Elapsed<7./60.&&Forward>1.;
+  if(Damage>.01&&PulseCount==0)
+  {
+   KnuckleStepFirstDamageTime=Elapsed;
+   Check(FMath::IsNearlyEqual(Elapsed,7./60.,.001),TEXT("knuckle_step_preserves_first_damage_on_frame_seven"));
+   Check(FMath::IsNearlyEqual(Forward,static_cast<double>(Skills[Index]->GroundedComboStepDistance),.5),
+    TEXT("knuckle_step_finished_before_first_damage"));
+  }
+  KnuckleStepRows+=FString::Printf(TEXT("%d,%s,%d,%.6f,%.6f,%.3f,%.6f,%.6f,%.6f,%d,")
+   TEXT("%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n"),
+   Index,*Skills[Index]->GetName(),Frame,Elapsed,MontageTime,Damage,Forward,Lateral,WallClearance,
+   static_cast<int32>(Character->GetCharacterMovement()->MovementMode.GetValue()),
+   Location.X,Location.Y,Location.Z,Left.X,Left.Y,Left.Z,Right.X,Right.Y,Right.Z);
+ }
+ void CheckKnuckleStepRecovery(const URogue10mAttackSkillData& Skill)
+ {
+  const bool bWall=IsKnuckleStepWallCase();
+  const FVector Delta=Character->GetCapsuleComponent()->GetComponentLocation()-KnuckleStepStart;
+  const double FinalTravel=FVector::DotProduct(Delta,KnuckleStepForward);
+  const FTransform EndView(KnuckleStepStartView.GetRotation(),KnuckleStepStartView.GetLocation()+Delta);
+  const bool bEndOverlap=KnuckleStepOverlapsTarget(Skill,EndView);
+  Check(bEndOverlap!=IsKnuckleStepForwardMiss(),TEXT("knuckle_step_contact_position_uses_expected_forward_overlap"));
+  Check(bKnuckleStepMovedBeforeHit&&FMath::IsNearlyEqual(FinalTravel,KnuckleStepPeakTravel,.5)
+   &&Character->GetCharacterMovement()->MovementMode==MOVE_Walking,
+   TEXT("knuckle_step_moves_before_contact_and_restores_walking_without_drift"));
+  if(bWall)
+  {
+   FCollisionQueryParams Params(SCENE_QUERY_STAT(Rogue10mKnuckleStepWallQA),false,Character.Get());
+   FHitResult Blocker;
+   const bool bWallBlocksSight=World->LineTraceSingleByChannel(Blocker,EndView.GetLocation(),Target->GetActorLocation(),ECC_Visibility,Params)
+    &&Blocker.GetActor()==KnuckleStepWall.Get();
+   Check(FinalTravel>=2.&&FinalTravel<=KnuckleStepWallGapCm+.25&&bWallBlocksSight&&PulseCount==0,
+    TEXT("knuckle_step_wall_stops_capsule_and_blocks_damage"));
+  }
+  else
+  {
+   Check(FMath::IsNearlyEqual(FinalTravel,static_cast<double>(Skill.GroundedComboStepDistance),.5),
+    TEXT("knuckle_step_open_floor_matches_authored_travel"));
+  }
+  UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_STEP RESULT case=%d skill=%s forward_cm=%.6f peak_cm=%.6f first_damage_s=%.6f end_overlap=%d wall=%d wall_clearance_cm=%.6f"),
+   Index,*Skill.GetName(),FinalTravel,KnuckleStepPeakTravel,KnuckleStepFirstDamageTime,bEndOverlap,bWall,bWall?KnuckleStepWallGapCm-FinalTravel:-1.);
+ }
  bool ObserveMeleeVfx(const URogue10mAttackSkillData& Skill, double Now, double Damage)
  {
   auto* Vfx=Character->FindComponentByClass<URogue10mMeleeVfxComponent>();
@@ -1536,14 +1717,16 @@ private:
    bSawKnuckleHandGather |= TriangleCount(4)>0;
   }
   const int32 RangeCount=Vfx->GetActiveRangeCount(),ImpactCount=Vfx->GetActiveImpactCount();
-  const auto* Outline=Vfx->GetLastRangeOutline();
-  const auto Impact=Vfx->GetLastImpactPoint();
+  // Predecessor cues can still be fading in a real combo. Inspect the selected strike's events.
+  const double EarliestCue=bKnuckleComboStepAudit?Accepted:-1.;
+  const auto* Outline=Vfx->GetLastRangeOutline(EarliestCue);
+  const auto Impact=Vfx->GetLastImpactPoint(EarliestCue);
   const int32 Tier=Vfx->GetLastPresentationTier();
   double Diameter=-1.,SurfaceGap=-1.;
   TrailTrianglesThisFrame=TrailTriangles;
   if(TrailTriangles>0&&FirstTrailMeshFrame==INDEX_NONE){FirstTrailMeshFrame=Frame;}
   bSawMeleeTrail|=TrailTriangles>0;
-  if(RangeCount>0&&!bSawMeleeRange)
+  if(Outline&&!bSawMeleeRange)
   {
    Check(Outline&&Outline->Num()>=3,TEXT("range_cue_has_no_query_outline"));
    if(Outline&&Outline->Num()>=3)
@@ -1579,7 +1762,7 @@ private:
    Index,*Skill.GetName(),Frame,Now,Damage,RangeCount,ImpactCount,Vfx->GetTrailSampleCount(),TrailTriangles,RangeTriangles,ImpactTriangles,
    Tier,Outline?Outline->Num():0,Diameter,SurfaceGap);
   // Mesh sections may be generated one tick after the gameplay event. Wait for both cues to be drawn.
-  return RangeTriangles>0&&(IsMeleeMissCase()?ImpactTriangles==0:ImpactTriangles>0&&PulseCount>0);
+  return Outline&&RangeTriangles>0&&(IsMeleeMissCase()?ImpactTriangles==0:Impact.IsSet()&&ImpactTriangles>0&&PulseCount>0);
  }
  void CheckMeleeVfxRecovery()
  {
@@ -1752,6 +1935,11 @@ private:
    // CancelCombatVisuals does not erase the real shared cooldown.
    if(C->GetAttackCooldownRemaining()>0.f||C->IsWeaponChangeBlocked()){return;}
    if(!Chain.IsEmpty()){ChainUses=Character->GetPlayerState<ARogue10mPlayerState>()->GetSkillUseCount(Chain[0]->GetFName());}
+   if(IsKnuckleStepCase()&&Chain.IsEmpty())
+   {
+    PrepareKnuckleStepInput(*Skill);
+    if(Failures){Finish();return;}
+   }
    BaselineVfx();
    if(bSwordTechniqueAudit||IsFocusedKnuckleCase()){SendTechniqueKey(true);}else{C->HandleEquippedSkillPressed(CaseSlot);}
    AttackSent=true;Pressed=Now;
@@ -1817,7 +2005,15 @@ private:
     ++ChainStep;ChainUses=Character->GetPlayerState<ARogue10mPlayerState>()->GetSkillUseCount(Chain[ChainStep]->GetFName());
     // Baseline BEFORE input: zero-windup skills can damage synchronously on acceptance.
     PreviousHealth=Target->GetRogueAttributeSet()->GetHealth();
-    if(ChainStep==Chain.Num()-1){BaselineVfx();}
+    if(ChainStep==Chain.Num()-1)
+    {
+     if(IsKnuckleStepCase())
+     {
+      PrepareKnuckleStepInput(*Skill);
+      if(Failures){Finish();return;}
+     }
+     BaselineVfx();
+    }
     ChainAcceptedAt=-1.;C->HandleEquippedSkillPressed(ERogue10mAttackInputSlot::Primary);
    }
    if(ChainStep<Chain.Num()-1)
@@ -1902,6 +2098,10 @@ private:
   }
   const double Health=Target->GetRogueAttributeSet()->GetHealth(),Drop=PreviousHealth-Health;
   if(bBreakingKickAudit){RecordBreakingKickPose(*Source,Now,MontageTime,Drop,*TargetCapsule,MontageSourcePath);}
+  if(IsKnuckleStepCase()&&Accepted>=0&&(Now-Accepted<=.24||Drop>.01))
+  {
+   RecordKnuckleStepSample(Now-Accepted,MontageTime,Drop);
+  }
   if(Drop>.01)
   {
    // This deferred capture is requested after health changes, not an exact contact-frame image.
@@ -2053,6 +2253,7 @@ private:
     }
     Controller->SetControlRotation(EarthInitialLook);
    }
+   if(IsKnuckleStepCase()){CheckKnuckleStepRecovery(*Skill);}
    if(bMeleeVfxRun&&!bSwordTechniqueAudit){CheckMeleeVfxRecovery();}
    bRecoveryRequested=true;if(!Capture(TEXT("recovery"))){Finish();return;}
   }
@@ -2093,9 +2294,10 @@ private:
   }
   for(const FString& Path:CapturePaths){Check(IFileManager::Get().FileSize(*Path)>0,TEXT("final_screenshot_file_missing_or_empty"));}
   const int32 ExpectedCases=bSwordTechniqueRender?1:bSwordGuardBreakAudit?GuardBreakCaseCount:
-   bSwordTechniqueAudit?TechniqueCount*2:bMeleeVfxRun?(bKnuckleVolumeAudit?15:14):10;
+   bSwordTechniqueAudit?TechniqueCount*2:bMeleeVfxRun?(bKnuckleComboStepAudit?17:bKnuckleVolumeAudit?15:14):10;
   const int32 ExpectedCaptures=bMeleeVfxLogicOnly?0:(bSwordTechniqueRender?
-   (bEarthSplitterRender&&bEarthSplitterWall?6:(bCrushingCapture||bEarthSplitterRender)?5:4):bMeleeVfxRun?(bKnuckleVolumeAudit?53:46):34);
+   (bEarthSplitterRender&&bEarthSplitterWall?6:(bCrushingCapture||bEarthSplitterRender)?5:4):
+   bMeleeVfxRun?(bKnuckleComboStepAudit?59:bKnuckleVolumeAudit?53:46):34);
   if(bSwordTechniqueAudit)
   {
    Check(FFileHelper::SaveStringToFile(SwordTechniquePoses,*(Output/TEXT("technique-poses.csv"))),
@@ -2124,6 +2326,11 @@ private:
   if(bMeleeVfxRun)
   {
    Check(FFileHelper::SaveStringToFile(MeleeVfxRows,*(Output/TEXT("melee-vfx.csv"))),TEXT("melee_vfx_evidence_save_failed"));
+  }
+  if(bKnuckleComboStepAudit)
+  {
+   Check(FFileHelper::SaveStringToFile(KnuckleStepRows,*(Output/TEXT("knuckle-combo-step.csv"))),
+    TEXT("knuckle_step_capsule_and_feet_evidence_save_failed"));
   }
   const FString Summary=FString::Printf(TEXT("frames=%d\nfailures=%d\ncompleted_skills=%d\nrequested_captures=%d\ncompleted_captures=%d\nrequire_authored_sword=%d\nauthored_sword_validated=%d\nsword_first_damage_checks=%d\nsword_first_damage_surface_gap_limit_cm=10\nNOTE=Third-person-only; validated M13 mastery fixture with automatic catalog grants. Production Primary is unchanged; legal loadout inputs or actual Primary combo precursors select each exact skill. Ready for a combo case is before its precursor chain, not the follow-up attack pose. Accepted bound-skill inputs and target health. Ready/recovery transitions wait for screenshot processing and non-empty files. after_first_damage is a deferred screenshot requested after health loss; captures.csv records request/processing times, not exact rendered contact timing. Montage samples count active instances only; component-local rendered-body hand travel must exceed 2cm. Ready rendered foot markers must be 0..30cm above the capsule bottom; attack foot gaps are recorded without a strict bound. The optional authored-sword gate checks five task-owned montage paths and positive hit delays, then signed blade-to-actual-capsule surface gap <=10cm on the first HP-drop observation only. Knuckle gap is -1 (not applicable) and is never gated. This is an abstract capsule intersection/timing proxy, not skeletal-mesh contact, physical collision or visual approval. montage_s, montage_source_s/path, target capsule and rendered body/weapon coordinates are cached in the same world-post-actor-tick callback as HP observation. Damage timers, source pose and retarget bone finalization can have different update order or pose age; this is not an exact contact-frame synchronization guarantee. Screenshots are deferred and can show a later pose. acceptance_cue and impact_residual require a matching same-world post-input component observed for at least two fixture frames and positive actual simulation age from FNiagaraSystemInstanceController::GetAge; desired age is never used. vfx-components.csv records cast and impact separately per component, including request-phase readbacks. Positive simulation age is numerical evidence only, not proof of visible particles or approved pixels.\n"),Frame,Failures,Index,CapturePaths.Num(),CompletedCaptures,bRequireAuthoredSword?1:0,AuthoredSwordValidated,SwordFirstDamageChecks);
   const FString MeleeSummary=FString::Printf(
@@ -2201,6 +2408,12 @@ private:
  bool bCapstoneReleaseRender=false,bBraceReleaseHoldShot=false,bBraceReleaseMotionShot=false,bBraceReleaseRecoveryShot=false;
  bool bMeleeVfxRun=false,bMeleeVfxLogicOnly=false,bSawMeleeTrail=false,bSawMeleeRange=false,bSawMeleeImpact=false,bMotionRequested=false,bMotionCaptured=false;
  bool bKnuckleVolumeAudit=false,bLaunchFlightRequested=false,bLaunchFlightCaptured=false,bSawKnuckleVolumeImpact=false;
+ bool bKnuckleComboStepAudit=false,bKnuckleStepMovedBeforeHit=false;
+ TWeakObjectPtr<AActor> KnuckleStepWall;
+ FTransform KnuckleStepStartView=FTransform::Identity;
+ FVector KnuckleStepStart=FVector::ZeroVector,KnuckleStepForward=FVector::ForwardVector;
+ double KnuckleStepPeakTravel=0.,KnuckleStepFirstDamageTime=-1.;
+ FString KnuckleStepRows;
   bool bSawKnuckleGroundWake=false,bSawKnuckleHandGather=false;
  uint32 CaseContactLaunchStart=0;
  int32 CasePresentationTier=INDEX_NONE,FirstTrailMeshFrame=INDEX_NONE,TrailTrianglesThisFrame=0;

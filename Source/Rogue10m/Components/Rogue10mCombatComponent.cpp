@@ -110,6 +110,35 @@ bool UsesKnuckleContactPresentation(const URogue10mAttackSkillData& Skill, ERogu
 		&& Skill.InputSlot == ERogue10mAttackInputSlot::Primary && HasContactLaunchEffect(Skill);
 }
 
+TOptional<FQuat> ResolveGroundedComboStep(ARogue10mCharacter& Character, const URogue10mAttackSkillData& Skill,
+	float AnimationRate)
+{
+	const float Distance = Skill.GroundedComboStepDistance;
+	const float Fraction = Skill.GroundedComboStepDurationFraction;
+	if (!Skill.HasGroundedComboStepParameters() || Character.GetEquippedWeaponType() != ERogue10mWeaponType::Knuckle
+		|| Skill.InputSlot != ERogue10mAttackInputSlot::Primary || Skill.ComboInputSlot != ERogue10mAttackInputSlot::Primary
+		|| !Skill.bEnableCombo || !Skill.NextComboSkill || Skill.bAdvanceBeforeHit || !Skill.AuthoredContactTimes.IsEmpty()
+		|| Skill.HitMode != ERogue10mAttackHitMode::Single || Skill.HitCount != 1
+		|| Skill.AttackShape != ERogue10mAttackShape::LinearBox
+		|| !Skill.AttackMontage || Skill.AttackMontage->HasRootMotion())
+	{
+		return {};
+	}
+
+	const double ContactDelay = Skill.HitStartDelaySeconds / AnimationRate;
+	if (!URogue10mTechniqueMotionComponent::CanStart(Character, Distance, ContactDelay * Fraction, ContactDelay))
+	{
+		return {};
+	}
+
+	const FQuat Rotation = Character.GetCombatViewTransform().GetRotation();
+	if (Rotation.ContainsNaN() || Rotation.GetForwardVector().GetSafeNormal2D().IsNearlyZero())
+	{
+		return {};
+	}
+	return Rotation;
+}
+
 float ResolveFinalHitInterval(const URogue10mAttackSkillData& Skill, float AttackSpeed)
 {
 	if (!Skill.AttackMontage || Skill.HitMode == ERogue10mAttackHitMode::Single || Skill.HitCount < 2
@@ -1437,8 +1466,20 @@ void URogue10mCombatComponent::ExecuteCombatAttack(bool bPrimaryAttack, bool bCh
 
 bool URogue10mCombatComponent::ExecuteAttackSkill(const URogue10mAttackSkillData& SkillData, bool bComboAttack)
 {
-	if (bAcceptingAttack || IsTechniqueMovementActive() || HasAttackOwningInput()) { return false; }
+	if (bAcceptingAttack || HasAttackOwningInput()) { return false; }
 	TGuardValue<bool> AcceptingGuard(bAcceptingAttack, true);
+	if (IsTechniqueMovementActive())
+	{
+		const FRogue10mActiveAttackExecution* Active = ActiveAttackExecutions.Find(TechniqueMotion->GetExecutionId());
+		if (!bComboAttack || !Active || !Active->bGroundedComboStepContact) { return false; }
+		const uint64 AdvanceEpochBeforeContact = AdvanceCancellationEpoch;
+		const uint64 DamageEpochBeforeContact = DamageInterruptionEpoch;
+		// Input can arrive before this frame's motion timer in the first legal combo frame.
+		// Poll the old contact first. Moving the new strike starts only after the old owner releases.
+		TechniqueMotion->AdvanceStep();
+		if (IsTechniqueMovementActive() || AdvanceCancellationEpoch != AdvanceEpochBeforeContact
+			|| DamageInterruptionEpoch != DamageEpochBeforeContact) { return false; }
+	}
 	ARogue10mCharacter* Character = GetOwnerCharacter();
 	UCameraComponent* Camera = Character ? Character->GetGameplayCameraComponent() : nullptr;
 	if (!Character || Character->IsDead() || Character->IsRolling() || !Camera || !GetWorld()
@@ -1463,6 +1504,9 @@ bool URogue10mCombatComponent::ExecuteAttackSkill(const URogue10mAttackSkillData
 		return false;
 	}
 	const float AnimationRate = FMath::Max(0.01f, GetAttackSpeedMultiplier() * SkillData.AnimationPlayRate);
+	const TOptional<FQuat> GroundedComboStepRotation = bAllowAttackCombo
+		? ResolveGroundedComboStep(*Character, SkillData, AnimationRate) : TOptional<FQuat>();
+	const bool bGroundedComboStep = GroundedComboStepRotation.IsSet();
 	const TArray<float> ContactTimesAtAccept = SkillData.AuthoredContactTimes;
 	const float RecoveryEndAtAccept = SkillData.AuthoredRecoveryEndTime;
 	const bool bAuthoredContacts = !ContactTimesAtAccept.IsEmpty();
@@ -1474,10 +1518,11 @@ bool URogue10mCombatComponent::ExecuteAttackSkill(const URogue10mAttackSkillData
 	const uint64 AdvanceEpochAtAccept = AdvanceCancellationEpoch;
 	const uint64 DamageEpochAtAccept = DamageInterruptionEpoch;
 	const auto WasInterrupted = [this, &SkillData, AdvanceEpochAtAccept, DamageEpochAtAccept,
-		bAuthoredContacts, HitModeAtAccept, HitCountAtAccept, MontageAtAccept, MontageScaleAtAccept]()
+		bAuthoredContacts, bGroundedComboStep, HitModeAtAccept, HitCountAtAccept, MontageAtAccept, MontageScaleAtAccept]()
 	{
 		return DamageInterruptionEpoch != DamageEpochAtAccept
-			|| ((SkillData.bAdvanceBeforeHit || bAuthoredContacts) && AdvanceEpochAtAccept != AdvanceCancellationEpoch)
+			|| ((SkillData.bAdvanceBeforeHit || bAuthoredContacts || bGroundedComboStep)
+				&& AdvanceEpochAtAccept != AdvanceCancellationEpoch)
 			|| (bAuthoredContacts && (SkillData.HitMode != HitModeAtAccept || SkillData.HitCount != HitCountAtAccept
 				|| SkillData.AttackMontage != MontageAtAccept.Get() || !MontageAtAccept.IsValid()
 				|| MontageAtAccept->RateScale != MontageScaleAtAccept));
@@ -1553,7 +1598,8 @@ bool URogue10mCombatComponent::ExecuteAttackSkill(const URogue10mAttackSkillData
 	}
 	// Payment is acceptance: even a synchronous cancellation retains exactly one shared cooldown.
 	// Resource callbacks may already have reserved a longer weapon-change/other deadline.
-	StartSharedAttackCooldown(SkillData, bComboAttack, SkillData.bAdvanceBeforeHit || bAuthoredContacts || DamageEpochAtAccept != DamageInterruptionEpoch);
+	StartSharedAttackCooldown(SkillData, bComboAttack,
+		SkillData.bAdvanceBeforeHit || bAuthoredContacts || bGroundedComboStep || DamageEpochAtAccept != DamageInterruptionEpoch);
 	// An accepted action may be cancelled synchronously by resource/montage callbacks.
 	// It retains its paid cost/use; cancellation must never schedule a new advance afterwards.
 	if (WasInterrupted())
@@ -1624,7 +1670,8 @@ bool URogue10mCombatComponent::ExecuteAttackSkill(const URogue10mAttackSkillData
 	}
 	if (WasInterrupted())
 	{ FinalizeInterruptedUse(true); return true; }
-	StartAttackHitSequence(SkillData, AnimationRate, AcceptedAnimAtPlay.Get(), AcceptedMontageId, &ContactTimesAtAccept, MontageStartedAt, RecoveryEndAtAccept);
+	StartAttackHitSequence(SkillData, AnimationRate, AcceptedAnimAtPlay.Get(), AcceptedMontageId,
+		&ContactTimesAtAccept, MontageStartedAt, RecoveryEndAtAccept, GroundedComboStepRotation);
 	if (WasInterrupted()) { FinalizeInterruptedUse(true); return true; }
 	OpenComboWindow(SkillData);
 	RecordAcceptedUse();
@@ -1633,7 +1680,7 @@ bool URogue10mCombatComponent::ExecuteAttackSkill(const URogue10mAttackSkillData
 
 void URogue10mCombatComponent::StartAttackHitSequence(const URogue10mAttackSkillData& SkillData, float AcceptedAnimationRate,
 	UAnimInstance* AcceptedAdvanceAnim, int32 AcceptedMontageId, const TArray<float>* AcceptedContactTimes, double AcceptedMontageStartedAt,
-	float AcceptedRecoveryEndTime)
+	float AcceptedRecoveryEndTime, const TOptional<FQuat>& GroundedComboStepRotation)
 {
 	if (!GetWorld())
 	{
@@ -1713,11 +1760,19 @@ void URogue10mCombatComponent::StartAttackHitSequence(const URogue10mAttackSkill
 		ScheduleNextAuthoredContact(ExecutionId);
 		return;
 	}
-	if (SkillData.bAdvanceBeforeHit)
+	const double ContactDelay = SkillData.HitStartDelaySeconds / Rate;
+	const double ComboStepDuration = ContactDelay * SkillData.GroundedComboStepDurationFraction;
+	const bool bGroundedComboStep = GroundedComboStepRotation.IsSet() && Character
+		&& URogue10mTechniqueMotionComponent::CanStart(*Character, SkillData.GroundedComboStepDistance, ComboStepDuration, ContactDelay);
+	if (SkillData.bAdvanceBeforeHit || bGroundedComboStep)
 	{
 		Execution.bAdvanceEndpointContact = true;
+		Execution.bGroundedComboStepContact = bGroundedComboStep;
 		Execution.AdvanceEpoch = AdvanceCancellationEpoch;
-		Execution.AcceptedCombatRotation = AcceptedAdvanceRotation;
+		Execution.AcceptedCombatRotation = bGroundedComboStep ? GroundedComboStepRotation.GetValue() : AcceptedAdvanceRotation;
+		const FVector Direction = Execution.AcceptedCombatRotation.GetForwardVector();
+		const double Distance = bGroundedComboStep ? SkillData.GroundedComboStepDistance : SkillData.AdvanceDistance;
+		const double Duration = bGroundedComboStep ? ComboStepDuration : SkillData.AdvanceDuration / Rate;
 		if (!TechniqueMotion)
 		{
 			TechniqueMotion = NewObject<URogue10mTechniqueMotionComponent>(GetOwner());
@@ -1725,13 +1780,23 @@ void URogue10mCombatComponent::StartAttackHitSequence(const URogue10mAttackSkill
 			TechniqueMotion->RegisterComponent();
 			TechniqueMotion->OnAdvanceFinished.AddUObject(this, &ThisClass::HandleTechniqueAdvanceFinished);
 		}
-		if (!TechniqueMotion->StartAdvance(ExecutionId, Execution.AcceptedCombatRotation.GetForwardVector(),
-			SkillData.AdvanceDistance, SkillData.AdvanceDuration / Rate, SkillData.HitStartDelaySeconds / Rate,
-			AcceptedAdvanceAnim, SkillData.AttackMontage, AcceptedMontageId))
+		if (TechniqueMotion->StartAdvance(ExecutionId, Direction, Distance, Duration, ContactDelay,
+			AcceptedAdvanceAnim, SkillData.AttackMontage, AcceptedMontageId, bGroundedComboStep))
+		{
+			return;
+		}
+		if (!bGroundedComboStep)
 		{
 			FinishAttackHitSequence(ExecutionId);
+			return;
 		}
-		return;
+
+		// A preflight failure on the optional step keeps the normal attack. Movement callbacks
+		// can already have cancelled the execution if the step took ownership before failing.
+		FRogue10mActiveAttackExecution* Pending = ActiveAttackExecutions.Find(ExecutionId);
+		if (!Pending) { return; }
+		Pending->bAdvanceEndpointContact = false;
+		Pending->bGroundedComboStepContact = false;
 	}
 	if (SkillData.HitStartDelaySeconds > 0.0f)
 	{
@@ -1773,7 +1838,19 @@ void URogue10mCombatComponent::HandleTechniqueAdvanceFinished(uint32 ExecutionId
 	if (!bCommitContact || Execution->AdvanceEpoch != AdvanceCancellationEpoch || !CanUseCombatInput() || !Character
 		|| !URogue10mTechniqueMotionComponent::DoesMontageContinue(*Character, Execution->AdvanceAnimInstance.Get(),
 			Execution->AdvanceMontage.Get(), Execution->AdvanceMontageInstanceId))
-	{ FinishAttackHitSequence(ExecutionId); return; }
+	{
+		if (Execution->bGroundedComboStepContact)
+		{
+			++AdvanceCancellationEpoch;
+			ResetComboWindow();
+			if (const UWorld* World = GetWorld(); World && AttackCooldownEndTime > World->GetTimeSeconds())
+			{
+				AttackCooldownStartTime = FMath::Min(AttackCooldownStartTime, static_cast<float>(World->GetTimeSeconds()));
+			}
+		}
+		FinishAttackHitSequence(ExecutionId);
+		return;
+	}
 	ExecuteAttackHitPulse(ExecutionId);
 }
 
@@ -1855,7 +1932,9 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 	}
 
 	const FTransform CombatView = Character->GetCombatViewTransform();
-	const FQuat QueryRotation = Execution->bAdvanceEndpointContact || Execution->bAuthoredContactSequence
+	const bool bUseAcceptedAim = (Execution->bAdvanceEndpointContact && !Execution->bGroundedComboStepContact)
+		|| Execution->bAuthoredContactSequence;
+	const FQuat QueryRotation = bUseAcceptedAim
 		? Execution->AcceptedCombatRotation : CombatView.GetRotation();
 	++Execution->CompletedPulses;
 	// Preserve existing pre-contact cancellation semantics while external callbacks resolve.

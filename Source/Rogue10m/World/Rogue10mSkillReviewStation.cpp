@@ -6,11 +6,13 @@
 #include "Components/SceneComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/WidgetComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
 #include "NiagaraComponent.h"
 #include "NiagaraSystem.h"
 #include "Rogue10m.h"
+#include "Rogue10mAdvanceTimeline.h"
 #include "Rogue10mAttackSkillData.h"
 #include "Rogue10mMeleeVfxComponent.h"
 #include "Rogue10mMeleeVfxGeometry.h"
@@ -25,8 +27,32 @@ namespace
 {
 // The preview mesh origin sits just above its platform, so a common plane keeps long outlines continuous.
 constexpr double ReviewRangeLift = 0.5;
+constexpr float ReviewRangePulseHold = 0.16f;
 
-FText MakeReviewRangeLabel(const URogue10mAttackSkillData* Attack)
+double GetReviewStepDistance(const URogue10mAttackSkillData* Attack)
+{
+	if (Attack && Attack->AttackShape == ERogue10mAttackShape::LinearBox && Attack->HasGroundedComboStepParameters())
+	{
+		return Attack->GroundedComboStepDistance;
+	}
+	return 0.0;
+}
+
+double GetReviewAdvanceDistance(const URogue10mAttackSkillData& Attack)
+{
+	if (Attack.bAdvanceBeforeHit && Attack.AuthoredContactTimes.IsEmpty())
+	{
+		return Attack.AdvanceDistance;
+	}
+	return GetReviewStepDistance(&Attack);
+}
+
+int32 GetAttackPulseCount(const URogue10mAttackSkillData& Attack)
+{
+	return Attack.HitMode == ERogue10mAttackHitMode::Single ? 1 : FMath::Clamp(Attack.HitCount, 1, 64);
+}
+
+FText MakeReviewRangeLabel(const URogue10mAttackSkillData* Attack, double StepDistance)
 {
 	if (!Attack || Attack->AttackRange <= 0.0f)
 	{
@@ -37,14 +63,21 @@ FText MakeReviewRangeLabel(const URogue10mAttackSkillData* Attack)
 	switch (Attack->AttackShape)
 	{
 	case ERogue10mAttackShape::LinearBox:
-		return FText::Format(NSLOCTEXT("SkillReview", "BaseBoxRange", "기본 판정 {0} × {1} cm"),
-			Range, FText::AsNumber(2.0f * Attack->BoxHalfWidth));
+	{
+		const FText Width = FText::AsNumber(2.0f * Attack->BoxHalfWidth);
+		return StepDistance > 0.0 ? FText::Format(NSLOCTEXT("SkillReview", "SteppingBoxRange", "기본 판정 {0} × {1} cm · 전진 {2} cm"),
+			Range, Width, FText::AsNumber(StepDistance))
+			: FText::Format(NSLOCTEXT("SkillReview", "BaseBoxRange", "기본 판정 {0} × {1} cm"), Range, Width);
+	}
 	case ERogue10mAttackShape::Arc:
 		return FText::Format(NSLOCTEXT("SkillReview", "BaseArcRange", "기본 판정 반경 {0} cm · {1}°"),
 			Range, FText::AsNumber(FMath::Clamp(Attack->ArcAngleDegrees, 1.0f, 180.0f)));
 	case ERogue10mAttackShape::Circle:
 		return FText::Format(NSLOCTEXT("SkillReview", "BaseCircleRange", "기본 판정 반경 {0} cm · 중심 {1} cm"),
 			Range, FText::AsNumber(Attack->CircleForwardOffset));
+	case ERogue10mAttackShape::Projectile:
+		return FText::Format(NSLOCTEXT("SkillReview", "BaseProjectileRange", "투사체 경로 {0} × {1} cm"),
+			Range, FText::AsNumber(2.0f * Attack->AttackTraceRadius));
 	default:
 		return FText::GetEmpty();
 	}
@@ -114,15 +147,25 @@ void ARogue10mSkillReviewStation::OnConstruction(const FTransform& Transform)
 
 void ARogue10mSkillReviewStation::BeginPlay()
 {
+	PreviewStartLocation = PreviewMeshComponent->GetRelativeLocation();
+	const double StepDistance = GetReviewStepDistance(RangeAttackData);
+	if (StepDistance > 0.0 && PreviewAnimation && PreviewMesh && PreviewAnimation->GetSkeleton() == PreviewMesh->GetSkeleton()
+		&& FMath::IsFinite(AnimationPlayRate) && AnimationPlayRate > 0.0f)
+	{
+		PreviewStepDuration = RangeAttackData->HitStartDelaySeconds * RangeAttackData->GroundedComboStepDurationFraction
+			/ FMath::Max(0.01f, AnimationPlayRate);
+		const FVector StepWorld = -GetActorForwardVector().GetSafeNormal2D() * StepDistance;
+		PreviewStepOffset = GetActorTransform().InverseTransformVector(StepWorld);
+	}
 	BuildPhaseComponents();
 	PrepareAdditivePlayback();
 	if (RangeAttackData && GetNetMode() != NM_DedicatedServer)
 	{
 		RangeVfx = NewObject<URogue10mMeleeVfxComponent>(this, NAME_None, RF_Transient);
 		RangeVfx->RegisterComponent();
+		BuildAttackRange();
 	}
 	Super::BeginPlay();
-	ShowAttackRange();
 	RefreshNameplate();
 }
 
@@ -130,6 +173,9 @@ void ARogue10mSkillReviewStation::EndPlay(const EEndPlayReason::Type EndPlayReas
 {
 	FTimerManager& Timers = GetWorldTimerManager();
 	Timers.ClearTimer(MotionStartTimer);
+	Timers.ClearTimer(PreviewStepTimer);
+	Timers.ClearTimer(RangePulseTimer);
+	Timers.ClearTimer(RangePulseEndTimer);
 	for (FTimerHandle& Timer : CueStartTimers)
 	{
 		Timers.ClearTimer(Timer);
@@ -148,7 +194,7 @@ void ARogue10mSkillReviewStation::RefreshNameplate()
 		return;
 	}
 
-	const FText RangeText = MakeReviewRangeLabel(RangeAttackData);
+	const FText RangeText = MakeReviewRangeLabel(RangeAttackData, RangeAttackData ? GetReviewAdvanceDistance(*RangeAttackData) : 0.0);
 	const bool bShowRange = !RangeText.IsEmpty();
 	// Keep the card beside the footprint so the entire edge remains visible from the aisle.
 	Nameplate->SetRelativeLocation(FVector(-184.0, bShowRange ? 154.0 : 0.0, 56.0));
@@ -234,6 +280,14 @@ void ARogue10mSkillReviewStation::BuildPhaseComponents()
 void ARogue10mSkillReviewStation::StartCycle()
 {
 	FTimerManager& Timers = GetWorldTimerManager();
+	Timers.ClearTimer(RangePulseTimer);
+	Timers.ClearTimer(RangePulseEndTimer);
+	EndRangePulse();
+	if (PreviewStepDuration > 0.0)
+	{
+		Timers.ClearTimer(PreviewStepTimer);
+		PreviewMeshComponent->SetRelativeLocation(PreviewStartLocation);
+	}
 	if (ChargeLeadIn > 0.0f)
 	{
 		Timers.SetTimer(MotionStartTimer, this, &ThisClass::BeginMotion, ChargeLeadIn, false);
@@ -274,6 +328,22 @@ void ARogue10mSkillReviewStation::BeginMotion()
 		}
 	}
 	Super::StartCycle();
+	ScheduleRangePulse(0);
+	if (PreviewStepDuration > 0.0)
+	{
+		GetWorldTimerManager().SetTimer(PreviewStepTimer, this, &ThisClass::UpdatePreviewStep, 0.01f, true);
+	}
+}
+
+void ARogue10mSkillReviewStation::UpdatePreviewStep()
+{
+	const double Fraction = (GetWorld()->GetTimeSeconds() - LastCycleStartTime) / PreviewStepDuration;
+	const double Progress = FRogue10mAdvanceTimeline::GetTravelProgress(Fraction, true);
+	PreviewMeshComponent->SetRelativeLocation(PreviewStartLocation + PreviewStepOffset * Progress);
+	if (Progress >= 1.0)
+	{
+		GetWorldTimerManager().ClearTimer(PreviewStepTimer);
+	}
 }
 
 const FRogue10mSkillReviewCue* ARogue10mSkillReviewStation::FindRangeLaunch() const
@@ -289,25 +359,99 @@ const FRogue10mSkillReviewCue* ARogue10mSkillReviewStation::FindRangeLaunch() co
 	});
 }
 
-void ARogue10mSkillReviewStation::ShowAttackRange()
+TArray<FVector> ARogue10mSkillReviewStation::MakeAttackFootprint(int32 PulseIndex) const
 {
-	if (!RangeVfx || !RangeAttackData)
+	// Project the neutral attack onto the flat preview floor. Advancing attacks resolve at their endpoint.
+	const FVector Forward = -GetActorForwardVector().GetSafeNormal2D();
+	const FVector Feet = GetActorTransform().TransformPosition(PreviewStartLocation)
+		+ Forward * GetReviewAdvanceDistance(*RangeAttackData) + FVector(0.0, 0.0, ReviewRangeLift);
+	if (RangeAttackData->AttackShape == ERogue10mAttackShape::Projectile)
 	{
+		const double Reach = PulseIndex == INDEX_NONE ? RangeAttackData->AttackRange
+			: RangeAttackData->AttackRange / GetAttackPulseCount(*RangeAttackData);
+		const double Distance = Reach * (PulseIndex == INDEX_NONE ? 0.5 : PulseIndex + 0.5);
+		const double Radius = RangeAttackData->AttackTraceRadius;
+		return Rogue10m::MeleeVfx::MakeRangeFootprint(ERogue10mAttackShape::LinearBox,
+			Feet + Forward * Distance, Forward.ToOrientationQuat(), FVector(Reach * 0.5, Radius, Radius), Forward, 0.0f);
+	}
+	const auto Query = Rogue10m::MeleeVfx::ResolveMeleeQuery(*RangeAttackData, Feet, Forward,
+		Forward.ToOrientationQuat(), 1.0f);
+	return Query ? Rogue10m::MeleeVfx::MakeRangeFootprint(RangeAttackData->AttackShape,
+		Query->Center, Query->Rotation, Query->Shape.GetExtent(), Forward, RangeAttackData->ArcAngleDegrees)
+		: TArray<FVector>{};
+}
+
+void ARogue10mSkillReviewStation::BuildAttackRange()
+{
+	RangeFootprint = MakeAttackFootprint(INDEX_NONE);
+	if (RangeFootprint.IsEmpty())
+	{
+		return;
+	}
+	const URogue10mAttackSkillData& Attack = *RangeAttackData;
+	RangeVfx->SetReviewRange(RangeFootprint, Attack.AttackShape == ERogue10mAttackShape::Projectile);
+
+	// Locked-target continuations deal damage again without evaluating a new spatial query.
+	const int32 QueryCount = Attack.HitMode == ERogue10mAttackHitMode::MultiHit ? 1 : GetAttackPulseCount(Attack);
+	const float Rate = FMath::Max(0.01f, AnimationPlayRate);
+	if (!Attack.AuthoredContactTimes.IsEmpty() && Attack.AttackMontage)
+	{
+		const float ContactRate = Rate * FMath::Max(0.01f, Attack.AttackMontage->RateScale);
+		for (int32 Index = 0; Index < FMath::Min(QueryCount, Attack.AuthoredContactTimes.Num()); ++Index)
+		{
+			RangePulseDelays.Add(Attack.AuthoredContactTimes[Index] / ContactRate);
+		}
 		return;
 	}
 
-	// The review mannequin faces station-local -X independently of any Niagara cue.
-	const FVector Feet = PreviewMeshComponent->GetComponentLocation() + FVector(0.0, 0.0, ReviewRangeLift);
-	const FVector Forward = -GetActorForwardVector().GetSafeNormal2D();
-	const auto Query = Rogue10m::MeleeVfx::ResolveMeleeQuery(*RangeAttackData, Feet, Forward,
-		Forward.ToOrientationQuat(), 1.0f);
-	if (!Query.IsSet())
+	const float Interval = FMath::Max(0.01f, Attack.HitInterval);
+	RangePulseDelays.Add(FMath::Max(0.0f, Attack.HitStartDelaySeconds) / Rate);
+	for (int32 Index = 1; Index < QueryCount; ++Index)
+	{
+		const bool bUsesFinalInterval = Index + 1 == QueryCount && Attack.AttackMontage
+			&& Attack.AttackShape != ERogue10mAttackShape::Projectile && Attack.FinalHitInterval > 0.0f;
+		RangePulseDelays.Add(RangePulseDelays.Last() + (bUsesFinalInterval ? FMath::Max(0.01f, Attack.FinalHitInterval) : Interval));
+	}
+}
+
+void ARogue10mSkillReviewStation::ScheduleRangePulse(int32 PulseIndex)
+{
+	if (!RangePulseDelays.IsValidIndex(PulseIndex))
 	{
 		return;
 	}
-	const auto Outline = Rogue10m::MeleeVfx::MakeRangeFootprint(RangeAttackData->AttackShape,
-		Query->Center, Query->Rotation, Query->Shape.GetExtent(), Forward, RangeAttackData->ArcAngleDegrees);
-	RangeVfx->SetReviewRange(Outline);
+	const double Remaining = LastCycleStartTime + RangePulseDelays[PulseIndex] - GetWorld()->GetTimeSeconds();
+	if (PulseIndex == 0 && Remaining <= 0.0)
+	{
+		ShowRangePulse(PulseIndex);
+		return;
+	}
+	GetWorldTimerManager().SetTimer(RangePulseTimer, FTimerDelegate::CreateUObject(this, &ThisClass::ShowRangePulse, PulseIndex),
+		static_cast<float>(FMath::Max(0.001, Remaining)), false);
+}
+
+void ARogue10mSkillReviewStation::ShowRangePulse(int32 PulseIndex)
+{
+	if (RangeAttackData->AttackShape == ERogue10mAttackShape::Projectile && GetAttackPulseCount(*RangeAttackData) > 1)
+	{
+		RangeVfx->ShowReviewRangePulse(MakeAttackFootprint(PulseIndex));
+	}
+	else
+	{
+		RangeVfx->ShowReviewRangePulse(RangeFootprint);
+	}
+	LastRangePulseTime = GetWorld()->GetTimeSeconds();
+	++RangePulseCount;
+	GetWorldTimerManager().SetTimer(RangePulseEndTimer, this, &ThisClass::EndRangePulse, ReviewRangePulseHold, false);
+	ScheduleRangePulse(PulseIndex + 1);
+}
+
+void ARogue10mSkillReviewStation::EndRangePulse()
+{
+	if (RangeVfx)
+	{
+		RangeVfx->HideReviewRangePulse();
+	}
 }
 
 void ARogue10mSkillReviewStation::PrepareAdditivePlayback()
@@ -368,6 +512,15 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 {
 	UNiagaraComponent* Effect = PhaseComponents[CueIndex];
 	const FRogue10mSkillReviewCue& Cue = PhaseCues[CueIndex];
+	if (PreviewStepDuration > 0.0 && Cue.Delay >= 0.0f && (Cue.Phase == TEXT("Launch") || Cue.Phase == TEXT("Impact")))
+	{
+		UpdatePreviewStep();
+		if (Effect->GetAttachParent() == GetRootComponent())
+		{
+			// Capture the live shift at contact and keep the detached effect there until the next cue.
+			Effect->SetRelativeLocation(Cue.Offset + PreviewMeshComponent->GetRelativeLocation() - PreviewStartLocation);
+		}
+	}
 	Effect->Activate(true);
 	const bool bShowFlurryAccents = RangeVfx && FindRangeLaunch()
 		&& RangeAttackData->HitMode != ERogue10mAttackHitMode::Single && RangeAttackData->HitCount > 1;

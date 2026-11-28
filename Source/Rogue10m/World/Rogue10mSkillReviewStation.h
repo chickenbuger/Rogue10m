@@ -80,7 +80,7 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
 	TArray<FRogue10mSkillReviewCue> PhaseCues;
 
-	/** Base melee footprint displayed while playing the review map. */
+	/** Base attack footprint and contact timing displayed in the review map. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
 	TObjectPtr<URogue10mAttackSkillData> RangeAttackData;
 
@@ -99,19 +99,38 @@ protected:
 	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review")
 	TArray<float> LastCueActivationTimes;
 
+	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review")
+	int32 RangePulseCount = 0;
+
+	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review")
+	double LastRangePulseTime = -1.0;
+
 private:
 	void RefreshNameplate();
 	void BuildPhaseComponents();
 	void PrepareAdditivePlayback();
 	void BeginMotion();
+	void UpdatePreviewStep();
 	const FRogue10mSkillReviewCue* FindRangeLaunch() const;
-	void ShowAttackRange();
+	void BuildAttackRange();
+	TArray<FVector> MakeAttackFootprint(int32 PulseIndex) const;
+	void ScheduleRangePulse(int32 PulseIndex);
+	void ShowRangePulse(int32 PulseIndex);
+	void EndRangePulse();
 	void PlayCue(int32 CueIndex);
 	void EndCue(int32 CueIndex);
 
 	TArray<FTimerHandle> CueStartTimers;
 	TArray<FTimerHandle> CueEndTimers;
 	FTimerHandle MotionStartTimer;
+	FTimerHandle PreviewStepTimer;
+	FTimerHandle RangePulseTimer;
+	FTimerHandle RangePulseEndTimer;
+	TArray<double> RangePulseDelays;
+	TArray<FVector> RangeFootprint;
+	FVector PreviewStartLocation = FVector::ZeroVector;
+	FVector PreviewStepOffset = FVector::ZeroVector;
+	double PreviewStepDuration = 0.0;
 	float ChargeLeadIn = 0.0f;
 
 	UPROPERTY(Transient)

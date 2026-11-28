@@ -4004,3 +4004,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 명중 Niagara 두 개에 시간과 위치를 나눈 메시 먼지 세 층을 적용했다. 크기 모듈의 초기 크기를 직접 지정해 먼지 팽창을 확인했다.
 - **검증** SkillReview 8타와 같은 카메라 전후 비교, StartHub의 3인칭 전투 15건과 720p 캡처 53장을 통과했다. 첫 피해 시각은 직전 검증과 일치한다.
 - **상태** UE 5.8 빌드, 에셋 저장, 렌더링 및 3인칭 판정 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-impact-dust.md) · [결과](../Feature/doc/2026-11-28_knuckle-impact-dust.md)
+
+### Sprint#49-1 — 너클 타격 전진과 SkillReview 범위 확장
+
+- **목표** 연환권과 붕권이 타격 직전에 실제로 전진하고 리뷰 맵에서 각 기술의 기본 판정과 타격 타이밍을 확인할 수 있게 한다.
+- **변경** 권투 파생 시퀀스 2개와 공격 데이터 2개에 22cm 및 34cm 전진을 연결했다. SkillReview에서 사각형, 부채꼴, 원형, 투사체 경로를 바닥에 채우고 실제 공간 판정의 예정 시각에 강조한다.
+- **검증** UE 5.8 Editor 빌드와 TechniqueMotion 자동화 9건을 통과했다. StartHub 3인칭 프로그램 입력 17건과 720p 캡처 59장을 검증했다. SkillReview 스테이션 72개를 다시 열어 공격 70개의 사거리 도형과 판정 강조를 확인하고 720p 화면 6장을 확인했다.
+- **상태** 전진과 공격 범위 구현, 에셋 저장 및 렌더링 검증 완료. [전진 설계](../Feature/architect/2026-11-28_knuckle-combo-step.md) · [전진 결과](../Feature/doc/2026-11-28_knuckle-combo-step.md) · [공격 범위 설계](../Feature/architect/2026-11-28_skill-review-attack-ranges.md) · [공격 범위 결과](../Feature/doc/2026-11-28_skill-review-attack-ranges.md)

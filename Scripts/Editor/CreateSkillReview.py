@@ -1,6 +1,7 @@
 """Author or validate the saved SkillReview level with currently applied skills."""
 
 import json
+import math
 from pathlib import Path
 import runpy
 
@@ -27,6 +28,12 @@ GROUP_PRIORITY = ("Knuckle", "Greatsword", "Common", "Unarmed", "Staff", "Bow")
 PHASE_NAMES = {"Cast": "시전", "Charge": "차징", "Launch": "방출", "Impact": "타격", "Motion": "동작"}
 REPORT = Path(unreal.Paths.project_saved_dir()) / "SkillReview" / "stations.json"
 BOXING_CONTACT_TAG = "Rogue10m.BoxingReviewContacts"
+RANGE_SHAPES = {
+    unreal.Rogue10mAttackShape.LINEAR_BOX: "linear-box",
+    unreal.Rogue10mAttackShape.ARC: "arc",
+    unreal.Rogue10mAttackShape.CIRCLE: "circle",
+    unreal.Rogue10mAttackShape.PROJECTILE: "projectile",
+}
 
 
 def get(obj, name):
@@ -169,11 +176,62 @@ def format_card(row):
     return " · ".join(phrases)
 
 
-def range_data_for(row):
-    data = row.get("attack")
-    if row["group"] == "Knuckle" and data and get(data, "attack_shape") != unreal.Rogue10mAttackShape.PROJECTILE:
-        return data
-    return None
+def range_contact_seconds(row, data, shape):
+    authored = list(get(data, "authored_contact_times"))
+    if authored:
+        return [float(contact) / row["effective_rate"] for contact in authored]
+
+    first = max(0.0, float(get(data, "hit_start_delay_seconds"))) / row["speed"]
+    if get(data, "hit_mode") == unreal.Rogue10mAttackHitMode.SINGLE:
+        return [first]
+
+    count = max(1, min(64, int(get(data, "hit_count"))))
+    interval = max(0.01, float(get(data, "hit_interval")))
+    times = [first + index * interval for index in range(count)]
+    final_interval = float(get(data, "final_hit_interval"))
+    if len(times) > 1 and final_interval > 0.0 and row["clip"] and shape != "projectile":
+        times[-1] = times[-2] + max(0.01, final_interval)
+    return times
+
+
+def range_inventory(row, data):
+    if not data:
+        return {"range_attack_data": None, "range_shape": None, "range_base": None,
+                "range_contact_seconds": [], "range_query_seconds": [], "range_movement": None}
+
+    shape = RANGE_SHAPES[get(data, "attack_shape")]
+    reach = float(get(data, "attack_range"))
+    if not math.isfinite(reach) or reach <= 0.0:
+        raise RuntimeError(f"Invalid base attack reach for {row['name']}: {reach}")
+    base = {"reach_cm": reach}
+    if shape == "linear-box":
+        base["width_cm"] = 2.0 * float(get(data, "box_half_width"))
+        base["height_cm"] = 2.0 * float(get(data, "box_half_height"))
+    elif shape == "arc":
+        base["arc_angle_degrees"] = max(1.0, min(180.0, float(get(data, "arc_angle_degrees"))))
+    elif shape == "circle":
+        base["circle_forward_offset_cm"] = float(get(data, "circle_forward_offset"))
+    else:
+        diameter = 2.0 * float(get(data, "attack_trace_radius"))
+        base.update(width_cm=diameter, height_cm=diameter)
+    if not all(math.isfinite(value) for value in base.values()):
+        raise RuntimeError(f"Invalid base attack geometry for {row['name']}: {base}")
+
+    distance = float(get(data, "grounded_combo_step_distance"))
+    fraction = float(get(data, "grounded_combo_step_duration_fraction"))
+    hit_delay = float(get(data, "hit_start_delay_seconds"))
+    step = None
+    if (shape == "linear-box" and 0.0 < distance <= 60.0 and 0.20 <= fraction <= 1.0
+            and math.isfinite(hit_delay) and hit_delay > 0.0):
+        step = {"distance_cm": distance, "duration_fraction": fraction}
+    if get(data, "advance_before_hit") and not get(data, "authored_contact_times"):
+        step = {"distance_cm": float(get(data, "advance_distance")), "duration_fraction": None}
+    contacts = range_contact_seconds(row, data, shape)
+    if not all(math.isfinite(seconds) and seconds >= 0.0 for seconds in contacts):
+        raise RuntimeError(f"Invalid attack contact times for {row['name']}: {contacts}")
+    queries = contacts[:1] if get(data, "hit_mode") == unreal.Rogue10mAttackHitMode.MULTI_HIT else contacts
+    return {"range_attack_data": object_path(data), "range_shape": shape, "range_base": base,
+            "range_contact_seconds": contacts, "range_query_seconds": queries, "range_movement": step}
 
 
 class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
@@ -203,7 +261,7 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
         motion_time = clip.get_play_length() / max(0.01, row["effective_rate"]) if clip else 0.0
         for name, value in {
             "skill_name": row["name"], "skill_subtitle": format_card(row), "phase_cues": row["cues"],
-            "range_attack_data": range_data_for(row),
+            "range_attack_data": row.get("attack"),
             "preview_mesh": preview_mesh, "preview_animation": clip, "animation_play_rate": row["speed"],
             "cycle_interval": max(3.05, lead + max(delay + 0.35, motion_time) + 0.70),
         }.items():
@@ -281,7 +339,7 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
                             for entry in row["cues"]]
                 if [(entry["phase"], entry["asset"], entry["delay_seconds"]) for entry in effects] != expected:
                     raise RuntimeError(f"Saved effects differ for {group} / {row['name']}")
-                range_data = range_data_for(row)
+                range_data = row.get("attack")
                 if get(actor, "range_attack_data") != range_data:
                     if not sync_ranges:
                         raise RuntimeError(f"Saved range source differs for {group} / {row['name']}")
@@ -289,13 +347,15 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
                 output.append({"id": f"{group}/{row['id']}", "name": row["name"], "actor": actor.get_name(),
                                "group": group, "source": row["source"], "availability": row["availability"],
                                "binding": row["binding"], "attack_data": object_path(row.get("attack")),
-                               "range_attack_data": object_path(range_data),
+                               **range_inventory(row, range_data),
                                "animation": key[2], "animation_rate": row["speed"], "effects": effects,
                                "absence": row["absence"], "procedural_in_combat": row["procedural"]})
         if any(actors.values()) or len({row["id"] for row in output}) != len(output):
             raise RuntimeError("Unexpected or duplicate saved stations")
         for actor, data in range_updates:
             actor.set_editor_property("range_attack_data", data)
+            if get(actor, "range_attack_data") != data:
+                raise RuntimeError(f"Could not bind range source on {actor.get_name()}")
         if range_updates and not self.levels.save_current_level():
             raise RuntimeError(f"Could not save range bindings in {LEVEL}")
         REPORT.parent.mkdir(parents=True, exist_ok=True)

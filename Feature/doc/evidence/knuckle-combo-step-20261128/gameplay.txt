@@ -1,0 +1,22 @@
+Build: UE 5.8 development editor
+Programmatic 60 Hz 3P StartHub input
+[2026.11.28-09.03.22:175][217]LogRogue10m: Display: KNUCKLE_STEP SETUP case=5 skill=DA_Attack_Knuckle_Primary01 target_forward_cm=211.000 base_overlap=0 wall=0
+[2026.11.28-09.03.23:121][266]LogRogue10m: Display: KNUCKLE_STEP RESULT case=5 skill=DA_Attack_Knuckle_Primary01 forward_cm=22.000000 peak_cm=22.000000 first_damage_s=0.116667 end_overlap=1 wall=0 wall_clearance_cm=-1.000000
+[2026.11.28-09.03.24:009][341]LogRogue10m: Display: KNUCKLE_STEP SETUP case=6 skill=DA_Attack_Knuckle_Primary02 target_forward_cm=211.000 base_overlap=0 wall=0
+[2026.11.28-09.03.24:714][390]LogRogue10m: Display: KNUCKLE_STEP RESULT case=6 skill=DA_Attack_Knuckle_Primary02 forward_cm=34.000000 peak_cm=34.000000 first_damage_s=0.116667 end_overlap=1 wall=0 wall_clearance_cm=-1.000000
+[2026.11.28-09.03.43:612][320]LogRogue10m: Display: KNUCKLE_STEP SETUP case=15 skill=DA_Attack_Knuckle_Primary02 target_forward_cm=110.000 base_overlap=1 wall=1
+[2026.11.28-09.03.44:129][369]LogRogue10m: Display: KNUCKLE_STEP RESULT case=15 skill=DA_Attack_Knuckle_Primary02 forward_cm=7.240546 peak_cm=7.240546 first_damage_s=-1.000000 end_overlap=1 wall=1 wall_clearance_cm=0.759454
+[2026.11.28-09.03.44:984][444]LogRogue10m: Display: KNUCKLE_STEP SETUP case=16 skill=DA_Attack_Knuckle_Primary02 target_forward_cm=245.000 base_overlap=0 wall=0
+[2026.11.28-09.03.45:495][493]LogRogue10m: Display: KNUCKLE_STEP RESULT case=16 skill=DA_Attack_Knuckle_Primary02 forward_cm=34.000000 peak_cm=34.000000 first_damage_s=-1.000000 end_overlap=0 wall=0 wall_clearance_cm=-1.000000
+[2026.11.28-09.03.45:671][494]LogRogue10m: Display: RESULT=MELEE_VFX_PASSED completed=17 failures=0
+
+TechniqueMotion automation: 9 passed
+[2026.11.28-08.54.59:925][572]LogAutomationController: Display: Test Completed. Result={Success} Name={DuringPaymentCancelsComboAcceptance} Path={Rogue10m.TechniqueMotion.HitInterruption.DuringPaymentCancelsComboAcceptance}
+[2026.11.28-08.54.59:946][574]LogAutomationController: Display: Test Completed. Result={Success} Name={ReflectedHitPreservesCommittedCredit} Path={Rogue10m.TechniqueMotion.HitInterruption.ReflectedHitPreservesCommittedCredit}
+[2026.11.28-08.54.59:964][576]LogAutomationController: Display: Test Completed. Result={Success} Name={SecondTargetFilterPreventsDamage} Path={Rogue10m.TechniqueMotion.HitInterruption.SecondTargetFilterPreventsDamage}
+[2026.11.28-08.54.59:986][579]LogAutomationController: Display: Test Completed. Result={Success} Name={CompletionListenerAnimReplacement} Path={Rogue10m.TechniqueMotion.CompletionListenerAnimReplacement}
+[2026.11.28-08.55.00:006][581]LogAutomationController: Display: Test Completed. Result={Success} Name={CompletionListenerStop} Path={Rogue10m.TechniqueMotion.CompletionListenerStop}
+[2026.11.28-08.55.00:023][583]LogAutomationController: Display: Test Completed. Result={Success} Name={MontageInstanceIdentity} Path={Rogue10m.TechniqueMotion.MontageInstanceIdentity}
+[2026.11.28-08.55.00:045][585]LogAutomationController: Display: Test Completed. Result={Success} Name={ResourceCallbackCooldownFloor} Path={Rogue10m.TechniqueMotion.ResourceCallbackCooldownFloor}
+[2026.11.28-08.55.00:068][587]LogAutomationController: Display: Test Completed. Result={Success} Name={ResourceCallbackInterruption} Path={Rogue10m.TechniqueMotion.ResourceCallbackInterruption}
+[2026.11.28-08.55.00:088][589]LogAutomationController: Display: Test Completed. Result={Success} Name={TakeDamageInterruptsPendingAttack} Path={Rogue10m.TechniqueMotion.TakeDamageInterruptsPendingAttack}

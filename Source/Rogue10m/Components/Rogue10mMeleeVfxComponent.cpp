@@ -214,6 +214,33 @@ bool IsValidRangeOutline(const TArray<FVector>& Outline)
 	return Outline.Num() >= 3 && Outline.Num() <= MaxRangePoints
 		&& !Outline.ContainsByPredicate([](const FVector& Point) { return Point.ContainsNaN(); });
 }
+
+void DrawReviewRange(FCueGeometry& Geometry, const TArray<FVector>& Outline, const FLinearColor& Tint,
+	float EdgeAlpha, float FillAlpha, double Lift)
+{
+	FVector Center = FVector::ZeroVector;
+	for (const FVector& Point : Outline)
+	{
+		Center += Point;
+	}
+	Center = Center / Outline.Num() + FVector::UpVector * Lift;
+	const FVector Offset = FVector::UpVector * Lift;
+	const FLinearColor Fill = Opacity(Tint, FillAlpha);
+	const FLinearColor Edge = Opacity(Tint, EdgeAlpha);
+
+	// The projected boxes, circles and sectors are convex. Keep the brighter band inside the query.
+	for (int32 Index = 0; Index < Outline.Num(); ++Index)
+	{
+		const FVector A = Outline[Index] + Offset;
+		const FVector B = Outline[(Index + 1) % Outline.Num()] + Offset;
+		const double InsetA = FMath::Min(0.12, 4.0 / FMath::Max(1.0, FVector::Distance(A, Center)));
+		const double InsetB = FMath::Min(0.12, 4.0 / FMath::Max(1.0, FVector::Distance(B, Center)));
+		const FVector InnerA = FMath::Lerp(A, Center, InsetA);
+		const FVector InnerB = FMath::Lerp(B, Center, InsetB);
+		Geometry.Quad(A, InnerA, B, InnerB, Edge, Fill, Edge, Fill);
+		Geometry.Quad(InnerA, Center, InnerB, Center, Fill, Fill, Fill, Fill);
+	}
+}
 }
 
 URogue10mMeleeVfxComponent::URogue10mMeleeVfxComponent()
@@ -329,7 +356,7 @@ void URogue10mMeleeVfxComponent::ShowRange(const TArray<FVector>& WorldPolyline,
 	SetComponentTickEnabled(true);
 }
 
-void URogue10mMeleeVfxComponent::SetReviewRange(const TArray<FVector>& WorldPolyline)
+void URogue10mMeleeVfxComponent::SetReviewRange(const TArray<FVector>& WorldPolyline, bool bProjectile)
 {
 	AActor* Owner = GetOwner();
 	if (!Owner || !CueMaterial || !IsValidRangeOutline(WorldPolyline))
@@ -343,8 +370,30 @@ void URogue10mMeleeVfxComponent::SetReviewRange(const TArray<FVector>& WorldPoly
 		ReviewRangeMesh->RegisterComponent();
 	}
 	FCueGeometry Geometry(ReviewRangeMesh->GetComponentLocation());
-	DrawEmphasizedRange(Geometry, WorldPolyline, 1.0f);
+	const FLinearColor Tint = bProjectile ? FLinearColor(0.24f, 0.69f, 1.0f) : FLinearColor(0.10f, 0.92f, 0.64f);
+	DrawReviewRange(Geometry, WorldPolyline, Tint, bProjectile ? 0.40f : 0.73f, bProjectile ? 0.075f : 0.17f, 0.0);
 	Geometry.Submit(*ReviewRangeMesh, 0);
+}
+
+void URogue10mMeleeVfxComponent::ShowReviewRangePulse(const TArray<FVector>& WorldPolyline)
+{
+	if (!ReviewRangeMesh || !IsValidRangeOutline(WorldPolyline))
+	{
+		return;
+	}
+	ReviewRangeMesh->SetMaterial(1, CueMaterial);
+	FCueGeometry Geometry(ReviewRangeMesh->GetComponentLocation());
+	DrawReviewRange(Geometry, WorldPolyline, FLinearColor(1.0f, 0.72f, 0.20f), 0.92f, 0.38f, 0.15);
+	Geometry.Submit(*ReviewRangeMesh, 1);
+	ReviewRangeMesh->SetMeshSectionVisible(1, true);
+}
+
+void URogue10mMeleeVfxComponent::HideReviewRangePulse()
+{
+	if (ReviewRangeMesh)
+	{
+		ReviewRangeMesh->SetMeshSectionVisible(1, false);
+	}
 }
 
 void URogue10mMeleeVfxComponent::ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal,
@@ -1071,14 +1120,15 @@ int32 URogue10mMeleeVfxComponent::GetTrailSampleCount() const
 	return Count;
 }
 
-TOptional<FVector> URogue10mMeleeVfxComponent::GetLastImpactPoint() const
+TOptional<FVector> URogue10mMeleeVfxComponent::GetLastImpactPoint(double EarliestTime) const
 {
-	return Impacts.IsEmpty() ? TOptional<FVector>() : TOptional<FVector>(Impacts.Last().Point);
+	return Impacts.IsEmpty() || Impacts.Last().Time < EarliestTime
+		? TOptional<FVector>() : TOptional<FVector>(Impacts.Last().Point);
 }
 
-const TArray<FVector>* URogue10mMeleeVfxComponent::GetLastRangeOutline() const
+const TArray<FVector>* URogue10mMeleeVfxComponent::GetLastRangeOutline(double EarliestTime) const
 {
-	return Ranges.IsEmpty() ? nullptr : &Ranges.Last().Outline;
+	return Ranges.IsEmpty() || Ranges.Last().Time < EarliestTime ? nullptr : &Ranges.Last().Outline;
 }
 
 int32 URogue10mMeleeVfxComponent::GetLastPresentationTier() const

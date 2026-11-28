@@ -1,0 +1,72 @@
+{
+  "Jab": {
+    "samples": 121,
+    "rear_plant_max_drift_cm": 2.5075256412562894e-05,
+    "maximum_lower_toe_height_cm": 1.764585841623756e-05,
+    "contact": {
+      "montage_seconds": 0.15,
+      "nominal_capsule_travel_cm": 22.0,
+      "left": [
+        18.688492615132986,
+        78.38274617667096,
+        1.7455613682653777
+      ],
+      "right": [
+        -21.29605877933661,
+        -6.916100946132659,
+        1.5789596184192192
+      ],
+      "wrist_delta_component_cm": 0.0
+    },
+    "ready": {
+      "montage_seconds": 0.0,
+      "nominal_capsule_travel_cm": 0.0,
+      "left": [
+        14.68851019279115,
+        44.382749658646176,
+        1.7455448283474508
+      ],
+      "right": [
+        -21.296081482970457,
+        -28.91610367573481,
+        1.5789446213397769
+      ],
+      "wrist_delta_component_cm": 0.0
+    }
+  },
+  "BodyStraight": {
+    "samples": 122,
+    "rear_plant_max_drift_cm": 2.9867446758996965e-05,
+    "maximum_lower_toe_height_cm": 1.675029185665977e-05,
+    "contact": {
+      "montage_seconds": 0.16,
+      "nominal_capsule_travel_cm": 34.0,
+      "left": [
+        17.188520903521166,
+        86.38275116966004,
+        1.7455346403831076
+      ],
+      "right": [
+        -21.29609507896228,
+        5.083894311745109,
+        1.578935751240822
+      ],
+      "wrist_delta_component_cm": 0.0
+    },
+    "ready": {
+      "montage_seconds": 0.0,
+      "nominal_capsule_travel_cm": 0.0,
+      "left": [
+        14.68851019279115,
+        44.382749658646176,
+        1.7455448283474508
+      ],
+      "right": [
+        -21.296081482970457,
+        -28.91610367573481,
+        1.5789446213397769
+      ],
+      "wrist_delta_component_cm": 0.0
+    }
+  }
+}

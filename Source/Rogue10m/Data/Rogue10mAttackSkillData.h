@@ -271,6 +271,21 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Combat|Advance", meta=(EditCondition="bAdvanceBeforeHit", ClampMin="0.05", ClampMax="2.0", Units="s"))
 	float AdvanceDuration = 0.25f;
 
+	/** Optional eased ground step for a single-hit Knuckle Primary combo technique. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Combat|Advance", meta=(ClampMin="0.0", ClampMax="60.0", Units="cm"))
+	float GroundedComboStepDistance = 0.0f;
+
+	/** Fraction of the original contact delay available for the step before the endpoint hold. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Combat|Advance", meta=(ClampMin="0.20", ClampMax="1.0"))
+	float GroundedComboStepDurationFraction = 0.80f;
+
+	bool HasGroundedComboStepParameters() const
+	{
+		return GroundedComboStepDistance > 0.0f && GroundedComboStepDistance <= 60.0f
+			&& GroundedComboStepDurationFraction >= 0.20f && GroundedComboStepDurationFraction <= 1.0f
+			&& FMath::IsFinite(HitStartDelaySeconds) && HitStartDelaySeconds > 0.0f;
+	}
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Cost")
 	TArray<FRogue10mAttackResourceCost> ResourceCosts;
 

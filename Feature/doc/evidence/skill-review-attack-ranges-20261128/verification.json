@@ -1,0 +1,3423 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "passed": true,
+  "shape_counts": {
+    "linear-box": 24,
+    "arc": 27,
+    "circle": 5,
+    "projectile": 14
+  },
+  "pulse_hold_seconds": 0.16,
+  "ranges": {
+    "Rogue10mSkillReviewStation_0": {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "name": "연환권",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "center_world_cm": [
+        445.5,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        44.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        550.0,
+        -470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          363.0,
+          -514.0
+        ],
+        [
+          528.0,
+          -426.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          363.0,
+          -514.0
+        ],
+        [
+          528.0,
+          -426.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.004726383759974015,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_1": {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+      "name": "붕권",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "center_world_cm": [
+        433.5,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        44.00000000000001,
+        0.0
+      ],
+      "feet_world_cm": [
+        550.0,
+        0.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          351.0,
+          -44.00000000000002
+        ],
+        [
+          516.0,
+          43.99999999999999
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          351.0,
+          -44.00000000000001
+        ],
+        [
+          516.0,
+          44.00000000000001
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.002380951623223271,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_2": {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "name": "백열난무",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "center_world_cm": [
+        467.5,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        44.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        550.0,
+        470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          385.0,
+          426.0
+        ],
+        [
+          550.0,
+          514.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          385.0,
+          426.0
+        ],
+        [
+          550.0,
+          514.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016505435444453376,
+      "distinct_pulses_observed": 6,
+      "verified_queries_in_cycle": 6
+    },
+    "Rogue10mSkillReviewStation_3": {
+      "id": "Knuckle/DA_Attack_Knuckle_Special",
+      "name": "파진각",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Special.DA_Attack_Knuckle_Special",
+      "center_world_cm": [
+        1127.5,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        114.6186311257346,
+        0.0
+      ],
+      "feet_world_cm": [
+        1210.0,
+        -470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1045.0,
+          -584.6186311257345
+        ],
+        [
+          1210.0,
+          -355.38136887426543
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1045.0,
+          -584.6186311257346
+        ],
+        [
+          1210.0,
+          -355.3813688742654
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.015789502455972493,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_4": {
+      "id": "Knuckle/DA_Attack_Knuckle_Charged",
+      "name": "철산고",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Charged.DA_Attack_Knuckle_Charged",
+      "center_world_cm": [
+        1117.599998474121,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        92.4000015258789,
+        44.000000000000014,
+        0.0
+      ],
+      "feet_world_cm": [
+        1210.0,
+        0.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1025.1999969482422,
+          -44.00000000000002
+        ],
+        [
+          1210.0,
+          44.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1025.1999969482422,
+          -44.000000000000014
+        ],
+        [
+          1210.0,
+          44.000000000000014
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.005555591382730013,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_5": {
+      "id": "Knuckle/DA_Attack_StoneFist_Jab",
+      "name": "유운수",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_Jab.DA_Attack_StoneFist_Jab",
+      "center_world_cm": [
+        1140.0,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        70.0,
+        38.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        1210.0,
+        470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1070.0,
+          432.0
+        ],
+        [
+          1210.0,
+          508.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1070.0,
+          432.0
+        ],
+        [
+          1210.0,
+          508.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666647046804428,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_6": {
+      "id": "Knuckle/DA_Attack_StoneFist_Straight",
+      "name": "금강쇄",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_Straight.DA_Attack_StoneFist_Straight",
+      "center_world_cm": [
+        1787.5,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        42.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        1870.0,
+        -470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1705.0,
+          -512.0
+        ],
+        [
+          1870.0,
+          -428.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1705.0,
+          -512.0
+        ],
+        [
+          1870.0,
+          -428.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.010333364829421043,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_7": {
+      "id": "Knuckle/DA_Attack_StoneFist_JumpSlam",
+      "name": "태산압정",
+      "shape": "circle",
+      "data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_JumpSlam.DA_Attack_StoneFist_JumpSlam",
+      "center_world_cm": [
+        1840.0,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        220.0,
+        220.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        1870.0,
+        0.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1620.0,
+          -220.0
+        ],
+        [
+          2060.0,
+          220.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1620.0,
+          -220.0
+        ],
+        [
+          2060.0,
+          220.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.1175870895385742e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_8": {
+      "id": "Knuckle/DA_Attack_StoneFist_ChargedShockwave",
+      "name": "무극패왕권",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_ChargedShockwave.DA_Attack_StoneFist_ChargedShockwave",
+      "center_world_cm": [
+        1570.0,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        300.0,
+        100.00000000000003,
+        0.0
+      ],
+      "feet_world_cm": [
+        1870.0,
+        470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1270.0,
+          369.99999999999994
+        ],
+        [
+          1870.0,
+          570.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1270.0,
+          370.0
+        ],
+        [
+          1870.0,
+          570.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666648909449577,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_9": {
+      "id": "Knuckle/DA_BasicBrawler_LeftJab",
+      "name": "왼손 잽",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_LeftJab.DA_BasicBrawler_LeftJab",
+      "center_world_cm": [
+        2440.0,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        2530.0,
+        -470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          2350.0,
+          -510.0
+        ],
+        [
+          2530.0,
+          -430.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          2350.0,
+          -510.0
+        ],
+        [
+          2530.0,
+          -430.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.006666650374730437,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_10": {
+      "id": "Knuckle/DA_BasicBrawler_RightJab",
+      "name": "오른손 잽",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightJab.DA_BasicBrawler_RightJab",
+      "center_world_cm": [
+        2440.0,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.000000000000014,
+        0.0
+      ],
+      "feet_world_cm": [
+        2530.0,
+        0.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          2350.0,
+          -40.00000000000002
+        ],
+        [
+          2530.0,
+          40.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          2350.0,
+          -40.000000000000014
+        ],
+        [
+          2530.0,
+          40.000000000000014
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.00666669135292372,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_11": {
+      "id": "Knuckle/DA_BasicBrawler_RightStraight",
+      "name": "오른손 스트레이트",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightStraight.DA_BasicBrawler_RightStraight",
+      "center_world_cm": [
+        2440.0,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        2530.0,
+        470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          2350.0,
+          430.0
+        ],
+        [
+          2530.0,
+          510.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          2350.0,
+          430.0
+        ],
+        [
+          2530.0,
+          510.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.010000010952353477,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_12": {
+      "id": "Knuckle/DA_BasicBrawler_RightHook",
+      "name": "차지 오른손 훅",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightHook.DA_BasicBrawler_RightHook",
+      "center_world_cm": [
+        3100.0,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.000000000000014,
+        0.0
+      ],
+      "feet_world_cm": [
+        3190.0,
+        0.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          3010.0,
+          -40.00000000000002
+        ],
+        [
+          3190.0,
+          40.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          3010.0,
+          -40.000000000000014
+        ],
+        [
+          3190.0,
+          40.000000000000014
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.011111116657654463,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_13": {
+      "id": "Greatsword/DA_Attack_GreatSword_Charged",
+      "name": "대검 전사 차징",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Charged.DA_Attack_GreatSword_Charged",
+      "center_world_cm": [
+        390.3999938964844,
+        -2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        159.60000610351562,
+        297.99888353415236,
+        0.0
+      ],
+      "feet_world_cm": [
+        550.0,
+        -2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          230.79998779296875,
+          -3217.9988835341524
+        ],
+        [
+          550.0,
+          -2622.0011164658476
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          230.79998779296875,
+          -3217.9988835341524
+        ],
+        [
+          550.0,
+          -2622.0011164658476
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.004838703535535949,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_14": {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary01",
+      "name": "대검 전사 1타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Primary01.DA_Attack_GreatSword_Primary01",
+      "center_world_cm": [
+        407.5,
+        -2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        142.5,
+        266.07042155170257,
+        0.0
+      ],
+      "feet_world_cm": [
+        550.0,
+        -2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          265.0,
+          -2716.0704215517026
+        ],
+        [
+          550.0,
+          -2183.9295784482974
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          265.0,
+          -2716.0704215517026
+        ],
+        [
+          550.0,
+          -2183.9295784482974
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.00854703891755515,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_15": {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary02",
+      "name": "대검 전사 2타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Primary02.DA_Attack_GreatSword_Primary02",
+      "center_world_cm": [
+        407.5,
+        -1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        142.5,
+        266.07042155170257,
+        0.0
+      ],
+      "feet_world_cm": [
+        550.0,
+        -1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          265.0,
+          -2246.0704215517026
+        ],
+        [
+          550.0,
+          -1713.9295784482974
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          265.0,
+          -2246.0704215517026
+        ],
+        [
+          550.0,
+          -1713.9295784482974
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01349204329411774,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_16": {
+      "id": "Greatsword/DA_Attack_GreatSword_Primary03",
+      "name": "대검 전사 3타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Primary03.DA_Attack_GreatSword_Primary03",
+      "center_world_cm": [
+        1067.5,
+        -2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        142.5,
+        266.07042155170257,
+        0.0
+      ],
+      "feet_world_cm": [
+        1210.0,
+        -2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          925.0,
+          -3186.0704215517026
+        ],
+        [
+          1210.0,
+          -2653.9295784482974
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          925.0,
+          -3186.0704215517026
+        ],
+        [
+          1210.0,
+          -2653.9295784482974
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.003703770308213117,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_17": {
+      "id": "Greatsword/DA_Attack_GreatSword_Special",
+      "name": "대검 전사 특수",
+      "shape": "circle",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/GreatSword/DA_Attack_GreatSword_Special.DA_Attack_GreatSword_Special",
+      "center_world_cm": [
+        1155.0,
+        -2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        285.0,
+        285.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        1210.0,
+        -2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          870.0,
+          -2735.0
+        ],
+        [
+          1440.0,
+          -2165.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          870.0,
+          -2735.0
+        ],
+        [
+          1440.0,
+          -2165.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.008771977448424728,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_18": {
+      "id": "Greatsword/DA_Hybrid_GreatSword_CrushingSlash",
+      "name": "분쇄참",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_CrushingSlash.DA_Hybrid_GreatSword_CrushingSlash",
+      "center_world_cm": [
+        1067.5,
+        -1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        142.5,
+        266.07042155170257,
+        0.0
+      ],
+      "feet_world_cm": [
+        1210.0,
+        -1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          925.0,
+          -2246.0704215517026
+        ],
+        [
+          1210.0,
+          -1713.9295784482974
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          925.0,
+          -2246.0704215517026
+        ],
+        [
+          1210.0,
+          -1713.9295784482974
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.862645149230957e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_19": {
+      "id": "Greatsword/DA_Hybrid_GreatSword_Whirlwind",
+      "name": "회전참",
+      "shape": "circle",
+      "data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_Whirlwind.DA_Hybrid_GreatSword_Whirlwind",
+      "center_world_cm": [
+        1815.0,
+        -2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        300.0,
+        300.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        1870.0,
+        -2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1515.0,
+          -3220.0
+        ],
+        [
+          2115.0,
+          -2620.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1515.0,
+          -3220.0
+        ],
+        [
+          2115.0,
+          -2620.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.1175870895385742e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_20": {
+      "id": "Greatsword/DA_Hybrid_GreatSword_GuardBreak",
+      "name": "파쇄참",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_GuardBreak.DA_Hybrid_GreatSword_GuardBreak",
+      "center_world_cm": [
+        1727.5,
+        -2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        142.5,
+        266.07042155170257,
+        0.0
+      ],
+      "feet_world_cm": [
+        1870.0,
+        -2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1585.0,
+          -2716.0704215517026
+        ],
+        [
+          1870.0,
+          -2183.9295784482974
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1585.0,
+          -2716.0704215517026
+        ],
+        [
+          1870.0,
+          -2183.9295784482974
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666660085320473,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_21": {
+      "id": "Greatsword/DA_Hybrid_GreatSword_EarthSplitter",
+      "name": "대지파쇄",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_EarthSplitter.DA_Hybrid_GreatSword_EarthSplitter",
+      "center_world_cm": [
+        1705.0,
+        -1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        165.0,
+        308.0815407440765,
+        0.0
+      ],
+      "feet_world_cm": [
+        1870.0,
+        -1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          1540.0,
+          -2288.081540744077
+        ],
+        [
+          1870.0,
+          -1671.9184592559234
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          1540.0,
+          -2288.0815407440764
+        ],
+        [
+          1870.0,
+          -1671.9184592559236
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666613519191742,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_22": {
+      "id": "Greatsword/DA_Hybrid_GreatSword_Ultimate",
+      "name": "패왕참",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/HybridSkillTree/GreatSword/DA_Hybrid_GreatSword_Ultimate.DA_Hybrid_GreatSword_Ultimate",
+      "center_world_cm": [
+        2350.0,
+        -2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        180.0,
+        336.0889535389924,
+        0.0
+      ],
+      "feet_world_cm": [
+        2530.0,
+        -2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          2170.0,
+          -2786.0889535389924
+        ],
+        [
+          2530.0,
+          -2113.9110464610076
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          2170.0,
+          -2786.0889535389924
+        ],
+        [
+          2530.0,
+          -2113.9110464610076
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 4.6566128730773926e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_25": {
+      "id": "Unarmed/DA_BasicBrawler_LeftJab",
+      "name": "왼손 잽",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_LeftJab.DA_BasicBrawler_LeftJab",
+      "center_world_cm": [
+        4810.0,
+        -235.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        4900.0,
+        -235.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          4720.0,
+          -275.0
+        ],
+        [
+          4900.0,
+          -195.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          4720.0,
+          -275.0
+        ],
+        [
+          4900.0,
+          -195.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.00666669135292372,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_26": {
+      "id": "Unarmed/DA_BasicBrawler_RightJab",
+      "name": "오른손 잽",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightJab.DA_BasicBrawler_RightJab",
+      "center_world_cm": [
+        4810.0,
+        235.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        4900.0,
+        235.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          4720.0,
+          194.99999999999997
+        ],
+        [
+          4900.0,
+          275.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          4720.0,
+          195.0
+        ],
+        [
+          4900.0,
+          275.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.006666672726472228,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_27": {
+      "id": "Staff/DA_Attack_Staff_Charged",
+      "name": "마법사 차징",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Charged.DA_Attack_Staff_Charged",
+      "center_world_cm": [
+        4256.0,
+        -2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        644.0,
+        21.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        4900.0,
+        -2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          3612.0,
+          -2941.0
+        ],
+        [
+          4900.0,
+          -2899.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          3612.0,
+          -2941.0
+        ],
+        [
+          4900.0,
+          -2899.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 2.7939677238464355e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_28": {
+      "id": "Staff/DA_Attack_Staff_Primary01",
+      "name": "마법사 1타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Primary01.DA_Attack_Staff_Primary01",
+      "center_world_cm": [
+        4325.0,
+        -2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        575.0,
+        21.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        4900.0,
+        -2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          3750.0,
+          -2471.0
+        ],
+        [
+          4900.0,
+          -2429.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          3750.0,
+          -2471.0
+        ],
+        [
+          4900.0,
+          -2429.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664518415928,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_29": {
+      "id": "Staff/DA_Attack_Staff_Primary02",
+      "name": "마법사 2타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Primary02.DA_Attack_Staff_Primary02",
+      "center_world_cm": [
+        4325.0,
+        -1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        575.0,
+        21.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        4900.0,
+        -1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          3750.0,
+          -2001.0000000000002
+        ],
+        [
+          4900.0,
+          -1959.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          3750.0,
+          -2001.0
+        ],
+        [
+          4900.0,
+          -1959.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.862645149230957e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_30": {
+      "id": "Staff/DA_Attack_Staff_Primary03",
+      "name": "마법사 3타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Primary03.DA_Attack_Staff_Primary03",
+      "center_world_cm": [
+        4985.0,
+        -2685.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        575.0,
+        21.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        5560.0,
+        -2685.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          4410.0,
+          -2706.0
+        ],
+        [
+          5560.0,
+          -2664.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          4410.0,
+          -2706.0
+        ],
+        [
+          5560.0,
+          -2664.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.1175870895385742e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_31": {
+      "id": "Staff/DA_Attack_Staff_Special",
+      "name": "마법사 특수",
+      "shape": "circle",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Staff/DA_Attack_Staff_Special.DA_Attack_Staff_Special",
+      "center_world_cm": [
+        5505.0,
+        -2215.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        1150.0,
+        1150.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        5560.0,
+        -2215.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          4355.0,
+          -3365.0
+        ],
+        [
+          6655.0,
+          -1065.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          4355.0,
+          -3365.0
+        ],
+        [
+          6655.0,
+          -1065.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666660085320473,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_32": {
+      "id": "Bow/DA_Attack_Bow_Charged",
+      "name": "활 도적 차징",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Charged.DA_Attack_Bow_Charged",
+      "center_world_cm": [
+        4144.0,
+        1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        756.0,
+        12.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        4900.0,
+        1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          3388.0,
+          1967.9999999999998
+        ],
+        [
+          4900.0,
+          1992.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          3388.0,
+          1968.0
+        ],
+        [
+          4900.0,
+          1992.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 9.313225746154785e-09,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_33": {
+      "id": "Bow/DA_Attack_Bow_Primary01",
+      "name": "활 도적 1타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Primary01.DA_Attack_Bow_Primary01",
+      "center_world_cm": [
+        4225.0,
+        2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        675.0,
+        12.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        4900.0,
+        2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          3550.0,
+          2438.0
+        ],
+        [
+          4900.0,
+          2462.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          3550.0,
+          2438.0
+        ],
+        [
+          4900.0,
+          2462.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.862645149230957e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_34": {
+      "id": "Bow/DA_Attack_Bow_Primary02",
+      "name": "활 도적 2타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Primary02.DA_Attack_Bow_Primary02",
+      "center_world_cm": [
+        4225.0,
+        2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        675.0,
+        12.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        4900.0,
+        2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          3550.0,
+          2908.0
+        ],
+        [
+          4900.0,
+          2932.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          3550.0,
+          2908.0
+        ],
+        [
+          4900.0,
+          2932.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.1175870895385742e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_35": {
+      "id": "Bow/DA_Attack_Bow_Primary03",
+      "name": "활 도적 3타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Primary03.DA_Attack_Bow_Primary03",
+      "center_world_cm": [
+        4885.0,
+        2215.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        675.0,
+        12.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        5560.0,
+        2215.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          4210.0,
+          2203.0
+        ],
+        [
+          5560.0,
+          2227.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          4210.0,
+          2203.0
+        ],
+        [
+          5560.0,
+          2227.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666660085320473,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_36": {
+      "id": "Bow/DA_Attack_Bow_Special",
+      "name": "활 도적 특수",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Bow/DA_Attack_Bow_Special.DA_Attack_Bow_Special",
+      "center_world_cm": [
+        4885.0,
+        2685.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        675.0,
+        12.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        5560.0,
+        2685.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          4210.0,
+          2673.0
+        ],
+        [
+          5560.0,
+          2697.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          4210.0,
+          2673.0
+        ],
+        [
+          5560.0,
+          2697.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664145886898,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_37": {
+      "id": "Dagger/DA_Attack_Dagger_Charged",
+      "name": "단검 도적 차징",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Charged.DA_Attack_Dagger_Charged",
+      "center_world_cm": [
+        7183.199996948242,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        86.80000305175781,
+        34.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        -470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7096.399993896484,
+          -504.0
+        ],
+        [
+          7270.0,
+          -436.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7096.399993896484,
+          -504.0
+        ],
+        [
+          7270.0,
+          -436.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666658222675323,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_38": {
+      "id": "Dagger/DA_Attack_Dagger_Primary01",
+      "name": "단검 도적 1타",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Primary01.DA_Attack_Dagger_Primary01",
+      "center_world_cm": [
+        7192.5,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        77.5,
+        34.00000000000001,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        0.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7115.0,
+          -34.00000000000002
+        ],
+        [
+          7270.0,
+          34.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7115.0,
+          -34.00000000000001
+        ],
+        [
+          7270.0,
+          34.00000000000001
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.1175870895385742e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_39": {
+      "id": "Dagger/DA_Attack_Dagger_Primary02",
+      "name": "단검 도적 2타",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Primary02.DA_Attack_Dagger_Primary02",
+      "center_world_cm": [
+        7192.5,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        77.5,
+        34.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7115.0,
+          436.0
+        ],
+        [
+          7270.0,
+          504.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7115.0,
+          436.0
+        ],
+        [
+          7270.0,
+          504.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666660085320473,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_40": {
+      "id": "Dagger/DA_Attack_Dagger_Primary03",
+      "name": "단검 도적 3타",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Primary03.DA_Attack_Dagger_Primary03",
+      "center_world_cm": [
+        7852.5,
+        -235.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        77.5,
+        34.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        7930.0,
+        -235.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7775.0,
+          -269.0
+        ],
+        [
+          7930.0,
+          -201.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7775.0,
+          -269.0
+        ],
+        [
+          7930.0,
+          -201.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664145886898,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_41": {
+      "id": "Dagger/DA_Attack_Dagger_Special",
+      "name": "단검 도적 특수",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Dagger/DA_Attack_Dagger_Special.DA_Attack_Dagger_Special",
+      "center_world_cm": [
+        7852.5,
+        234.99999999999997,
+        15.5
+      ],
+      "extent_world_cm": [
+        77.5,
+        91.10671410533334,
+        0.0
+      ],
+      "feet_world_cm": [
+        7930.0,
+        235.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7775.0,
+          143.89328589466663
+        ],
+        [
+          7930.0,
+          326.1067141053333
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7775.0,
+          143.89328589466663
+        ],
+        [
+          7930.0,
+          326.1067141053333
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.4901161193847656e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_42": {
+      "id": "Dual Blades/DA_Attack_DualBlades_Charged",
+      "name": "쌍검 전사 차징",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Charged.DA_Attack_DualBlades_Charged",
+      "center_world_cm": [
+        7149.599998474121,
+        -2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        120.4000015258789,
+        208.53891987419274,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        -2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7029.199996948242,
+          -3128.5389198741927
+        ],
+        [
+          7270.0,
+          -2711.4610801258073
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7029.199996948242,
+          -3128.5389198741927
+        ],
+        [
+          7270.0,
+          -2711.4610801258073
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666650772094727,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_43": {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary01",
+      "name": "쌍검 전사 1타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Primary01.DA_Attack_DualBlades_Primary01",
+      "center_world_cm": [
+        7162.5,
+        -2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        107.5,
+        186.19546181365422,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        -2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7055.0,
+          -2636.195461813654
+        ],
+        [
+          7270.0,
+          -2263.804538186346
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7055.0,
+          -2636.195461813654
+        ],
+        [
+          7270.0,
+          -2263.804538186346
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666660085320473,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_44": {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary02",
+      "name": "쌍검 전사 2타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Primary02.DA_Attack_DualBlades_Primary02",
+      "center_world_cm": [
+        7162.5,
+        -1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        107.5,
+        186.19546181365422,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        -1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7055.0,
+          -2166.195461813654
+        ],
+        [
+          7270.0,
+          -1793.8045381863458
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7055.0,
+          -2166.195461813654
+        ],
+        [
+          7270.0,
+          -1793.8045381863458
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664145886898,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_45": {
+      "id": "Dual Blades/DA_Attack_DualBlades_Primary03",
+      "name": "쌍검 전사 3타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Primary03.DA_Attack_DualBlades_Primary03",
+      "center_world_cm": [
+        7822.5,
+        -2685.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        107.5,
+        186.19546181365422,
+        0.0
+      ],
+      "feet_world_cm": [
+        7930.0,
+        -2685.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7715.0,
+          -2871.195461813654
+        ],
+        [
+          7930.0,
+          -2498.804538186346
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7715.0,
+          -2871.195461813654
+        ],
+        [
+          7930.0,
+          -2498.804538186346
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.4901161193847656e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_46": {
+      "id": "Dual Blades/DA_Attack_DualBlades_Special",
+      "name": "쌍검 전사 특수",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualBlades/DA_Attack_DualBlades_Special.DA_Attack_DualBlades_Special",
+      "center_world_cm": [
+        7822.5,
+        -2215.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        107.5,
+        186.19546181365422,
+        0.0
+      ],
+      "feet_world_cm": [
+        7930.0,
+        -2215.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7715.0,
+          -2401.195461813654
+        ],
+        [
+          7930.0,
+          -2028.8045381863458
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7715.0,
+          -2401.195461813654
+        ],
+        [
+          7930.0,
+          -2028.8045381863458
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666666381061077,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_47": {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Charged",
+      "name": "쌍단검 도적 차징",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Charged.DA_Attack_DualDaggers_Charged",
+      "center_world_cm": [
+        7188.800003051758,
+        1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        81.19999694824219,
+        38.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7107.600006103516,
+          1942.0
+        ],
+        [
+          7270.0,
+          2018.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7107.600006103516,
+          1942.0
+        ],
+        [
+          7270.0,
+          2018.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666632145643234,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_48": {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary01",
+      "name": "쌍단검 도적 1타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Primary01.DA_Attack_DualDaggers_Primary01",
+      "center_world_cm": [
+        7197.5,
+        2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        72.5,
+        104.3042710491045,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7125.0,
+          2345.6957289508955
+        ],
+        [
+          7270.0,
+          2554.3042710491045
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7125.0,
+          2345.6957289508955
+        ],
+        [
+          7270.0,
+          2554.3042710491045
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664145886898,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_49": {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary02",
+      "name": "쌍단검 도적 2타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Primary02.DA_Attack_DualDaggers_Primary02",
+      "center_world_cm": [
+        7197.5,
+        2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        72.5,
+        104.3042710491045,
+        0.0
+      ],
+      "feet_world_cm": [
+        7270.0,
+        2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7125.0,
+          2815.6957289508955
+        ],
+        [
+          7270.0,
+          3024.3042710491045
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7125.0,
+          2815.6957289508955
+        ],
+        [
+          7270.0,
+          3024.3042710491045
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.4901161193847656e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_50": {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Primary03",
+      "name": "쌍단검 도적 3타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Primary03.DA_Attack_DualDaggers_Primary03",
+      "center_world_cm": [
+        7857.5,
+        2215.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        72.5,
+        104.3042710491045,
+        0.0
+      ],
+      "feet_world_cm": [
+        7930.0,
+        2215.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7785.0,
+          2110.6957289508955
+        ],
+        [
+          7930.0,
+          2319.3042710491045
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7785.0,
+          2110.6957289508955
+        ],
+        [
+          7930.0,
+          2319.3042710491045
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666666381061077,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_51": {
+      "id": "Dual Daggers/DA_Attack_DualDaggers_Special",
+      "name": "쌍단검 도적 특수",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/DualDaggers/DA_Attack_DualDaggers_Special.DA_Attack_DualDaggers_Special",
+      "center_world_cm": [
+        7857.5,
+        2685.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        72.5,
+        104.3042710491045,
+        0.0
+      ],
+      "feet_world_cm": [
+        7930.0,
+        2685.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          7785.0,
+          2580.6957289508955
+        ],
+        [
+          7930.0,
+          2789.3042710491045
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          7785.0,
+          2580.6957289508955
+        ],
+        [
+          7930.0,
+          2789.3042710491045
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664518415928,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_52": {
+      "id": "Longsword/DA_Attack_LongSword_Charged",
+      "name": "장검 전사 차징",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Charged.DA_Attack_LongSword_Charged",
+      "center_world_cm": [
+        9508.399993896484,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        131.60000610351562,
+        208.81060884914208,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        -470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          9376.799987792969,
+          -678.8106088491422
+        ],
+        [
+          9640.0,
+          -261.18939115085794
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          9376.799987792969,
+          -678.8106088491421
+        ],
+        [
+          9640.0,
+          -261.1893911508579
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666613519191742,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_53": {
+      "id": "Longsword/DA_Attack_LongSword_Primary01",
+      "name": "장검 전사 1타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Primary01.DA_Attack_LongSword_Primary01",
+      "center_world_cm": [
+        9522.5,
+        -2.842170943040401e-14,
+        15.5
+      ],
+      "extent_world_cm": [
+        117.5,
+        186.43803496844023,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        0.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          9405.0,
+          -186.43803496844038
+        ],
+        [
+          9640.0,
+          186.4380349684402
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          9405.0,
+          -186.43803496844026
+        ],
+        [
+          9640.0,
+          186.4380349684402
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.4901161193847656e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_54": {
+      "id": "Longsword/DA_Attack_LongSword_Primary02",
+      "name": "장검 전사 2타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Primary02.DA_Attack_LongSword_Primary02",
+      "center_world_cm": [
+        9522.5,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        117.5,
+        186.43803496844023,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          9405.0,
+          283.5619650315596
+        ],
+        [
+          9640.0,
+          656.4380349684402
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          9405.0,
+          283.5619650315598
+        ],
+        [
+          9640.0,
+          656.4380349684402
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666666381061077,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_55": {
+      "id": "Longsword/DA_Attack_LongSword_Primary03",
+      "name": "장검 전사 3타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Primary03.DA_Attack_LongSword_Primary03",
+      "center_world_cm": [
+        10182.5,
+        -235.00000000000003,
+        15.5
+      ],
+      "extent_world_cm": [
+        117.5,
+        186.43803496844023,
+        0.0
+      ],
+      "feet_world_cm": [
+        10300.0,
+        -235.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          10065.0,
+          -421.4380349684404
+        ],
+        [
+          10300.0,
+          -48.561965031559794
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          10065.0,
+          -421.43803496844026
+        ],
+        [
+          10300.0,
+          -48.561965031559794
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664518415928,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_56": {
+      "id": "Longsword/DA_Attack_LongSword_Special",
+      "name": "장검 전사 특수",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/LongSword/DA_Attack_LongSword_Special.DA_Attack_LongSword_Special",
+      "center_world_cm": [
+        10182.5,
+        235.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        117.5,
+        54.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        10300.0,
+        235.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          10065.0,
+          180.99999999999997
+        ],
+        [
+          10300.0,
+          289.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          10065.0,
+          181.0
+        ],
+        [
+          10300.0,
+          289.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.862645149230957e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_57": {
+      "id": "Shield/DA_Attack_Shield_Charged",
+      "name": "방패 전사 차징",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Charged.DA_Attack_Shield_Charged",
+      "center_world_cm": [
+        9547.599998474121,
+        -2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        92.4000015258789,
+        76.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        -2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          9455.199996948242,
+          -2996.0
+        ],
+        [
+          9640.0,
+          -2844.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          9455.199996948242,
+          -2996.0
+        ],
+        [
+          9640.0,
+          -2844.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 4.6566128730773926e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_58": {
+      "id": "Shield/DA_Attack_Shield_Primary01",
+      "name": "방패 전사 1타",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Primary01.DA_Attack_Shield_Primary01",
+      "center_world_cm": [
+        9557.5,
+        -2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        76.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        -2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          9475.0,
+          -2526.0
+        ],
+        [
+          9640.0,
+          -2374.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          9475.0,
+          -2526.0
+        ],
+        [
+          9640.0,
+          -2374.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666666381061077,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_59": {
+      "id": "Shield/DA_Attack_Shield_Primary02",
+      "name": "방패 전사 2타",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Primary02.DA_Attack_Shield_Primary02",
+      "center_world_cm": [
+        9557.5,
+        -1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        76.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        -1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          9475.0,
+          -2056.0
+        ],
+        [
+          9640.0,
+          -1904.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          9475.0,
+          -2056.0
+        ],
+        [
+          9640.0,
+          -1904.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664518415928,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_60": {
+      "id": "Shield/DA_Attack_Shield_Primary03",
+      "name": "방패 전사 3타",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Primary03.DA_Attack_Shield_Primary03",
+      "center_world_cm": [
+        10217.5,
+        -2685.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        76.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        10300.0,
+        -2685.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          10135.0,
+          -2761.0
+        ],
+        [
+          10300.0,
+          -2609.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          10135.0,
+          -2761.0
+        ],
+        [
+          10300.0,
+          -2609.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.862645149230957e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_61": {
+      "id": "Shield/DA_Attack_Shield_Special",
+      "name": "방패 전사 특수",
+      "shape": "circle",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shield/DA_Attack_Shield_Special.DA_Attack_Shield_Special",
+      "center_world_cm": [
+        10245.0,
+        -2215.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        165.0,
+        165.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        10300.0,
+        -2215.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          10080.0,
+          -2380.0
+        ],
+        [
+          10410.0,
+          -2050.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          10080.0,
+          -2380.0
+        ],
+        [
+          10410.0,
+          -2050.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.1175870895385742e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_62": {
+      "id": "Shuriken/DA_Attack_Shuriken_Charged",
+      "name": "표창 도적 차징",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Charged.DA_Attack_Shuriken_Charged",
+      "center_world_cm": [
+        9052.0,
+        1980.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        588.0,
+        10.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        1980.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          8464.0,
+          1969.9999999999998
+        ],
+        [
+          9640.0,
+          1990.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          8464.0,
+          1970.0
+        ],
+        [
+          9640.0,
+          1990.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 2.7939677238464355e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_63": {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary01",
+      "name": "표창 도적 1타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Primary01.DA_Attack_Shuriken_Primary01",
+      "center_world_cm": [
+        9115.0,
+        2450.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        525.0,
+        10.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        2450.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          8590.0,
+          2440.0
+        ],
+        [
+          9640.0,
+          2460.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          8590.0,
+          2440.0
+        ],
+        [
+          9640.0,
+          2460.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664518415928,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_64": {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary02",
+      "name": "표창 도적 2타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Primary02.DA_Attack_Shuriken_Primary02",
+      "center_world_cm": [
+        9115.0,
+        2920.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        525.0,
+        10.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        9640.0,
+        2920.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          8590.0,
+          2910.0
+        ],
+        [
+          9640.0,
+          2930.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          8590.0,
+          2910.0
+        ],
+        [
+          9640.0,
+          2930.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.862645149230957e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_65": {
+      "id": "Shuriken/DA_Attack_Shuriken_Primary03",
+      "name": "표창 도적 3타",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Primary03.DA_Attack_Shuriken_Primary03",
+      "center_world_cm": [
+        9775.0,
+        2215.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        525.0,
+        10.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        10300.0,
+        2215.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          9250.0,
+          2205.0
+        ],
+        [
+          10300.0,
+          2225.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          9250.0,
+          2205.0
+        ],
+        [
+          10300.0,
+          2225.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.1175870895385742e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_66": {
+      "id": "Shuriken/DA_Attack_Shuriken_Special",
+      "name": "표창 도적 특수",
+      "shape": "projectile",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Shuriken/DA_Attack_Shuriken_Special.DA_Attack_Shuriken_Special",
+      "center_world_cm": [
+        9775.0,
+        2685.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        525.0,
+        10.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        10300.0,
+        2685.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          9250.0,
+          2675.0
+        ],
+        [
+          10300.0,
+          2695.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          9250.0,
+          2675.0
+        ],
+        [
+          10300.0,
+          2695.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666660085320473,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_67": {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Charged",
+      "name": "한손검 작은방패 전사 차징",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Charged.DA_Attack_SwordBuckler_Charged",
+      "center_world_cm": [
+        11895.199996948242,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        114.80000305175781,
+        173.28132422553017,
+        0.0
+      ],
+      "feet_world_cm": [
+        12010.0,
+        -470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          11780.399993896484,
+          -643.2813242255302
+        ],
+        [
+          12010.0,
+          -296.71867577446983
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          11780.399993896484,
+          -643.2813242255302
+        ],
+        [
+          12010.0,
+          -296.71867577446983
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 9.313225746154785e-09,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_68": {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary01",
+      "name": "한손검 작은방패 전사 1타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Primary01.DA_Attack_SwordBuckler_Primary01",
+      "center_world_cm": [
+        11907.5,
+        -2.842170943040401e-14,
+        15.5
+      ],
+      "extent_world_cm": [
+        102.5,
+        154.71546394566826,
+        0.0
+      ],
+      "feet_world_cm": [
+        12010.0,
+        0.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          11805.0,
+          -154.7154639456683
+        ],
+        [
+          12010.0,
+          154.71546394566826
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          11805.0,
+          -154.7154639456683
+        ],
+        [
+          12010.0,
+          154.71546394566823
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.862645149230957e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_69": {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary02",
+      "name": "한손검 작은방패 전사 2타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Primary02.DA_Attack_SwordBuckler_Primary02",
+      "center_world_cm": [
+        11907.5,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        102.5,
+        154.71546394566826,
+        0.0
+      ],
+      "feet_world_cm": [
+        12010.0,
+        470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          11805.0,
+          315.28453605433174
+        ],
+        [
+          12010.0,
+          624.7154639456683
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          11805.0,
+          315.28453605433174
+        ],
+        [
+          12010.0,
+          624.7154639456683
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 1.1175870895385742e-08,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_70": {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Primary03",
+      "name": "한손검 작은방패 전사 3타",
+      "shape": "arc",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Primary03.DA_Attack_SwordBuckler_Primary03",
+      "center_world_cm": [
+        12567.5,
+        -235.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        102.5,
+        154.71546394566826,
+        0.0
+      ],
+      "feet_world_cm": [
+        12670.0,
+        -235.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          12465.0,
+          -389.71546394566826
+        ],
+        [
+          12670.0,
+          -80.28453605433174
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          12465.0,
+          -389.71546394566826
+        ],
+        [
+          12670.0,
+          -80.28453605433174
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016666660085320473,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    },
+    "Rogue10mSkillReviewStation_71": {
+      "id": "Sword and Buckler/DA_Attack_SwordBuckler_Special",
+      "name": "한손검 작은방패 전사 특수",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/SwordBuckler/DA_Attack_SwordBuckler_Special.DA_Attack_SwordBuckler_Special",
+      "center_world_cm": [
+        12567.5,
+        235.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        102.5,
+        52.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        12670.0,
+        235.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          12465.0,
+          182.99999999999997
+        ],
+        [
+          12670.0,
+          287.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          12465.0,
+          183.0
+        ],
+        [
+          12670.0,
+          287.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.01666664145886898,
+      "distinct_pulses_observed": 1,
+      "verified_queries_in_cycle": 1
+    }
+  },
+  "screenshots": {
+    "jab-neutral": {
+      "file": "jab-neutral.png",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "contact_layer_visible": false,
+      "camera_world_cm": [
+        -43.375,
+        -880.0,
+        395.375
+      ],
+      "request_world_seconds": 3.4450001954101026,
+      "phase_age_seconds": null,
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "file_finished_world_seconds": 3.4454168621159624
+    },
+    "jab-contact": {
+      "file": "jab-contact.png",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "contact_layer_visible": true,
+      "camera_world_cm": [
+        -43.375,
+        -880.0,
+        395.375
+      ],
+      "request_world_seconds": 3.5504168695479166,
+      "phase_age_seconds": 0.015000001061707735,
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "file_finished_world_seconds": 3.5508335362537764
+    },
+    "arc": {
+      "file": "arc.png",
+      "id": "Knuckle/DA_Attack_Knuckle_Special",
+      "contact_layer_visible": false,
+      "camera_world_cm": [
+        633.125,
+        -880.0,
+        395.375
+      ],
+      "request_world_seconds": 3.6458335429779254,
+      "phase_age_seconds": null,
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "file_finished_world_seconds": 3.646250209683785
+    },
+    "circle": {
+      "file": "circle.png",
+      "id": "Knuckle/DA_Attack_StoneFist_JumpSlam",
+      "contact_layer_visible": false,
+      "camera_world_cm": [
+        1218.0555555555557,
+        -501.11111111111114,
+        479.81944444444446
+      ],
+      "request_world_seconds": 3.741250216407934,
+      "phase_age_seconds": null,
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "file_finished_world_seconds": 3.741666883113794
+    },
+    "projectile-neutral": {
+      "file": "projectile-neutral.png",
+      "id": "Shuriken/DA_Attack_Shuriken_Primary01",
+      "contact_layer_visible": false,
+      "camera_world_cm": [
+        7744.166666666667,
+        1254.1666666666667,
+        1123.7083333333333
+      ],
+      "request_world_seconds": 3.836666889837943,
+      "phase_age_seconds": null,
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "file_finished_world_seconds": 3.837083556543803
+    },
+    "projectile-contact": {
+      "file": "projectile-contact.png",
+      "id": "Shuriken/DA_Attack_Shuriken_Primary01",
+      "contact_layer_visible": true,
+      "camera_world_cm": [
+        7744.166666666667,
+        1254.1666666666667,
+        1123.7083333333333
+      ],
+      "request_world_seconds": 3.932083563267952,
+      "phase_age_seconds": 0.015000001061707735,
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "file_finished_world_seconds": 3.9325002299738117
+    }
+  },
+  "validation": {
+    "input": "Programmatic D3D11 PIE at fixed 60 Hz",
+    "size_px": [
+      1280,
+      720
+    ],
+    "stations": 72,
+    "attack_stations": 70,
+    "movement_stations": 2,
+    "saved_map_cues": 190,
+    "max_phase_error_ms": 16.66666381061077,
+    "initial_failures": [
+      "Unreal resolved the relative QA script against the Engine/Binaries/Win64 directory. Use the absolute script path.",
+      "Variable-step cold D3D11 load compiled Niagara effects and delayed the first Jab pulse by 106 ms past its schedule. The fixed-60 Hz verification separates simulation timing from cold rendering stalls."
+    ]
+  }
+}

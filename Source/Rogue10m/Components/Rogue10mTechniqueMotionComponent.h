@@ -21,7 +21,7 @@ public:
 	URogue10mTechniqueMotionComponent();
 	static bool CanStart(const ARogue10mCharacter& Character, double Distance, double Duration, double ContactDelay);
 	bool StartAdvance(uint32 ExecutionId, const FVector& Direction, double Distance, double Duration, double ContactDelay,
-		UAnimInstance* AnimInstance, UAnimMontage* Montage, int32 MontageInstanceId);
+		UAnimInstance* AnimInstance, UAnimMontage* Montage, int32 MontageInstanceId, bool bEaseTravel = false);
 	void CancelAdvance();
 	bool IsAdvancing() const { return ActiveExecutionId != 0; }
 	uint32 GetExecutionId() const { return ActiveExecutionId; }

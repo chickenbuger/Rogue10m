@@ -17,6 +17,8 @@ SOURCE_CONTACT = CONTACT_FRAME / RATE
 MOTION_REVISION_TAG = "Rogue10m.KnuckleBoxingMotionRevision"
 MOTION_REVISION = "4"
 GROUNDED_OPENING_MOTION_REVISION = "7"
+COMBO_STEP_MOTION_REVISION = "8"
+COMBO_STEP_PROFILE_TAG = "Rogue10m.KnuckleComboStepProfile"
 FLURRY_MOTION_REVISION = "5"
 CHARGED_FLURRY_MOTION_REVISION = "6"
 FLURRY_UNCHARGED_FRAMES = 200
@@ -39,6 +41,11 @@ class GroundedOpening(NamedTuple):
     lead_travel_cm: float
     lead_lift_cm: float
     rear_heel_pitch_degrees: float
+
+
+class ComboStep(NamedTuple):
+    distance_cm: float
+    duration_fraction: float
 
 
 WEIGHT = {
@@ -105,6 +112,39 @@ def opening_footwork_phase(time, contact, duration):
     recovery = (time - contact) / (duration - contact)
     step = max(0.0, min(1.0, (recovery - 0.16) / 0.62))
     return 1.0 - smoothstep(step), 0.75 * math.sin(math.pi * step) ** 2, 1.0 - smoothstep(recovery / 0.35)
+
+
+def combo_step_profile(skill):
+    distance = float(prop(skill, "grounded_combo_step_distance"))
+    fraction = float(prop(skill, "grounded_combo_step_duration_fraction"))
+    if not math.isfinite(distance) or not 0.0 <= distance <= 60.0:
+        raise RuntimeError(f"Invalid grounded combo step distance on {skill.get_path_name()}")
+    if distance and (not math.isfinite(fraction) or not 0.2 <= fraction <= 1.0):
+        raise RuntimeError(f"Invalid grounded combo step duration on {skill.get_path_name()}")
+    return ComboStep(distance, fraction)
+
+
+def combo_capsule_travel(time, contact, step):
+    return step.distance_cm * smoothstep(time / (contact * step.duration_fraction)) if step.distance_cm else 0.0
+
+
+def combo_step_foot_offsets(time, contact, duration, step, side, footwork):
+    capsule = combo_capsule_travel(time, contact, step)
+    # The lead foot lands before the rear foot leaves the floor. Subtract the nominal
+    # capsule offset so the local IK anchors describe world-space plants during the step.
+    if side == "l":
+        stride = max(0.0, min(1.0, (time / contact - 0.06) / 0.47))
+        settle = max(0.0, min(1.0, ((time - contact) / (duration - contact) - 0.27) / 0.37))
+        planted = smoothstep(stride)
+        stance = planted - smoothstep(settle)
+        extra = footwork.lead_travel_cm if footwork.lead_travel_cm else 8.0
+        lead_lift = max(7.5, min(11.0, step.distance_cm * 0.31))
+        return unreal.Vector(max(footwork.lead_side_cm, 2.5) * stance,
+                             step.distance_cm * planted + extra * stance - capsule,
+                             lead_lift * math.sin(math.pi * stride) ** 2 + 2.75 * math.sin(math.pi * settle) ** 2)
+    catchup = max(0.0, min(1.0, (time / contact - 0.55) / 0.43))
+    return unreal.Vector(0.0, step.distance_cm * smoothstep(catchup) - capsule,
+                         max(4.0, min(7.0, step.distance_cm * 0.18)) * math.sin(math.pi * catchup) ** 2)
 
 
 def dot(a, b):
@@ -219,14 +259,16 @@ class BoxingPoses:
         if length(actual.translation - target.translation) > 0.08:
             raise RuntimeError(f"Boxing weight transfer displaced the {side} ankle")
 
-    def plant_opening_feet(self, sample, time, contact, duration, footwork):
+    def plant_opening_feet(self, sample, time, contact, duration, footwork, combo_step=None):
         math_library = unreal.MathLibrary
         travel, lift, pivot = opening_footwork_phase(time, contact, duration)
         for side in ("l", "r"):
             hip_at_ready, knee_at_ready, ankle_at_ready, ball_at_ready = self.ready_legs[side]
             thigh, calf, foot, ball = (f"{bone}_{side}" for bone in ("thigh", "calf", "foot", "ball"))
             ball_position = ball_at_ready.translation
-            if side == "l":
+            if combo_step and combo_step.distance_cm:
+                ball_position = ball_position + combo_step_foot_offsets(time, contact, duration, combo_step, side, footwork)
+            elif side == "l":
                 ball_position = ball_position + unreal.Vector(footwork.lead_side_cm * travel,
                                                               footwork.lead_travel_cm * travel, footwork.lead_lift_cm * lift)
             pitch, pitch_w = half_angle(-footwork.rear_heel_pitch_degrees * pivot if side == "r" else 0.0)
@@ -301,7 +343,8 @@ class BoxingPoses:
             upper_arm.rotation = math_library.quat_find_between_vectors(reach, lifted) * upper_arm.rotation
             sample[bone] = math_library.make_relative_transform(upper_arm, self.component(sample, self.parents[bone]))
 
-    def sample(self, time, contacts, hands, duration, tuning, uncharged_finisher_gap=0.0, footwork=None):
+    def sample(self, time, contacts, hands, duration, tuning, uncharged_finisher_gap=0.0, footwork=None,
+               combo_step=None):
         def turn_for(hand):
             return 1.0 if hand == "left" else -1.0
 
@@ -361,13 +404,14 @@ class BoxingPoses:
         if load > 1e-6 or drive > 1e-6:
             self.add_weight(sample, load, drive, turn, tuning, keep_source_feet=footwork is None)
         if footwork:
-            self.plant_opening_feet(sample, time, contacts[0], duration, footwork)
+            self.plant_opening_feet(sample, time, contacts[0], duration, footwork, combo_step)
         guard = min(1.0, load + 0.30 * max(0.0, 1.0 - drive))
         self.lift_guard(sample, tuning.guard_lift_cm * guard, final_open, held_charge)
         return sample
 
 
-def build_sequence(name, poses, contacts, hands, frames, existing=None, *, uncharged_finisher_gap=0.0):
+def build_sequence(name, poses, contacts, hands, frames, existing=None, *, uncharged_finisher_gap=0.0,
+                   combo_step=None):
     output = f"{OUTPUT}/A_KnuckleBoxing_{name}"
     asset = existing or unreal.EditorAssetLibrary.duplicate_asset(SOURCE[hands[0]], output)
     if not isinstance(asset, unreal.AnimSequence):
@@ -375,7 +419,8 @@ def build_sequence(name, poses, contacts, hands, frames, existing=None, *, uncha
     keys = {bone: ([], [], []) for bone in poses.bones}
     footwork = GROUNDED_OPENINGS.get(name)
     for frame in range(frames + 1):
-        sample = poses.sample(frame / RATE, contacts, hands, frames / RATE, WEIGHT[name], uncharged_finisher_gap, footwork)
+        sample = poses.sample(frame / RATE, contacts, hands, frames / RATE, WEIGHT[name], uncharged_finisher_gap,
+                              footwork, combo_step)
         for bone, (positions, rotations, scales) in keys.items():
             transform = sample[bone]
             positions.append(transform.translation)
@@ -529,17 +574,24 @@ def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
             frames = charged_frames
         if frames % 4 or contacts[0] <= 0.0 or contacts[-1] >= frames / RATE - 0.12:
             raise RuntimeError(f"Current hit count, duration or timing could not be preserved for {name}")
-        jobs.append((name, previous, old_contacts, contacts, hands, frames, interval, final_interval))
+        combo_step = combo_step_profile(skill)
+        if combo_step.distance_cm and name not in GROUNDED_OPENINGS:
+            raise RuntimeError(f"Grounded combo step requires a single opening strike: {name}")
+        jobs.append((name, previous, old_contacts, contacts, hands, frames, interval, final_interval, combo_step))
 
     result = []
     dirty_assets = []
     unreal.EditorAssetLibrary.make_directory(OUTPUT)
-    for name, previous, old_contacts, contacts, hands, frames, interval, final_interval in jobs:
+    for name, previous, old_contacts, contacts, hands, frames, interval, final_interval, combo_step in jobs:
         uncharged_gap = old_contacts[-1] - old_contacts[-2] if final_interval else 0.0
         if final_interval:
             target_revision = CHARGED_FLURRY_MOTION_REVISION
+        elif combo_step.distance_cm:
+            target_revision = COMBO_STEP_MOTION_REVISION
         else:
             target_revision = FLURRY_MOTION_REVISION if name == "Flurry" else GROUNDED_OPENING_MOTION_REVISION
+        profile_tag = (f"{combo_step.distance_cm:.6g},{combo_step.duration_fraction:.6g}"
+                       if combo_step.distance_cm else "")
         sequence_path = f"{OUTPUT}/A_KnuckleBoxing_{name}"
         montage_path = f"{OUTPUT}/AM_KnuckleBoxing_{name}"
         sequence_exists = unreal.EditorAssetLibrary.does_asset_exist(sequence_path)
@@ -554,12 +606,16 @@ def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
             sequence = require_asset(sequence_path, unreal.AnimSequence)
             montage = require_asset(montage_path, unreal.AnimMontage)
             revision = unreal.EditorAssetLibrary.get_metadata_tag(sequence, MOTION_REVISION_TAG)
-            if revision != target_revision:
+            existing_profile = unreal.EditorAssetLibrary.get_metadata_tag(sequence, COMBO_STEP_PROFILE_TAG)
+            if revision != target_revision or existing_profile != profile_tag:
                 source_tag = "; ".join(sources)
                 if final_interval:
                     accepted_revisions = (FLURRY_MOTION_REVISION,)
+                elif name == "Flurry":
+                    accepted_revisions = ("2", "3", MOTION_REVISION)
                 else:
-                    accepted_revisions = ("2", "3", MOTION_REVISION) if name == "Flurry" else ("", "3", MOTION_REVISION)
+                    accepted_revisions = ("", "3", MOTION_REVISION, GROUNDED_OPENING_MOTION_REVISION,
+                                          COMBO_STEP_MOTION_REVISION)
                 if (revision not in accepted_revisions or previous != montage
                         or any(unreal.EditorAssetLibrary.get_metadata_tag(asset, "Rogue10m.Source") != source_tag
                                for asset in (sequence, montage))):
@@ -567,7 +623,7 @@ def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
                 prior_frames = FLURRY_UNCHARGED_FRAMES if final_interval else frames
                 old_metrics = montage_metrics(montage, sequence, poses, old_contacts, hands, prior_frames / RATE)
                 sequence = build_sequence(name, poses, contacts, hands, frames, existing=sequence,
-                                          uncharged_finisher_gap=uncharged_gap)
+                                          uncharged_finisher_gap=uncharged_gap, combo_step=combo_step)
                 if final_interval:
                     extend_montage(montage, frames)
                     dirty_assets.append(montage)
@@ -575,7 +631,7 @@ def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
         else:
             if final_interval:
                 raise RuntimeError("Install the known Flurry boxing pair before extending its finisher")
-            sequence = build_sequence(name, poses, contacts, hands, frames)
+            sequence = build_sequence(name, poses, contacts, hands, frames, combo_step=combo_step)
             montage = build_montage(name, sequence, blend_in, blend_out)
         metrics = montage_metrics(montage, sequence, poses, contacts, hands, frames / RATE)
         if rebake and (final_interval or name in GROUNDED_OPENINGS):
@@ -586,15 +642,20 @@ def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
             # The installed montages retain their sequences and blend settings during a rebake.
             for asset in ((sequence,) if rebake else (sequence, montage)):
                 unreal.EditorAssetLibrary.set_metadata_tag(asset, "Rogue10m.Source", "; ".join(sources))
-                unreal.EditorAssetLibrary.set_metadata_tag(asset, "Rogue10m.Usage", "Knuckle boxing; fixed capsule and aligned contacts")
+                unreal.EditorAssetLibrary.set_metadata_tag(asset, "Rogue10m.Usage", "Knuckle boxing; fixed animation root and aligned contacts")
                 if asset == sequence:
                     unreal.EditorAssetLibrary.set_metadata_tag(asset, MOTION_REVISION_TAG, target_revision)
+                    if profile_tag:
+                        unreal.EditorAssetLibrary.set_metadata_tag(asset, COMBO_STEP_PROFILE_TAG, profile_tag)
+                    elif sequence_exists and existing_profile:
+                        unreal.EditorAssetLibrary.remove_metadata_tag(asset, COMBO_STEP_PROFILE_TAG)
                 dirty_assets.append(asset)
         result.append({"montage": montage, "sequence": sequence, "contact_times": contacts,
                        "hands": [f"hand_{hand[0]}" for hand in hands], "hit_interval": interval,
                        "final_hit_interval": final_interval,
                        "sources": sources, "metrics": metrics, "duration": frames / RATE,
-                       "source_contact_seconds": SOURCE_CONTACT, "motion_revision": target_revision})
+                       "source_contact_seconds": SOURCE_CONTACT, "motion_revision": target_revision,
+                       "combo_step": combo_step})
     for asset in dirty_assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError(f"Could not save {asset.get_path_name()}")
