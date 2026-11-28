@@ -1,0 +1,871 @@
+{
+  "baseline_commit": "45e6cef6264f667079bf3eebe752319ca11b6e2d",
+  "device": "D3D11, 1280x720, fixed 60 Hz, PIE",
+  "input": "programmatic K and G press and release through the PIE PlayerController input path",
+  "passed": true,
+  "capture_count": 18,
+  "errors_in_author_and_review_logs": 0,
+  "exact_release_package_sha256": "774d9093849f5d281020d820f4dbc508622b15eb0d5ede74a09e3bef5027ac09",
+  "niagara_compile": {
+    "status": "UpToDate",
+    "errors": 0,
+    "warnings": 0
+  },
+  "niagara_layers": {
+    "DirectionalBurst": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.SM_KnuckleFlurryTravelingFront",
+      "scale": {
+        "x": 1,
+        "y": 1.16,
+        "z": 1.02
+      },
+      "spawn_seconds": 0.004000000189989805,
+      "lifetime_seconds": 0.10199999809265137,
+      "input_color": {
+        "r": 9.100000381469727,
+        "g": 7.300000190734863,
+        "b": 4.650000095367432,
+        "a": 0.9399999976158142
+      }
+    },
+    "JadeCurrent": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.SM_KnuckleFlurryTravelingFront",
+      "scale": {
+        "x": 1.06,
+        "y": 1.96,
+        "z": 1.88
+      },
+      "spawn_seconds": 0.017000000923871994,
+      "lifetime_seconds": 0.12099999934434891,
+      "input_color": {
+        "r": 8.649999618530273,
+        "g": 5.650000095367432,
+        "b": 2.200000047683716,
+        "a": 0.9300000071525574
+      }
+    },
+    "TravelingFrontOuter": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.SM_KnuckleFlurryTravelingFront",
+      "scale": {
+        "x": 1.16,
+        "y": 2.38,
+        "z": 2.25
+      },
+      "spawn_seconds": 0.032999999821186066,
+      "lifetime_seconds": 0.12800000607967377,
+      "input_color": {
+        "r": 7.349999904632568,
+        "g": 3.380000114440918,
+        "b": 0.7599999904632568,
+        "a": 0.8700000047683716
+      }
+    },
+    "PressureWake": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.SM_KnuckleFlurryPressureWake",
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "spawn_seconds": 0.01899999938905239,
+      "lifetime_seconds": 0.14000000059604645,
+      "input_color": {
+        "r": 0.5699999928474426,
+        "g": 1.2699999809265137,
+        "b": 3.240000009536743,
+        "a": 0.6399999856948853
+      }
+    },
+    "ReleaseCore": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.SM_KnuckleFlurryPressureWake",
+      "scale": {
+        "x": 0.9,
+        "y": 1.35,
+        "z": 1.19
+      },
+      "spawn_seconds": 0.02800000086426735,
+      "lifetime_seconds": 0.09399999678134918,
+      "input_color": {
+        "r": 7.5,
+        "g": 5.849999904632568,
+        "b": 3.4000000953674316,
+        "a": 0.7200000286102295
+      }
+    },
+    "StormStroke": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream.SM_KnuckleFlurryTravelingStream",
+      "scale": {
+        "x": 1.09,
+        "y": 1.82,
+        "z": 1.3
+      },
+      "spawn_seconds": 0.00800000037997961,
+      "lifetime_seconds": 0.15700000524520874,
+      "input_color": {
+        "r": 2.6500000953674316,
+        "g": 3.680000066757202,
+        "b": 5.050000190734863,
+        "a": 0.9100000262260437
+      }
+    }
+  },
+  "early_finisher_orbit": {
+    "world_seconds": 4.783333582803607,
+    "age_since_fifth_hit_seconds": 0.7000000365078449,
+    "seconds_until_charge_end": 0.8044134186750109,
+    "normalized_progress": 0.19237534158653932,
+    "component": "MeleeVfxMesh",
+    "section": 5,
+    "triangles": 496,
+    "bounds_world_cm": [
+      [
+        -346.6684151043129,
+        1018.1627700731535,
+        58.93479354743635
+      ],
+      [
+        -206.50736739620532,
+        1214.987969126376,
+        175.54743288526728
+      ]
+    ],
+    "size_cm": [
+      140.16104770810756,
+      196.82519905322238,
+      116.61263933783093
+    ],
+    "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+    "center_world_cm": [
+      -276.5878912502591,
+      1116.5753695997646,
+      117.24111321635182
+    ],
+    "torso_world_cm": [
+      -277.79435392938603,
+      1120.1177422811566,
+      115.18920086435443
+    ],
+    "right_hand_world_cm": [
+      -281.01022162716976,
+      1079.7874294204353,
+      146.87742165996676
+    ],
+    "torso_horizontal_distance_cm": 3.742186046951462,
+    "right_hand_distance_cm": 47.44702653239233
+  },
+  "range_size_cm": [
+    165.0,
+    88.0
+  ],
+  "range_toggle": {
+    "off_beat": 2,
+    "off_counts": [
+      16,
+      16
+    ],
+    "still_hidden_after_cut": 0,
+    "on_beat": 0,
+    "on_counts": [
+      16,
+      16
+    ]
+  },
+  "cancellation": {
+    "requested_world_seconds": 18.807500981201883,
+    "planned_final_world_seconds": 19.028874250028323,
+    "triangles_before": 496,
+    "pulse_counts_before": [
+      23,
+      23
+    ],
+    "cleared_world_seconds": 18.840834316273686,
+    "verified_until_world_seconds": 19.157500999455806,
+    "triangles_after": 0,
+    "pulse_counts_after": [
+      23,
+      23
+    ]
+  },
+  "timing": [
+    {
+      "skill": "DA_Attack_Knuckle_Primary01",
+      "shots": [
+        0.5666666962206364
+      ],
+      "range_pulses": [
+        0.5666666962206364
+      ],
+      "observed_duration_seconds": 1.7166667561978102
+    },
+    {
+      "skill": "DA_Attack_Knuckle_Primary02",
+      "shots": [
+        1.8333334289491177
+      ],
+      "range_pulses": [
+        1.8333334289491177
+      ],
+      "observed_duration_seconds": 0.8500000443309546
+    },
+    {
+      "skill": "DA_Attack_Knuckle_Primary03",
+      "shots": [
+        2.7166668083518744,
+        3.0333334915339947,
+        3.366666842252016,
+        3.7000001929700375,
+        4.033333543688059,
+        5.533333621919155
+      ],
+      "range_pulses": [
+        2.7166668083518744,
+        3.0333334915339947,
+        3.366666842252016,
+        3.7000001929700375,
+        4.033333543688059,
+        5.533333621919155
+      ],
+      "observed_duration_seconds": 4.166666883975267
+    }
+  ],
+  "final_contact": {
+    "authored_pose_seconds": 1.8602000067710875,
+    "observed_pose_seconds": 1.868269920349121
+  },
+  "samples": {
+    "flurry-orbit-late": {
+      "requested_world_seconds": 12.236667304998264,
+      "completed_world_seconds": 12.237083971704124,
+      "last_reaction_age_seconds": 1.4175000739633106,
+      "attacker_pose": {
+        "animation_position_seconds": 1.7655047178268433,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -279.0210634814221,
+            1119.6506511022508,
+            89.56828853195532
+          ],
+          "spine_05": [
+            -283.1160952444994,
+            1119.2235711283615,
+            134.69031978006896
+          ],
+          "hand_l": [
+            -309.079831851084,
+            1143.9162947891818,
+            135.04112818249212
+          ],
+          "hand_r": [
+            -302.2714293206228,
+            1079.973839779258,
+            135.11837726038516
+          ],
+          "foot_l": [
+            -323.7159038676912,
+            1159.9413718967107,
+            25.412347788589123
+          ],
+          "foot_r": [
+            -235.68967413939566,
+            1079.9049095212297,
+            30.298848123581443
+          ],
+          "ball_l": [
+            -335.77441096071686,
+            1151.8238011335109,
+            17.02758972593816
+          ],
+          "ball_r": [
+            -242.67398154061803,
+            1068.173948782836,
+            20.54123757902702
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.5147356080207,
+            425.1979417067308
+          ],
+          "foot_r": [
+            445.34393192108666,
+            446.41104613535504
+          ],
+          "ball_l": [
+            594.6719861739974,
+            444.87907093657543
+          ],
+          "ball_r": [
+            445.98515321798186,
+            470.1369643352441
+          ]
+        }
+      },
+      "right_hand_shift_vs_base_cm": 0.0,
+      "orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 496,
+        "bounds_world_cm": [
+          [
+            -318.36175945536013,
+            1064.1995324600286,
+            122.39843497289954
+          ],
+          [
+            -286.41704564467295,
+            1100.6740815254414,
+            145.1211602268999
+          ]
+        ],
+        "size_cm": [
+          31.944713810687176,
+          36.4745490654127,
+          22.722725254000352
+        ],
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+        "center_world_cm": [
+          -302.38940255001654,
+          1082.436806992735,
+          133.7597975998997
+        ],
+        "torso_world_cm": [
+          -281.2733309511146,
+          1119.4157571166118,
+          114.38540571841783
+        ],
+        "right_hand_world_cm": [
+          -302.2714293206228,
+          1079.973839779258,
+          135.11837726038516
+        ],
+        "torso_horizontal_distance_cm": 42.58322712094656,
+        "right_hand_distance_cm": 2.8152910811141583,
+        "seconds_until_charge_end": 0.08691338121954528,
+        "normalized_progress": 0.9292278785612228
+      },
+      "niagara_launch": null
+    },
+    "flurry-release-onset": {
+      "requested_world_seconds": 12.33750064362539,
+      "completed_world_seconds": 12.33791731033125,
+      "last_reaction_age_seconds": 0.01666666753590107,
+      "attacker_pose": {
+        "animation_position_seconds": 1.8905383348464966,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -287.7535717295182,
+            1115.3225388379851,
+            92.76865435435394
+          ],
+          "spine_05": [
+            -295.2959496160322,
+            1113.0074343793633,
+            137.11503808070051
+          ],
+          "hand_l": [
+            -300.42357178441705,
+            1129.5791608389438,
+            131.80719190941295
+          ],
+          "hand_r": [
+            -364.93610905919587,
+            1114.8700525895674,
+            116.2672198231439
+          ],
+          "foot_l": [
+            -323.45616120868704,
+            1160.9978191514388,
+            23.789009226068593
+          ],
+          "foot_r": [
+            -243.7431963864743,
+            1072.308053216517,
+            31.456707624747885
+          ],
+          "ball_l": [
+            -335.77413302087854,
+            1151.8236492542596,
+            17.02817397374577
+          ],
+          "ball_r": [
+            -250.23658286106723,
+            1059.7796260579858,
+            22.37478061091164
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.7987346377749,
+            426.6989081568972
+          ],
+          "foot_r": [
+            448.91650832794306,
+            452.0553534693972
+          ],
+          "ball_l": [
+            594.6715819049159,
+            444.8783233462001
+          ],
+          "ball_r": [
+            448.48004932082796,
+            475.545715693186
+          ]
+        }
+      },
+      "right_hand_shift_vs_base_cm": 0.0,
+      "orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 0
+      },
+      "niagara_launch": {
+        "advanced_simulation": false,
+        "status": "captured",
+        "emitters": {
+          "DirectionalBurst": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              19.383570006095162
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.6578561067581177,
+                0.6578561067581177
+              ]
+            ]
+          },
+          "JadeCurrent": {
+            "live_particle_count": 0,
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          },
+          "StormStroke": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              0.4311145411080018
+            ],
+            "particle_scales": [
+              [
+                0.33287423849105835,
+                0.6361132264137268,
+                0.29821833968162537
+              ]
+            ]
+          },
+          "TravelingFrontOuter": {
+            "live_particle_count": 0,
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          },
+          "PressureWake": {
+            "live_particle_count": 0,
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          },
+          "ReleaseCore": {
+            "live_particle_count": 0,
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          }
+        }
+      }
+    },
+    "flurry-contact": {
+      "requested_world_seconds": 12.371250645403052,
+      "completed_world_seconds": 12.371667312108912,
+      "last_reaction_age_seconds": 0.050416669313563034,
+      "attacker_pose": {
+        "animation_position_seconds": 1.932388424873352,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -287.50683987504806,
+            1115.3518225025778,
+            92.62617951092346
+          ],
+          "spine_05": [
+            -295.98062975227685,
+            1113.7786849651868,
+            136.77674780086414
+          ],
+          "hand_l": [
+            -301.21317594125196,
+            1130.573522693839,
+            130.29356121770167
+          ],
+          "hand_r": [
+            -364.34546302122726,
+            1118.3193014476835,
+            114.49437414920905
+          ],
+          "foot_l": [
+            -323.49606643819703,
+            1160.8991303902947,
+            23.995543204932495
+          ],
+          "foot_r": [
+            -243.17423149426938,
+            1074.3746051509502,
+            29.10772978885578
+          ],
+          "ball_l": [
+            -335.7729407513139,
+            1151.8251572380432,
+            17.027897655003194
+          ],
+          "ball_r": [
+            -248.2283980634627,
+            1059.3524825505274,
+            23.59427478056745
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.7877688389392,
+            426.48795765532543
+          ],
+          "foot_r": [
+            449.8509257761966,
+            453.8564937072393
+          ],
+          "ball_l": [
+            594.671076568564,
+            444.87741323617786
+          ],
+          "ball_r": [
+            445.90596701164293,
+            473.5152602336816
+          ]
+        }
+      },
+      "right_hand_shift_vs_base_cm": 0.0,
+      "orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 0
+      },
+      "niagara_launch": {
+        "advanced_simulation": false,
+        "status": "captured",
+        "emitters": {
+          "DirectionalBurst": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              27.27094618851719
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.9028904438018799,
+                0.9028904438018799
+              ]
+            ]
+          },
+          "JadeCurrent": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              79.04444083884474
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.8162915110588074,
+                0.8162915110588074
+              ]
+            ]
+          },
+          "StormStroke": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              2.0908235987440085
+            ],
+            "particle_scales": [
+              [
+                0.6299722790718079,
+                0.7981666922569275,
+                0.6107500791549683
+              ]
+            ]
+          },
+          "TravelingFrontOuter": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              129.4218265688549
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.7042810916900635,
+                0.7042810916900635
+              ]
+            ]
+          },
+          "PressureWake": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              6.460916949182715
+            ],
+            "particle_scales": [
+              [
+                0.8800169229507446,
+                0.7733559608459473,
+                0.8042619824409485
+              ]
+            ]
+          },
+          "ReleaseCore": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              29.606918915944092
+            ],
+            "particle_scales": [
+              [
+                0.806013286113739,
+                0.7362445592880249,
+                0.7655507326126099
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "flurry-release": {
+      "requested_world_seconds": 12.421667314716615,
+      "completed_world_seconds": 12.422083981422475,
+      "last_reaction_age_seconds": 0.10083333862712607,
+      "attacker_pose": {
+        "animation_position_seconds": 1.9949052333831787,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -287.0379036413179,
+            1115.4869693818125,
+            92.47063802799843
+          ],
+          "spine_05": [
+            -295.97582530071656,
+            1114.4468739643958,
+            136.512258280127
+          ],
+          "hand_l": [
+            -301.9989765204481,
+            1131.1498957434248,
+            128.9986737054668
+          ],
+          "hand_r": [
+            -359.44719723303086,
+            1122.106645114804,
+            112.22333253515434
+          ],
+          "foot_l": [
+            -323.643483190216,
+            1160.605191960733,
+            24.59544250859767
+          ],
+          "foot_r": [
+            -238.98884451465756,
+            1076.583281831831,
+            30.372490818679992
+          ],
+          "ball_l": [
+            -335.7760072959584,
+            1151.822430101721,
+            17.027637732523992
+          ],
+          "ball_r": [
+            -245.47233010398492,
+            1063.6697913791136,
+            21.839429691495845
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.7860001617076,
+            425.88725253675113
+          ],
+          "foot_r": [
+            446.69550452781374,
+            449.418439695821
+          ],
+          "ball_l": [
+            594.6730473803364,
+            444.8803385898206
+          ],
+          "ball_r": [
+            445.92668580206987,
+            472.2132503351516
+          ]
+        }
+      },
+      "right_hand_shift_vs_base_cm": 0.0,
+      "orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 0
+      },
+      "niagara_launch": {
+        "advanced_simulation": false,
+        "status": "captured",
+        "emitters": {
+          "DirectionalBurst": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              39.05332233696451
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "JadeCurrent": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              93.10060404631612
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.9976876378059387,
+                0.9976876378059387
+              ]
+            ]
+          },
+          "StormStroke": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              4.570142229270855
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "TravelingFrontOuter": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              145.5450814331005
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.9483109712600708,
+                0.9483109712600708
+              ]
+            ]
+          },
+          "PressureWake": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              16.79633339536189
+            ],
+            "particle_scales": [
+              [
+                1.0372262001037598,
+                0.982968270778656,
+                0.9852907657623291
+              ]
+            ]
+          },
+          "ReleaseCore": {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              44.489920037345804
+            ],
+            "particle_scales": [
+              [
+                1.059999942779541,
+                1.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "flurry-aftermath": {
+      "requested_world_seconds": 12.67291732787271,
+      "completed_world_seconds": 12.67333399457857,
+      "last_reaction_age_seconds": 0.3520833517832216,
+      "attacker_pose": {
+        "animation_position_seconds": 2.3064541816711426,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -278.2338420843407,
+            1118.5106292420655,
+            96.73916059456162
+          ],
+          "spine_05": [
+            -276.7876202320668,
+            1117.973785360916,
+            142.24873947077
+          ],
+          "hand_l": [
+            -306.40629137852363,
+            1121.6675327298565,
+            135.66142579727227
+          ],
+          "hand_r": [
+            -293.8494891549132,
+            1102.3744762641604,
+            135.69106227909003
+          ],
+          "foot_l": [
+            -311.84723573212807,
+            1147.7305036420023,
+            28.315178197986597
+          ],
+          "foot_r": [
+            -242.14673367974157,
+            1112.9951398178762,
+            23.86312719945802
+          ],
+          "ball_l": [
+            -323.6421713296296,
+            1138.3230207793044,
+            20.967697227195835
+          ],
+          "ball_r": [
+            -247.0800083010781,
+            1098.7031624325098,
+            16.582389792687387
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            566.4917529107374,
+            425.74953338803624
+          ],
+          "foot_r": [
+            473.418903622251,
+            435.70558446398854
+          ],
+          "ball_l": [
+            574.5820363033636,
+            444.9192457932692
+          ],
+          "ball_r": [
+            470.390625,
+            456.31034535063793
+          ]
+        }
+      },
+      "right_hand_shift_vs_base_cm": 0.0,
+      "orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 0
+      },
+      "niagara_launch": null
+    }
+  }
+}

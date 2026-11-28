@@ -1,0 +1,1002 @@
+{
+  "passes_native_cadence_exactly": true,
+  "frame_fields_compared": [
+    "world_seconds",
+    "beat",
+    "beat_elapsed_seconds",
+    "motion_elapsed_seconds",
+    "animation_position_seconds",
+    "view_eye_cm",
+    "reaction_and_range_counts"
+  ],
+  "native_frames": 403,
+  "sample_rate_hz": 60,
+  "native_viewport_scan": [
+    {
+      "crop_ffmpeg_whxy": "16:16:20:20",
+      "min_average_luma": 115.258,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    },
+    {
+      "crop_ffmpeg_whxy": "572:46:92:13",
+      "min_average_luma": 134.646,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    }
+  ],
+  "protected_native_frames": 67,
+  "protected_asset_sha256": {
+    "flurry_package_sha256": "221600563e7e4919dfa5621c088a05bcfe19634127a8a60de79206e483675ef4",
+    "cross_launch_sha256": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+    "cross_impact_sha256": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8"
+  },
+  "finisher_effect_sha256_before_after": [
+    "a7a8c1ab895d6f4b463d6fa51e7d7673dda5afb65fcfad9d448a30099aea1d6b",
+    "774d9093849f5d281020d820f4dbc508622b15eb0d5ede74a09e3bef5027ac09"
+  ],
+  "native_orbit_mature_calibration": {
+    "pixels": 881,
+    "width_height_px": [
+      94,
+      85
+    ]
+  },
+  "first_full_orbit_before_after": [
+    {
+      "file": "frame_0295.png",
+      "clip_seconds": 4.9166669230908155,
+      "after_fifth_seconds": 0.9000000469386578,
+      "before_final_seconds": 0.6000000312924385,
+      "gold": {
+        "pixels": 968,
+        "dense_bounds_px": [
+          255,
+          98,
+          342,
+          187
+        ],
+        "p02_p98_bounds_px": [
+          257,
+          99,
+          339,
+          181
+        ],
+        "width_height_p02_p98_px": [
+          83,
+          83
+        ],
+        "centroid_px": [
+          291.9721074380165,
+          129.96074380165288
+        ]
+      }
+    },
+    {
+      "file": "frame_0274.png",
+      "clip_seconds": 4.566666904836893,
+      "after_fifth_seconds": 0.5500000286847353,
+      "before_final_seconds": 0.950000049546361,
+      "gold": {
+        "pixels": 464,
+        "dense_bounds_px": [
+          261,
+          101,
+          343,
+          189
+        ],
+        "p02_p98_bounds_px": [
+          262,
+          102,
+          341,
+          187
+        ],
+        "width_height_p02_p98_px": [
+          80,
+          86
+        ],
+        "centroid_px": [
+          280.8103448275862,
+          125.90086206896552
+        ]
+      }
+    }
+  ],
+  "canonical_release_before_after": {
+    "flurry-release-onset": {
+      "age_seconds": [
+        0.01666666753590107,
+        0.01666666753590107
+      ],
+      "before_after": [
+        {
+          "core_white_gold": {
+            "pixels": 6780,
+            "width_height_p02_p98_px": [
+              146,
+              89
+            ],
+            "centroid_px": [
+              593.6446902654867,
+              332.28657817109143
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 923,
+              "width_height_p02_p98_px": [
+                62,
+                83
+              ],
+              "centroid_px": [
+                709.6381365113759,
+                328.75622968580717
+              ]
+            },
+            "white_gold": {
+              "pixels": 2326,
+              "width_height_p02_p98_px": [
+                82,
+                106
+              ],
+              "centroid_px": [
+                699.1620808254514,
+                339.74849527085127
+              ]
+            },
+            "blue": {
+              "pixels": 1077,
+              "width_height_p02_p98_px": [
+                75,
+                55
+              ],
+              "centroid_px": [
+                694.9368616527391,
+                374.67966573816153
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 923,
+            "760:850": 0,
+            "850:960": 0,
+            "960:1080": 0
+          },
+          "launch_particle_readback": {
+            "system_age_seconds": 0.03333333507180214,
+            "emitters": {
+              "DirectionalBurst": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  19.383570006095162
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.6196774244308472,
+                    0.6196774244308472
+                  ]
+                ]
+              },
+              "JadeCurrent": {
+                "live_particle_count": 0,
+                "axial_positions_from_launch_cm": [],
+                "particle_scales": []
+              },
+              "TravelingFrontOuter": {
+                "live_particle_count": 0,
+                "axial_positions_from_launch_cm": [],
+                "particle_scales": []
+              },
+              "PressureWake": {
+                "live_particle_count": 0,
+                "axial_positions_from_launch_cm": [],
+                "particle_scales": []
+              }
+            }
+          }
+        },
+        {
+          "core_white_gold": {
+            "pixels": 7384,
+            "width_height_p02_p98_px": [
+              146,
+              87
+            ],
+            "centroid_px": [
+              597.2449891657639,
+              332.9366197183099
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 338,
+              "width_height_p02_p98_px": [
+                75,
+                114
+              ],
+              "centroid_px": [
+                711.292899408284,
+                312.3609467455621
+              ]
+            },
+            "white_gold": {
+              "pixels": 3811,
+              "width_height_p02_p98_px": [
+                88,
+                139
+              ],
+              "centroid_px": [
+                701.0453949094726,
+                346.8247179218053
+              ]
+            },
+            "blue": {
+              "pixels": 286,
+              "width_height_p02_p98_px": [
+                65,
+                103
+              ],
+              "centroid_px": [
+                703.8006993006993,
+                378.7937062937063
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 338,
+            "760:850": 0,
+            "850:960": 0,
+            "960:1080": 0
+          },
+          "launch_particle_readback": {
+            "system_age_seconds": 0.03333333507180214,
+            "emitters": {
+              "DirectionalBurst": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  19.383570006095162
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.6578561067581177,
+                    0.6578561067581177
+                  ]
+                ]
+              },
+              "JadeCurrent": {
+                "live_particle_count": 0,
+                "axial_positions_from_launch_cm": [],
+                "particle_scales": []
+              },
+              "TravelingFrontOuter": {
+                "live_particle_count": 0,
+                "axial_positions_from_launch_cm": [],
+                "particle_scales": []
+              },
+              "PressureWake": {
+                "live_particle_count": 0,
+                "axial_positions_from_launch_cm": [],
+                "particle_scales": []
+              },
+              "ReleaseCore": {
+                "live_particle_count": 0,
+                "axial_positions_from_launch_cm": [],
+                "particle_scales": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    "flurry-contact": {
+      "age_seconds": [
+        0.050416669313563034,
+        0.050416669313563034
+      ],
+      "before_after": [
+        {
+          "core_white_gold": {
+            "pixels": 3708,
+            "width_height_p02_p98_px": [
+              151,
+              80
+            ],
+            "centroid_px": [
+              603.4101941747573,
+              334.25188781014026
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 3656,
+              "width_height_p02_p98_px": [
+                178,
+                168
+              ],
+              "centroid_px": [
+                776.9803063457331,
+                337.50875273522973
+              ]
+            },
+            "white_gold": {
+              "pixels": 9232,
+              "width_height_p02_p98_px": [
+                191,
+                170
+              ],
+              "centroid_px": [
+                754.3905979202773,
+                358.05773396880414
+              ]
+            },
+            "blue": {
+              "pixels": 6060,
+              "width_height_p02_p98_px": [
+                155,
+                127
+              ],
+              "centroid_px": [
+                735.3214521452145,
+                360.87722772277226
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 1425,
+            "760:850": 1969,
+            "850:960": 262,
+            "960:1080": 0
+          },
+          "launch_particle_readback": {
+            "system_age_seconds": 0.06708333641290665,
+            "emitters": {
+              "DirectionalBurst": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  27.27094306046546
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.9189488887786865,
+                    0.9189488887786865
+                  ]
+                ]
+              },
+              "JadeCurrent": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  79.04444083884474
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.845056414604187,
+                    0.845056414604187
+                  ]
+                ]
+              },
+              "TravelingFrontOuter": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  129.4218265688549
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.7172747254371643,
+                    0.7172747254371643
+                  ]
+                ]
+              },
+              "PressureWake": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  6.460916949182715
+                ],
+                "particle_scales": [
+                  [
+                    0.8800169229507446,
+                    0.7733559608459473,
+                    0.8042619824409485
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "core_white_gold": {
+            "pixels": 4530,
+            "width_height_p02_p98_px": [
+              150,
+              100
+            ],
+            "centroid_px": [
+              609.1037527593819,
+              331.4562913907285
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 3142,
+              "width_height_p02_p98_px": [
+                177,
+                182
+              ],
+              "centroid_px": [
+                795.2243793761935,
+                333.71705919796307
+              ]
+            },
+            "white_gold": {
+              "pixels": 14875,
+              "width_height_p02_p98_px": [
+                197,
+                180
+              ],
+              "centroid_px": [
+                750.3032605042017,
+                345.1658487394958
+              ]
+            },
+            "blue": {
+              "pixels": 1401,
+              "width_height_p02_p98_px": [
+                137,
+                78
+              ],
+              "centroid_px": [
+                750.3932905067809,
+                343.8144182726624
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 745,
+            "760:850": 1912,
+            "850:960": 485,
+            "960:1080": 0
+          },
+          "launch_particle_readback": {
+            "system_age_seconds": 0.06708333641290665,
+            "emitters": {
+              "DirectionalBurst": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  27.27094618851719
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.9028904438018799,
+                    0.9028904438018799
+                  ]
+                ]
+              },
+              "JadeCurrent": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  79.04444083884474
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.8162915110588074,
+                    0.8162915110588074
+                  ]
+                ]
+              },
+              "TravelingFrontOuter": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  129.4218265688549
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.7042810916900635,
+                    0.7042810916900635
+                  ]
+                ]
+              },
+              "PressureWake": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  6.460916949182715
+                ],
+                "particle_scales": [
+                  [
+                    0.8800169229507446,
+                    0.7733559608459473,
+                    0.8042619824409485
+                  ]
+                ]
+              },
+              "ReleaseCore": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  29.606918915944092
+                ],
+                "particle_scales": [
+                  [
+                    0.806013286113739,
+                    0.7362445592880249,
+                    0.7655507326126099
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "flurry-release": {
+      "age_seconds": [
+        0.10083333862712607,
+        0.10083333862712607
+      ],
+      "before_after": [
+        {
+          "core_white_gold": {
+            "pixels": 1878,
+            "width_height_p02_p98_px": [
+              153,
+              115
+            ],
+            "centroid_px": [
+              593.2486687965921,
+              334.07294994675186
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 1654,
+              "width_height_p02_p98_px": [
+                118,
+                174
+              ],
+              "centroid_px": [
+                856.6058041112454,
+                303.2684401451028
+              ]
+            },
+            "white_gold": {
+              "pixels": 5522,
+              "width_height_p02_p98_px": [
+                239,
+                191
+              ],
+              "centroid_px": [
+                796.0123143788483,
+                358.6792828685259
+              ]
+            },
+            "blue": {
+              "pixels": 7866,
+              "width_height_p02_p98_px": [
+                183,
+                125
+              ],
+              "centroid_px": [
+                755.1661581489957,
+                353.1113653699466
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 0,
+            "760:850": 704,
+            "850:960": 950,
+            "960:1080": 0
+          },
+          "launch_particle_readback": {
+            "system_age_seconds": 0.11749999970197678,
+            "emitters": {
+              "DirectionalBurst": {
+                "live_particle_count": 0,
+                "axial_positions_from_launch_cm": [],
+                "particle_scales": []
+              },
+              "JadeCurrent": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  93.10060404631612
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                ]
+              },
+              "TravelingFrontOuter": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  145.5450814331005
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.997319221496582,
+                    0.997319221496582
+                  ]
+                ]
+              },
+              "PressureWake": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  16.79633339536189
+                ],
+                "particle_scales": [
+                  [
+                    1.0372262001037598,
+                    0.982968270778656,
+                    0.9852907657623291
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "core_white_gold": {
+            "pixels": 2057,
+            "width_height_p02_p98_px": [
+              153,
+              109
+            ],
+            "centroid_px": [
+              598.1477880408362,
+              336.40009722897423
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 4841,
+              "width_height_p02_p98_px": [
+                223,
+                199
+              ],
+              "centroid_px": [
+                813.2069820285066,
+                304.4519727329064
+              ]
+            },
+            "white_gold": {
+              "pixels": 14034,
+              "width_height_p02_p98_px": [
+                238,
+                207
+              ],
+              "centroid_px": [
+                780.3350434658686,
+                350.7940715405444
+              ]
+            },
+            "blue": {
+              "pixels": 3523,
+              "width_height_p02_p98_px": [
+                182,
+                95
+              ],
+              "centroid_px": [
+                757.1586715867159,
+                342.6996877661084
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 1138,
+            "760:850": 2083,
+            "850:960": 1620,
+            "960:1080": 0
+          },
+          "launch_particle_readback": {
+            "system_age_seconds": 0.11749999970197678,
+            "emitters": {
+              "DirectionalBurst": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  39.05332233696451
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                ]
+              },
+              "JadeCurrent": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  93.10060404631612
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.9976876378059387,
+                    0.9976876378059387
+                  ]
+                ]
+              },
+              "TravelingFrontOuter": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  145.5450814331005
+                ],
+                "particle_scales": [
+                  [
+                    1.0,
+                    0.9483109712600708,
+                    0.9483109712600708
+                  ]
+                ]
+              },
+              "PressureWake": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  16.79633339536189
+                ],
+                "particle_scales": [
+                  [
+                    1.0372262001037598,
+                    0.982968270778656,
+                    0.9852907657623291
+                  ]
+                ]
+              },
+              "ReleaseCore": {
+                "live_particle_count": 1,
+                "axial_positions_from_launch_cm": [
+                  44.489920037345804
+                ],
+                "particle_scales": [
+                  [
+                    1.059999942779541,
+                    1.0,
+                    1.0
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "flurry-follow-through": {
+      "age_seconds": [
+        0.16791667547659017,
+        0.16791667547659017
+      ],
+      "before_after": [
+        {
+          "core_white_gold": {
+            "pixels": 805,
+            "width_height_p02_p98_px": [
+              153,
+              120
+            ],
+            "centroid_px": [
+              568.8459627329192,
+              346.7826086956522
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 0,
+              "width_height_p02_p98_px": null,
+              "centroid_px": null
+            },
+            "white_gold": {
+              "pixels": 61,
+              "width_height_p02_p98_px": [
+                94,
+                95
+              ],
+              "centroid_px": [
+                676.7868852459017,
+                264.8688524590164
+              ]
+            },
+            "blue": {
+              "pixels": 89,
+              "width_height_p02_p98_px": [
+                39,
+                72
+              ],
+              "centroid_px": [
+                737.8089887640449,
+                332.70786516853934
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 0,
+            "760:850": 0,
+            "850:960": 0,
+            "960:1080": 0
+          },
+          "launch_particle_readback": null
+        },
+        {
+          "core_white_gold": {
+            "pixels": 783,
+            "width_height_p02_p98_px": [
+              154,
+              120
+            ],
+            "centroid_px": [
+              567.0459770114943,
+              346.7369093231162
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 0,
+              "width_height_p02_p98_px": null,
+              "centroid_px": null
+            },
+            "white_gold": {
+              "pixels": 73,
+              "width_height_p02_p98_px": [
+                93,
+                94
+              ],
+              "centroid_px": [
+                692.972602739726,
+                275.73972602739724
+              ]
+            },
+            "blue": {
+              "pixels": 44,
+              "width_height_p02_p98_px": [
+                41,
+                97
+              ],
+              "centroid_px": [
+                743.4090909090909,
+                327.8636363636364
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 0,
+            "760:850": 0,
+            "850:960": 0,
+            "960:1080": 0
+          },
+          "launch_particle_readback": null
+        }
+      ]
+    },
+    "flurry-ground": {
+      "age_seconds": [
+        0.20166667725425214,
+        0.20166667725425214
+      ],
+      "before_after": [
+        {
+          "core_white_gold": {
+            "pixels": 577,
+            "width_height_p02_p98_px": [
+              153,
+              122
+            ],
+            "centroid_px": [
+              556.1143847487002,
+              349.21143847487
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 0,
+              "width_height_p02_p98_px": null,
+              "centroid_px": null
+            },
+            "white_gold": {
+              "pixels": 67,
+              "width_height_p02_p98_px": [
+                54,
+                65
+              ],
+              "centroid_px": [
+                685.1641791044776,
+                264.2835820895522
+              ]
+            },
+            "blue": {
+              "pixels": 76,
+              "width_height_p02_p98_px": [
+                40,
+                77
+              ],
+              "centroid_px": [
+                743.0,
+                316.0394736842105
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 0,
+            "760:850": 0,
+            "850:960": 0,
+            "960:1080": 0
+          },
+          "launch_particle_readback": null
+        },
+        {
+          "core_white_gold": {
+            "pixels": 563,
+            "width_height_p02_p98_px": [
+              153,
+              122
+            ],
+            "centroid_px": [
+              555.7229129662522,
+              349.158081705151
+            ]
+          },
+          "airborne": {
+            "gold": {
+              "pixels": 0,
+              "width_height_p02_p98_px": null,
+              "centroid_px": null
+            },
+            "white_gold": {
+              "pixels": 68,
+              "width_height_p02_p98_px": [
+                69,
+                65
+              ],
+              "centroid_px": [
+                686.9264705882352,
+                265.30882352941177
+              ]
+            },
+            "blue": {
+              "pixels": 61,
+              "width_height_p02_p98_px": [
+                33,
+                66
+              ],
+              "centroid_px": [
+                745.3934426229508,
+                314.655737704918
+              ]
+            }
+          },
+          "airborne_gold_bands": {
+            "660:760": 0,
+            "760:850": 0,
+            "850:960": 0,
+            "960:1080": 0
+          },
+          "launch_particle_readback": null
+        }
+      ]
+    }
+  },
+  "video_sha256": "2ecbe3341c9fa8d4f3cf875da80b7d50b0934da5b3f32d161c6e5a1cb021c8c3",
+  "video_probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 774,
+        "height": 338,
+        "r_frame_rate": "60/1",
+        "nb_frames": "403",
+        "nb_read_frames": "403"
+      }
+    ],
+    "format": {
+      "duration": "6.716667",
+      "size": "2230473"
+    }
+  }
+}

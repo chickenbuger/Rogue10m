@@ -31,8 +31,9 @@ FIXED_FRAME = 1.0 / 60.0
 PHASE_TOLERANCE = 2 * FIXED_FRAME + .004
 LINKED_TEMPO = (((.125, .55),), (), ((.150, .35), (.605, .55), (1.350, 1.)))
 LINKED_CONTACT_HOLDS = (1.10, .73, 1.20)
-FINISHER_ORBIT_LEAD_SECONDS = .435
+FINISHER_ORBIT_LEAD_SECONDS = .590
 FINISHER_ORBIT_END_LEAD_SECONDS = .018
+EARLY_ORBIT_AGE_WINDOW = (.70, .78)
 PULSE_HOLD = .16
 OPENING_GATHER_SECONDS = .450
 GATHER_HANDS = ("hand_l", "hand_r")
@@ -432,7 +433,7 @@ class ComboReview:
         if label == "flurry-drive":
             # The compact wrist orbit can still be fading on this pre-contact frame.
             return orbit
-        if label not in ORBIT_CAPTURES:
+        if label not in (*ORBIT_CAPTURES, "flurry-orbit-early"):
             require(orbit["triangles"] == 0, f"Flurry orbit leaked into {label}")
             return orbit
         require(orbit["triangles"] > 0 and orbit.get("material"), f"Flurry orbit is missing at {label}")
@@ -448,9 +449,10 @@ class ComboReview:
         x, y, z = orbit["size_cm"]
         if label == "flurry-weight":
             require(min(x, y) >= 45.0 and z >= 25.0, f"Opening Flurry orbit lacks body coverage: {orbit}")
-        elif label == "flurry-ready":
-            require(min(x, y) >= 85.0 and z >= 55.0 and orbit["torso_horizontal_distance_cm"] <= 40.0,
-                    f"Peak Flurry orbit does not surround the torso in three dimensions: {orbit}")
+        elif label in ("flurry-ready", "flurry-orbit-early"):
+            min_width = 95.0 if label == "flurry-orbit-early" else 85.0
+            require(min(x, y) >= min_width and z >= 55.0 and orbit["torso_horizontal_distance_cm"] <= 40.0,
+                    f"Flurry orbit does not surround the torso in three dimensions at {label}: {orbit}")
         else:
             peak = self.report["screenshots"]["flurry-ready"]["flurry_orbit"]
             require(min(x, y, z) >= 12.0 and max(x, y) <= max(peak["size_cm"][:2]) * .85
@@ -629,6 +631,8 @@ class ComboReview:
                 f"{row['skill']} cut after {observed:.4f}s, expected {planned:.4f}s")
         require(len(row["reactions"]) == EXPECTED_HITS[row["index"]],
                 f"{row['skill']} cut before its last reaction")
+        if row["index"] == 2:
+            require("early_finisher_orbit" in row, "Did not observe the wide torso orbit after Flurry pulse five")
         row.update(end_seconds=next_start, planned_duration_seconds=planned, observed_duration_seconds=observed,
                    observed_after_final_reaction_seconds=next_start - row["reactions"][-1]["world_seconds"])
 
@@ -746,6 +750,12 @@ class ComboReview:
         self.previous_counts = counts
         if now - start >= .033:
             self.report["camera_samples"].append(self.camera(beat, attacker, defender, now))
+        if beat == 2 and len(row["reactions"]) == 5 and "early_finisher_orbit" not in row:
+            age = now - row["reactions"][-1]["world_seconds"]
+            if EARLY_ORBIT_AGE_WINDOW[0] <= age <= EARLY_ORBIT_AGE_WINDOW[1]:
+                orbit = self.check_flurry_orbit_capture("flurry-orbit-early", attacker)
+                row["early_finisher_orbit"] = {"world_seconds": now, "age_since_fifth_hit_seconds": age,
+                                              **self.flurry_orbit_timing(age), **orbit}
         if beat == 2 and len(row["reactions"]) == 6 and now - row["reactions"][-1]["world_seconds"] >= .85:
             self.hold = self.hold_geometry(attacker, defender)
             self.report["finisher_hold"] = {"world_seconds": now, "age_seconds": now - row["reactions"][-1]["world_seconds"],
@@ -823,9 +833,9 @@ class ComboReview:
             first, last = shot["linked_finisher_weight_window_seconds"]
             ready = orbit_timing is not None and first <= now - start <= last
         elif label == "flurry-ready":
-            ready = orbit_timing is not None and .43 <= orbit_timing["normalized_progress"] <= .55
+            ready = orbit_timing is not None and .56 <= orbit_timing["normalized_progress"] <= .63
         elif label == "flurry-orbit-late":
-            ready = orbit_timing is not None and .89 <= orbit_timing["normalized_progress"] <= .93
+            ready = orbit_timing is not None and .068 <= orbit_timing["seconds_until_charge_end"] <= .096
         elif label == "flurry-drive":
             last = shot["linked_impact_delays_seconds"][-1]
             ready = count == 7 and last - .042 <= now - start <= last - .025

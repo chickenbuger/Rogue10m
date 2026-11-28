@@ -40,7 +40,8 @@ constexpr int32 GroundWakeSection = 3;
 constexpr int32 HandGatherSection = 4;
 constexpr int32 FinisherGatherSection = 5;
 constexpr int32 GroundWakeFilamentSection = 6;
-constexpr double FinisherGatherLead = 0.435;
+constexpr double FinisherGatherLead = 0.590;
+constexpr double FinisherGatherCollapseLead = 0.215;
 constexpr double FinisherGatherEndLead = 0.018;
 constexpr int32 GroundScorchSection = 0;
 constexpr double GroundWakeLiftCm = 3.8;
@@ -355,7 +356,8 @@ void DrawOpeningPalmGlow(FCueGeometry& Geometry, const FVector& Palm, const FVec
 	}
 }
 
-void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Mesh, double SecondsToContact, double Lead)
+void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Mesh, double SecondsToContact,
+	double Lead, double CollapseLead)
 {
 	if (SecondsToContact >= Lead || SecondsToContact <= FinisherGatherEndLead)
 	{
@@ -375,12 +377,15 @@ void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Me
 	const FVector Across = FVector::CrossProduct(Up, Radial);
 
 	const double Progress = (Lead - SecondsToContact) / (Lead - FinisherGatherEndLead);
-	const double Converge = FMath::SmoothStep(0.53, 0.98, Progress);
-	const double Expand = FMath::Lerp(0.74, 1.0, FMath::SmoothStep(0.0, 0.31, Progress));
+	// Opening the torso arcs earlier leaves the hand convergence timed against release.
+	const double CollapseProgress = FMath::Clamp((CollapseLead - SecondsToContact)
+		/ (CollapseLead - FinisherGatherEndLead), 0.0, 1.0);
+	const double Converge = FMath::SmoothStep(0.0, 0.96, CollapseProgress);
+	const double Expand = FMath::Lerp(0.74, 1.0, FMath::SmoothStep(0.0, 0.24, Progress));
 	const double Scale = Expand * FMath::Lerp(1.0, 0.09, Converge);
 	const FVector Center = FMath::Lerp(Torso, Palm, Converge);
-	const float Alpha = static_cast<float>(FMath::SmoothStep(0.0, 0.19, Progress)
-		* (1.0 - FMath::SmoothStep(0.87, 1.0, Progress)));
+	const float Alpha = static_cast<float>(FMath::SmoothStep(0.0, 0.16, Progress)
+		* (1.0 - FMath::SmoothStep(0.73, 1.0, CollapseProgress)));
 	const FLinearColor Amber(1.0f, 0.42f, 0.045f);
 	const FLinearColor Gold(1.0f, 0.72f, 0.24f);
 	const FLinearColor Core(1.0f, 0.92f, 0.67f);
@@ -417,9 +422,9 @@ void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Me
 			const double Width = FMath::Lerp(1.0, 0.55, Converge) * (0.86 + 0.14 * FMath::Cos(Turn + Segment * 1.9));
 			const float EndAlpha = OpacityAt(Segment + 1);
 			// Crossed, world-space strokes preserve the sweep from the front and side.
-			Geometry.Streak(A, B, Side * (8.6 * Width), Amber, StartAlpha * 0.54f, EndAlpha * 0.54f);
-			Geometry.Streak(A, B, Side * (2.7 * Width), Core, StartAlpha, EndAlpha);
-			Geometry.Streak(A, B, Depth * (2.7 * Width), Gold, StartAlpha, EndAlpha);
+			Geometry.Streak(A, B, Side * (9.2 * Width), Amber, StartAlpha * 0.54f, EndAlpha * 0.54f);
+			Geometry.Streak(A, B, Side * (2.9 * Width), Core, StartAlpha, EndAlpha);
+			Geometry.Streak(A, B, Depth * (2.9 * Width), Gold, StartAlpha, EndAlpha);
 			if (Segment % 7 == 3)
 			{
 				const FVector Out = (B - Center).GetSafeNormal();
@@ -433,8 +438,8 @@ void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Me
 			StartAlpha = EndAlpha;
 		}
 	};
-	DrawArc(77.0, 0.68 + Progress * 6.1, 5.42, 55.0, 0.0, 24, 1.0f);
-	DrawArc(65.0, 1.95 + Progress * 4.6, 4.32, 13.0, -35.0, 14, 0.60f);
+	DrawArc(82.0, 0.68 + Progress * 6.1, 5.42, 55.0, 0.0, 24, 1.0f);
+	DrawArc(70.0, 1.95 + Progress * 4.6, 4.32, 13.0, -35.0, 14, 0.60f);
 }
 }
 
@@ -935,7 +940,8 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 		const double OrbitLead = FinisherGatherLead * GatherTimeScale;
 		if (bFinisher)
 		{
-			DrawFinisherGather(FinisherGeometry, *Mesh, SecondsToContact, OrbitLead);
+			DrawFinisherGather(FinisherGeometry, *Mesh, SecondsToContact, OrbitLead,
+				FinisherGatherCollapseLead * GatherTimeScale);
 		}
 		const double SizeScale = bOpening ? 1.35 : 1.0;
 		const float HandEmphasis = bFinisher ? static_cast<float>(FMath::Lerp(0.66, 1.0,

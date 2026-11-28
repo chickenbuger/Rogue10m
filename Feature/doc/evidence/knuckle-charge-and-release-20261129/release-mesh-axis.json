@@ -1,0 +1,446 @@
+{
+  "description": "Nominal mesh-axis box sizes before renderer rotation (dimensions from imported mesh bounds \u00d7 saved renderer scale \u00d7 current SimCache particle scale \u00d7 launch component scale). These dimensions do not imply a filled volume or collision bounds.",
+  "samples": {
+    "flurry-contact": {
+      "before": {
+        "DirectionalBurst": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            0.93,
+            0.68,
+            0.68
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.9189488887786865,
+            0.9189488887786865
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -6,
+            "yaw": -8,
+            "roll": 12
+          },
+          "unrotated_size_xyz_cm": [
+            25.337384778991343,
+            57.9628425398356,
+            44.909814747335915
+          ]
+        },
+        "JadeCurrent": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            0.98,
+            1.45,
+            1.52
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.845056414604187,
+            0.845056414604187
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -8,
+            "yaw": -4,
+            "roll": -13
+          },
+          "unrotated_size_xyz_cm": [
+            26.699609767109152,
+            113.65881158272964,
+            92.31457712720523
+          ]
+        },
+        "TravelingFrontOuter": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            1.05,
+            1.9,
+            1.92
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.7172747254371643,
+            0.7172747254371643
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -9,
+            "yaw": 5,
+            "roll": 21
+          },
+          "unrotated_size_xyz_cm": [
+            28.606724750474097,
+            126.41206757811419,
+            98.97551052541749
+          ]
+        }
+      },
+      "after": {
+        "DirectionalBurst": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            1,
+            1.16,
+            1.02
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.9028904438018799,
+            0.9028904438018799
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -6,
+            "yaw": -8,
+            "roll": 12
+          },
+          "unrotated_size_xyz_cm": [
+            27.244499762356284,
+            97.1499209363356,
+            66.18753729955452
+          ]
+        },
+        "JadeCurrent": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            1.06,
+            1.96,
+            1.88
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.8162915110588074,
+            0.8162915110588074
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -8,
+            "yaw": -4,
+            "roll": -13
+          },
+          "unrotated_size_xyz_cm": [
+            28.879169748097663,
+            148.4057599806134,
+            110.29202823873584
+          ]
+        },
+        "TravelingFrontOuter": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            1.16,
+            2.38,
+            2.25
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.7042810916900635,
+            0.7042810916900635
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -9,
+            "yaw": 5,
+            "roll": 21
+          },
+          "unrotated_size_xyz_cm": [
+            31.603619724333285,
+            155.47923374154158,
+            113.88579054538528
+          ]
+        },
+        "ReleaseCore": {
+          "mesh": "SM_KnuckleFlurryPressureWake",
+          "authored_size_xyz_cm": [
+            153.0,
+            148.89499999999998,
+            91.967
+          ],
+          "renderer_scale_xyz": [
+            0.9,
+            1.35,
+            1.19
+          ],
+          "particle_scale_xyz": [
+            0.806013286113739,
+            0.7362445592880249,
+            0.7655507326126099
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": 2,
+            "yaw": 0,
+            "roll": 0
+          },
+          "unrotated_size_xyz_cm": [
+            91.01018339439848,
+            121.35280789778007,
+            68.70159284465159
+          ]
+        }
+      }
+    },
+    "flurry-release": {
+      "before": {
+        "JadeCurrent": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            0.98,
+            1.45,
+            1.52
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -8,
+            "yaw": -4,
+            "roll": -13
+          },
+          "unrotated_size_xyz_cm": [
+            26.699609767109152,
+            134.4984898268193,
+            109.24072704713343
+          ]
+        },
+        "TravelingFrontOuter": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            1.05,
+            1.9,
+            1.92
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.997319221496582,
+            0.997319221496582
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -9,
+            "yaw": 5,
+            "roll": 21
+          },
+          "unrotated_size_xyz_cm": [
+            28.606724750474097,
+            175.76694166651296,
+            137.61837076341186
+          ]
+        }
+      },
+      "after": {
+        "DirectionalBurst": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            1,
+            1.16,
+            1.02
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -6,
+            "yaw": -8,
+            "roll": 12
+          },
+          "unrotated_size_xyz_cm": [
+            27.244499762356284,
+            107.59879186145544,
+            73.30627736057639
+          ]
+        },
+        "JadeCurrent": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            1.06,
+            1.96,
+            1.88
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.9976876378059387,
+            0.9976876378059387
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -8,
+            "yaw": -4,
+            "roll": -13
+          },
+          "unrotated_size_xyz_cm": [
+            28.879169748097663,
+            181.38445654028925,
+            134.80109940087684
+          ]
+        },
+        "TravelingFrontOuter": {
+          "mesh": "SM_KnuckleFlurryTravelingFront",
+          "authored_size_xyz_cm": [
+            33.225,
+            113.119,
+            87.645
+          ],
+          "renderer_scale_xyz": [
+            1.16,
+            2.38,
+            2.25
+          ],
+          "particle_scale_xyz": [
+            1.0,
+            0.9483109712600708,
+            0.9483109712600708
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": -9,
+            "yaw": 5,
+            "roll": 21
+          },
+          "unrotated_size_xyz_cm": [
+            31.603619724333285,
+            209.35201143394988,
+            153.3466479777978
+          ]
+        },
+        "ReleaseCore": {
+          "mesh": "SM_KnuckleFlurryPressureWake",
+          "authored_size_xyz_cm": [
+            153.0,
+            148.89499999999998,
+            91.967
+          ],
+          "renderer_scale_xyz": [
+            0.9,
+            1.35,
+            1.19
+          ],
+          "particle_scale_xyz": [
+            1.059999942779541,
+            1.0,
+            1.0
+          ],
+          "component_scale_xyz": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.8199999928474426
+          ],
+          "renderer_rotation_degrees": {
+            "pitch": 2,
+            "yaw": 0,
+            "roll": 0
+          },
+          "unrotated_size_xyz_cm": [
+            119.68883249500759,
+            164.82676356227694,
+            89.7413978172189
+          ]
+        }
+      }
+    }
+  }
+}
