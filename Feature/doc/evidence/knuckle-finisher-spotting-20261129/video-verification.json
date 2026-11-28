@@ -1,0 +1,738 @@
+{
+  "baseline_capture": "native-s89-rolling-core",
+  "candidate_capture": "native-s90-spotting",
+  "runtime_exact": [
+    "map",
+    "input",
+    "keyboard",
+    "beats",
+    "camera_samples",
+    "frame_requests",
+    "saved_shots",
+    "review_focus",
+    "camera_before_k",
+    "finisher_light_before_k",
+    "pair",
+    "camera_side_sign",
+    "finisher_hold",
+    "flurry_camera_curve",
+    "cycle_seconds",
+    "exact_sample_span_seconds",
+    "frame_total",
+    "frame_size_px",
+    "frames_per_beat",
+    "scoped_game_capture_indices",
+    "loop_reset_world_seconds"
+  ],
+  "unchanged_hit_count": 8,
+  "unchanged_range_pulse_count": 8,
+  "immutable_packages": {
+    "base_commit": "ac1875ca7a3023c7f0ee2b93d093a893db7844eb",
+    "packages_sha256": {
+      "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset": "4d64801cb3a458c2cc9844bb6628b9dedabb98872ab5eef70946adb048152754",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.uasset": "1fc806bbf10cb633026be455ba9c4574f826b93aa0d95e0e544c3b73a3eac4c1",
+      "Content/Rogue10m/Maps/Preview/SkillReview.umap": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.uasset": "3078cd83c04063f37edd34f0ead02d163ae12d25ba452bb6b12d67a90bb12290",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.uasset": "3cd5be3fd506274903d2b5e8cd60413c47575e1643bf8bb35727b1a6cf0f0766",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryRollingSurge.uasset": "c08b8339ac60f98a06dd18f28f34a6361dce86c950450192783a8ceb2551c8c2",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge.uasset": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.uasset": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.uasset": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.uasset": "ffbbcf33d0052f6343898b5470566e5ba74e611674008cdc0c21d2e7bf43e98d",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.uasset": "69fe64f54e5007f62c556fe2ecfa9c890cb526ab05e8acebe9963b0b7aa03b1c",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze.uasset": "f0a8f7a3c7999dafd157675ec64f03c39a622636606bace5443df107ddff0a56",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.uasset": "fe77721265ae0a5675c7c882e6a2d4903b5097a6eb4599e88e860b67f25e738f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.uasset": "411417cb530b2902ed142c40daee95c9d061ae2a55881d5dbe6a1981b6159598",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments.uasset": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFocusedFlash.uasset": "b56baae8c587f9756e14f029a8e5c78762b63d34f4135cca08cdc3adab9c606e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureFront.uasset": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.uasset": "4c6ebec9efb9512ad6c2f23acc90af12b5c240c90be9d10e9dfb503743bdf863",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryRollingSurge.uasset": "f82bce3457f186ee86648cd55a9d65609f5f4df9e4c7958d07754c24de4b6430",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTerminalSurge.uasset": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.uasset": "7cc7c0c3d5e59718a31587f502e98668713c861f762e2757bf79c4b29d4f8f90",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream.uasset": "76c504d497573d57ecb6d7b7a3406d0f64dd55abb8773b665e747e9e5025a0d4"
+    }
+  },
+  "editor_module_sha256": "1fb5fb28d5e1425c4379c7b7a365a5853e903f7a13dd7938915d9cf59dcccb65",
+  "package_sha256": {
+    "flurry_package_sha256": "bdf38a611019eb1501f8a09bab8abeea0a4fb510acedafd225eabf9ff1c2520c",
+    "cross_launch_sha256": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+    "cross_impact_sha256": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+    "finisher_launch_sha256": "69fe64f54e5007f62c556fe2ecfa9c890cb526ab05e8acebe9963b0b7aa03b1c",
+    "distal_filaments_mesh_sha256": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+    "skill_review_package_sha256": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+    "terminal_surge_mesh_sha256": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+    "terminal_surge_material_sha256": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+    "pressure_front_mesh_sha256": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312",
+    "finisher_impact_sha256": "ffbbcf33d0052f6343898b5470566e5ba74e611674008cdc0c21d2e7bf43e98d",
+    "focused_flash_mesh_sha256": "b56baae8c587f9756e14f029a8e5c78762b63d34f4135cca08cdc3adab9c606e",
+    "rolling_surge_mesh_sha256": "f82bce3457f186ee86648cd55a9d65609f5f4df9e4c7958d07754c24de4b6430",
+    "rolling_surge_material_sha256": "c08b8339ac60f98a06dd18f28f34a6361dce86c950450192783a8ceb2551c8c2"
+  },
+  "viewport_crops": [
+    {
+      "crop_ffmpeg_whxy": "16:16:20:20",
+      "min_average_luma": 65.3555,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    },
+    {
+      "crop_ffmpeg_whxy": "572:46:92:13",
+      "min_average_luma": 83.7388,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    }
+  ],
+  "horizon_max_near_black_row_share": 0.028953229398663696,
+  "spotting": {
+    "controlled_assembly_source_files": [
+      "knuckle-finisher-spotting90\\baseline-s89-low-side\\review-spotting.json",
+      "knuckle-finisher-hip-lead86\\candidate-s86-low-side\\review-hip-lead.json",
+      "knuckle-finisher-arm-recover85\\candidate-s85-low-side\\review-arm.json"
+    ],
+    "direct_s89_head_neck_control_ticks": [
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "overlapping_control_ticks": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "authored_edit_raw_exclusive_boundaries": [
+      203,
+      256
+    ],
+    "maximum_head_motion_per_tick_deg_s89_s90": [
+      15.269063171619447,
+      12.728288413512303
+    ],
+    "archived_post_edit_head_comparison_tolerance_deg": 0.15,
+    "archived_post_edit_head_max_delta_deg": 0.11193844636559623,
+    "control_world_position_max_delta_cm": 0.005215736467464592,
+    "control_rotation_max_delta_deg": 0.006308190463615126,
+    "head_changed_max_deg": 23.09997810676214,
+    "ticks": {
+      "-11": {
+        "reaction_age_seconds": -0.18333334289491177,
+        "raw_frame": 199.14432048797607,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 0.0005347622666236657,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            3.619028736365818,
+            -47.03410114796989
+          ],
+          [
+            3.619739089705786,
+            -47.03412793663596
+          ]
+        ]
+      },
+      "-10": {
+        "reaction_age_seconds": -0.1666666753590107,
+        "raw_frame": 200.50832748413086,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 0.0005347677189584209,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            3.6804405735210697,
+            -47.03142623508898
+          ],
+          [
+            3.6811508959052555,
+            -47.031452966435545
+          ]
+        ]
+      },
+      "-9": {
+        "reaction_age_seconds": -0.15000000782310963,
+        "raw_frame": 201.87233448028564,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 0.0005347649927979921,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            3.7338021599087297,
+            -47.01455980117731
+          ],
+          [
+            3.7345122608968846,
+            -47.01458649566503
+          ]
+        ]
+      },
+      "-8": {
+        "reaction_age_seconds": -0.13333334028720856,
+        "raw_frame": 204.3523406982422,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 0.15190678744615002,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            3.7256606766695257,
+            -46.95470683303831
+          ],
+          [
+            3.6422838949250655,
+            -46.81421250914286
+          ]
+        ]
+      },
+      "-7": {
+        "reaction_age_seconds": -0.11666667275130749,
+        "raw_frame": 206.83234691619873,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 1.1647054104717514,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            3.804768247706653,
+            -47.310796469405695
+          ],
+          [
+            3.763698686325123,
+            -46.14662962878631
+          ]
+        ]
+      },
+      "-6": {
+        "reaction_age_seconds": -0.10000000521540642,
+        "raw_frame": 209.31235313415527,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 2.472826759128876,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            7.454921211245497,
+            -45.16097018910656
+          ],
+          [
+            7.159364673153674,
+            -42.70124043439371
+          ]
+        ]
+      },
+      "-5": {
+        "reaction_age_seconds": -0.08333333767950535,
+        "raw_frame": 211.79235935211182,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 4.110225706816325,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            16.046391984882572,
+            -41.120566912001195
+          ],
+          [
+            14.60743096422395,
+            -37.305768233915614
+          ]
+        ]
+      },
+      "-4": {
+        "reaction_age_seconds": -0.06666667014360428,
+        "raw_frame": 214.27236557006836,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 7.216404055608613,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            26.94910913349049,
+            -36.7997272319219
+          ],
+          [
+            21.662384056309957,
+            -31.93574437510894
+          ]
+        ]
+      },
+      "-3": {
+        "reaction_age_seconds": -0.05000000260770321,
+        "raw_frame": 216.7523717880249,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 12.361504476222201,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            40.73943978491683,
+            -30.769223137258138
+          ],
+          [
+            29.538375704498932,
+            -25.562899511690592
+          ]
+        ]
+      },
+      "-2": {
+        "reaction_age_seconds": -0.03333333507180214,
+        "raw_frame": 219.23237800598145,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 17.36737542871198,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            51.968539237905155,
+            -25.143303900698882
+          ],
+          [
+            35.23381141444981,
+            -20.498881506373063
+          ]
+        ]
+      },
+      "-1": {
+        "reaction_age_seconds": -0.01666666753590107,
+        "raw_frame": 221.712384223938,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 3.4150945850063755E-06,
+        "head_rotation_change_deg": 20.845940999552177,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            59.40504942613999,
+            -22.711084240657005
+          ],
+          [
+            38.905629464997766,
+            -18.8692027681306
+          ]
+        ]
+      },
+      "0": {
+        "reaction_age_seconds": 0.0,
+        "raw_frame": 224.19239044189453,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 22.00321147538908,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            61.02396301077487,
+            -22.74514437619142
+          ],
+          [
+            39.29945411911319,
+            -19.28554361823546
+          ]
+        ]
+      },
+      "1": {
+        "reaction_age_seconds": 0.01666666753590107,
+        "raw_frame": 226.67239665985107,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 22.271810338959007,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            62.62623373602528,
+            -23.32023483524828
+          ],
+          [
+            40.679062845230064,
+            -19.591423917798327
+          ]
+        ]
+      },
+      "2": {
+        "reaction_age_seconds": 0.03333333507180214,
+        "raw_frame": 229.15240287780762,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 22.369053028597623,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            64.4213257895909,
+            -24.431089020530745
+          ],
+          [
+            42.43336134689699,
+            -20.27178123125591
+          ]
+        ]
+      },
+      "3": {
+        "reaction_age_seconds": 0.05000000260770321,
+        "raw_frame": 231.63240909576416,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 22.49192950752017,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            65.23594644375396,
+            -25.226321548562513
+          ],
+          [
+            43.24837734046873,
+            -20.465761447272197
+          ]
+        ]
+      },
+      "4": {
+        "reaction_age_seconds": 0.06666667014360428,
+        "raw_frame": 234.1124153137207,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 22.625918748502198,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            65.69939535480725,
+            -25.723761960047035
+          ],
+          [
+            43.67549048673283,
+            -20.49823239049565
+          ]
+        ]
+      },
+      "5": {
+        "reaction_age_seconds": 0.08333333767950535,
+        "raw_frame": 236.59242153167725,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 22.819723530970837,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            66.2498038633189,
+            -26.584479055106467
+          ],
+          [
+            44.225752485719276,
+            -20.59183799255029
+          ]
+        ]
+      },
+      "6": {
+        "reaction_age_seconds": 0.10000000521540642,
+        "raw_frame": 239.0724277496338,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 22.97567815344051,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            66.96178370245883,
+            -28.511814873641924
+          ],
+          [
+            44.98593580254068,
+            -21.80008890649135
+          ]
+        ]
+      },
+      "7": {
+        "reaction_age_seconds": 0.11666667275130749,
+        "raw_frame": 241.5524196624756,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 23.09997810676214,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            67.02489347700184,
+            -31.776282558670008
+          ],
+          [
+            45.09153641138071,
+            -24.429156561319044
+          ]
+        ]
+      },
+      "8": {
+        "reaction_age_seconds": 0.13333334028720856,
+        "raw_frame": 244.03241157531738,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 22.336558966113724,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            66.68101109439247,
+            -33.37558181911367
+          ],
+          [
+            45.58355740805938,
+            -25.912687853717433
+          ]
+        ]
+      },
+      "9": {
+        "reaction_age_seconds": 0.15000000782310963,
+        "raw_frame": 246.51240348815918,
+        "world_pose_displacement_cm": 0.0,
+        "unmodified_bone_max_angle_change_deg": 2.4148365394514667E-06,
+        "head_rotation_change_deg": 19.54048531841132,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            66.1903501347938,
+            -34.419972410256655
+          ],
+          [
+            47.84877570961118,
+            -27.698360294392053
+          ]
+        ]
+      },
+      "10": {
+        "reaction_age_seconds": 0.1666666753590107,
+        "raw_frame": 248.99239540100098,
+        "world_pose_displacement_cm": 0.0018935383107998947,
+        "unmodified_bone_max_angle_change_deg": 0.006282583513393395,
+        "head_rotation_change_deg": 14.395114098931902,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            59.70593206992284,
+            -38.87085191885565
+          ],
+          [
+            46.2490590839252,
+            -33.72150627870517
+          ]
+        ]
+      },
+      "11": {
+        "reaction_age_seconds": 0.18333334289491177,
+        "raw_frame": 251.47238731384277,
+        "world_pose_displacement_cm": 0.0016297679266144144,
+        "unmodified_bone_max_angle_change_deg": 0.005658736758172887,
+        "head_rotation_change_deg": 8.171299382971702,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            42.19916610957221,
+            -45.71559420429373
+          ],
+          [
+            34.674998931718726,
+            -42.51186093215765
+          ]
+        ]
+      },
+      "12": {
+        "reaction_age_seconds": 0.20000001043081284,
+        "raw_frame": 253.95237922668457,
+        "world_pose_displacement_cm": 0.002934588858768192,
+        "unmodified_bone_max_angle_change_deg": 0.00458283044237907,
+        "head_rotation_change_deg": 1.749699377228171,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            26.163304749184007,
+            -49.71277349348947
+          ],
+          [
+            24.547153635914025,
+            -48.93025885173935
+          ]
+        ]
+      },
+      "13": {
+        "reaction_age_seconds": 0.2166666779667139,
+        "raw_frame": 256.43237113952637,
+        "world_pose_displacement_cm": 0.0037070580651843675,
+        "unmodified_bone_max_angle_change_deg": 0.00410102668084356,
+        "head_rotation_change_deg": 0.05796869580006364,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            25.38441769870979,
+            -48.756262326491544
+          ],
+          [
+            25.349122252150774,
+            -48.71283658180276
+          ]
+        ]
+      },
+      "14": {
+        "reaction_age_seconds": 0.23333334550261497,
+        "raw_frame": 258.91236305236816,
+        "world_pose_displacement_cm": 0.003863917040915821,
+        "unmodified_bone_max_angle_change_deg": 0.006308190463615126,
+        "head_rotation_change_deg": 0.04391078724320051,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            24.53498122374872,
+            -44.81112650756688
+          ],
+          [
+            24.577128528149064,
+            -44.77947397377795
+          ]
+        ]
+      },
+      "15": {
+        "reaction_age_seconds": 0.25000001303851604,
+        "raw_frame": 261.39235496520996,
+        "world_pose_displacement_cm": 0.003512056536962112,
+        "unmodified_bone_max_angle_change_deg": 0.003490327747337537,
+        "head_rotation_change_deg": 0.013972599602203529,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            16.550609184856334,
+            -46.45888326423446
+          ],
+          [
+            16.540330487285384,
+            -46.451247598635504
+          ]
+        ]
+      },
+      "16": {
+        "reaction_age_seconds": 0.2666666805744171,
+        "raw_frame": 263.87234687805176,
+        "world_pose_displacement_cm": 0.0019955704691904863,
+        "unmodified_bone_max_angle_change_deg": 0.005397037572385167,
+        "head_rotation_change_deg": 0.11193844636559623,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            0.5026282490132894,
+            -50.67784159724043
+          ],
+          [
+            0.40973090506167514,
+            -50.584173041766505
+          ]
+        ]
+      },
+      "17": {
+        "reaction_age_seconds": 0.2833333481103182,
+        "raw_frame": 266.35233879089355,
+        "world_pose_displacement_cm": 0.0023308731484839138,
+        "unmodified_bone_max_angle_change_deg": 0.00479512663346452,
+        "head_rotation_change_deg": 0.0696565364840189,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            -10.894252542132204,
+            -50.377357098354764
+          ],
+          [
+            -10.903355079774592,
+            -50.44344283095545
+          ]
+        ]
+      },
+      "18": {
+        "reaction_age_seconds": 0.30000001564621925,
+        "raw_frame": 268.83233070373535,
+        "world_pose_displacement_cm": 0.0027012273053732497,
+        "unmodified_bone_max_angle_change_deg": 0.0023974730182056863,
+        "head_rotation_change_deg": 0.05250091920575156,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            -14.464285802791375,
+            -49.05257311910793
+          ],
+          [
+            -14.409133180163247,
+            -49.0220897319153
+          ]
+        ]
+      },
+      "19": {
+        "reaction_age_seconds": 0.3166666831821203,
+        "raw_frame": 271.31232261657715,
+        "world_pose_displacement_cm": 0.000875594687032763,
+        "unmodified_bone_max_angle_change_deg": 0.002340943338525004,
+        "head_rotation_change_deg": 0.09937586067329587,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            -13.761867154863596,
+            -48.08702422143301
+          ],
+          [
+            -13.750221974031083,
+            -48.1409887314125
+          ]
+        ]
+      },
+      "20": {
+        "reaction_age_seconds": 0.3333333507180214,
+        "raw_frame": 273.79231452941895,
+        "world_pose_displacement_cm": 0.005215736467464592,
+        "unmodified_bone_max_angle_change_deg": 0.0038297853411130172,
+        "head_rotation_change_deg": 0.06068177966286448,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            -12.622456366393399,
+            -47.08681562786656
+          ],
+          [
+            -12.659139522045962,
+            -47.06635196203675
+          ]
+        ]
+      },
+      "21": {
+        "reaction_age_seconds": 0.35000001825392246,
+        "raw_frame": 276.27230644226074,
+        "world_pose_displacement_cm": 0.0029018249570118486,
+        "unmodified_bone_max_angle_change_deg": 0.0044005372191221305,
+        "head_rotation_change_deg": 0.05028190209512504,
+        "face_yaw_pitch_deg_s89_s90": [
+          [
+            -12.196222269276555,
+            -46.32677056146747
+          ],
+          [
+            -12.131369836040959,
+            -46.33476365125769
+          ]
+        ]
+      }
+    }
+  },
+  "video": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 774,
+        "height": 338,
+        "r_frame_rate": "60/1",
+        "nb_frames": "403",
+        "nb_read_frames": "403"
+      }
+    ],
+    "format": {
+      "duration": "6.716667",
+      "size": "2580992"
+    },
+    "sha256": "efcc501731829c9a75dc73159560a59170c439a542f7c3b803c6334772a97f63"
+  },
+  "log_errors": 0,
+  "broad_top_band_check": {
+    "passed": true,
+    "frame_size_px": [
+      773,
+      338
+    ],
+    "sample_box_px": [
+      309,
+      0,
+      449,
+      41
+    ],
+    "near_black_all_rgb_lt": 12,
+    "boundary_row_fraction": 0.55,
+    "frames_checked": 403,
+    "maximum_near_black_row_share": 0.028953229398663696,
+    "worst_frame_flagged_rows": 0,
+    "flagged": {}
+  }
+}

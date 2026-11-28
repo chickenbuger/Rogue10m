@@ -1,0 +1,201 @@
+{
+  "s89_base_commit": "ac1875ca7a3023c7f0ee2b93d093a893db7844eb",
+  "sequence_package_sha256_s89_s90": [
+    "dcfba1db3b7d7b2530692a42d888703030da227351f4fe1bf2c8847de8188f51",
+    "bdf38a611019eb1501f8a09bab8abeea0a4fb510acedafd225eabf9ff1c2520c"
+  ],
+  "editor_module_sha256": "1fb5fb28d5e1425c4379c7b7a365a5853e903f7a13dd7938915d9cf59dcccb65",
+  "unchanged_content_packages": 22,
+  "authoring": {
+    "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry",
+    "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry",
+    "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03",
+    "effect_bindings": {
+      "cast_effect": null,
+      "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+      "contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+      "final_contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "effect_attach_socket": "hand_l",
+      "off_hand_effect_attach_socket": "hand_r"
+    },
+    "raw_rate_hz": 120,
+    "play_rate": 1.24,
+    "authored_contacts_seconds": [
+      0.18000000715255737,
+      0.32260001083612444,
+      0.4652000145196915,
+      0.6078000182032586,
+      0.7504000218868256,
+      1.8602000067710875
+    ],
+    "edited_bone": "head",
+    "edited_raw_frames": [
+      204,
+      255
+    ],
+    "source_fingerprint": "5961ac168560d40e8adf5e999fd31400fa0de0c5444783b41818dde19fe5e8aa",
+    "key_fingerprint": "4c949474f30cc6e213407ce902721fea10da67674675425aeab669a39ff7e72b",
+    "raw_tracks_read_back": 89,
+    "edit_scope": "Head local rotation only. The sampled values matched exactly for the other 88 RAW tracks and the head translation/scale.",
+    "maximum_planned_to_readback_quaternion_delta": 2.8534037283620745e-07,
+    "head_motion": {
+      "yaw_reduction_at_contact_and_follow_through_deg": {
+        "224": 21.75416944363628,
+        "234": 22.00000111491294
+      },
+      "source_and_spotted_max_key_step_deg": [
+        3.2146063365377984,
+        4.924735335959757
+      ],
+      "source_and_spotted_max_step_frames": [
+        210,
+        251
+      ]
+    },
+    "verified_cold_reload": true
+  },
+  "probe_failures": [
+    {
+      "outcome": "Initial yaw fit shortened the gaze gap but exceeded the frame-to-frame rotation limit.",
+      "candidate_saved": false,
+      "new_unreal_error_count": 1,
+      "failure_utc": "2026-11-28T22:44:56.981000+00:00",
+      "editor_closed_utc": "2026-11-28T22:45:00.599Z",
+      "source_candidate_max_step_deg": [
+        3.2146063365,
+        9.9879400223
+      ]
+    },
+    {
+      "outcome": "Recovery smoothing still exceeded the 2\u00b0 allowance at key 251.",
+      "candidate_saved": false,
+      "new_unreal_error_count": 1,
+      "failure_utc": "2026-11-28T22:46:25.086000+00:00",
+      "editor_closed_utc": "2026-11-28T22:46:28.844Z",
+      "source_candidate_max_step_deg": [
+        3.2146063365,
+        5.3411399283
+      ],
+      "candidate_peak_key": 251
+    }
+  ],
+  "final_sessions": {
+    "author_apply": {
+      "new_unreal_error_count": 0,
+      "editor_closed_utc": "2026-11-28T22:47:26.475Z",
+      "result_utc": "2026-11-28T22:47:23.280Z"
+    },
+    "cold_verify": {
+      "new_unreal_error_count": 0,
+      "editor_closed_utc": "2026-11-28T22:47:44.636Z",
+      "result_utc": "2026-11-28T22:47:40.589Z"
+    },
+    "skill_review": {
+      "new_unreal_error_count": 0,
+      "editor_closed_utc": "2026-11-28T22:48:58.589Z",
+      "result_utc": "2026-11-28T22:48:55.918Z"
+    }
+  },
+  "canonical_review": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "programmatic_k_and_g": true,
+    "paired_shots": 18,
+    "reaction_and_range_counts": [
+      {
+        "skill": "DA_Attack_Knuckle_Primary01",
+        "reaction_count": 1,
+        "range_pulses": 1
+      },
+      {
+        "skill": "DA_Attack_Knuckle_Primary02",
+        "reaction_count": 1,
+        "range_pulses": 1
+      },
+      {
+        "skill": "DA_Attack_Knuckle_Primary03",
+        "reaction_count": 6,
+        "range_pulses": 6
+      }
+    ],
+    "flurry_range_cm": [
+      165,
+      88
+    ],
+    "maximum_protected_body_position_delta_cm": 0.0,
+    "maximum_projected_attacker_marker_delta_px": 0.0008565488253735223,
+    "maximum_projected_foot_delta_px": 0.0,
+    "unchanged_cameras_cues_range_and_detached_launch_light": true,
+    "maximum_energy_particle_position_drift_cm": 0.06794835090839131,
+    "matched_live_particle_counts": {
+      "flurry-release-onset": {
+        "DirectionalBurst": 1,
+        "JadeCurrent": 0,
+        "StormStroke": 1,
+        "TravelingFrontOuter": 0,
+        "PressureWake": 0,
+        "ReleaseCore": 1,
+        "DistalFilaments": 0,
+        "AirborneDust": 0,
+        "UpperFilaments": 0,
+        "RollingVapor": 0,
+        "TrailingVapor": 0
+      },
+      "flurry-contact": {
+        "DirectionalBurst": 1,
+        "JadeCurrent": 1,
+        "StormStroke": 1,
+        "TravelingFrontOuter": 1,
+        "PressureWake": 1,
+        "ReleaseCore": 1,
+        "DistalFilaments": 0,
+        "AirborneDust": 0,
+        "UpperFilaments": 0,
+        "RollingVapor": 0,
+        "TrailingVapor": 0
+      },
+      "flurry-release": {
+        "DirectionalBurst": 0,
+        "JadeCurrent": 1,
+        "StormStroke": 1,
+        "TravelingFrontOuter": 1,
+        "PressureWake": 1,
+        "ReleaseCore": 0,
+        "DistalFilaments": 1,
+        "AirborneDust": 2,
+        "UpperFilaments": 1,
+        "RollingVapor": 2,
+        "TrailingVapor": 2
+      },
+      "flurry-follow-through": {
+        "DirectionalBurst": 0,
+        "JadeCurrent": 0,
+        "StormStroke": 0,
+        "TravelingFrontOuter": 0,
+        "PressureWake": 0,
+        "ReleaseCore": 0,
+        "DistalFilaments": 1,
+        "AirborneDust": 2,
+        "UpperFilaments": 1,
+        "RollingVapor": 2,
+        "TrailingVapor": 2
+      },
+      "flurry-ground": {
+        "DirectionalBurst": 0,
+        "JadeCurrent": 0,
+        "StormStroke": 0,
+        "TravelingFrontOuter": 0,
+        "PressureWake": 0,
+        "ReleaseCore": 0,
+        "DistalFilaments": 0,
+        "AirborneDust": 2,
+        "UpperFilaments": 0,
+        "RollingVapor": 2,
+        "TrailingVapor": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "method": "Rotate local Manny head +Y by the live bone quaternion, then express it in the horizontal attacker-to-receiver basis. Additionally compare its signed heading and elevation with vectors from the attacker head to the receiver's head, upper torso and pelvis. This measures head facing.",
+  "flurry_package_sha256_s89_s90": [
+    "dcfba1db3b7d7b2530692a42d888703030da227351f4fe1bf2c8847de8188f51",
+    "bdf38a611019eb1501f8a09bab8abeea0a4fb510acedafd225eabf9ff1c2520c"
+  ],
+  "camera": {
+    "planned_eye_cm": [
+      -305.9200159164042,
+      1606.6046060689953,
+      155.0
+    ],
+    "aim_cm": [
+      -325.5,
+      1122.0,
+      97.0
+    ],
+    "fov_deg": 43.0
+  },
+  "fixed_720p_shot_count": 9,
+  "fixed_60_hz_pose_count": 21,
+  "gates": {
+    "paired_package_condition": true,
+    "fixed_low_side_camera": true,
+    "same_reaction_and_montage_timing": true,
+    "pose_positions_and_non_head_rotation_preserved": true,
+    "unmodified_preparation_head": true,
+    "target_heading_improves_at_contact_and_67ms": true
+  },
+  "samples": {
+    "ready": {
+      "s89_s90": [
+        {
+          "age_s": -0.1162499091878999,
+          "montage_position_s": 1.7241195440292358,
+          "head_world_forward_xyz": [
+            -0.6762835431238755,
+            0.04500341321713209,
+            -0.7352654364912207
+          ],
+          "head_canonical_forward_side_up": [
+            0.677549043548431,
+            -0.01766441303811397,
+            -0.7352654364912207
+          ],
+          "yaw_from_attack_axis_deg": -1.4934226690250383,
+          "pitch_deg": -47.32964990104436,
+          "target_errors": {
+            "head": {
+              "yaw_error_deg": 2.3180314935198396,
+              "pitch_error_deg": -68.78195772839578
+            },
+            "spine_05": {
+              "yaw_error_deg": 0.4785801964096663,
+              "pitch_error_deg": -49.93011048725826
+            },
+            "pelvis": {
+              "yaw_error_deg": -1.4150799914981462,
+              "pitch_error_deg": -20.38664739519763
+            }
+          }
+        },
+        {
+          "age_s": -0.1162499091878999,
+          "montage_position_s": 1.7241195440292358,
+          "head_world_forward_xyz": [
+            -0.6915062584252706,
+            0.04552990658337197,
+            -0.7209342009956197
+          ],
+          "head_canonical_forward_side_up": [
+            0.6927806037209343,
+            -0.017575919403132922,
+            -0.7209342009956197
+          ],
+          "yaw_from_attack_axis_deg": -1.453288423442435,
+          "pitch_deg": -46.13166375608916,
+          "target_errors": {
+            "head": {
+              "yaw_error_deg": 2.3581657391024464,
+              "pitch_error_deg": -67.58397158344057
+            },
+            "spine_05": {
+              "yaw_error_deg": 0.5187144419922731,
+              "pitch_error_deg": -48.73212434230306
+            },
+            "pelvis": {
+              "yaw_error_deg": -1.3749457459155394,
+              "pitch_error_deg": -19.18866125024243
+            }
+          }
+        }
+      ],
+      "reaction_age_delta_s": 0.0,
+      "montage_position_delta_s": 0.0,
+      "non_head_rotation_delta_deg_max": 2.4148365394514667E-06,
+      "bone_position_delta_cm_max": 0.0,
+      "head_rotation_delta_deg": 1.198628822165405,
+      "attack_axis_yaw_gain_deg": 0.040134245582603256,
+      "receiver_chest_yaw_gain_deg": -0.04013424558260681,
+      "reactions_in_render_loop": [
+        7,
+        7
+      ],
+      "capture_sha256_s89_s90": [
+        "6d1b32c45d03ceb4b5508ea22d788c6972badfb1144aecbca8d4832f929a27cc",
+        "9e2343e6212ba5e1b056ed9760d60f4a40f042133f1e9e79051e4922543e221e"
+      ]
+    },
+    "contact": {
+      "s89_s90": [
+        {
+          "age_s": 0.002083430386846885,
+          "montage_position_s": 1.8708531856536865,
+          "head_world_forward_xyz": [
+            -0.44514638930795536,
+            0.8075826878909359,
+            -0.3868525485310153
+          ],
+          "head_canonical_forward_side_up": [
+            0.4773864882653801,
+            -0.7889532600330051,
+            -0.3868525485310153
+          ],
+          "yaw_from_attack_axis_deg": -58.82235295135134,
+          "pitch_deg": -22.758796989929564,
+          "target_errors": {
+            "head": {
+              "yaw_error_deg": -53.001184211881835,
+              "pitch_error_deg": -40.04603248347543
+            },
+            "spine_05": {
+              "yaw_error_deg": -55.00640112308719,
+              "pitch_error_deg": -20.138678938618042
+            },
+            "pelvis": {
+              "yaw_error_deg": -57.04303179126617,
+              "pitch_error_deg": 8.90130169295746
+            }
+          }
+        },
+        {
+          "age_s": 0.002083430386846885,
+          "montage_position_s": 1.8708531856536865,
+          "head_world_forward_xyz": [
+            -0.7295574368020827,
+            0.5985817319084159,
+            -0.3308260216976536
+          ],
+          "head_canonical_forward_side_up": [
+            0.7531280722673758,
+            -0.5686407038988065,
+            -0.3308260216976536
+          ],
+          "yaw_from_attack_axis_deg": -37.05421019023103,
+          "pitch_deg": -19.31891930525884,
+          "target_errors": {
+            "head": {
+              "yaw_error_deg": -31.233041450761533,
+              "pitch_error_deg": -36.60615479880471
+            },
+            "spine_05": {
+              "yaw_error_deg": -33.23825836196687,
+              "pitch_error_deg": -16.698801253947323
+            },
+            "pelvis": {
+              "yaw_error_deg": -35.27488903014586,
+              "pitch_error_deg": 12.341179377628183
+            }
+          }
+        }
+      ],
+      "reaction_age_delta_s": 0.0,
+      "montage_position_delta_s": 0.0,
+      "non_head_rotation_delta_deg_max": 1.7075472925031877E-06,
+      "bone_position_delta_cm_max": 0.0,
+      "head_rotation_delta_deg": 22.047178107762036,
+      "attack_axis_yaw_gain_deg": 21.76814276112031,
+      "receiver_chest_yaw_gain_deg": 21.768142761120316,
+      "reactions_in_render_loop": [
+        8,
+        8
+      ],
+      "capture_sha256_s89_s90": [
+        "5223da7425355b6009b9c0d105da332688e3846617605b33cba19fa3135e9de6",
+        "7648d9abdaa5ef4b55f9b908806982499b08a95199ae82063f079ea21a0f7227"
+      ]
+    },
+    "follow_through": {
+      "s89_s90": [
+        {
+          "age_s": 0.06958343394217081,
+          "montage_position_s": 1.9545533657073975,
+          "head_world_forward_xyz": [
+            -0.36974778455103,
+            0.8205295023931177,
+            -0.4359104397948136
+          ],
+          "head_canonical_forward_side_up": [
+            0.40257202901899725,
+            -0.8049334444097971,
+            -0.4359104397948136
+          ],
+          "yaw_from_attack_axis_deg": -63.42895248094481,
+          "pitch_deg": -25.843240733779005,
+          "target_errors": {
+            "head": {
+              "yaw_error_deg": -59.147471769082145,
+              "pitch_error_deg": -40.4770577869247
+            },
+            "spine_05": {
+              "yaw_error_deg": -60.05968485457521,
+              "pitch_error_deg": -22.9328246011807
+            },
+            "pelvis": {
+              "yaw_error_deg": -63.855567046789105,
+              "pitch_error_deg": 7.273991309805901
+            }
+          }
+        },
+        {
+          "age_s": 0.06958343394217081,
+          "montage_position_s": 1.9545533657073975,
+          "head_world_forward_xyz": [
+            -0.6765943434139494,
+            0.6477734358851495,
+            -0.3501566366953437
+          ],
+          "head_canonical_forward_side_up": [
+            0.7021940800474946,
+            -0.6199304829772915,
+            -0.3501566366953437
+          ],
+          "yaw_from_attack_axis_deg": -41.43960283721754,
+          "pitch_deg": -20.496896011275638,
+          "target_errors": {
+            "head": {
+              "yaw_error_deg": -37.15812212535488,
+              "pitch_error_deg": -35.13071306442134
+            },
+            "spine_05": {
+              "yaw_error_deg": -38.07033521084793,
+              "pitch_error_deg": -17.586479878677334
+            },
+            "pelvis": {
+              "yaw_error_deg": -41.86621740306185,
+              "pitch_error_deg": 12.620336032309268
+            }
+          }
+        }
+      ],
+      "reaction_age_delta_s": 0.0,
+      "montage_position_delta_s": 0.0,
+      "non_head_rotation_delta_deg_max": 2.4148365394514667E-06,
+      "bone_position_delta_cm_max": 0.0,
+      "head_rotation_delta_deg": 22.627983466391402,
+      "attack_axis_yaw_gain_deg": 21.989349643727266,
+      "receiver_chest_yaw_gain_deg": 21.98934964372728,
+      "reactions_in_render_loop": [
+        8,
+        8
+      ],
+      "capture_sha256_s89_s90": [
+        "35cfac0e9a793058b20ca36853b54b971ef9cb98f1c47186a3cf123e85c1ee46",
+        "6716ef2c30e1fb641da3882bcb79fb8390d215ce24668afef55c92aabddaec5a"
+      ]
+    }
+  }
+}
