@@ -2,6 +2,7 @@
 
 #include "Rogue10mAttackSkillData.h"
 
+#include "NiagaraSystem.h"
 #include "Rogue10mAttributeSet.h"
 
 URogue10mAttackSkillData::URogue10mAttackSkillData()
@@ -11,6 +12,15 @@ URogue10mAttackSkillData::URogue10mAttackSkillData()
 		{ ERogue10mAttackResourceType::Health, 0.0f },
 		{ ERogue10mAttackResourceType::Stamina, 0.0f }
 	};
+}
+
+UNiagaraSystem* URogue10mAttackSkillData::ResolveContactLaunchEffect(int32 PulseIndex, int32 PulseCount) const
+{
+	if (ContactLaunchEffect && FinalContactLaunchEffect && PulseCount > 1 && PulseIndex == PulseCount)
+	{
+		return FinalContactLaunchEffect.Get();
+	}
+	return ContactLaunchEffect.Get();
 }
 
 float URogue10mAttackSkillData::RollDamage(const URogue10mAttributeSet* SourceAttributes, bool& bOutCritical) const

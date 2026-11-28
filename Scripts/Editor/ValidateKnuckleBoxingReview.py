@@ -156,10 +156,16 @@ class KnuckleBoxingReview:
             timing, effective_rate = saved_timing(skill, montage, len(hands))
             cues = prop(actor, "phase_cues")
             launch = prop(skill, "contact_launch_effect")
+            finisher_launch = prop(skill, "final_contact_launch_effect")
             impact = prop(skill, "impact_effect")
             expected_launch, expected_impact = ENERGY["target_effect_paths"](index - 1)
             require(launch and asset_path(launch).split(".")[0] == expected_launch,
                     f"{skill_name} is not using the volume launch asset")
+            if index == 3:
+                require(finisher_launch and asset_path(finisher_launch).split(".", 1)[0] == ENERGY["FLURRY_FINISHER_LAUNCH"],
+                        f"{skill_name} is missing its dedicated finisher release")
+            else:
+                require(not finisher_launch, f"{skill_name} gained an unrelated finisher release")
             require(impact and asset_path(impact).split(".")[0] == expected_impact,
                     f"{skill_name} is not using the volume impact asset")
             require(bool(prop(skill, "alternate_contact_launch_hands")) == (index == 3),
@@ -181,7 +187,8 @@ class KnuckleBoxingReview:
                 source = source_contact(segments, options, montage_time, hand, mesh.get_relative_transform())
                 pair = []
                 require(source["forward_reach_cm"] > 12, f"Hand reach changed at {skill_name} pulse {pulse + 1}")
-                for phase_index, (phase, system) in enumerate(zip(PHASES, (launch, impact))):
+                pulse_launch = finisher_launch if index == 3 and pulse == len(hands) - 1 else launch
+                for phase_index, (phase, system) in enumerate(zip(PHASES, (pulse_launch, impact))):
                     cue = cues[pulse * len(PHASES) + phase_index]
                     expected_name = phase + ("" if pulse == 0 else f"{pulse + 1:02d}")
                     require(str(prop(cue, "phase")) == expected_name and prop(cue, "system") == system,
@@ -211,7 +218,7 @@ class KnuckleBoxingReview:
                                  "cue_delay_seconds": world_delay, "effects": pair})
             self.report["stations"][actor.get_name()] = {"id": row["id"], "name": row["name"],
                 "skill": asset_path(skill), "montage": asset_path(montage), "launch": asset_path(launch),
-                "impact": asset_path(impact),
+                "impact": asset_path(impact), "finisher_launch": asset_path(finisher_launch),
                 "index": index, "contacts": contacts, "effective_rate": effective_rate,
                 "montage_length_seconds": montage.get_play_length(), "samples": []}
             step_distance = float(prop(skill, "grounded_combo_step_distance"))

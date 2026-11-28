@@ -1,0 +1,289 @@
+{
+  "system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch",
+  "compile": {
+    "status": "UpToDate",
+    "errors": 0,
+    "warnings": 0
+  },
+  "layers": {
+    "StormStroke": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFinisherStream.SM_KnuckleFlurryFinisherStream",
+      "scale": {
+        "x": 1.01,
+        "y": 0.89,
+        "z": 1.13
+      },
+      "rotation": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "inputs": {
+        "Spawn Time": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.00800000037997961
+          }
+        },
+        "Lifetime Min": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.14100000262260437
+          }
+        },
+        "Lifetime Max": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.15600000321865082
+          }
+        },
+        "Color": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.LinearColor"
+          },
+          "value": {
+            "r": 1.25,
+            "g": 2.1500000953674316,
+            "b": 4.150000095367432,
+            "a": 0.5699999928474426
+          }
+        },
+        "Cone Axis": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.Vector3f"
+          },
+          "value": {
+            "x": 0.9900000095367432,
+            "y": 0,
+            "z": 0.03999999910593033
+          }
+        },
+        "Velocity Strength": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 68
+          }
+        },
+        "Cone Angle": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 4
+          }
+        },
+        "Initial Mesh Scale": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.Vector3f"
+          },
+          "value": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "Scale Factor": {
+          "struct": {
+            "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_HlslExpression"
+          },
+          "value": {
+            "hlslExpression": "float3(lerp(0.30, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.60), 2.20)), lerp(0.54, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.60), 2.20)), lerp(0.24, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.60), 2.20)))"
+          }
+        }
+      }
+    },
+    "JadeCurrent": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStrikeCoil.SM_KnuckleStrikeCoil",
+      "scale": {
+        "x": 0.98,
+        "y": 1.29,
+        "z": 1.22
+      },
+      "rotation": {
+        "pitch": -6,
+        "yaw": -24,
+        "roll": 0
+      },
+      "pivot": {
+        "x": 175,
+        "y": 0,
+        "z": -65
+      },
+      "inputs": {
+        "Spawn Time": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.026000000536441803
+          }
+        },
+        "Lifetime Min": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.10599999874830246
+          }
+        },
+        "Lifetime Max": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.14800000190734863
+          }
+        },
+        "Color": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.LinearColor"
+          },
+          "value": {
+            "r": 6.349999904632568,
+            "g": 2.9700000286102295,
+            "b": 0.550000011920929,
+            "a": 0.9100000262260437
+          }
+        },
+        "Cone Axis": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.Vector3f"
+          },
+          "value": {
+            "x": 0.9900000095367432,
+            "y": 0,
+            "z": -0.07999999821186066
+          }
+        },
+        "Velocity Strength": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 290
+          }
+        },
+        "Cone Angle": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 7
+          }
+        },
+        "Initial Mesh Scale": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.Vector3f"
+          },
+          "value": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "Scale Factor": {
+          "struct": {
+            "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_HlslExpression"
+          },
+          "value": {
+            "hlslExpression": "float3(1.0, lerp(0.58, 1.0, saturate(Particles.NormalizedAge / 0.60)), lerp(0.58, 1.0, saturate(Particles.NormalizedAge / 0.60)))"
+          }
+        }
+      }
+    },
+    "DirectionalBurst": {
+      "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleEnergyWisp.SM_KnuckleEnergyWisp",
+      "scale": {
+        "x": 0.48,
+        "y": 0.2,
+        "z": 0.17
+      },
+      "rotation": {
+        "pitch": -16,
+        "yaw": 0,
+        "roll": 0
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "inputs": {
+        "Spawn Time": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.006000000052154064
+          }
+        },
+        "Lifetime Min": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.061000000685453415
+          }
+        },
+        "Lifetime Max": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.10300000011920929
+          }
+        },
+        "Color": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.LinearColor"
+          },
+          "value": {
+            "r": 2.180000066757202,
+            "g": 2.640000104904175,
+            "b": 4.599999904632568,
+            "a": 0.550000011920929
+          }
+        },
+        "Cone Axis": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.Vector3f"
+          },
+          "value": {
+            "x": 0.9100000262260437,
+            "y": 0,
+            "z": -0.41999998688697815
+          }
+        },
+        "Velocity Strength": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 318
+          }
+        },
+        "Cone Angle": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 17
+          }
+        }
+      }
+    }
+  }
+}

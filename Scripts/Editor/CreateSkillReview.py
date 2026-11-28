@@ -98,6 +98,7 @@ def attack_cues(row, data, animation_rate):
         boxing_tag = unreal.EditorAssetLibrary.get_metadata_tag(montage, BOXING_CONTACT_TAG) if montage else ""
         boxing_contacts = json.loads(boxing_tag) if boxing_tag else []
         launch = get(data, "contact_launch_effect") if boxing_contacts else None
+        finisher_launch = get(data, "final_contact_launch_effect") if launch and len(times) > 1 else None
         if boxing_contacts and len(boxing_contacts) != len(times):
             raise RuntimeError(f"Contact sample count differs for {row['name']}")
         for index, delay in enumerate(times):
@@ -111,8 +112,9 @@ def attack_cues(row, data, animation_rate):
             suffix = "" if index == 0 else f"{index + 1:02d}"
             # The review mannequin faces -X, while the volume Niagara systems face +X locally.
             facing = unreal.Rotator(yaw=180.0)
-            if launch:
-                result.append(cue(launch, "Launch" + suffix, delay,
+            launch_system = (finisher_launch or launch) if index == len(times) - 1 else launch
+            if launch_system:
+                result.append(cue(launch_system, "Launch" + suffix, delay,
                                   max(0.01, float(get(data, "contact_launch_effect_scale"))),
                                   float(get(data, "contact_launch_effect_emission_duration")),
                                   offset=offset, rotation=facing,

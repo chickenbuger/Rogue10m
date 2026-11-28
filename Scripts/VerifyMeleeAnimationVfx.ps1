@@ -8,6 +8,7 @@ param(
     [switch]$KnuckleVolume,
     [switch]$KnuckleComboStep,
     [switch]$KnuckleJabDischarge,
+    [switch]$KnuckleFinisherRelease,
     [switch]$CapstoneBrace,
     [switch]$CapstoneBraceRender,
     [ValidateSet('HumanMale','HumanFemale','DwarfMale','DwarfFemale','OrcMale','OrcFemale')][string]$SwordEquipAppearance,
@@ -21,7 +22,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if ($KnuckleJabDischarge -and $LogicOnly) { throw 'Jab discharge verification requires rendered flight captures.' }
-if ($KnuckleJabDischarge) { $KnuckleComboStep = $true }
+if ($KnuckleFinisherRelease -and $LogicOnly) { throw 'Finisher release verification requires rendered flight captures.' }
+if ($KnuckleJabDischarge -or $KnuckleFinisherRelease) { $KnuckleComboStep = $true }
 if ($CapstoneBraceRender -and $LogicOnly) { throw 'Capstone brace rendering requires D3D11.' }
 if ($CapstoneBraceRender) { $CapstoneBrace = $true }
 if ($KnuckleComboStep -and ($CapstoneBrace -or $RequireAuthoredSword)) { throw 'The Knuckle combo step requires the full volume fixture.' }
@@ -75,6 +77,7 @@ if ($RequireAuthoredSword) { $argsList += '-RogueRequireAuthoredSword' }
 if ($KnuckleVolume) { $argsList += '-RogueKnuckleVolumeQA' }
 if ($KnuckleComboStep) { $argsList += '-RogueKnuckleComboStepQA' }
 if ($KnuckleJabDischarge) { $argsList += '-RogueKnuckleJabDischargeQA' }
+if ($KnuckleFinisherRelease) { $argsList += '-RogueKnuckleFinisherReleaseQA' }
 if ($CapstoneBrace) { $argsList += '-RogueCapstoneBraceQA' }
 if ($CapstoneBraceRender) { $argsList += '-RogueCapstoneBraceRender' }
 if ($softwareRender) { $argsList += @('-AllowSoftwareRendering', '-graphicsadapter=1') }
@@ -111,6 +114,7 @@ try {
     $result = if ($ShoulderBash) { 'SHOULDER_BASH' } elseif ($BreakingKick) { 'BREAKING_KICK' } elseif ($CapstoneBraceRender) { 'CAPSTONE_BRACE_RENDER' } elseif ($CapstoneBrace) { 'CAPSTONE_BRACE' }
     elseif ($KnuckleJabDischarge) { 'KNUCKLE_JAB_DISCHARGE' } elseif ($LogicOnly) { 'MELEE_VFX_LOGIC' } else { 'MELEE_VFX' }
     $expectedCases = if ($focusedKnuckle) { 1 } elseif ($CapstoneBraceRender) { 2 } elseif ($CapstoneBrace) { 4 } elseif ($KnuckleJabDischarge) { 18 } elseif ($KnuckleComboStep) { 17 } elseif ($KnuckleVolume) { 15 } else { 14 }
+    if ($KnuckleFinisherRelease) { $expectedCases++ }
     $expected = if ($SwordEquipAppearance) { "RESULT=SWORD_EQUIP_POSE_PASSED appearance=$SwordEquipAppearance frames=88 failures=0" }
     else { "RESULT=${result}_PASSED completed=$expectedCases failures=0" }
     if ($process.ExitCode -ne 0 -or $logCheck -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch $expected -Quiet)) {
@@ -208,6 +212,7 @@ try {
     $requests = @($captures | Where-Object event -eq 'request')
     $processed = @($captures | Where-Object event -eq 'processed')
     $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } elseif ($KnuckleJabDischarge) { 63 } elseif ($KnuckleComboStep) { 59 } elseif ($KnuckleVolume) { 53 } else { 46 }
+    if ($KnuckleFinisherRelease) { $expectedCaptures += 6 }
     if ($requests.Count -ne $expectedCaptures -or $processed.Count -ne $expectedCaptures -or
         ($expectedCaptures -gt 0 -and @($requests.file | Select-Object -Unique).Count -ne $expectedCaptures)) {
         throw "Expected $expectedCaptures unique requested and processed screenshots."
@@ -254,6 +259,25 @@ try {
             if ($age -lt .080 -or $age -gt .105 -or $request.Count -ne 1) {
                 throw "Missing timed Jab launch evidence for case $($launch.case)."
             }
+        }
+    }
+    if ($KnuckleFinisherRelease) {
+        $missCase = if ($KnuckleJabDischarge) { 18 } else { 17 }
+        $checks = @(
+            @{ Case = 7; Miss = 0; Damage = 6; Impact = 1; Phase = 'launch_finisher_in_flight' },
+            @{ Case = $missCase; Miss = 1; Damage = 0; Impact = 0; Phase = 'launch_finisher_miss_in_flight' }
+        )
+        foreach ($check in $checks) {
+            $capture = @($processed | Where-Object phase -eq $check.Phase)
+            $marker = "KNUCKLE_FINISHER_RELEASE case=$($check.Case) miss=$($check.Miss) base_launches=5 final_launches=1 damage_pulses=$($check.Damage) impact=$($check.Impact) ground_wake=$($check.Impact)"
+            $resultLine = @(Select-String -LiteralPath $log -SimpleMatch $marker)
+            if ($capture.Count -ne 1 -or $resultLine.Count -ne 1 -or
+                $resultLine[0].Line -notmatch 'age=(?<age>\d+\.\d+) asset=\S*NS_KnuckleEnergy_FlurryFinisherLaunch\b' -or
+                [double]$Matches.age -lt .045 -or [double]$Matches.age -gt .095) {
+                throw "Missing terminal Flurry release evidence for case $($check.Case)."
+            }
+            Write-Output $resultLine[0].Line
+            Write-Output $capture[0].file
         }
     }
     if ($focusedKnuckle) {

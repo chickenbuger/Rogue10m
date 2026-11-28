@@ -1,0 +1,123 @@
+{
+  "assets_sha256": {
+    "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset": "34B5E0A35E04C4112DCB9525331319A54D5B23A76F934CDE9B651DE207C6251E",
+    "Content/Rogue10m/Maps/Preview/SkillReview.umap": "91E0D89D926838907096D933ED55BA56E1618601D6350BAB98DBC70900A46C3F",
+    "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.uasset": "70F113EC6C8AF827383FB6A525E05B3C03F7FC5BBFDF772CF8EA2938EEFAC9D0",
+    "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFinisherStream.uasset": "52D93CD9575516BBA87BF2964781349687739F4D43C87E27FC591D6CAAD1CDAA"
+  },
+  "editor_build": "Result: Succeeded",
+  "review": {
+    "passed": true,
+    "resolution": [
+      1280,
+      720
+    ],
+    "captures": 12,
+    "per_skill": [
+      {
+        "skill": "DA_Attack_Knuckle_Primary01",
+        "reactions": 1,
+        "range_pulses": 1
+      },
+      {
+        "skill": "DA_Attack_Knuckle_Primary02",
+        "reactions": 1,
+        "range_pulses": 1
+      },
+      {
+        "skill": "DA_Attack_Knuckle_Primary03",
+        "reactions": 6,
+        "range_pulses": 6
+      }
+    ],
+    "range_size_cm": [
+      165.0,
+      88.0
+    ],
+    "flurry_launches": [
+      {
+        "cue_index": 0,
+        "phase": "Launch",
+        "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "activated_seconds": 2.450000047683716,
+        "active_observed": true
+      },
+      {
+        "cue_index": 2,
+        "phase": "Launch02",
+        "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "activated_seconds": 2.566666841506958,
+        "active_observed": true
+      },
+      {
+        "cue_index": 4,
+        "phase": "Launch03",
+        "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "activated_seconds": 2.683333396911621,
+        "active_observed": true
+      },
+      {
+        "cue_index": 6,
+        "phase": "Launch04",
+        "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "activated_seconds": 2.8000001907348633,
+        "active_observed": true
+      },
+      {
+        "cue_index": 8,
+        "phase": "Launch05",
+        "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "activated_seconds": 2.9166667461395264,
+        "active_observed": true
+      },
+      {
+        "cue_index": 10,
+        "phase": "Launch06",
+        "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+        "activated_seconds": 3.816666841506958,
+        "active_observed": true
+      }
+    ],
+    "samples": {
+      "flurry-contact": {
+        "age_s": 0.05000000260770321,
+        "range_highlight": true,
+        "active_final_launch": true
+      },
+      "flurry-release": {
+        "age_s": 0.10041667192126624,
+        "range_highlight": true,
+        "active_final_launch": true
+      },
+      "flurry-ground": {
+        "age_s": 0.20083334384253249,
+        "range_highlight": false,
+        "active_final_launch": null
+      }
+    },
+    "individual_stations_result": "KNUCKLE_BOXING_REVIEW_PASSED stations=3 pulses=8 launch_cues=8 impact_cues=8"
+  },
+  "start_hub": {
+    "metrics": [
+      "frames=3477",
+      "failures=0",
+      "completed_skills=18",
+      "requested_captures=65",
+      "completed_captures=65"
+    ],
+    "case_results": [
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=1 elapsed=0.150000 expected=0.142315 blade_target_cm=62.736",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=2 elapsed=0.266667 expected=0.142315 blade_target_cm=6.366",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=3 elapsed=0.383333 expected=0.142315 blade_target_cm=62.544",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=4 elapsed=0.483333 expected=0.142315 blade_target_cm=8.470",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=5 elapsed=0.600000 expected=0.142315 blade_target_cm=63.611",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=6 elapsed=1.483333 expected=0.142315 blade_target_cm=11.925",
+      "KNUCKLE_FINISHER_RELEASE case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "KNUCKLE_FINISHER_RELEASE case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "RESULT=MELEE_VFX_PASSED completed=18 failures=0"
+    ],
+    "errors": 0,
+    "existing_saves_preserved": 14
+  },
+  "first_run": "Fixture initialization required an authored timing array; native Continuous six-contact case was accepted after correcting the fixture gate."
+}

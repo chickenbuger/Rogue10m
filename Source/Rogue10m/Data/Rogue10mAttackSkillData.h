@@ -364,6 +364,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Contact Launch")
 	TObjectPtr<UNiagaraSystem> ContactLaunchEffect;
 
+	/** Optional replacement for the last pulse of a multi-hit contact launch. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Contact Launch", meta=(EditCondition="ContactLaunchEffect != nullptr"))
+	TObjectPtr<UNiagaraSystem> FinalContactLaunchEffect;
+
+	UNiagaraSystem* ResolveContactLaunchEffect(int32 PulseIndex, int32 PulseCount) const;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Contact Launch", meta=(EditCondition="ContactLaunchEffect != nullptr", ClampMin="0.01"))
 	float ContactLaunchEffectScale = 1.0f;
 

@@ -15,6 +15,7 @@ path = BOXING["path"]
 VFX_ROOT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle"
 LAUNCH = f"{VFX_ROOT}/NS_KnuckleEnergy_Launch"
 IMPACT = f"{VFX_ROOT}/NS_KnuckleEnergy_Impact"
+FLURRY_FINISHER_LAUNCH = f"{VFX_ROOT}/NS_KnuckleEnergy_FlurryFinisherLaunch"
 PRIMARY_EFFECT_PATHS = (
     (f"{VFX_ROOT}/NS_KnuckleEnergy_JabLaunch", f"{VFX_ROOT}/NS_KnuckleEnergy_JabImpact"),
     (f"{VFX_ROOT}/NS_KnuckleEnergy_CrossLaunch", f"{VFX_ROOT}/NS_KnuckleEnergy_CrossImpact"),
@@ -38,29 +39,42 @@ def load_skill_effects(index):
     return tuple(REVIEW["asset"](package, unreal.NiagaraSystem) for package in target_effect_paths(index))
 
 
+def ensure_variant(base, target):
+    assets = unreal.EditorAssetLibrary
+    if assets.does_asset_exist(target):
+        effect = REVIEW["asset"](target, unreal.NiagaraSystem)
+        if assets.get_metadata_tag(effect, CLONE_SOURCE_TAG) != base:
+            raise RuntimeError(f"Refusing to replace an unowned Niagara package: {target}")
+        return effect
+
+    effect = assets.duplicate_asset(base, target)
+    if not isinstance(effect, unreal.NiagaraSystem) or path(effect).split(".", 1)[0] != target:
+        raise RuntimeError(f"Could not duplicate {base} as {target}")
+    assets.set_metadata_tag(effect, CLONE_SOURCE_TAG, base)
+    if not assets.save_loaded_asset(effect, only_if_is_dirty=False):
+        raise RuntimeError(f"Could not save Niagara variant {target}")
+    return effect
+
+
 def ensure_variants():
     """Create the four independent packages before their Niagara stacks are tuned."""
-    assets = unreal.EditorAssetLibrary
     for base in (LAUNCH, IMPACT):
         REVIEW["asset"](base, unreal.NiagaraSystem)
 
     variants = {}
     for targets in PRIMARY_EFFECT_PATHS[:2]:
         for base, target in zip((LAUNCH, IMPACT), targets, strict=True):
-            if assets.does_asset_exist(target):
-                effect = REVIEW["asset"](target, unreal.NiagaraSystem)
-                if assets.get_metadata_tag(effect, CLONE_SOURCE_TAG) != base:
-                    raise RuntimeError(f"Refusing to replace an unowned Niagara package: {target}")
-            else:
-                effect = assets.duplicate_asset(base, target)
-                if not isinstance(effect, unreal.NiagaraSystem) or path(effect).split(".", 1)[0] != target:
-                    raise RuntimeError(f"Could not duplicate {base} as {target}")
-                assets.set_metadata_tag(effect, CLONE_SOURCE_TAG, base)
-                if not assets.save_loaded_asset(effect, only_if_is_dirty=False):
-                    raise RuntimeError(f"Could not save Niagara variant {target}")
+            ensure_variant(base, target)
             variants[target] = base
     unreal.log(f"KNUCKLE_PRIMARY_NIAGARA_VARIANTS_READY count={len(variants)}")
     return variants
+
+
+def ensure_flurry_finisher_variant():
+    REVIEW["asset"](LAUNCH, unreal.NiagaraSystem)
+    effect = ensure_variant(LAUNCH, FLURRY_FINISHER_LAUNCH)
+    unreal.log(f"KNUCKLE_FLURRY_FINISHER_VARIANT_READY asset={path(effect)}")
+    return effect
 
 
 def equivalent(current, expected):
@@ -110,6 +124,64 @@ def preflight(skill, index, launch, impact):
     if get(skill, "cast_effect") or get(skill, "attack_effect") or not get(skill, "enable_attack_effects"):
         raise RuntimeError(f"Expected an enabled contact-only skill: {path(skill)}")
     return contacts
+
+
+def apply_flurry_finisher():
+    """Update only the Flurry source skill and its saved Launch06 system."""
+    review, level, skills, catalog_rows, names, actors = BOXING["load_review_scope"]()
+    skill = skills[2]
+    actor = actors[names[2]]
+    launch, impact = load_skill_effects(2)
+    preflight(skill, 2, launch, impact)
+    if get(actor, "range_attack_data") != skill or get(skill, "contact_launch_effect") != launch:
+        raise RuntimeError("Install the existing Flurry review bindings before the finisher release")
+
+    finisher = REVIEW["asset"](FLURRY_FINISHER_LAUNCH, unreal.NiagaraSystem)
+    setting = "final_contact_launch_effect"
+    prior = get(skill, setting)
+    if prior and prior != finisher:
+        raise RuntimeError(f"Existing Flurry finisher binding belongs to another effect: {path(prior)}")
+    dirty = {package.get_name() for package in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()}
+    if path(skill).split(".", 1)[0] in dirty:
+        raise RuntimeError(f"Save or reopen {path(skill)} before applying this scoped binding")
+
+    cues = list(get(actor, "phase_cues"))
+    final_indices = [index for index, item in enumerate(cues) if str(get(item, "phase")) == "Launch06"]
+    if len(final_indices) != 1:
+        raise RuntimeError("Expected exactly one saved Launch06 on the Flurry station")
+    final = cues[final_indices[0]]
+    prior_cue = get(final, "system")
+    if prior_cue not in (launch, finisher):
+        raise RuntimeError(f"Existing Launch06 belongs to another effect: {path(prior_cue)}")
+    final.set_editor_property("system", finisher)
+
+    skill_changed = prior != finisher
+    cue_changed = prior_cue != finisher
+    if skill_changed:
+        skill.set_editor_property(setting, finisher)
+    try:
+        row = REVIEW["attack_preview"](catalog_rows[path(skill)])
+        if get(skill, setting) != finisher or (
+                [item.export_text() for item in cues] != [item.export_text() for item in row["cues"]]):
+            raise RuntimeError("Changing the Flurry finisher would alter another saved cue or its timing")
+    except Exception:
+        if skill_changed:
+            skill.set_editor_property(setting, prior)
+        raise
+
+    if skill_changed and not unreal.EditorAssetLibrary.save_loaded_asset(skill, only_if_is_dirty=False):
+        raise RuntimeError(f"Could not save {path(skill)}")
+    if cue_changed:
+        actor.set_editor_property("phase_cues", cues)
+        if [item.export_text() for item in get(actor, "phase_cues")] != [item.export_text() for item in cues]:
+            raise RuntimeError("Flurry cue changes did not round-trip")
+        if not review.levels.save_current_level():
+            raise RuntimeError(f"Could not save {level}")
+    review.validate(list(REVIEW["collect_previews"]()))
+    result = {"skill": path(skill), "station": actor.get_name(), "phase": "Launch06", "system": path(finisher),
+              "skill_changed": skill_changed, "cue_changed": cue_changed}
+    unreal.log(f"KNUCKLE_FLURRY_FINISHER_APPLIED {json.dumps(result)}")
+    return result
 
 
 def main():

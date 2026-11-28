@@ -82,6 +82,8 @@ public:
   bKnuckleComboStepAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleComboStepQA"));
   bKnuckleVolumeAudit=bMeleeVfxRun&&(bKnuckleComboStepAudit||FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleVolumeQA")));
   bKnuckleJabDischargeAudit=bKnuckleComboStepAudit&&!bMeleeVfxLogicOnly&&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleJabDischargeQA"));
+  bKnuckleFinisherReleaseAudit=bKnuckleComboStepAudit&&!bMeleeVfxLogicOnly
+   &&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleFinisherReleaseQA"));
   bBreakingKickAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueBreakingKickQA"));
   bBreakingKickAuthored=bBreakingKickAudit&&FParse::Param(FCommandLine::Get(),TEXT("RogueBreakingKickAuthored"));
   bShoulderBashAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueShoulderBashQA"));
@@ -237,6 +239,11 @@ private:
  bool IsKnuckleStepWallCase() const {return bKnuckleComboStepAudit&&Index==KnuckleStepWallIndex;}
  bool IsKnuckleJabDischargeMiss() const {return bKnuckleJabDischargeAudit&&Index==KnuckleJabDischargeMissIndex;}
  bool IsKnuckleJabDischargeCase() const {return bKnuckleJabDischargeAudit&&(Index==5||IsKnuckleJabDischargeMiss());}
+ bool IsKnuckleFinisherReleaseMiss() const
+ {
+  return bKnuckleFinisherReleaseAudit&&Index==KnuckleJabDischargeMissIndex+(bKnuckleJabDischargeAudit?1:0);
+ }
+ bool IsKnuckleFlurryCase() const {return Index==7||IsKnuckleFinisherReleaseMiss();}
  bool IsKnuckleStepForwardMiss() const {return bKnuckleComboStepAudit&&(Index==KnuckleStepMissIndex||IsKnuckleJabDischargeMiss());}
  bool IsKnuckleStepCase() const {return bKnuckleComboStepAudit&&(Index==5||Index==6||IsKnuckleStepWallCase()||IsKnuckleStepForwardMiss());}
  bool IsMeleeMissCase() const
@@ -244,10 +251,14 @@ private:
   if(bSwordGuardBreakAudit){return Index==GuardBreakCaseCount-1;}
   return bSwordTechniqueAudit?Index>=TechniqueCount:
    bMeleeVfxRun&&(Index==11||Index==13||(bKnuckleVolumeAudit&&Index==KnuckleVolumeMissIndex)
-    ||IsKnuckleStepWallCase()||IsKnuckleStepForwardMiss());
+    ||IsKnuckleStepWallCase()||IsKnuckleStepForwardMiss()||IsKnuckleFinisherReleaseMiss());
  }
  bool IsMeleeMotionCase() const {return !bSwordTechniqueAudit&&bMeleeVfxRun&&(Index==0||Index==5||Index==10||Index==12);}
- bool IsKnuckleVolumeCase() const {return bKnuckleVolumeAudit&&((Index>=5&&Index<=7)||Index==KnuckleVolumeMissIndex||IsKnuckleJabDischargeMiss());}
+ bool IsKnuckleVolumeCase() const
+ {
+  return bKnuckleVolumeAudit&&((Index>=5&&Index<=7)||Index==KnuckleVolumeMissIndex
+   ||IsKnuckleJabDischargeMiss()||IsKnuckleFinisherReleaseMiss());
+ }
  bool IsKnuckleGroundDebrisCase() const
  {
   return bKnuckleComboStepAudit&&(IsKnuckleVolumeCase()||IsKnuckleStepWallCase()||IsKnuckleStepForwardMiss());
@@ -312,6 +323,10 @@ private:
   else if(Phase==TEXT("overhead_load")){bCrushingLoadCaptured=bCompleted;}
   else if(Phase==TEXT("motion")){bMotionCaptured=bCompleted;}
   else if(Phase==TEXT("launch_in_flight")){bLaunchFlightCaptured=bCompleted;}
+  else if(Phase==TEXT("launch_finisher_in_flight")||Phase==TEXT("launch_finisher_miss_in_flight"))
+  {
+   bFinisherFlightCaptured=bCompleted;
+  }
   else if(Phase==TEXT("recovery")){bRecoveryCaptured=bCompleted;}
  }
  // Read-only, per-component evidence. Exact asset pointers distinguish cast from impact.
@@ -339,13 +354,15 @@ private:
   for(TObjectIterator<UNiagaraComponent> It;It;++It)
   {
    if(IsValid(*It)&&It->GetWorld()==World.Get()&&(It->GetAsset()==Skill->CastEffect.Get()||
-    It->GetAsset()==Skill->ImpactEffect.Get()||It->GetAsset()==Skill->ContactLaunchEffect.Get()))
+    It->GetAsset()==Skill->ImpactEffect.Get()||It->GetAsset()==Skill->ContactLaunchEffect.Get()
+    ||It->GetAsset()==Skill->FinalContactLaunchEffect.Get()))
    {VfxExcluded.Add(TWeakObjectPtr<UNiagaraComponent>(*It));}
   }
  }
- TOptional<float> ObserveKnuckleLaunch(const URogue10mAttackSkillData& Skill)
+ TOptional<float> ObserveKnuckleLaunch(const URogue10mAttackSkillData& Skill,TOptional<float>& FinisherFlightAge)
  {
   TOptional<float> FlightAge;
+  const auto* Finisher=IsKnuckleFlurryCase()?Skill.FinalContactLaunchEffect.Get():nullptr;
   if(IsKnuckleJabDischargeCase()){JabDischargeFlightComponent.Reset();}
   for(TObjectIterator<UNiagaraComponent> It;It;++It)
   {
@@ -353,10 +370,33 @@ private:
    if(!IsValid(Component)||Component->GetWorld()!=World.Get()||VfxExcluded.Contains(TWeakObjectPtr<UNiagaraComponent>(Component))){continue;}
    const auto* Asset=Component->GetAsset();
    if(Asset&&Asset==Skill.ImpactEffect.Get()){bSawKnuckleVolumeImpact=true;}
-   if(!Asset||Asset!=Skill.ContactLaunchEffect.Get()||!Component->IsRegistered()||!Component->IsActive()||Component->IsComplete()){continue;}
+   const bool bFinisher=Finisher&&Asset==Finisher;
+   if(!Asset||(Asset!=Skill.ContactLaunchEffect.Get()&&!bFinisher)
+    ||!Component->IsRegistered()||!Component->IsActive()||Component->IsComplete()){continue;}
+   if(Finisher)
+   {
+    const TWeakObjectPtr<UNiagaraComponent> Weak(Component);
+    if(!FlurryLaunches.Contains(Weak))
+    {
+     FlurryLaunches.Add(Weak);
+     const uint32 LaunchNumber=Character->GetCombatComponent()->GetContactLaunchEffectSpawnCount()-CaseContactLaunchStart;
+     Check(LaunchNumber==static_cast<uint32>(FlurryLaunches.Num())
+      &&PulseCount==(IsKnuckleFinisherReleaseMiss()?0:static_cast<int32>(LaunchNumber))
+      &&bFinisher==(LaunchNumber==static_cast<uint32>(Skill.HitCount)),
+      TEXT("knuckle_flurry_launch_asset_must_match_the_actual_contact_number"));
+     Check(Component->GetAttachParent()==nullptr&&Component->GetComponentScale().Equals(FVector(Skill.ContactLaunchEffectScale),1.e-4),
+      TEXT("knuckle_flurry_launch_must_be_detached_with_third_person_scale"));
+     if(bFinisher){++FlurryFinalLaunches;}else{++FlurryBaseLaunches;}
+    }
+   }
    const auto Instance=Component->GetSystemInstanceController();
    if(!Instance.IsValid()||!Instance->IsValid()){continue;}
    const float Age=Instance->GetAge();
+   if(bFinisher)
+   {
+    if(Age>=.045f&&Age<=.095f&&Component->IsVisible()){FinisherFlightAge=Age;}
+    continue;
+   }
    const bool bJabDischarge=IsKnuckleJabDischargeCase();
    if(Age>=(bJabDischarge?.080f:.045f)&&Age<=(bJabDischarge?.105f:.125f)&&(!bJabDischarge||Component->IsVisible()))
    {
@@ -496,6 +536,16 @@ private:
     if(!Skill->bEnableAttackEffects||!Skill->ContactLaunchEffect||!Skill->ImpactEffect||
      Skill->ContactLaunchEffect==Skill->ImpactEffect||Skill->CastEffect){return false;}
    }
+   if(bKnuckleFinisherReleaseAudit)
+   {
+    const auto* Flurry=Skills[7].Get();
+    Check(Flurry->HitMode!=ERogue10mAttackHitMode::Single&&Flurry->HitCount==6
+     &&(Flurry->AuthoredContactTimes.IsEmpty()||Flurry->AuthoredContactTimes.Num()==Flurry->HitCount)
+     &&Flurry->FinalContactLaunchEffect
+     &&Flurry->FinalContactLaunchEffect!=Flurry->ContactLaunchEffect&&Flurry->FinalContactLaunchEffect!=Flurry->ImpactEffect,
+     TEXT("knuckle_finisher_fixture_requires_six_contacts_and_a_distinct_release_asset"));
+    if(Failures){return false;}
+   }
    const TWeakObjectPtr<URogue10mAttackSkillData> Straight=Skills[6];
    Skills.Add(Straight);
    if(bKnuckleComboStepAudit)
@@ -509,6 +559,11 @@ private:
     {
      const TWeakObjectPtr<URogue10mAttackSkillData> Jab=Skills[5];
      Skills.Add(Jab); // Direct Primary beyond the Jab's own step and rectangle.
+    }
+    if(bKnuckleFinisherReleaseAudit)
+    {
+     const TWeakObjectPtr<URogue10mAttackSkillData> Flurry=Skills[7];
+     Skills.Add(Flurry);
     }
    }
   }
@@ -759,7 +814,8 @@ private:
   if(Failures){Finish();return;}
   TSet<UNiagaraSystem*> Effects;
   for(const auto& Entry:Skills){const auto* Skill=Entry.Get();for(UNiagaraSystem* FX:{Skill->CastEffect.Get(),
-   Skill->ChargeEffect.Get(),Skill->ImpactEffect.Get(),Skill->ContactLaunchEffect.Get()}){if(FX){Effects.Add(FX);}}}
+   Skill->ChargeEffect.Get(),Skill->ImpactEffect.Get(),Skill->ContactLaunchEffect.Get(),
+   Skill->FinalContactLaunchEffect.Get()}){if(FX){Effects.Add(FX);}}}
   for(UNiagaraSystem* FX:Effects){FX->RequestCompile(false);FX->WaitForCompilationComplete(true,false);}
   if(bMeleeVfxRun)
   {
@@ -1493,7 +1549,7 @@ private:
    TargetOffset=Forward*(Skill->CircleForwardOffset-0.40*Skill->AttackRange)+Right*55.;
   }
   // Place the wall and forward miss after Jab, using the aim at Cross input.
-  if(IsMeleeMissCase()&&!IsKnuckleStepWallCase()&&!IsKnuckleStepForwardMiss())
+  if(IsMeleeMissCase()&&!IsKnuckleStepWallCase()&&!IsKnuckleStepForwardMiss()&&!IsKnuckleFinisherReleaseMiss())
   {
    const double Radius=Target->GetCapsuleComponent()->GetScaledCapsuleRadius();
    switch(Skill->AttackShape)
@@ -1540,7 +1596,7 @@ private:
   else if(Skill!=Basic)
   {
    bool bAssigned=false;
-   const bool bForceKnuckleCombo=bRequireKnuckleCrossChain||(bKnuckleComboStepAudit&&Index==7);
+   const bool bForceKnuckleCombo=bRequireKnuckleCrossChain||(bKnuckleComboStepAudit&&IsKnuckleFlurryCase());
    if(!bForceKnuckleCombo)
    {
     const ERogue10mAttackInputSlot Preferred[]={ERogue10mAttackInputSlot::Primary,ERogue10mAttackInputSlot::QSkill,ERogue10mAttackInputSlot::ESkill,ERogue10mAttackInputSlot::Special,ERogue10mAttackInputSlot::ChargedSpecial};
@@ -1570,7 +1626,7 @@ private:
   {
    Check(Chain.Num()==2&&Chain[0]==Skills[5]&&Chain[1]==Skills[6],TEXT("knuckle_step_cross_requires_actual_primary_combo"));
   }
-  if(bKnuckleComboStepAudit&&Index==7)
+  if(bKnuckleComboStepAudit&&IsKnuckleFlurryCase())
   {
    Check(Chain.Num()==3&&Chain[0]==Skills[5]&&Chain[1]==Skills[6]&&Chain[2]==Skills[7],
     TEXT("knuckle_step_flurry_requires_actual_three_move_primary_combo"));
@@ -1634,6 +1690,10 @@ private:
   VfxExcluded.Reset();VfxObservations.Reset();FirstImpactComponent.Reset();bFirstImpactObserved=false;bVfxTimedOut=false;
   bSawMeleeTrail=bSawMeleeRange=bSawMeleeImpact=bMotionRequested=bMotionCaptured=false;
   bLaunchFlightRequested=bLaunchFlightCaptured=bSawKnuckleVolumeImpact=false;
+  bFinisherFlightRequested=bFinisherFlightCaptured=false;
+  FinisherCaptureAge=-1.f;
+  FlurryLaunches.Reset();
+  FlurryBaseLaunches=FlurryFinalLaunches=0;
   bSawKnuckleGroundWake=bSawKnuckleHandGather=false;
   KnuckleCamera=FKnuckleCameraObservation{};
   bCrushingLoadRequested=bCrushingLoadCaptured=false;
@@ -2092,13 +2152,25 @@ private:
    Check(Launches==static_cast<uint32>(ExpectedLaunches),TEXT("contact_launch_spawn_count_differs_from_accepted_pulses"));
    if(IsKnuckleVolumeCase())
    {
-    const uint32 ExpectedKnuckleLaunches=Index==7?6u:1u;
+    const uint32 ExpectedKnuckleLaunches=IsKnuckleFlurryCase()?6u:1u;
     Check(Launches==ExpectedKnuckleLaunches,TEXT("knuckle_volume_launch_expected_1_1_6_1"));
     Check(bLaunchFlightCaptured,TEXT("knuckle_volume_launch_in_flight_capture_missing"));
     Check(bSawKnuckleVolumeImpact!=IsMeleeMissCase(),TEXT("knuckle_volume_impact_niagara_missing_on_hit_or_present_on_miss"));
     Check(bSawKnuckleGroundWake==(Index==7),TEXT("only_the_confirmed_flurry_finisher_should_leave_the_ground_wake"));
     Check(bSawKnuckleHandGather==(Index!=5&&!IsKnuckleJabDischargeMiss()),TEXT("heavy_and_flurry_knuckle_cases_should_show_hand_gather"));
     UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_ACCENTS case=%d hand_gather=%d ground_wake=%d"),Index,bSawKnuckleHandGather,bSawKnuckleGroundWake);
+    if(IsKnuckleFlurryCase()&&Skill->FinalContactLaunchEffect)
+    {
+     Check(FlurryBaseLaunches==5&&FlurryFinalLaunches==1,TEXT("knuckle_flurry_expected_five_base_launches_and_one_finisher"));
+     if(bKnuckleFinisherReleaseAudit)
+     {
+      Check(bFinisherFlightCaptured&&FinisherCaptureAge>=.045f,TEXT("knuckle_finisher_release_in_flight_capture_missing"));
+      UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_RELEASE case=%d miss=%d base_launches=%d final_launches=%d ")
+       TEXT("damage_pulses=%d impact=%d ground_wake=%d age=%.6f asset=%s"),
+       Index,IsKnuckleFinisherReleaseMiss(),FlurryBaseLaunches,FlurryFinalLaunches,PulseCount,
+       bSawKnuckleVolumeImpact,bSawKnuckleGroundWake,FinisherCaptureAge,*GetPathNameSafe(Skill->FinalContactLaunchEffect.Get()));
+     }
+    }
    }
   }
   UE_LOG(LogRogue10m,Display,TEXT("MELEE_VFX CASE index=%d skill=%s miss=%d tier=%d damage_pulses=%d trail=%d range=%d impact=%d launch_spawns=%u launch_checked=%d"),
@@ -2320,6 +2392,16 @@ private:
       PrepareKnuckleStepInput(*Skill);
       if(Failures){Finish();return;}
      }
+     if(IsKnuckleFinisherReleaseMiss())
+     {
+      // Keep the two actual Primary precursors in range, then move the target beyond the final query.
+      const FTransform View=Character->GetCombatViewTransform();
+      const FVector Forward=View.GetRotation().GetForwardVector().GetSafeNormal2D();
+      const double Distance=Skill->AttackRange+Target->GetCapsuleComponent()->GetScaledCapsuleRadius()+90.;
+      Target->SetActorLocation(Character->GetActorLocation()+Forward*Distance,false,nullptr,ETeleportType::TeleportPhysics);
+      Check(Forward.IsNormalized()&&!KnuckleStepOverlapsTarget(*Skill,View),TEXT("knuckle_finisher_forward_miss_target_outside_box"));
+      if(Failures){Finish();return;}
+     }
      BaselineVfx();
     }
     ChainAcceptedAt=-1.;C->HandleEquippedSkillPressed(ERogue10mAttackInputSlot::Primary);
@@ -2433,8 +2515,9 @@ private:
   PreviousHealth=Health;
   if(IsKnuckleGroundDebrisCase()&&Accepted>=0.){ObserveKnuckleCamera(*Skill,Now,Drop);}
   const bool bMeleeVfxReady=!bSwordTechniqueAudit&&bMeleeVfxRun&&Accepted>=0&&ObserveMeleeVfx(*Skill,Now,Drop);
+  TOptional<float> FinisherFlightAge;
   const TOptional<float> LaunchFlightAge=IsKnuckleVolumeCase()&&CanCheckRenderedLaunches()&&Accepted>=0
-   ? ObserveKnuckleLaunch(*Skill):TOptional<float>();
+   ? ObserveKnuckleLaunch(*Skill,FinisherFlightAge):TOptional<float>();
   const bool bMeleeContact=bSwordTechniqueAudit||IsFocusedKnuckleCase()?Accepted>=0&&(PulseCount>0||IsMeleeMissCase()):bMeleeVfxReady;
   if((bMeleeVfxRun?bMeleeContact:PulseCount>0)&&!bFirstDamageRequested&&!bCapturePending)
   {
@@ -2449,6 +2532,13 @@ private:
    {
     RecordJabDischargeFlight(*Skill,LaunchFlightAge.GetValue());
    }
+  }
+  else if(bKnuckleFinisherReleaseAudit&&FinisherFlightAge.IsSet()&&bLaunchFlightCaptured
+   &&!bFinisherFlightRequested&&!bCapturePending)
+  {
+   bFinisherFlightRequested=Capture(IsKnuckleFinisherReleaseMiss()
+    ?TEXT("launch_finisher_miss_in_flight"):TEXT("launch_finisher_in_flight"));
+   if(bFinisherFlightRequested){FinisherCaptureAge=FinisherFlightAge.GetValue();}
   }
   else if(bCrushingCapture&&Playing&&bFirstDamageCaptured&&!bCrushingLoadRequested&&!bCapturePending&&MontageTime>=.50)
   {
@@ -2610,10 +2700,12 @@ private:
   }
   for(const FString& Path:CapturePaths){Check(IFileManager::Get().FileSize(*Path)>0,TEXT("final_screenshot_file_missing_or_empty"));}
   const int32 ExpectedCases=bSwordTechniqueRender?1:bSwordGuardBreakAudit?GuardBreakCaseCount:
-   bSwordTechniqueAudit?TechniqueCount*2:bMeleeVfxRun?(bKnuckleJabDischargeAudit?18:bKnuckleComboStepAudit?17:bKnuckleVolumeAudit?15:14):10;
+   bSwordTechniqueAudit?TechniqueCount*2:bMeleeVfxRun?
+   (bKnuckleJabDischargeAudit?18:bKnuckleComboStepAudit?17:bKnuckleVolumeAudit?15:14)+(bKnuckleFinisherReleaseAudit?1:0):10;
   const int32 ExpectedCaptures=bMeleeVfxLogicOnly?0:(bSwordTechniqueRender?
    (bEarthSplitterRender&&bEarthSplitterWall?6:(bCrushingCapture||bEarthSplitterRender)?5:4):
-   bMeleeVfxRun?(bKnuckleJabDischargeAudit?63:bKnuckleComboStepAudit?59:bKnuckleVolumeAudit?53:46):34);
+   bMeleeVfxRun?(bKnuckleJabDischargeAudit?63:bKnuckleComboStepAudit?59:bKnuckleVolumeAudit?53:46)
+    +(bKnuckleFinisherReleaseAudit?6:0):34);
   if(bSwordTechniqueAudit)
   {
    Check(FFileHelper::SaveStringToFile(SwordTechniquePoses,*(Output/TEXT("technique-poses.csv"))),
@@ -2737,6 +2829,10 @@ private:
  bool bKnuckleVolumeAudit=false,bLaunchFlightRequested=false,bLaunchFlightCaptured=false,bSawKnuckleVolumeImpact=false;
  bool bKnuckleComboStepAudit=false,bKnuckleStepMovedBeforeHit=false;
  bool bKnuckleJabDischargeAudit=false;
+ bool bKnuckleFinisherReleaseAudit=false,bFinisherFlightRequested=false,bFinisherFlightCaptured=false;
+ TSet<TWeakObjectPtr<UNiagaraComponent>> FlurryLaunches;
+ int32 FlurryBaseLaunches=0,FlurryFinalLaunches=0;
+ float FinisherCaptureAge=-1.f;
  TWeakObjectPtr<UNiagaraComponent> JabDischargeFlightComponent;
  float JabDischargeCaptureAges[2]={-1.f,-1.f};
  FString JabDischargeRows;

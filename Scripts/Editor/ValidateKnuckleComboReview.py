@@ -14,6 +14,7 @@ import unreal
 DIRECTION = runpy.run_path(str(Path(__file__).with_name("ValidateKnuckleImpactDirection.py")))
 RANGES = runpy.run_path(str(Path(__file__).with_name("ValidateSkillReviewRanges.py")))
 BOXING = DIRECTION["BOXING"]
+ENERGY = BOXING["ENERGY"]
 LEVEL, STATION_CLASS = BOXING["LEVEL"], BOXING["STATION_CLASS"]
 COMBO_CLASS = "/Script/Rogue10m.Rogue10mKnuckleComboReviewStation"
 WIDTH, HEIGHT = BOXING["WIDTH"], BOXING["HEIGHT"]
@@ -31,7 +32,8 @@ GATHER_HANDS = ("hand_l", "hand_r")
 GATHER_FEET = ("ball_l", "ball_r")
 CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
             (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"), (2, "flurry-ready"),
-            (2, "flurry-contact"), (2, "flurry-ground"), (2, "flurry-scorch"), (2, "flurry-held"))
+            (2, "flurry-contact"), (2, "flurry-release"), (2, "flurry-ground"),
+            (2, "flurry-scorch"), (2, "flurry-held"))
 
 
 def rotation_values(rotation):
@@ -56,6 +58,30 @@ def range_delays(source, skill, montage, pulse_count):
     if len(times) > 1 and final_interval > 0:
         times[-1] = times[-2] + max(.01, final_interval)
     return times
+
+
+def configured_launches(data, effects, beat, impacts):
+    base_path, _ = ENERGY["target_effect_paths"](beat)
+    base = prop(data, "contact_launch_effect")
+    require(base and asset_path(base).split(".", 1)[0] == base_path,
+            f"Wrong ordinary launch asset in {SKILLS[beat]}")
+    finisher = prop(data, "final_contact_launch_effect")
+    if beat == 2:
+        require(finisher and asset_path(finisher).split(".", 1)[0] == ENERGY["FLURRY_FINISHER_LAUNCH"],
+                "Flurry is missing its dedicated final release")
+    else:
+        require(not finisher, f"Unexpected finisher launch override in {SKILLS[beat]}")
+    launches = [(index, item) for index, item in enumerate(effects) if str(prop(item, "phase")).startswith("Launch")]
+    require(len(launches) == len(impacts), f"Wrong original launch count in {SKILLS[beat]}")
+    rows = []
+    for pulse, ((index, cue), impact_delay) in enumerate(zip(launches, impacts, strict=True), start=1):
+        phase = "Launch" if pulse == 1 else f"Launch{pulse:02d}"
+        system = finisher if finisher and pulse == len(launches) else base
+        require(str(prop(cue, "phase")) == phase and prop(cue, "system") == system
+                and abs(float(prop(cue, "delay")) - impact_delay) < .002,
+                f"Wrong launch binding or timing in {SKILLS[beat]} pulse {pulse}")
+        rows.append({"cue_index": index, "phase": phase, "asset": asset_path(system)})
+    return rows
 
 
 class ComboReview:
@@ -109,6 +135,7 @@ class ComboReview:
             effects = prop(source, "phase_cues")
             impacts = [float(prop(effect, "delay")) for effect in effects if str(prop(effect, "phase")).startswith("Impact")]
             require(len(impacts) == EXPECTED_HITS[index], f"Wrong original impact schedule in {SKILLS[index]}")
+            launches = configured_launches(data, effects, index, impacts)
             lead = max(0.0, *(-float(prop(effect, "delay")) for effect in effects if prop(effect, "system")))
             if index == 0:
                 lead += gather_seconds
@@ -124,6 +151,7 @@ class ComboReview:
                          "opening_gather_asset": asset_path(gather) if index == 0 else None,
                          "opening_gather_sampled_keys": gather_keys if index == 0 else None,
                          "impact_delays_seconds": [lead + delay for delay in impacts],
+                         "launches": launches,
                          "range_delays_seconds": [lead + delay for delay in range_delays(source, data, montage, EXPECTED_HITS[index])],
                          "range_size_cm": [reach, 2.0 * half_width],
                          "step_cm": float(prop(data, "grounded_combo_step_distance")),
@@ -133,6 +161,21 @@ class ComboReview:
                     or rotation_distance(a["rotation"], b["rotation"]) > 1 for a, b in zip(rows, rows[1:])),
                 "Each authored camera cut must change framing")
         return rows
+
+    def runtime_launch(self, beat, pulse, reaction_time):
+        planned = self.shots[beat]["launches"][pulse - 1]
+        index = planned["cue_index"]
+        components = prop(self.combo, "phase_components")
+        counts = prop(self.combo, "cue_activation_counts")
+        times = prop(self.combo, "last_cue_activation_times")
+        require(index < len(components) == len(counts) == len(times) and counts[index] == 1,
+                f"{SKILLS[beat]} did not play {planned['phase']} exactly once")
+        component = components[index]
+        fired = float(times[index])
+        require(component and asset_path(component.get_asset()) == planned["asset"]
+                and abs(fired - reaction_time) <= FIXED_FRAME + .004,
+                f"{SKILLS[beat]} played the wrong system or timing for {planned['phase']}")
+        return {**planned, "activated_seconds": fired, "active_observed": bool(component.is_active())}
 
     def start(self):
         require(self.combo_class and self.station_class, "Cannot load Knuckle combo and SkillReview classes")
@@ -423,7 +466,8 @@ class ComboReview:
             require(motion_start >= start - .001 and abs(motion_error) <= 2 * FIXED_FRAME + .004,
                     f"{SKILLS[beat]} impact {pulse} moved relative to the original attack: {motion_error:.4f}s")
             row["reactions"].append({"world_seconds": stamp, "asset": clip, "phase_error_seconds": error,
-                                     "motion_relative_error_seconds": motion_error})
+                                     "motion_relative_error_seconds": motion_error,
+                                     "launch": self.runtime_launch(beat, pulse, stamp)})
         if changes[1]:
             stamp = float(prop(self.combo, "last_range_pulse_time"))
             pulse = len(row["range_pulses"])
@@ -505,6 +549,8 @@ class ComboReview:
             ready = count == 7 and (last - .20) <= now - start <= last - .045
         elif label == "flurry-contact":
             ready = count == 8 and .035 <= age <= .065
+        elif label == "flurry-release":
+            ready = count == 8 and .095 <= age <= .129
         elif label == "flurry-ground":
             ready = count == 8 and .20 <= age <= .43
         elif label == "flurry-scorch":
@@ -524,7 +570,7 @@ class ComboReview:
         guide = self.range_guide()
         contact_visible = RANGES["has_contact_layer"](guide)
         require(guide.is_visible() and not prop(guide, "hidden_in_game")
-                and contact_visible == (label.endswith("-contact") or label in ("jab-dust", "cross-lift")),
+                and contact_visible == (label.endswith("-contact") or label in ("jab-dust", "cross-lift", "flurry-release")),
                 f"Wrong physical range section at {label}")
         geometry = self.report["beats"][beat]["range_layers"]["geometry"]
         screen_corners = [self.screen_position(unreal.Vector(*point), f"{label} range corner {i + 1}", size)
@@ -549,6 +595,9 @@ class ComboReview:
                 "right_wrist_plus_100_cm_world": coords(upper),
                 "right_wrist_plus_100_cm_screen": self.screen_position(upper, "right wrist vertical reference", size),
             }
+        if label in ("flurry-contact", "flurry-release"):
+            stamp = float(prop(self.combo, "last_defender_reaction_time"))
+            self.pending["launch"] = self.runtime_launch(beat, EXPECTED_HITS[beat], stamp)
         if label == "flurry-held":
             self.pending["fall_geometry"] = self.hold_geometry(attacker, defender)
         self.command_clock = time.monotonic() + 22.0

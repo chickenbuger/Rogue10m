@@ -723,10 +723,15 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 	const bool bShowFlurryAccents = bHasContactPresentation
 		&& RangeAttackData->HitMode != ERogue10mAttackHitMode::Single && RangeAttackData->HitCount > 1;
 	if (bShowFlurryAccents
-		&& Cue.System == RangeAttackData->ContactLaunchEffect && CueIndex + 3 == PhaseCues.Num() - 1
-		&& PhaseCues[CueIndex + 2].System == RangeAttackData->ContactLaunchEffect)
+		&& Cue.System == RangeAttackData->ContactLaunchEffect && CueIndex + 3 == PhaseCues.Num() - 1)
 	{
-		RangeVfx->ShowHandGather(PreviewMeshComponent, PhaseCues[CueIndex + 2].Delay - Cue.Delay);
+		const int32 PulseCount = RangeAttackData->AuthoredContactTimes.IsEmpty()
+			? GetAttackPulseCount(*RangeAttackData) : RangeAttackData->AuthoredContactTimes.Num();
+		const FRogue10mSkillReviewCue& FinalLaunch = PhaseCues[CueIndex + 2];
+		if (FinalLaunch.System == RangeAttackData->ResolveContactLaunchEffect(PulseCount, PulseCount))
+		{
+			RangeVfx->ShowHandGather(PreviewMeshComponent, FinalLaunch.Delay - Cue.Delay);
+		}
 	}
 	if (bShowFlurryAccents
 		&& CueIndex == PhaseCues.Num() - 1

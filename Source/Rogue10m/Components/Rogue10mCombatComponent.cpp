@@ -1978,7 +1978,8 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 	const int32 MaxTargets = FMath::Clamp(SkillData->MaxTargetsPerHit, 1, 64);
 	if (WasInterrupted()) { FinishAttackHitSequence(ExecutionId); return; }
 	if (Execution->bAuthoredContactSequence && !CanContinueAuthoredContacts(*Execution)) { FinishAttackHitSequence(ExecutionId); return; }
-	SpawnContactLaunchEffect(*SkillData, Forward, Execution->CompletedPulses);
+	const int32 LaunchPulseCount = Execution->bAuthoredContactSequence ? Execution->AuthoredTimeline.TotalCount() : PulseCount;
+	SpawnContactLaunchEffect(*SkillData, Forward, Execution->CompletedPulses, LaunchPulseCount);
 	if (MeleeVfx && PulseCount > 1 && Execution->MeleeVfxTier != INDEX_NONE
 		&& UsesKnuckleContactPresentation(*SkillData, Execution->AcceptedWeaponType))
 	{
@@ -2458,7 +2459,7 @@ void URogue10mCombatComponent::SpawnCastEffect(const URogue10mAttackSkillData& S
 }
 
 void URogue10mCombatComponent::SpawnContactLaunchEffect(const URogue10mAttackSkillData& SkillData,
-	const FVector& Forward, int32 PulseIndex)
+	const FVector& Forward, int32 PulseIndex, int32 PulseCount)
 {
 	if (!HasContactLaunchEffect(SkillData) || GetNetMode() == NM_DedicatedServer)
 	{
@@ -2481,7 +2482,8 @@ void URogue10mCombatComponent::SpawnContactLaunchEffect(const URogue10mAttackSki
 	const float Duration = SkillData.ContactLaunchEffectEmissionDuration
 		* (bUseFirstPersonOverrides ? SkillData.FirstPersonEmissionDurationMultiplier : 1.0f);
 	// Detached world-space launch remains at contact when the fighter retracts the hand.
-	UNiagaraComponent* Effect = UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, SkillData.ContactLaunchEffect,
+	UNiagaraSystem* System = SkillData.ResolveContactLaunchEffect(PulseIndex, PulseCount);
+	UNiagaraComponent* Effect = UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, System,
 		Location, Direction.Rotation(), FVector(FMath::Max(0.01f, Scale)), true, true, ENCPoolMethod::None, true);
 	ConfigureTransientEffect(Effect, Scale, Duration, SkillData.AttackEffectTimeDilation);
 #if !UE_BUILD_SHIPPING

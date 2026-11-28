@@ -4081,3 +4081,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 재질과 연무 텍스처에 불규칙한 가장자리와 짙은 중심을 적용했다. 기존 지면 투영을 따라 SkillReview와 실전에 표시한다.
 - **검증** SkillReview 720p에서 200.4ms 방전과 517.5ms 그을음을 비교했다. StartHub 17건과 59장을 통과했고 여섯 번째 피해 1.483333초와 지면 방전을 확인했다.
 - **상태** 에셋 저장과 전후 비교, 실전 회귀 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-finisher-ground-scorch.md) · [결과](../Feature/doc/2026-11-28_knuckle-finisher-ground-scorch.md)
+
+### Sprint#60-1 — 백열난무 마지막 타격의 낮은 전방 방출
+
+- **목표** 오른손의 마지막 발사에서 청백색 줄기가 금빛 고리와 함께 바닥으로 내려가 기존 지면 방전까지 이어지게 한다.
+- **변경** 전용 Niagara와 입체 줄기 메시를 마지막 펄스에만 연결했다. SkillReview의 `Launch06`도 실전과 같은 에셋을 재생한다.
+- **검증** UE 5.8 Editor 빌드와 720p SkillReview 캡처 12장, 실전 입력 18건과 65장을 확인했다. 명중·빗나감 모두 일반 발사 5회 및 전용 방출 1회였다.
+- **상태** 에셋 저장과 통합 렌더 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-finisher-release.md) · [결과](../Feature/doc/2026-11-28_knuckle-finisher-release.md)

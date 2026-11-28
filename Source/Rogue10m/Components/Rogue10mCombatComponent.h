@@ -288,7 +288,8 @@ private:
 	void StartChargeEffect(const URogue10mAttackSkillData& SkillData);
 	void StopChargeEffect();
 	void SpawnCastEffect(const URogue10mAttackSkillData& SkillData) const;
-	void SpawnContactLaunchEffect(const URogue10mAttackSkillData& SkillData, const FVector& Forward, int32 PulseIndex);
+	void SpawnContactLaunchEffect(const URogue10mAttackSkillData& SkillData, const FVector& Forward, int32 PulseIndex,
+		int32 PulseCount);
 	void SpawnImpactEffect(const URogue10mAttackSkillData& SkillData, const AActor& TargetActor, bool bBrawlerPresentation,
 		const Rogue10m::MeleeVfx::FImpactPoint* MeleeImpact) const;
 	void ConfigureTransientEffect(
