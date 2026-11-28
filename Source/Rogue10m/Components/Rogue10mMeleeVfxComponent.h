@@ -121,9 +121,10 @@ private:
 
 	struct FGroundWakeBranch
 	{
-		TArray<FVector, TInlineAllocator<4>> Path;
+		TArray<FVector, TInlineAllocator<9>> Path;
 		int32 RootIndex = 0;
 		float Strength = 0.0f;
+		bool bMajor = false;
 	};
 
 	struct FGroundScorchEdges
@@ -137,6 +138,7 @@ private:
 		TArray<FVector> Path;
 		TArray<FGroundWakeBranch> Branches;
 		TArray<FGroundScorchEdges> ScorchEdges;
+		FVector Direction = FVector::ZeroVector;
 		double Time = 0.0;
 	};
 

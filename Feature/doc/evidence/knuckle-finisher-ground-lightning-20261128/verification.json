@@ -1,0 +1,119 @@
+{
+  "editor_build": "Result: Succeeded",
+  "automation": {
+    "tests": [
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+        "state": "Success",
+        "errors": 0
+      }
+    ],
+    "geometry": "KNUCKLE_GROUND_WAKE_QA flat_reach_cm=305.25 flat_width_cm=157.86 flat_triangles=612 ledge_width_cm=89.03 gap_reach_cm=154.24"
+  },
+  "review": {
+    "reference-geometry": {
+      "passed": true,
+      "captures": 12,
+      "skill_range_cm": [
+        165.0,
+        88.0
+      ],
+      "frames": {
+        "flurry-release": {
+          "age_s": 0.10041667192126624,
+          "range_highlight": true,
+          "wake_width_cm": 98.40508559054024,
+          "wake_triangles": 276,
+          "scorch_width_cm": 143.53860512825258,
+          "scorch_triangles": 84
+        },
+        "flurry-ground": {
+          "age_s": 0.20083334384253249,
+          "range_highlight": false,
+          "wake_width_cm": 133.85552636275497,
+          "wake_triangles": 460,
+          "scorch_width_cm": 143.53860512825258,
+          "scorch_triangles": 128
+        },
+        "flurry-scorch": {
+          "age_s": 0.5179166937305126,
+          "range_highlight": false,
+          "wake_width_cm": null,
+          "wake_triangles": 0,
+          "scorch_width_cm": 143.53860512825258,
+          "scorch_triangles": 128
+        }
+      }
+    },
+    "final-review": {
+      "passed": true,
+      "captures": 12,
+      "skill_range_cm": [
+        165.0,
+        88.0
+      ],
+      "frames": {
+        "flurry-release": {
+          "age_s": 0.10041667192126624,
+          "range_highlight": true,
+          "wake_width_cm": 149.75563058795115,
+          "wake_triangles": 584,
+          "scorch_width_cm": 178.7144424057908,
+          "scorch_triangles": 120
+        },
+        "flurry-ground": {
+          "age_s": 0.20083334384253249,
+          "range_highlight": false,
+          "wake_width_cm": 157.66826606846075,
+          "wake_triangles": 648,
+          "scorch_width_cm": 178.7144424057908,
+          "scorch_triangles": 136
+        },
+        "flurry-scorch": {
+          "age_s": 0.5179166937305126,
+          "range_highlight": false,
+          "wake_width_cm": null,
+          "wake_triangles": 0,
+          "scorch_width_cm": 178.7144424057908,
+          "scorch_triangles": 136
+        }
+      }
+    }
+  },
+  "start_hub": {
+    "metrics": [
+      "frames=3477",
+      "failures=0",
+      "completed_skills=18",
+      "requested_captures=65",
+      "completed_captures=65"
+    ],
+    "results": [
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=1 elapsed=0.150000 expected=0.142315 blade_target_cm=62.736",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=2 elapsed=0.266667 expected=0.142315 blade_target_cm=6.366",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=3 elapsed=0.383333 expected=0.142315 blade_target_cm=62.544",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=4 elapsed=0.483333 expected=0.142315 blade_target_cm=8.470",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=5 elapsed=0.600000 expected=0.142315 blade_target_cm=63.611",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=6 elapsed=1.483333 expected=0.142315 blade_target_cm=11.925",
+      "KNUCKLE_FINISHER_RELEASE case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "KNUCKLE_FINISHER_RELEASE case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "RESULT=MELEE_VFX_PASSED completed=18 failures=0"
+    ],
+    "new_errors": 0,
+    "saves_preserved": 18
+  },
+  "earlier_qa_failures": [
+    "The initial Python probe used the C++ class name for the procedural mesh library. UE 5.8 exposes it as ProceduralMeshLibrary.",
+    "The first native geometry fixture did not dispatch the project component tick in a manually stepped test world. The fixture asserts physical trace heights and explicitly dispatches the production tick at 150ms."
+  ]
+}

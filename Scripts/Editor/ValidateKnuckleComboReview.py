@@ -34,6 +34,7 @@ CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
             (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"), (2, "flurry-ready"),
             (2, "flurry-contact"), (2, "flurry-release"), (2, "flurry-ground"),
             (2, "flurry-scorch"), (2, "flurry-held"))
+GROUND_SECTIONS = {"wake": ("MeleeVfxMesh", 3), "scorch": ("KnuckleGroundScorch", 0)}
 
 
 def rotation_values(rotation):
@@ -82,6 +83,33 @@ def configured_launches(data, effects, beat, impacts):
                 f"Wrong launch binding or timing in {SKILLS[beat]} pulse {pulse}")
         rows.append({"cue_index": index, "phase": phase, "asset": asset_path(system)})
     return rows
+
+
+def mesh_section_geometry(mesh, section):
+    triangles = 0
+    used = set()
+    if section < mesh.get_num_sections() and mesh.is_mesh_section_visible(section):
+        vertices, index_buffer, *_ = unreal.ProceduralMeshLibrary.get_section_from_procedural_mesh(mesh, section)
+        indices = list(index_buffer)
+        require(len(indices) % 3 == 0 and all(0 <= index < len(vertices) for index in indices),
+                f"Invalid triangle indices in {mesh.get_name()} section {section}")
+        for a, b, c in zip(indices[::3], indices[1::3], indices[2::3], strict=True):
+            edge_ab, edge_ac = vertices[b] - vertices[a], vertices[c] - vertices[a]
+            area_twice = math.hypot(edge_ab.y * edge_ac.z - edge_ab.z * edge_ac.y,
+                                    edge_ab.z * edge_ac.x - edge_ab.x * edge_ac.z,
+                                    edge_ab.x * edge_ac.y - edge_ab.y * edge_ac.x)
+            # The renderer pads reusable topology with zero-area triangles at the last vertex.
+            if area_twice > 1e-6:
+                triangles += 1
+                used.update((a, b, c))
+    result = {"component": mesh.get_name(), "section": section, "triangles": triangles}
+    if used:
+        transform = mesh.get_world_transform()
+        points = [coords(unreal.MathLibrary.transform_location(transform, vertices[index])) for index in used]
+        lower, upper = [[pick(axis) for axis in zip(*points)] for pick in (min, max)]
+        result.update(bounds_world_cm=[lower, upper], size_cm=[b - a for a, b in zip(lower, upper)],
+                      material=asset_path(mesh.get_material(section)))
+    return result
 
 
 class ComboReview:
@@ -307,6 +335,19 @@ class ComboReview:
                 and guide.get_material(0) and guide.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION,
                 "Attack guide lacks an independent noncolliding neutral section")
         return guide
+
+    def flurry_ground_geometry(self, label):
+        meshes = self.combo.get_components_by_class(unreal.ProceduralMeshComponent)
+        geometry = {}
+        for layer, (prefix, section) in GROUND_SECTIONS.items():
+            matches = [mesh for mesh in meshes if mesh.get_name().startswith(prefix)
+                       and mesh.is_visible() and not prop(mesh, "hidden_in_game")]
+            require(len(matches) == 1, f"Expected one {layer} procedural mesh at {label}")
+            geometry[layer] = mesh_section_geometry(matches[0], section)
+        require(geometry["scorch"]["triangles"] > 0, f"Missing rendered scorch geometry at {label}")
+        require(bool(geometry["wake"]["triangles"]) == (label != "flurry-scorch"),
+                f"Rendered ground lightning has the wrong lifetime at {label}")
+        return geometry
 
     def guide_geometry(self, beat, start_location):
         shot = self.shots[beat]
@@ -552,7 +593,7 @@ class ComboReview:
         elif label == "flurry-release":
             ready = count == 8 and .095 <= age <= .129
         elif label == "flurry-ground":
-            ready = count == 8 and .20 <= age <= .43
+            ready = count == 8 and .200 <= age <= .234
         elif label == "flurry-scorch":
             ready = count == 8 and .510 <= age <= .545
         elif label == "flurry-held":
@@ -598,6 +639,8 @@ class ComboReview:
         if label in ("flurry-contact", "flurry-release"):
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
             self.pending["launch"] = self.runtime_launch(beat, EXPECTED_HITS[beat], stamp)
+        if label in ("flurry-release", "flurry-ground", "flurry-scorch"):
+            self.pending["ground_geometry"] = self.flurry_ground_geometry(label)
         if label == "flurry-held":
             self.pending["fall_geometry"] = self.hold_geometry(attacker, defender)
         self.command_clock = time.monotonic() + 22.0

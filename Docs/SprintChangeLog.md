@@ -4088,3 +4088,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 전용 Niagara와 입체 줄기 메시를 마지막 펄스에만 연결했다. SkillReview의 `Launch06`도 실전과 같은 에셋을 재생한다.
 - **검증** UE 5.8 Editor 빌드와 720p SkillReview 캡처 12장, 실전 입력 18건과 65장을 확인했다. 명중·빗나감 모두 일반 발사 5회 및 전용 방출 1회였다.
 - **상태** 에셋 저장과 통합 렌더 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-finisher-release.md) · [결과](../Feature/doc/2026-11-28_knuckle-finisher-release.md)
+
+### Sprint#61-1 — 백열난무 마지막 명중의 금빛 지면 방전
+
+- **목표** 마지막 타격의 지면 가지와 그을음이 밝은 발판에서 또렷하게 퍼지도록 한다.
+- **변경** 굵은 금빛 중심과 바깥으로 뻗는 주요 가지를 추가하고 그을음 폭을 넓혔다. 지면에 닿는 구간을 따라 방전이 진행된다.
+- **검증** UE 자동화 3건, 동일 카메라 720p 전후 비교, StartHub 프로그램 입력 18건·65장을 확인했다. 평지 전방 305.25cm, 틈 앞 전방 154.24cm다.
+- **상태** 지면 투영과 명중·빗나감 렌더 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-finisher-ground-lightning.md) · [결과](../Feature/doc/2026-11-28_knuckle-finisher-ground-lightning.md)

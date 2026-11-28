@@ -1,7 +1,22 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
+#include "CollisionQueryParams.h"
+#include "Components/ActorComponent.h"
+#include "Components/BoxComponent.h"
+#include "Components/SceneComponent.h"
+#include "Engine/Engine.h"
+#include "Engine/GameInstance.h"
+#include "Engine/HitResult.h"
+#include "Engine/World.h"
+#include "GameFramework/Actor.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/WorldSettings.h"
 #include "Misc/AutomationTest.h"
+#include "Misc/ScopeExit.h"
+#include "Physics/Experimental/PhysScene_Chaos.h"
+#include "ProceduralMeshComponent.h"
 #include "Rogue10mAttackSkillData.h"
+#include "Rogue10mMeleeVfxComponent.h"
 #include "Rogue10mMeleeVfxGeometry.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRogue10mMeleeVfxRangeTest,
@@ -118,6 +133,284 @@ bool FRogue10mMeleeVfxContactTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("A point exactly on the axis falls back to a valid radial point"),
 		!Degenerate.Location.ContainsNaN() && FMath::IsNearlyEqual(FVector::Dist2D(Degenerate.Location, Center), 30.0, 1.e-5) &&
 		FMath::IsNearlyEqual(Degenerate.Location.Z, Center.Z, 1.e-5));
+	return !HasAnyErrors();
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRogue10mFinisherGroundWakeTest,
+	"Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRogue10mFinisherGroundWakeTest::RunTest(const FString& Parameters)
+{
+	constexpr int32 GroundWakeSection = 3;
+	constexpr double AttackReach = 165.0;
+	constexpr double VisualReach = 305.25;
+	constexpr double LedgeHalfWidth = 45.0;
+	constexpr double GapNearEdge = 165.0;
+	const FVector FlatOrigin = FVector::ZeroVector;
+	const FVector LedgeOrigin(0.0, 1200.0, 0.0);
+	const FVector GapOrigin(0.0, 2400.0, 0.0);
+	if (!TestNotNull(TEXT("The engine is initialized for the physics fixture"), GEngine))
+	{
+		return false;
+	}
+
+	const auto Init = UWorld::InitializationValues().CreatePhysicsScene(true).CreateNavigation(false)
+		.CreateAISystem(false).ShouldSimulatePhysics(false);
+	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false, NAME_None, nullptr, true, ERHIFeatureLevel::Num, &Init);
+	if (!TestNotNull(TEXT("An isolated physics world exists"), World))
+	{
+		return false;
+	}
+	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
+	ON_SCOPE_EXIT
+	{
+		World->BeginTearingDown();
+		if (World->HasBegunPlay())
+		{
+			World->EndPlay(EEndPlayReason::Quit);
+		}
+		World->DestroyWorld(false);
+		GEngine->DestroyWorldContext(World);
+	};
+	World->SetGameInstance(NewObject<UGameInstance>(GEngine));
+	World->GetWorldSettings()->DefaultGameMode = AGameModeBase::StaticClass();
+	FURL URL;
+	URL.AddOption(TEXT("game=/Script/Engine.GameModeBase"));
+	if (!TestTrue(TEXT("The isolated world uses only the engine base game mode"), World->SetGameMode(URL)))
+	{
+		return false;
+	}
+	World->InitializeActorsForPlay(URL);
+
+	const auto AddFloor = [World](const FVector& Center, const FVector& Extent)
+	{
+		AActor* FloorActor = World->SpawnActor<AActor>();
+		if (!FloorActor)
+		{
+			return false;
+		}
+		auto* Floor = NewObject<UBoxComponent>(FloorActor);
+		Floor->SetMobility(EComponentMobility::Static);
+		Floor->SetBoxExtent(Extent);
+		Floor->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+		Floor->SetCollisionObjectType(ECC_WorldStatic);
+		Floor->SetCollisionResponseToAllChannels(ECR_Block);
+		FloorActor->SetRootComponent(Floor);
+		FloorActor->AddInstanceComponent(Floor);
+		FloorActor->SetActorLocation(Center);
+		Floor->RegisterComponent();
+		return Floor->IsRegistered();
+	};
+	const bool bFloorsReady = AddFloor(FlatOrigin + FVector(180.0, 0.0, -10.0), FVector(380.0, 260.0, 10.0))
+		&& AddFloor(LedgeOrigin + FVector(180.0, 0.0, -10.0), FVector(380.0, LedgeHalfWidth, 10.0))
+		&& AddFloor(LedgeOrigin + FVector(180.0, 0.0, -28.0), FVector(380.0, 260.0, 10.0))
+		&& AddFloor(GapOrigin + FVector(GapNearEdge - 160.0, 0.0, -10.0), FVector(160.0, 260.0, 10.0))
+		&& AddFloor(GapOrigin + FVector(GapNearEdge + 44.0 + 160.0, 0.0, -10.0), FVector(160.0, 260.0, 10.0));
+	if (!TestTrue(TEXT("Flat, 18 cm ledge, and 44 cm gap fixtures use world-static collision"), bFloorsReady))
+	{
+		return false;
+	}
+
+	const auto AddWakeOwner = [World](const FVector& Origin) -> URogue10mMeleeVfxComponent*
+	{
+		AActor* Owner = World->SpawnActor<AActor>();
+		if (!Owner)
+		{
+			return nullptr;
+		}
+		auto* Root = NewObject<USceneComponent>(Owner);
+		Owner->SetRootComponent(Root);
+		Owner->AddInstanceComponent(Root);
+		Root->RegisterComponent();
+		Owner->SetActorLocation(Origin);
+		auto* Vfx = NewObject<URogue10mMeleeVfxComponent>(Owner);
+		Owner->AddInstanceComponent(Vfx);
+		Vfx->RegisterComponent();
+		return Vfx;
+	};
+	auto* Flat = AddWakeOwner(FlatOrigin);
+	auto* FlatRepeat = AddWakeOwner(FlatOrigin);
+	auto* Ledge = AddWakeOwner(LedgeOrigin);
+	auto* Gap = AddWakeOwner(GapOrigin);
+	if (!TestTrue(TEXT("All owners have production melee VFX components"), Flat && FlatRepeat && Ledge && Gap))
+	{
+		return false;
+	}
+	World->BeginPlay();
+	if (!TestTrue(TEXT("The world starts the production component tick"), World->HasBegunPlay()))
+	{
+		return false;
+	}
+	auto* Scene = World->GetPhysicsScene();
+	if (!TestNotNull(TEXT("The world supplies a native trace scene"), Scene))
+	{
+		return false;
+	}
+	Scene->ProcessAsyncPhysicsStateJobs(true);
+	Scene->ProcessDeferredCreatePhysicsState();
+	Scene->Flush();
+
+	const auto TraceFloor = [World](const FVector& Point) -> TOptional<double>
+	{
+		FHitResult Hit;
+		const FCollisionObjectQueryParams StaticObjects(ECC_WorldStatic);
+		const FVector HalfTrace(0.0, 0.0, 75.0);
+		if (!World->LineTraceSingleByObjectType(Hit, Point + HalfTrace, Point - HalfTrace, StaticObjects))
+		{
+			return {};
+		}
+		return Hit.ImpactPoint.Z;
+	};
+	const auto HasFloorAt = [&TraceFloor](const FVector& Point, double Height)
+	{
+		const auto HitHeight = TraceFloor(Point);
+		return HitHeight && FMath::IsNearlyEqual(*HitHeight, Height, 0.05);
+	};
+	if (!TestTrue(TEXT("Native traces see both lips, a dropped side, and the unsupported gap"),
+		HasFloorAt(FlatOrigin, 0.0) && HasFloorAt(LedgeOrigin, 0.0)
+		&& HasFloorAt(LedgeOrigin + FVector(100.0, LedgeHalfWidth + 10.0, 0.0), -18.0)
+		&& HasFloorAt(GapOrigin + FVector(GapNearEdge - 10.0, 0.0, 0.0), 0.0)
+		&& !TraceFloor(GapOrigin + FVector(GapNearEdge + 22.0, 0.0, 0.0))
+		&& HasFloorAt(GapOrigin + FVector(GapNearEdge + 54.0, 0.0, 0.0), 0.0)))
+	{
+		return false;
+	}
+
+	const double WakeStart = World->GetTimeSeconds();
+	URogue10mMeleeVfxComponent* Components[] = {Flat, FlatRepeat, Ledge, Gap};
+	for (auto* Vfx : Components)
+	{
+		const FVector Origin = Vfx->GetOwner()->GetActorLocation();
+		Vfx->ShowGroundWake(Origin, FVector::ForwardVector, Origin.Z, AttackReach);
+		if (!TestTrue(TEXT("Production ground wake enables the registered component tick"),
+			Vfx->IsRegistered() && Vfx->IsComponentTickEnabled()))
+		{
+			return false;
+		}
+	}
+	const auto AdvanceWake = [World, &Components](int32 FrameCount)
+	{
+		constexpr float Step = 1.0f / 60.0f;
+		for (int32 Frame = 0; Frame < FrameCount; ++Frame)
+		{
+			World->Tick(LEVELTICK_TimeOnly, Step);
+		}
+		// The editor automation world only advances its clock here. Dispatch the same
+		// virtual component tick used by the scheduler to sample production geometry.
+		for (auto* Vfx : Components)
+		{
+			static_cast<UActorComponent*>(Vfx)->TickComponent(Step, LEVELTICK_All, &Vfx->PrimaryComponentTick);
+		}
+	};
+	AdvanceWake(9);
+	if (!TestTrue(TEXT("The isolated world advances the wake to 150ms"),
+		FMath::IsNearlyEqual(World->GetTimeSeconds() - WakeStart, 0.15, 0.002)))
+	{
+		return false;
+	}
+
+	struct FGoldWake
+	{
+		FBox Bounds = FBox(ForceInit);
+		TArray<FVector> TriangleVertices;
+	};
+	const auto FindCueMesh = [](const URogue10mMeleeVfxComponent& Vfx) -> UProceduralMeshComponent*
+	{
+		TInlineComponentArray<UProceduralMeshComponent*> Meshes(Vfx.GetOwner());
+		for (auto* Mesh : Meshes)
+		{
+			if (Mesh->ComponentHasTag(TEXT("Rogue10m.MeleeVfx")))
+			{
+				return Mesh;
+			}
+		}
+		return nullptr;
+	};
+	const auto SampleGold = [this, &FindCueMesh](const URogue10mMeleeVfxComponent& Vfx, const TCHAR* Label)
+	{
+		FGoldWake Result;
+		auto* Mesh = FindCueMesh(Vfx);
+		if (!TestNotNull(FString::Printf(TEXT("%s has the production cue mesh"), Label), Mesh))
+		{
+			return Result;
+		}
+		const auto* Section = Mesh->GetProcMeshSection(GroundWakeSection);
+		if (!TestTrue(FString::Printf(TEXT("%s has a visible indexed gold section"), Label),
+			Section && Section->bSectionVisible && !Section->ProcIndexBuffer.IsEmpty()
+			&& Section->ProcIndexBuffer.Num() % 3 == 0))
+		{
+			return Result;
+		}
+		TestTrue(FString::Printf(TEXT("%s has no collision, attack outline, or impact cue"), Label),
+			Mesh->GetCollisionEnabled() == ECollisionEnabled::NoCollision
+			&& Vfx.GetActiveRangeCount() == 0 && Vfx.GetActiveImpactCount() == 0);
+		const FVector Origin = Vfx.GetOwner()->GetActorLocation();
+		for (int32 Index = 0; Index < Section->ProcIndexBuffer.Num(); Index += 3)
+		{
+			const uint32 A = Section->ProcIndexBuffer[Index];
+			const uint32 B = Section->ProcIndexBuffer[Index + 1];
+			const uint32 C = Section->ProcIndexBuffer[Index + 2];
+			const auto& Vertices = Section->ProcVertexBuffer;
+			if (A >= static_cast<uint32>(Vertices.Num()) || B >= static_cast<uint32>(Vertices.Num())
+				|| C >= static_cast<uint32>(Vertices.Num()))
+			{
+				AddError(FString::Printf(TEXT("%s contains an out-of-range index"), Label));
+				return Result;
+			}
+			const FVector P0 = Mesh->GetComponentTransform().TransformPosition(Vertices[A].Position) - Origin;
+			const FVector P1 = Mesh->GetComponentTransform().TransformPosition(Vertices[B].Position) - Origin;
+			const FVector P2 = Mesh->GetComponentTransform().TransformPosition(Vertices[C].Position) - Origin;
+			if (P0.ContainsNaN() || P1.ContainsNaN() || P2.ContainsNaN())
+			{
+				AddError(FString::Printf(TEXT("%s contains nonfinite mesh vertices"), Label));
+				return Result;
+			}
+			// Ignore the procedural topology bucket's collapsed padding triangles.
+			if (FVector::CrossProduct(P1 - P0, P2 - P0).SizeSquared() > UE_SMALL_NUMBER)
+			{
+				Result.Bounds += P0;
+				Result.Bounds += P1;
+				Result.Bounds += P2;
+				Result.TriangleVertices.Append({P0, P1, P2});
+			}
+		}
+		return Result;
+	};
+	const FGoldWake Open = SampleGold(*Flat, TEXT("Flat floor"));
+	const FGoldWake Repeat = SampleGold(*FlatRepeat, TEXT("Repeated flat floor"));
+	const FGoldWake Side = SampleGold(*Ledge, TEXT("Side ledge"));
+	const FGoldWake Break = SampleGold(*Gap, TEXT("Forward gap"));
+	if (!TestTrue(TEXT("All floor cases draw nondegenerate gold triangles"),
+		Open.Bounds.IsValid && Repeat.Bounds.IsValid && Side.Bounds.IsValid && Break.Bounds.IsValid))
+	{
+		return false;
+	}
+	TestTrue(TEXT("The same trace and origin produce the same gold topology and vertices"),
+		Open.TriangleVertices == Repeat.TriangleVertices);
+	TestTrue(TEXT("The flat gold fan extends to both sides and spans at least 120 cm"),
+		Open.Bounds.GetSize().Y >= 120.0 && Open.Bounds.Min.Y <= -35.0 && Open.Bounds.Max.Y >= 35.0);
+	TestTrue(TEXT("The 165 cm query yields approximately 305.25 cm of visual reach on flat ground"),
+		FMath::IsNearlyEqual(Open.Bounds.Max.X, VisualReach, 4.0) && Open.Bounds.Min.X >= 16.0
+		&& Open.TriangleVertices.Num() >= 120 * 3);
+	TestTrue(TEXT("A side ledge keeps the wider forked geometry on the upper surface"),
+		Side.Bounds.Min.Y >= -LedgeHalfWidth - 4.0 && Side.Bounds.Max.Y <= LedgeHalfWidth + 4.0
+		&& Side.Bounds.Max.X >= VisualReach - 4.0 && Side.Bounds.Min.Z > 1.0);
+	TestTrue(TEXT("The gold path stops before an open gap even with a coplanar floor beyond it"),
+		Break.Bounds.Max.X > 90.0 && Break.Bounds.Max.X <= GapNearEdge + 4.0 && Break.Bounds.Min.Z > 1.0);
+	AddInfo(FString::Printf(TEXT("KNUCKLE_GROUND_WAKE_QA flat_reach_cm=%.2f flat_width_cm=%.2f flat_triangles=%d ")
+		TEXT("ledge_width_cm=%.2f gap_reach_cm=%.2f"),
+		Open.Bounds.Max.X, Open.Bounds.GetSize().Y, Open.TriangleVertices.Num() / 3,
+		Side.Bounds.GetSize().Y, Break.Bounds.Max.X));
+
+	AdvanceWake(54);
+	for (const auto* Vfx : Components)
+	{
+		auto* Mesh = FindCueMesh(*Vfx);
+		const auto* Section = Mesh ? Mesh->GetProcMeshSection(GroundWakeSection) : nullptr;
+		TestTrue(TEXT("The gold wake clears and stops ticking after its lifetime"),
+			(!Section || Section->ProcIndexBuffer.IsEmpty()) && !Vfx->IsComponentTickEnabled());
+	}
 	return !HasAnyErrors();
 }
 

@@ -1,0 +1,193 @@
+{
+  "regions_inclusive_px": {
+    "outside_range": [
+      741,
+      480,
+      953,
+      575
+    ],
+    "far_end": [
+      871,
+      512,
+      953,
+      568
+    ]
+  },
+  "orange_rule": "R >= 185, G >= 125, R-G >= 9, R-B >= 30, R-B at least 15 over the same run ready frame",
+  "cool_rule": "B >= 220, B-R >= 8, B-G >= 4",
+  "dark_rule": "Rec.709 luma at least 35 below same run ready frame",
+  "runs": {
+    "before": {
+      "flurry-release": {
+        "same_run_reaction_age_s": 0.10041667192126624,
+        "camera": {
+          "location_cm": [
+            -690.0,
+            390.0,
+            440.0
+          ],
+          "rotation_deg": [
+            -23.367296842020554,
+            67.65935204000584,
+            1.7323638121584423E-15
+          ],
+          "fov_deg": 48.0
+        },
+        "ranges": {
+          "outside_range": {
+            "orange_px": 87,
+            "cool_px": 536,
+            "dark35_px": 3243
+          },
+          "far_end": {
+            "orange_px": 0,
+            "cool_px": 200,
+            "dark35_px": 657
+          }
+        }
+      },
+      "flurry-ground": {
+        "same_run_reaction_age_s": 0.20083334384253249,
+        "camera": {
+          "location_cm": [
+            -690.0,
+            390.0,
+            440.0
+          ],
+          "rotation_deg": [
+            -23.367296842020554,
+            67.65935204000584,
+            1.7323638121584423E-15
+          ],
+          "fov_deg": 48.0
+        },
+        "ranges": {
+          "outside_range": {
+            "orange_px": 854,
+            "cool_px": 0,
+            "dark35_px": 8335
+          },
+          "far_end": {
+            "orange_px": 169,
+            "cool_px": 0,
+            "dark35_px": 581
+          }
+        }
+      },
+      "flurry-scorch": {
+        "same_run_reaction_age_s": 0.5179166937305126,
+        "camera": {
+          "location_cm": [
+            -690.0,
+            390.0,
+            440.0
+          ],
+          "rotation_deg": [
+            -23.367296842020554,
+            67.65935204000584,
+            1.7323638121584423E-15
+          ],
+          "fov_deg": 48.0
+        },
+        "ranges": {
+          "outside_range": {
+            "orange_px": 0,
+            "cool_px": 0,
+            "dark35_px": 8123
+          },
+          "far_end": {
+            "orange_px": 0,
+            "cool_px": 0,
+            "dark35_px": 266
+          }
+        }
+      }
+    },
+    "after": {
+      "flurry-release": {
+        "same_run_reaction_age_s": 0.10041667192126624,
+        "camera": {
+          "location_cm": [
+            -690.0,
+            390.0,
+            440.0
+          ],
+          "rotation_deg": [
+            -23.367296842020554,
+            67.65935204000584,
+            1.7323638121584423E-15
+          ],
+          "fov_deg": 48.0
+        },
+        "ranges": {
+          "outside_range": {
+            "orange_px": 1663,
+            "cool_px": 68,
+            "dark35_px": 8845
+          },
+          "far_end": {
+            "orange_px": 6,
+            "cool_px": 43,
+            "dark35_px": 650
+          }
+        }
+      },
+      "flurry-ground": {
+        "same_run_reaction_age_s": 0.20083334384253249,
+        "camera": {
+          "location_cm": [
+            -690.0,
+            390.0,
+            440.0
+          ],
+          "rotation_deg": [
+            -23.367296842020554,
+            67.65935204000584,
+            1.7323638121584423E-15
+          ],
+          "fov_deg": 48.0
+        },
+        "ranges": {
+          "outside_range": {
+            "orange_px": 2948,
+            "cool_px": 0,
+            "dark35_px": 10630
+          },
+          "far_end": {
+            "orange_px": 548,
+            "cool_px": 0,
+            "dark35_px": 1652
+          }
+        }
+      },
+      "flurry-scorch": {
+        "same_run_reaction_age_s": 0.5179166937305126,
+        "camera": {
+          "location_cm": [
+            -690.0,
+            390.0,
+            440.0
+          ],
+          "rotation_deg": [
+            -23.367296842020554,
+            67.65935204000584,
+            1.7323638121584423E-15
+          ],
+          "fov_deg": 48.0
+        },
+        "ranges": {
+          "outside_range": {
+            "orange_px": 0,
+            "cool_px": 0,
+            "dark35_px": 11996
+          },
+          "far_end": {
+            "orange_px": 0,
+            "cool_px": 0,
+            "dark35_px": 1543
+          }
+        }
+      }
+    }
+  }
+}
