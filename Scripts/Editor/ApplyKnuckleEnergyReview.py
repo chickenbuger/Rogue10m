@@ -16,11 +16,12 @@ VFX_ROOT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle"
 LAUNCH = f"{VFX_ROOT}/NS_KnuckleEnergy_Launch"
 IMPACT = f"{VFX_ROOT}/NS_KnuckleEnergy_Impact"
 REPORT = Path(unreal.Paths.project_saved_dir()) / "KnuckleEnergy" / "bindings.json"
-LAUNCH_SCALES = (0.78, 1.0, 0.72)
-IMPACT_SCALES = (0.65, 0.85, 0.60)
+LAUNCH_SCALES = (0.92, 1.18, 0.82)
+IMPACT_SCALES = (0.72, 1.00, 0.69)
 LAUNCH_DURATION = 0.28
 IMPACT_DURATION = 0.23
-FIRST_PERSON_LAUNCH_MULTIPLIER = 0.35
+FIRST_PERSON_LAUNCH_MULTIPLIER = 0.24
+FIRST_PERSON_IMPACT_MAX_SCALE = 0.14
 
 
 def equivalent(current, expected):
@@ -40,7 +41,7 @@ def settings(skill, launch, impact, index):
         "impact_effect_scale": IMPACT_SCALES[index],
         "impact_effect_emission_duration": IMPACT_DURATION,
         "first_person_impact_scale_multiplier": min(get(skill, "first_person_impact_scale_multiplier"),
-                                                   0.18 / IMPACT_SCALES[index]),
+                                                   FIRST_PERSON_IMPACT_MAX_SCALE / IMPACT_SCALES[index]),
         "first_person_emission_duration_multiplier": min(get(skill, "first_person_emission_duration_multiplier"),
                                                         0.07 / IMPACT_DURATION),
     }

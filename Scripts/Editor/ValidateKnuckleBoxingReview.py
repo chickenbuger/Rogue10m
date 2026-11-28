@@ -112,7 +112,12 @@ class KnuckleBoxingReview:
         self.world = None
         self.capture_task = None
         self.last_capture_complete = None
+        self.capture_time_dilation = None
+        self.capture_release_at = None
+        self.capture_wuxia = os.environ.get("ROGUE_KNUCKLE_WUXIA_CAPTURE") == "1"
         self.screenshot_stages = ["ready", "contact", "airborne", "recovery"]
+        if self.capture_wuxia:
+            self.screenshot_stages.append("flurry")
         self.deadline = time.monotonic() + 115.0
         self.report = {"map": LEVEL, "scope": "saved SkillReview PIE using current attack Data Assets",
                        "input": "programmatic Play in Editor and staged camera", "stations": {}, "screenshots": {}}
@@ -270,7 +275,33 @@ class KnuckleBoxingReview:
                     return False
         return True
 
+    def frame_station(self, station):
+        self.representative = station
+        for actor in self.all_stations.values():
+            hidden = actor != station
+            actor.set_actor_hidden_in_game(hidden)
+            for attached in actor.get_attached_actors():
+                attached.set_actor_hidden_in_game(hidden)
+        origin = station.get_actor_location()
+        eye_offset, aim_offset, fov = ((-345, -625, 205), (-155, 0, 125), 52) if self.capture_wuxia else (
+            (-260, -560, 180), (-105, 0, 105), 42)
+        eye = origin + unreal.Vector(*eye_offset)
+        aim = origin + unreal.Vector(*aim_offset)
+        rotation = unreal.MathLibrary.find_look_at_rotation(eye, aim)
+        self.camera.set_actor_location_and_rotation(eye, rotation, False, True)
+        self.camera.get_component_by_class(unreal.CameraComponent).set_field_of_view(fov)
+
+    def restore_capture_time(self):
+        if self.capture_time_dilation is not None:
+            unreal.GameplayStatics.set_global_time_dilation(self.world, self.capture_time_dilation)
+            self.capture_time_dilation = None
+        self.capture_release_at = None
+
     def capture(self, now):
+        if self.capture_release_at is not None:
+            if time.monotonic() < self.capture_release_at:
+                return False
+            self.restore_capture_time()
         if not self.screenshot_stages:
             return self.last_capture_complete is not None and now - self.last_capture_complete >= 0.20
         stage = self.screenshot_stages[0]
@@ -288,36 +319,53 @@ class KnuckleBoxingReview:
             self.screenshot_stages.pop(0)
             self.capture_task = None
             self.last_capture_complete = now
+            if self.capture_time_dilation is not None:
+                self.capture_release_at = time.monotonic() + 0.25
+            if self.screenshot_stages and self.screenshot_stages[0] == "flurry":
+                flurry = next(actor for name, actor in self.stations.items()
+                              if self.report["stations"][name]["index"] == 3)
+                self.frame_station(flurry)
             return False
 
         position = float(mesh.get_position())
         start = float(prop(self.representative, "last_cycle_start_time"))
-        launch_at, impact_at = map(float, prop(self.representative, "last_cue_activation_times"))
-        launch, impact = prop(self.representative, "phase_components")
+        pulse = len(row["contacts"]) - 1 if stage == "flurry" else 0
+        cue_index = pulse * len(PHASES)
+        times = prop(self.representative, "last_cue_activation_times")
+        components = prop(self.representative, "phase_components")
+        launch_at, impact_at = float(times[cue_index]), float(times[cue_index + 1])
+        launch, impact = components[cue_index], components[cue_index + 1]
         require(launch and impact, "Both volume components must be present")
         launch_age = now - launch_at
-        expected_contact = row["contacts"][0]["montage_seconds"]
+        expected_contact = row["contacts"][pulse]["montage_seconds"]
         clip_length = row["montage_length_seconds"]
         in_window = {"ready": 0.018 <= position < expected_contact * 0.75,
                      "contact": -0.001 <= launch_age <= 0.025 and abs(position - expected_contact) < 0.085
                      and launch.is_active() and impact.is_active(),
                      "airborne": 0.06 <= launch_age <= 0.13 and launch.is_active(),
+                     "flurry": 0.05 <= launch_age <= 0.10 and launch.is_active()
+                     and expected_contact <= position < expected_contact + 0.26,
                      "recovery": 0.70 * clip_length < position < 0.86 * clip_length}[stage]
         if not in_window or not start:
             return False
         path = self.output / f"{stage}.png"
         require(self.controller.get_view_target() == self.camera, "Close-up camera lost view target")
+        if self.capture_wuxia and stage in ("airborne", "flurry"):
+            # High-resolution capture may redraw on several later frames before writing the same path.
+            self.capture_time_dilation = unreal.GameplayStatics.get_global_time_dilation(self.world)
+            unreal.GameplayStatics.set_global_time_dilation(self.world, 0.02)
         self.capture_task = unreal.AutomationLibrary.take_high_res_screenshot(WIDTH, HEIGHT, str(path), force_game_view=True)
         require(self.capture_task and self.capture_task.is_valid_task(), f"Could not request {stage} screenshot")
         self.report["screenshots"][stage] = {"file": path.name, "station": row["name"], "request_world_seconds": now,
-            "cycle_start_seconds": start, "requested_montage_seconds": position, "launch_fired_seconds": launch_at,
+            "pulse": pulse + 1, "cycle_start_seconds": start, "requested_montage_seconds": position,
+            "launch_fired_seconds": launch_at,
             "impact_fired_seconds": impact_at, "launch_age_seconds": launch_age,
             "launch_active_during_capture": launch.is_active(), "impact_active_during_capture": impact.is_active()}
         return False
 
     def tick(self, _delta):
         try:
-            require(time.monotonic() < self.deadline, "Timed out while checking boxing volume or capturing the four poses")
+            require(time.monotonic() < self.deadline, "Timed out while checking boxing volume or capturing the poses")
             world = self.editor.get_game_world()
             if not self.world:
                 if world:
@@ -332,21 +380,12 @@ class KnuckleBoxingReview:
                 self.sample(now)
                 if self.verified():
                     self.report["numeric_completed_seconds"] = now
-                    for station in self.all_stations.values():
-                        if station != self.representative:
-                            station.set_actor_hidden_in_game(True)
-                            for attached in station.get_attached_actors():
-                                attached.set_actor_hidden_in_game(True)
-                    origin = self.representative.get_actor_location()
-                    eye = origin + unreal.Vector(-260, -560, 180)
-                    aim = origin + unreal.Vector(-105, 0, 105)
-                    rotation = unreal.MathLibrary.find_look_at_rotation(eye, aim)
-                    self.camera.set_actor_location_and_rotation(eye, rotation, False, True)
-                    self.camera.get_component_by_class(unreal.CameraComponent).set_field_of_view(42)
+                    self.frame_station(self.representative)
         except Exception:
             self.finish(traceback.format_exc())
 
     def finish(self, error=None):
+        self.restore_capture_time()
         if self.handle is not None:
             unreal.unregister_slate_post_tick_callback(self.handle)
             self.handle = None
@@ -369,7 +408,7 @@ def main():
     output_env = os.environ.get("ROGUE_KNUCKLE_BOXING_QA_DIR")
     require(output_env, "Set a fresh ROGUE_KNUCKLE_BOXING_QA_DIR")
     output = Path(output_env).resolve()
-    evidence_names = ("knuckle-boxing-review.json", "ready.png", "contact.png", "airborne.png", "recovery.png")
+    evidence_names = ("knuckle-boxing-review.json", "ready.png", "contact.png", "airborne.png", "recovery.png", "flurry.png")
     require(not any((output / filename).exists() for filename in evidence_names),
             f"Preserve previous boxing QA in {output}")
     output.mkdir(parents=True, exist_ok=True)

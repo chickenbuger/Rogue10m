@@ -1,0 +1,201 @@
+{
+  "material_sha256": "3078cd83c04063f37edd34f0ead02d163ae12d25ba452bb6b12d67a90bb12290",
+  "wisp_sha256": "af24cbe92262c89ae5ea55bb7509ec65ae1a845d2707f615555bdcff4ef46b02",
+  "systems": {
+    "NS_KnuckleEnergy_Launch": {
+      "compilation": "UpToDate",
+      "errors": 0,
+      "warnings": 0,
+      "sha256": "c6866b2b734b1f115af088e0cffca6332efc9be68f1e7a58353913123ed625d4",
+      "emitters": {
+        "DirectionalBurst": {
+          "renderers": [
+            {
+              "refPath": "/Script/Niagara.NiagaraMeshRendererProperties"
+            }
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 9
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.1599999964237213
+            },
+            "Lifetime Max": {
+              "value": 0.27000001072883606
+            },
+            "Color": {
+              "r": 2.25,
+              "g": 1.2599999904632568,
+              "b": 0.38999998569488525,
+              "a": 0.6700000166893005
+            },
+            "Velocity Strength": {
+              "dynamicInputAsset": {
+                "refPath": "/Niagara/DynamicInputs/UniformRange/V2/RandomRangeFloat.RandomRangeFloat"
+              }
+            },
+            "Cone Angle": {
+              "value": 24
+            },
+            "Cone Axis": {
+              "x": 1,
+              "y": 0,
+              "z": 0.03500000014901161
+            }
+          }
+        },
+        "JadeCurrent": {
+          "renderers": [
+            {
+              "refPath": "/Script/Niagara.NiagaraMeshRendererProperties"
+            }
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.30000001192092896
+            },
+            "Lifetime Max": {
+              "value": 0.3199999928474426
+            },
+            "Color": {
+              "r": 0.2800000011920929,
+              "g": 2.5999999046325684,
+              "b": 1.5399999618530273,
+              "a": 0.8999999761581421
+            },
+            "Velocity Strength": {
+              "value": 420
+            },
+            "Cone Angle": {
+              "value": 3
+            },
+            "Cone Axis": {
+              "x": 1,
+              "y": 0,
+              "z": 0.019999999552965164
+            }
+          }
+        }
+      },
+      "new_mesh": {
+        "name": "SM_KnuckleWuxiaCurrent",
+        "triangles": 576,
+        "size_cm": [
+          115.0,
+          58.48,
+          52.88
+        ],
+        "sha256": "21bb7743fd2bcaa09c94b4b1b416953bd6bd944ece2e9208a71c94a882bca1d7"
+      }
+    },
+    "NS_KnuckleEnergy_Impact": {
+      "compilation": "UpToDate",
+      "errors": 0,
+      "warnings": 0,
+      "sha256": "11203a6ba213f202ad161a07997c74c8295ed737924fb4044964f5926c28ef25",
+      "emitters": {
+        "DirectionalBurst": {
+          "renderers": [
+            {
+              "refPath": "/Script/Niagara.NiagaraMeshRendererProperties"
+            }
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 15
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.12999999523162842
+            },
+            "Lifetime Max": {
+              "value": 0.23000000417232513
+            },
+            "Color": {
+              "r": 2.799999952316284,
+              "g": 1.3600000143051147,
+              "b": 0.41999998688697815,
+              "a": 0.75
+            },
+            "Velocity Strength": {
+              "dynamicInputAsset": {
+                "refPath": "/Niagara/DynamicInputs/UniformRange/V2/RandomRangeFloat.RandomRangeFloat"
+              }
+            },
+            "Cone Angle": {
+              "value": 154
+            },
+            "Cone Axis": {
+              "x": -1,
+              "y": 0,
+              "z": 0.11999999731779099
+            }
+          }
+        },
+        "JadeSeal": {
+          "renderers": [
+            {
+              "refPath": "/Script/Niagara.NiagaraMeshRendererProperties"
+            }
+          ],
+          "settings": {
+            "Spawn Count": {
+              "value": 1
+            },
+            "Spawn Time": {
+              "value": 0
+            },
+            "Lifetime Min": {
+              "value": 0.2199999988079071
+            },
+            "Lifetime Max": {
+              "value": 0.23499999940395355
+            },
+            "Color": {
+              "r": 0.4000000059604645,
+              "g": 2.5,
+              "b": 1.6100000143051147,
+              "a": 0.9200000166893005
+            },
+            "Velocity Strength": {
+              "value": 90
+            },
+            "Cone Angle": {
+              "value": 0
+            },
+            "Cone Axis": {
+              "x": -1,
+              "y": 0,
+              "z": 0
+            },
+            "Scale Factor": {
+              "hlslExpression": "float3(1.0, lerp(0.36, 1.12, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.0)), lerp(0.36, 1.12, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.0)))"
+            }
+          }
+        }
+      },
+      "new_mesh": {
+        "name": "SM_KnuckleWuxiaSeal",
+        "triangles": 528,
+        "size_cm": [
+          12.37,
+          105.79,
+          99.86
+        ],
+        "sha256": "eb15d5048cac2546a7642fa835933f43016e2cded893e9ea99cf0c811ca8ba01"
+      }
+    }
+  }
+}

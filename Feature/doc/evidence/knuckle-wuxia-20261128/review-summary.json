@@ -1,0 +1,80 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "input": "programmatic Play in Editor and staged camera",
+  "contacts": 8,
+  "cues": 16,
+  "max_phase_error_seconds": 0.02877055700872244,
+  "max_anchor_to_live_palm_cm": 22.436821341352186,
+  "screenshots": {
+    "ready": {
+      "file": "ready.png",
+      "station": "붕권",
+      "request_world_seconds": 9.679726209491491,
+      "pulse": 1,
+      "cycle_start_seconds": 9.660165786743164,
+      "requested_montage_seconds": 0.027384137734770775,
+      "launch_fired_seconds": 6.7513203620910645,
+      "impact_fired_seconds": 6.7513203620910645,
+      "launch_age_seconds": 2.928405847400427,
+      "launch_active_during_capture": false,
+      "impact_active_during_capture": false,
+      "complete_world_seconds": 9.72263140976429
+    },
+    "contact": {
+      "file": "contact.png",
+      "station": "붕권",
+      "request_world_seconds": 12.840883020311594,
+      "pulse": 1,
+      "cycle_start_seconds": 12.70925235748291,
+      "requested_montage_seconds": 0.18428310751914978,
+      "launch_fired_seconds": 12.840883255004883,
+      "impact_fired_seconds": 12.840883255004883,
+      "launch_age_seconds": -2.3469328880310059e-07,
+      "launch_active_during_capture": true,
+      "impact_active_during_capture": true,
+      "complete_world_seconds": 12.886206422001123
+    },
+    "airborne": {
+      "file": "airborne.png",
+      "station": "붕권",
+      "request_world_seconds": 15.960979606956244,
+      "pulse": 1,
+      "cycle_start_seconds": 15.762914657592773,
+      "requested_montage_seconds": 0.2772909998893738,
+      "launch_fired_seconds": 15.885053634643555,
+      "impact_fired_seconds": 15.885053634643555,
+      "launch_age_seconds": 0.07592597231268883,
+      "launch_active_during_capture": true,
+      "impact_active_during_capture": true,
+      "complete_world_seconds": 15.96182861487614
+    },
+    "recovery": {
+      "file": "recovery.png",
+      "station": "붕권",
+      "request_world_seconds": 16.280009611451533,
+      "pulse": 1,
+      "cycle_start_seconds": 15.762914657592773,
+      "requested_montage_seconds": 0.7239329814910889,
+      "launch_fired_seconds": 15.885053634643555,
+      "impact_fired_seconds": 15.885053634643555,
+      "launch_age_seconds": 0.394955976807978,
+      "launch_active_during_capture": false,
+      "impact_active_during_capture": false,
+      "complete_world_seconds": 16.325669309997465
+    },
+    "flurry": {
+      "file": "flurry.png",
+      "station": "백열난무",
+      "request_world_seconds": 16.71549690043321,
+      "pulse": 6,
+      "cycle_start_seconds": 15.864067077636719,
+      "requested_montage_seconds": 1.0557732582092285,
+      "launch_fired_seconds": 16.6569766998291,
+      "impact_fired_seconds": 16.6569766998291,
+      "launch_age_seconds": 0.05852020060410723,
+      "launch_active_during_capture": true,
+      "impact_active_during_capture": true,
+      "complete_world_seconds": 16.717385066498537
+    }
+  }
+}

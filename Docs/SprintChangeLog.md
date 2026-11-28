@@ -3925,3 +3925,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 연환권·붕권·백열난무가 실제 타격 손에서 기운을 방출한다. 피해가 적용되면 대상의 충돌 표면에서 메시 입자가 퍼진다. SkillReview에서 같은 효과를 손 위치에 맞춰 재생한다.
 - Development Editor 빌드, 두 Niagara 시스템 검사, SkillReview의 타격 8회와 효과 16개, 실제 3인칭 전투 15개 케이스와 이미지 53장을 확인했다.
 - 구현과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-volume.md) · [결과](../Feature/doc/2026-11-28_knuckle-volume.md)
+
+### Sprint#37-1 — 너클 장력에 무협풍 적용
+
+- 연환권·붕권·백열난무에 넓게 휘는 옥빛 기류와 금빛 파편을 추가했다. 명중점의 열린 원호는 도달 직후 커지며 사라진다. 붕권과 백열난무에 서로 다른 스케일을 적용했다.
+- 두 Niagara 시스템의 컴파일과 스택, SkillReview의 발사·명중 16개, 실제 3인칭 전투 15개 케이스와 53장 캡처를 검증했다.
+- 작업과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-wuxia.md) · [결과](../Feature/doc/2026-11-28_knuckle-wuxia.md)
