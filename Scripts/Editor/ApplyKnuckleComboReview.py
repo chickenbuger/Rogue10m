@@ -14,6 +14,14 @@ STATION_CLASS = "/Script/Rogue10m.Rogue10mKnuckleComboReviewStation"
 FOLDER = "Skill Review/Knuckle/Combo"
 STATION_TAG = "KnuckleComboReviewStation"
 PLATFORM_TAG = "KnuckleComboReviewPlatform"
+BACKGROUND_DISPLAY_TAG = "SkillReviewBackgroundDisplay"
+REVIEW_FOLDER = "Skill Review"
+ORIGINAL_PLATFORM_COUNT = 72
+ORIGINAL_PLATFORM_Z_CM = 1.0
+STAGE_SIGNS = (
+    "ROGUE10M  /  SKILL REVIEW",
+    "Play to review   |   WASD + mouse to move   |   Outliner: select a skill and press F",
+)
 TITLE = "너클 3연계"
 SUBTITLE = "K · 연계 카메라"
 STATION_LOCATION = (-220.0, 1120.0, 15.0)
@@ -47,6 +55,57 @@ def tagged_actor(actors, tag, expected_class):
     if len(matches) > 1 or (matches and matches[0].get_class() != expected_class):
         raise RuntimeError(f"Unexpected existing combo actor with tag {tag}")
     return matches[0] if matches else None
+
+
+def find_background_displays(actors, base_station_class):
+    stations = []
+    platforms_by_folder = {}
+    signs_by_label = {}
+    for actor in actors:
+        folder = str(actor.get_folder_path())
+        if not folder.startswith(f"{REVIEW_FOLDER}/") or folder == FOLDER:
+            continue
+        if actor.get_class() == base_station_class:
+            stations.append(actor)
+        elif (isinstance(actor, unreal.StaticMeshActor) and actor.get_actor_label().endswith(" Platform")
+              and math.isclose(actor.get_actor_location().z, ORIGINAL_PLATFORM_Z_CM, abs_tol=0.01)):
+            platforms_by_folder.setdefault(folder, []).append(actor)
+        elif isinstance(actor, unreal.TextRenderActor):
+            signs_by_label.setdefault((folder, actor.get_actor_label()), []).append(actor)
+
+    platforms = []
+    group_folders = set()
+    for station in stations:
+        folder = str(station.get_folder_path())
+        group_folders.add(folder)
+        station_xy = xyz(station.get_actor_location())[:2]
+        matches = []
+        for actor in platforms_by_folder.get(folder, ()):
+            center, extent = actor.get_actor_bounds(False)
+            if abs(station_xy[0] - center.x) <= extent.x and abs(station_xy[1] - center.y) <= extent.y:
+                matches.append(actor)
+        if len(matches) != 1:
+            raise RuntimeError(f"Expected one original platform for {folder}/{station.get_actor_label()} "
+                               f"at XY {station_xy}, found {len(matches)}")
+        platforms.append(matches[0])
+    platform_paths = {actor.get_path_name() for actor in platforms}
+    if len(platforms) != ORIGINAL_PLATFORM_COUNT or len(platform_paths) != ORIGINAL_PLATFORM_COUNT:
+        raise RuntimeError(f"Expected {ORIGINAL_PLATFORM_COUNT} distinct original platforms, found {len(platform_paths)}")
+
+    sign_keys = [(f"{REVIEW_FOLDER}/Stage", label) for label in STAGE_SIGNS]
+    sign_keys.extend((folder, folder.removeprefix(f"{REVIEW_FOLDER}/").upper()) for folder in sorted(group_folders))
+    signs = []
+    for key in sign_keys:
+        matches = signs_by_label.get(key, ())
+        if len(matches) != 1:
+            raise RuntimeError(f"Expected one original SkillReview sign at {key}, found {len(matches)}")
+        signs.append(matches[0])
+
+    expected_paths = platform_paths | {actor.get_path_name() for actor in signs}
+    for actor in actors:
+        if actor.get_path_name() not in expected_paths and BACKGROUND_DISPLAY_TAG in {str(tag) for tag in actor.tags}:
+            raise RuntimeError(f"Unexpected {BACKGROUND_DISPLAY_TAG} on {actor.get_path_name()}")
+    return platforms, signs
 
 
 def check_platform_space(actors, managed):
@@ -134,6 +193,7 @@ def apply():
 
     editor = review.actors
     level_actors = editor.get_all_level_actors()
+    background_platforms, background_signs = find_background_displays(level_actors, review.station_class)
     static_class = unreal.StaticMeshActor.static_class()
     station = tagged_actor(level_actors, STATION_TAG, station_class)
     platform = tagged_actor(level_actors, PLATFORM_TAG, static_class)
@@ -206,7 +266,17 @@ def apply():
         attachments.append({"actor": weapon.get_name(), "socket": hand,
                             "mesh": get(source_weapon, "static_mesh").get_path_name()})
 
-    if placed and not review.levels.save_current_level():
+    newly_tagged = 0
+    for actor in (*background_platforms, *background_signs):
+        tags = list(actor.tags)
+        if BACKGROUND_DISPLAY_TAG not in {str(tag) for tag in tags}:
+            actor.set_editor_property("tags", [*tags, BACKGROUND_DISPLAY_TAG])
+            if [str(tag) for tag in actor.tags] != [*(str(tag) for tag in tags), BACKGROUND_DISPLAY_TAG]:
+                raise RuntimeError(f"Could not preserve and add tags on {actor.get_path_name()}")
+            newly_tagged += 1
+
+    map_changed = bool(placed or newly_tagged)
+    if map_changed and not review.levels.save_current_level():
         raise RuntimeError(f"Could not save {level}")
     receipt = Path(unreal.Paths.project_saved_dir()).resolve() / "KnuckleComboReview" / "stage.json"
     receipt.parent.mkdir(parents=True, exist_ok=True)
@@ -220,9 +290,12 @@ def apply():
         "shots": [{"eye_cm": eye, "aim_cm": aim, "field_of_view": fov} for eye, aim, fov in SHOTS],
         "platform": {"actor": platform.get_name(), "location_cm": PLATFORM_LOCATION, "scale": PLATFORM_SCALE,
                      "mesh": plate_mesh.get_path_name(), "material": plate_material.get_path_name()},
-        "attachments": attachments, "placed_actors": placed, "map_saved": bool(placed),
+        "attachments": attachments, "placed_actors": placed, "map_saved": map_changed,
+        "background_display": {"tag": BACKGROUND_DISPLAY_TAG, "matched_platforms": len(background_platforms),
+                               "matched_signs": len(background_signs), "newly_tagged": newly_tagged},
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    unreal.log(f"KNUCKLE_COMBO_REVIEW_AUTHORED placed={len(placed)} report={receipt}")
+    unreal.log(f"KNUCKLE_COMBO_REVIEW_AUTHORED placed={len(placed)} background_platforms={len(background_platforms)} "
+               f"background_signs={len(background_signs)} newly_tagged={newly_tagged} report={receipt}")
     return receipt
 
 

@@ -8,6 +8,7 @@
 #include "Components/WidgetComponent.h"
 #include "Engine/Scene.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
 #include "TimerManager.h"
@@ -22,6 +23,7 @@ const FVector FlurryChargeAimOffset(-8.0, 0.0, -7.0);
 const FVector FlurryReleaseEyeOffset(82.0, 54.0, -105.0);
 const FVector FlurryReleaseAimOffset(-54.0, 0.0, -23.0);
 const FVector FlurryNameplateLocation(120.0, 180.0, 146.0);
+const FName ReviewBackgroundDisplayTag(TEXT("SkillReviewBackgroundDisplay"));
 // Times are relative to the authored attack motion, before any review-only change in pace.
 constexpr FRogue10mReviewTempoChange JabTempo[] = { { 0.125, 0.55f } };
 constexpr FRogue10mReviewTempoChange FlurryTempo[] = { { 0.150, 0.35f }, { 0.605, 0.55f }, { 1.350, 1.0f } };
@@ -30,7 +32,9 @@ static_assert(UE_ARRAY_COUNT(BeatTempos) == UE_ARRAY_COUNT(ContactHolds));
 
 FVector2D FlurryCameraWeights(double Ramp, double SinceFinalImpact)
 {
-	return FVector2D(Ramp * (1.0 - FMath::SmoothStep(-0.035, 0.18, SinceFinalImpact)),
+	const double ChargeGrade = Ramp * (1.0 - FMath::SmoothStep(-0.035, 0.18, SinceFinalImpact));
+	const double AfterglowGrade = 0.62 * Ramp * (1.0 - FMath::SmoothStep(0.30, 0.62, SinceFinalImpact));
+	return FVector2D(FMath::Lerp(AfterglowGrade, 1.0, ChargeGrade),
 		Ramp * (1.0 - FMath::SmoothStep(-0.11, 0.07, SinceFinalImpact)));
 }
 }
@@ -113,7 +117,7 @@ void ARogue10mKnuckleComboReviewStation::CalcCamera(float DeltaTime, FMinimalVie
 	}
 	if (Weights.X > 0.0)
 	{
-		// Blend only the camera's charge treatment into the level's normal post-process result.
+		// Blend the charge and its afterglow into this camera's view of the level.
 		FPostProcessSettings& Grade = OutResult.PostProcessSettings;
 		Grade.bOverride_ColorGainShadows = true;
 		Grade.ColorGainShadows = FVector4(0.54, 0.65, 0.78, 1.0);
@@ -133,6 +137,48 @@ void ARogue10mKnuckleComboReviewStation::CalcCamera(float DeltaTime, FMinimalVie
 		Grade.VignetteIntensity = 0.46f;
 		OutResult.PostProcessBlendWeight = static_cast<float>(Weights.X);
 	}
+}
+
+void ARogue10mKnuckleComboReviewStation::BecomeViewTarget(APlayerController* PC)
+{
+	Super::BecomeViewTarget(PC);
+	if (!PC || PC != Viewer.Get() || !PC->IsLocalController())
+	{
+		return;
+	}
+
+	const auto ExcludeDisplay = [this, PC](AActor* Actor)
+	{
+		if (IsValid(Actor) && Actor != this && !PC->HiddenActors.Contains(Actor))
+		{
+			PC->HiddenActors.Add(Actor);
+			FocusHiddenActors.Add(Actor);
+		}
+	};
+	TArray<AActor*> Attachments;
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+	{
+		AActor* Actor = *It;
+		if (Actor == this || (!Actor->IsA<ARogue10mSkillReviewStation>() && !Actor->ActorHasTag(ReviewBackgroundDisplayTag)))
+		{
+			continue;
+		}
+		ExcludeDisplay(Actor);
+		Actor->GetAttachedActors(Attachments, true, true);
+		for (AActor* Attachment : Attachments)
+		{
+			ExcludeDisplay(Attachment);
+		}
+	}
+}
+
+void ARogue10mKnuckleComboReviewStation::EndViewTarget(APlayerController* PC)
+{
+	if (PC && PC == Viewer.Get())
+	{
+		RestoreReviewBackdrop(PC);
+	}
+	Super::EndViewTarget(PC);
 }
 
 void ARogue10mKnuckleComboReviewStation::OnReviewKeyPressed()
@@ -258,6 +304,7 @@ void ARogue10mKnuckleComboReviewStation::LeaveReviewCamera()
 {
 	GetWorldTimerManager().ClearTimer(NextBeatTimer);
 	RestoreReviewNameplate();
+	RestoreReviewBackdrop(Viewer.Get());
 	if (APlayerController* Controller = Viewer.Get(); Controller && Controller->GetViewTarget() == this)
 	{
 		AActor* ReturnTarget = PreviousViewTarget.Get();
@@ -269,6 +316,21 @@ void ARogue10mKnuckleComboReviewStation::LeaveReviewCamera()
 	ActiveBeatIndex = INDEX_NONE;
 	BeatStartTime = -1.0;
 	StopLinkedBeats();
+}
+
+void ARogue10mKnuckleComboReviewStation::RestoreReviewBackdrop(APlayerController* PC)
+{
+	if (PC)
+	{
+		for (const TWeakObjectPtr<AActor>& Hidden : FocusHiddenActors)
+		{
+			if (AActor* Actor = Hidden.Get())
+			{
+				PC->HiddenActors.RemoveSingle(Actor);
+			}
+		}
+	}
+	FocusHiddenActors.Reset();
 }
 
 void ARogue10mKnuckleComboReviewStation::RestoreReviewNameplate()

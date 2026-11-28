@@ -1,0 +1,31 @@
+{
+  "compare_sha256": "91E0D89D926838907096D933ED55BA56E1618601D6350BAB98DBC70900A46C3F",
+  "saved_sha256": "050729050DB5D824F2EA26FB47027CD740326C23D3B200F66AF4528AEE9EC60E",
+  "authoring_attempts": [
+    {
+      "session": "author-map.log",
+      "failure": "EXCEPTION_ACCESS_VIOLATION in ULevelEditorSubsystem::execIsInPlayInEditor on the Python commandlet",
+      "save_occurred": false
+    },
+    {
+      "session": "author-map-editor.log",
+      "failure": "Previous exact label and center test failed for the widened Flurry display at XY (550,470)",
+      "save_occurred": false
+    },
+    {
+      "session": "author-map-final.log",
+      "failure": "Exact-size precheck excluded the actual widened platform centered at (515,470)",
+      "save_occurred": false
+    },
+    {
+      "session": "author-map-verified.log",
+      "failure": "Map saved 87 tags, then the temporary receipt reader indexed a WindowsPath instead of reading the JSON",
+      "save_occurred": true
+    }
+  ],
+  "cold_reload": "stage-focus-60hz.log",
+  "cold_reload_actor_count": 212,
+  "cold_reload_changed_transforms": 0,
+  "cold_rerun_map_saved": false,
+  "cold_reload_and_review_log_errors": 0
+}

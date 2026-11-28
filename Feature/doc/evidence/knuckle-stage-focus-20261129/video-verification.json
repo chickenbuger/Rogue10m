@@ -1,0 +1,185 @@
+{
+  "matched_fixed_60hz_frames": 403,
+  "unchanged_camera_data_rows": 398,
+  "loop_seconds": 6.733333684504032,
+  "unchanged_content_packages": 16,
+  "skill_review_map_s82_s83_sha256": [
+    "91e0d89d926838907096d933ed55ba56e1618601d6350bab98dbc70900a46c3f",
+    "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e"
+  ],
+  "native_grade_curve": [
+    {
+      "file": "frame_0331.png",
+      "since_actual_impact_s": 0.0,
+      "grade_weights_s82_s83": [
+        0.8777195513232966,
+        0.9535334295028527
+      ],
+      "fov_deg": 46.77569580078125,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0334.png",
+      "since_actual_impact_s": 0.05000000260770321,
+      "grade_weights_s82_s83": [
+        0.5732985884726763,
+        0.837853463619617
+      ],
+      "fov_deg": 47.97096633911133,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0337.png",
+      "since_actual_impact_s": 0.10000000521540642,
+      "grade_weights_s82_s83": [
+        0.23706184502759753,
+        0.710083501110487
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0341.png",
+      "since_actual_impact_s": 0.1666666753590107,
+      "grade_weights_s82_s83": [
+        0.00012186488854470934,
+        0.620046308657647
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0343.png",
+      "since_actual_impact_s": 0.20000001043081284,
+      "grade_weights_s82_s83": [
+        0.0,
+        0.62
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0349.png",
+      "since_actual_impact_s": 0.30000001564621925,
+      "grade_weights_s82_s83": [
+        0.0,
+        0.6174664768048941
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0352.png",
+      "since_actual_impact_s": 0.35000001825392246,
+      "grade_weights_s82_s83": [
+        0.0,
+        0.5592685214851835
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0361.png",
+      "since_actual_impact_s": 0.5000000260770321,
+      "grade_weights_s82_s83": [
+        0.0,
+        0.1642995297965979
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0368.png",
+      "since_actual_impact_s": 0.6166666988283396,
+      "grade_weights_s82_s83": [
+        0.0,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0370.png",
+      "since_actual_impact_s": 0.6500000339001417,
+      "grade_weights_s82_s83": [
+        0.0,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    },
+    {
+      "file": "frame_0382.png",
+      "since_actual_impact_s": 0.8500000443309546,
+      "grade_weights_s82_s83": [
+        0.0,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "isolated_local_view_actors": 200
+    }
+  ],
+  "horizon_720p_and_native": [
+    {
+      "passed": true,
+      "frame_size_px": [
+        1280,
+        720
+      ],
+      "sample_box_px": [
+        512,
+        0,
+        742,
+        86
+      ],
+      "near_black_all_rgb_lt": 12,
+      "boundary_row_fraction": 0.55,
+      "frames_checked": 18,
+      "maximum_near_black_row_share": 0.0,
+      "worst_frame_flagged_rows": 0,
+      "flagged": {}
+    },
+    {
+      "passed": true,
+      "frame_size_px": [
+        773,
+        338
+      ],
+      "sample_box_px": [
+        309,
+        0,
+        449,
+        41
+      ],
+      "near_black_all_rgb_lt": 12,
+      "boundary_row_fraction": 0.55,
+      "frames_checked": 403,
+      "maximum_near_black_row_share": 0.028953229398663696,
+      "worst_frame_flagged_rows": 0,
+      "flagged": {}
+    }
+  ],
+  "video": {
+    "filename": "skill-review-knuckle-s83-stage-focus.mp4",
+    "sha256": "0db788c783ac13a9bf630689d9d3fd4e8cc6ed05ab05df17416ca2d9e691f663",
+    "bytes": 2589645,
+    "duration_seconds": 6.716667,
+    "stream": {
+      "codec_name": "h264",
+      "width": 774,
+      "height": 338,
+      "r_frame_rate": "60/1",
+      "nb_frames": "403",
+      "nb_read_frames": "403"
+    },
+    "source_png_dimensions": [
+      773,
+      338
+    ],
+    "wrong_view_idx": [
+      [],
+      []
+    ]
+  },
+  "canonical_render_evidence": "stage-light-paired.json"
+}

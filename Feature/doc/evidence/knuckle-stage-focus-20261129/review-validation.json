@@ -1,0 +1,690 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "fixed_hz": 60,
+  "shots": 18,
+  "hits": [
+    1,
+    1,
+    6
+  ],
+  "range_pulses": [
+    1,
+    1,
+    6
+  ],
+  "range_cm": [
+    165.0,
+    88.0
+  ],
+  "focus": {
+    "inventory": {
+      "stations": [
+        "Rogue10mSkillReviewStation_0",
+        "Rogue10mSkillReviewStation_1",
+        "Rogue10mSkillReviewStation_10",
+        "Rogue10mSkillReviewStation_11",
+        "Rogue10mSkillReviewStation_12",
+        "Rogue10mSkillReviewStation_13",
+        "Rogue10mSkillReviewStation_14",
+        "Rogue10mSkillReviewStation_15",
+        "Rogue10mSkillReviewStation_16",
+        "Rogue10mSkillReviewStation_17",
+        "Rogue10mSkillReviewStation_18",
+        "Rogue10mSkillReviewStation_19",
+        "Rogue10mSkillReviewStation_2",
+        "Rogue10mSkillReviewStation_20",
+        "Rogue10mSkillReviewStation_21",
+        "Rogue10mSkillReviewStation_22",
+        "Rogue10mSkillReviewStation_23",
+        "Rogue10mSkillReviewStation_24",
+        "Rogue10mSkillReviewStation_25",
+        "Rogue10mSkillReviewStation_26",
+        "Rogue10mSkillReviewStation_27",
+        "Rogue10mSkillReviewStation_28",
+        "Rogue10mSkillReviewStation_29",
+        "Rogue10mSkillReviewStation_3",
+        "Rogue10mSkillReviewStation_30",
+        "Rogue10mSkillReviewStation_31",
+        "Rogue10mSkillReviewStation_32",
+        "Rogue10mSkillReviewStation_33",
+        "Rogue10mSkillReviewStation_34",
+        "Rogue10mSkillReviewStation_35",
+        "Rogue10mSkillReviewStation_36",
+        "Rogue10mSkillReviewStation_37",
+        "Rogue10mSkillReviewStation_38",
+        "Rogue10mSkillReviewStation_39",
+        "Rogue10mSkillReviewStation_4",
+        "Rogue10mSkillReviewStation_40",
+        "Rogue10mSkillReviewStation_41",
+        "Rogue10mSkillReviewStation_42",
+        "Rogue10mSkillReviewStation_43",
+        "Rogue10mSkillReviewStation_44",
+        "Rogue10mSkillReviewStation_45",
+        "Rogue10mSkillReviewStation_46",
+        "Rogue10mSkillReviewStation_47",
+        "Rogue10mSkillReviewStation_48",
+        "Rogue10mSkillReviewStation_49",
+        "Rogue10mSkillReviewStation_5",
+        "Rogue10mSkillReviewStation_50",
+        "Rogue10mSkillReviewStation_51",
+        "Rogue10mSkillReviewStation_52",
+        "Rogue10mSkillReviewStation_53",
+        "Rogue10mSkillReviewStation_54",
+        "Rogue10mSkillReviewStation_55",
+        "Rogue10mSkillReviewStation_56",
+        "Rogue10mSkillReviewStation_57",
+        "Rogue10mSkillReviewStation_58",
+        "Rogue10mSkillReviewStation_59",
+        "Rogue10mSkillReviewStation_6",
+        "Rogue10mSkillReviewStation_60",
+        "Rogue10mSkillReviewStation_61",
+        "Rogue10mSkillReviewStation_62",
+        "Rogue10mSkillReviewStation_63",
+        "Rogue10mSkillReviewStation_64",
+        "Rogue10mSkillReviewStation_65",
+        "Rogue10mSkillReviewStation_66",
+        "Rogue10mSkillReviewStation_67",
+        "Rogue10mSkillReviewStation_68",
+        "Rogue10mSkillReviewStation_69",
+        "Rogue10mSkillReviewStation_7",
+        "Rogue10mSkillReviewStation_70",
+        "Rogue10mSkillReviewStation_71",
+        "Rogue10mSkillReviewStation_8",
+        "Rogue10mSkillReviewStation_9"
+      ],
+      "platforms": [
+        "StaticMeshActor_100",
+        "StaticMeshActor_101",
+        "StaticMeshActor_102",
+        "StaticMeshActor_103",
+        "StaticMeshActor_104",
+        "StaticMeshActor_105",
+        "StaticMeshActor_106",
+        "StaticMeshActor_107",
+        "StaticMeshActor_108",
+        "StaticMeshActor_109",
+        "StaticMeshActor_11",
+        "StaticMeshActor_110",
+        "StaticMeshActor_111",
+        "StaticMeshActor_112",
+        "StaticMeshActor_14",
+        "StaticMeshActor_17",
+        "StaticMeshActor_2",
+        "StaticMeshActor_20",
+        "StaticMeshActor_23",
+        "StaticMeshActor_26",
+        "StaticMeshActor_29",
+        "StaticMeshActor_32",
+        "StaticMeshActor_35",
+        "StaticMeshActor_38",
+        "StaticMeshActor_40",
+        "StaticMeshActor_42",
+        "StaticMeshActor_44",
+        "StaticMeshActor_46",
+        "StaticMeshActor_48",
+        "StaticMeshActor_5",
+        "StaticMeshActor_50",
+        "StaticMeshActor_52",
+        "StaticMeshActor_54",
+        "StaticMeshActor_56",
+        "StaticMeshActor_58",
+        "StaticMeshActor_59",
+        "StaticMeshActor_60",
+        "StaticMeshActor_61",
+        "StaticMeshActor_62",
+        "StaticMeshActor_64",
+        "StaticMeshActor_66",
+        "StaticMeshActor_68",
+        "StaticMeshActor_70",
+        "StaticMeshActor_72",
+        "StaticMeshActor_73",
+        "StaticMeshActor_74",
+        "StaticMeshActor_75",
+        "StaticMeshActor_76",
+        "StaticMeshActor_77",
+        "StaticMeshActor_78",
+        "StaticMeshActor_79",
+        "StaticMeshActor_8",
+        "StaticMeshActor_80",
+        "StaticMeshActor_81",
+        "StaticMeshActor_82",
+        "StaticMeshActor_83",
+        "StaticMeshActor_84",
+        "StaticMeshActor_85",
+        "StaticMeshActor_86",
+        "StaticMeshActor_87",
+        "StaticMeshActor_88",
+        "StaticMeshActor_89",
+        "StaticMeshActor_90",
+        "StaticMeshActor_91",
+        "StaticMeshActor_92",
+        "StaticMeshActor_93",
+        "StaticMeshActor_94",
+        "StaticMeshActor_95",
+        "StaticMeshActor_96",
+        "StaticMeshActor_97",
+        "StaticMeshActor_98",
+        "StaticMeshActor_99"
+      ],
+      "signs": [
+        "TextRenderActor_0",
+        "TextRenderActor_1",
+        "TextRenderActor_10",
+        "TextRenderActor_11",
+        "TextRenderActor_12",
+        "TextRenderActor_13",
+        "TextRenderActor_14",
+        "TextRenderActor_2",
+        "TextRenderActor_3",
+        "TextRenderActor_4",
+        "TextRenderActor_5",
+        "TextRenderActor_6",
+        "TextRenderActor_7",
+        "TextRenderActor_8",
+        "TextRenderActor_9"
+      ],
+      "attachments": [
+        "StaticMeshActor_0",
+        "StaticMeshActor_1",
+        "StaticMeshActor_10",
+        "StaticMeshActor_12",
+        "StaticMeshActor_13",
+        "StaticMeshActor_15",
+        "StaticMeshActor_16",
+        "StaticMeshActor_18",
+        "StaticMeshActor_19",
+        "StaticMeshActor_21",
+        "StaticMeshActor_22",
+        "StaticMeshActor_24",
+        "StaticMeshActor_25",
+        "StaticMeshActor_27",
+        "StaticMeshActor_28",
+        "StaticMeshActor_3",
+        "StaticMeshActor_30",
+        "StaticMeshActor_31",
+        "StaticMeshActor_33",
+        "StaticMeshActor_34",
+        "StaticMeshActor_36",
+        "StaticMeshActor_37",
+        "StaticMeshActor_39",
+        "StaticMeshActor_4",
+        "StaticMeshActor_41",
+        "StaticMeshActor_43",
+        "StaticMeshActor_45",
+        "StaticMeshActor_47",
+        "StaticMeshActor_49",
+        "StaticMeshActor_51",
+        "StaticMeshActor_53",
+        "StaticMeshActor_55",
+        "StaticMeshActor_57",
+        "StaticMeshActor_6",
+        "StaticMeshActor_63",
+        "StaticMeshActor_65",
+        "StaticMeshActor_67",
+        "StaticMeshActor_69",
+        "StaticMeshActor_7",
+        "StaticMeshActor_71",
+        "StaticMeshActor_9"
+      ],
+      "protected_stage_actors": [
+        "Rogue10mKnuckleComboReviewStation_0",
+        "StaticMeshActor_114",
+        "StaticMeshActor_115",
+        "StaticMeshActor_116"
+      ],
+      "globally_hidden_before": []
+    },
+    "samples": {
+      "before_k": {
+        "view_target": "DefaultPawn_0",
+        "isolated_actors": 0,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "active_beat_0": {
+        "view_target": "Rogue10mKnuckleComboReviewStation_0",
+        "isolated_actors": 200,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "active_beat_1": {
+        "view_target": "Rogue10mKnuckleComboReviewStation_0",
+        "isolated_actors": 200,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "active_beat_2": {
+        "view_target": "Rogue10mKnuckleComboReviewStation_0",
+        "isolated_actors": 200,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "active_flurry_release": {
+        "view_target": "Rogue10mKnuckleComboReviewStation_0",
+        "isolated_actors": 200,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "g_range_hidden": {
+        "view_target": "Rogue10mKnuckleComboReviewStation_0",
+        "isolated_actors": 200,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "g_range_restored": {
+        "view_target": "Rogue10mKnuckleComboReviewStation_0",
+        "isolated_actors": 200,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "after_k_cancel": {
+        "view_target": "DefaultPawn_0",
+        "isolated_actors": 0,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "before_external_view_change": {
+        "view_target": "Rogue10mKnuckleComboReviewStation_0",
+        "isolated_actors": 200,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "at_external_view_change": {
+        "view_target": "DefaultPawn_0",
+        "isolated_actors": 0,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      },
+      "after_external_view_blend": {
+        "view_target": "DefaultPawn_0",
+        "isolated_actors": 0,
+        "global_visibility_unchanged": true,
+        "protected_stage_visible": true
+      }
+    },
+    "external_blend": {
+      "requested_seconds": 19.190834334527608,
+      "duration_seconds": 0.12,
+      "verified_seconds": 19.35750100988662
+    }
+  },
+  "grade": {
+    "pristine": {
+      "beat": 2,
+      "world_seconds": 4.266666889190674,
+      "location_cm": [
+        -690.0,
+        390.0,
+        440.0
+      ],
+      "rotation_deg": [
+        -23.367296842020554,
+        67.65935204000584,
+        1.7323638121584423E-15
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 746.1185068886087,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -690.0,
+        390.0,
+        440.0
+      ],
+      "expected_rotation_deg": [
+        -23.36729684202054,
+        67.65935204000587,
+        2.0787624975260916E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.0,
+      "framing_follow": 0.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.0,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.0,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 0.1997068058360707,
+      "seconds_since_expected_sixth_hit": -1.3047066493467852
+    },
+    "peak": {
+      "beat": 2,
+      "world_seconds": 4.616666907444596,
+      "location_cm": [
+        -548.0002987810396,
+        519.9997264680622,
+        298.00029878103965
+      ],
+      "rotation_deg": [
+        -18.42201505666268,
+        75.96373431203746,
+        0.0
+      ],
+      "fov_deg": 43.0000114440918,
+      "axis_side_cm": 610.4920777672169,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 43.00001051887134,
+      "expected_location_cm": [
+        -548.000298735946,
+        519.9997265093452,
+        298.00029873594605
+      ],
+      "expected_rotation_deg": [
+        -18.422015054521015,
+        75.96373431539102,
+        1.859559782073764E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.9999978962257321,
+      "framing_follow": 0.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.9999992004423603,
+      "charge_lens": 0.9999978959081715,
+      "expected_charge_grade": 0.9999992005630342,
+      "expected_charge_lens": 0.9999978962257321,
+      "seconds_since_expected_fifth_hit": 0.5497068240899932,
+      "seconds_since_expected_sixth_hit": -0.9547066310928627
+    },
+    "wave": {
+      "beat": 2,
+      "world_seconds": 5.650000294670463,
+      "location_cm": [
+        -608.0,
+        444.0,
+        335.0
+      ],
+      "rotation_deg": [
+        -20.422088305833014,
+        76.36330221395006,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 688.8520998317415,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -608.0,
+        444.0,
+        335.0
+      ],
+      "expected_rotation_deg": [
+        -20.422088305833014,
+        76.36330221395006,
+        2.0640739167711956E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 1.0,
+      "framing_follow": 1.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.7937745399613667,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.7937745590408862,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 1.5830402113158595,
+      "seconds_since_expected_sixth_hit": 0.07862675613300363
+    },
+    "lens_return_before_grade": {
+      "beat": 2,
+      "world_seconds": 5.650000294670463,
+      "location_cm": [
+        -608.0,
+        444.0,
+        335.0
+      ],
+      "rotation_deg": [
+        -20.422088305833014,
+        76.36330221395006,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 688.8520998317415,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -608.0,
+        444.0,
+        335.0
+      ],
+      "expected_rotation_deg": [
+        -20.422088305833014,
+        76.36330221395006,
+        2.0640739167711956E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 1.0,
+      "framing_follow": 1.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.7937745399613667,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.7937745590408862,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 1.5830402113158595,
+      "seconds_since_expected_sixth_hit": 0.07862675613300363
+    },
+    "residual_hold": {
+      "beat": 2,
+      "world_seconds": 5.76666696742177,
+      "location_cm": [
+        -628.5124787842147,
+        430.49178226405365,
+        361.2659789310067
+      ],
+      "rotation_deg": [
+        -21.28736585105617,
+        73.97639987756818,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 703.1774164146952,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -628.512474878708,
+        430.49178483597285,
+        361.26597393005284
+      ],
+      "expected_rotation_deg": [
+        -21.28736569533691,
+        73.9764003181072,
+        2.080427764394825E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.7498478673328304,
+      "framing_follow": 1.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.62,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.62,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 1.699706884067167,
+      "seconds_since_expected_sixth_hit": 0.19529342888431112
+    },
+    "residual_fade_at_neutral_pose": {
+      "beat": 2,
+      "world_seconds": 5.91666697524488,
+      "location_cm": [
+        -690.0,
+        390.0,
+        440.0
+      ],
+      "rotation_deg": [
+        -23.367296842020554,
+        67.65935204000584,
+        1.7323638121584423E-15
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 746.1185068886087,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -690.0,
+        390.0,
+        440.0
+      ],
+      "expected_rotation_deg": [
+        -23.36729684202054,
+        67.65935204000587,
+        2.0787624975260916E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.0,
+      "framing_follow": 1.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.5862527314011705,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.5862527415997894,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 1.8497068918902766,
+      "seconds_since_expected_sixth_hit": 0.34529343670742074
+    },
+    "fully_cleared": {
+      "beat": 2,
+      "world_seconds": 6.200000323355198,
+      "location_cm": [
+        -690.0,
+        390.0,
+        440.0
+      ],
+      "rotation_deg": [
+        -23.367296842020554,
+        67.65935204000584,
+        1.7323638121584423E-15
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 746.1185068886087,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -690.0,
+        390.0,
+        440.0
+      ],
+      "expected_rotation_deg": [
+        -23.36729684202054,
+        67.65935204000587,
+        2.0787624975260916E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.0,
+      "framing_follow": 1.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.0,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.0,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 2.133040240000595,
+      "seconds_since_expected_sixth_hit": 0.6286267848177389
+    }
+  },
+  "k_cancel": {
+    "requested_world_seconds": 18.807500981201883,
+    "planned_final_world_seconds": 19.028874250028323,
+    "triangles_before": 496,
+    "pulse_counts_before": [
+      23,
+      23
+    ],
+    "camera_weights_before": [
+      1.0,
+      1.0
+    ],
+    "fov_before_deg": 43.0,
+    "camera_location_before_cm": [
+      -548.0,
+      520.0,
+      298.0
+    ],
+    "nameplate_before_cm": [
+      120.0,
+      180.0,
+      146.0
+    ],
+    "finisher_light_before": {
+      "active": true,
+      "component_count": 1,
+      "component": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mKnuckleComboReviewStation_0.PointLightComponent_2",
+      "position_world_cm": [
+        -292.2186980658571,
+        1095.7868177075875,
+        133.20375727262106
+      ],
+      "intensity_lm": 235.0,
+      "attenuation_radius_cm": 222.0,
+      "visible": true,
+      "attached": false
+    },
+    "cleared_world_seconds": 18.840834316273686,
+    "verified_until_world_seconds": 19.157500999455806,
+    "triangles_after": 0,
+    "pulse_counts_after": [
+      23,
+      23
+    ],
+    "camera_weights_after": [
+      0.0,
+      0.0
+    ],
+    "fov_after_deg": 90.0,
+    "finisher_light_after": {
+      "active": false,
+      "component_count": 0
+    },
+    "camera_location_after_cm": [
+      -695.0,
+      0.0,
+      180.0
+    ],
+    "camera_rotation_after_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nameplate_after_cm": [
+      -184.0,
+      154.0,
+      56.0
+    ]
+  },
+  "g_toggle": {
+    "off_beat": 2,
+    "off_counts": [
+      16,
+      16
+    ],
+    "still_hidden_after_cut": 0,
+    "on_beat": 0,
+    "on_counts": [
+      16,
+      16
+    ]
+  },
+  "log_errors": 0
+}

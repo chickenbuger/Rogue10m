@@ -30,11 +30,13 @@ public:
 	ARogue10mKnuckleComboReviewStation();
 	virtual void EnableInput(APlayerController* PlayerController) override;
 	virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
+	virtual void BecomeViewTarget(APlayerController* PC) override;
+	virtual void EndViewTarget(APlayerController* PC) override;
 
 	UFUNCTION(BlueprintCallable, Category="Skill Review")
 	void ToggleKnuckleReviewCamera();
 
-	/** The camera-local weights for the Flurry charge, with grade in X and lens in Y. */
+	/** The camera-local Flurry treatment, with grade in X and lens in Y. */
 	UFUNCTION(BlueprintPure, Category="Skill Review|Combo")
 	FVector2D GetFlurryCameraWeights() const;
 
@@ -63,6 +65,10 @@ protected:
 	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category="Skill Review|Combo")
 	double BeatStartTime = -1.0;
 
+	/** Entries this review added to its local viewer's actor mask. */
+	UPROPERTY(Transient, VisibleInstanceOnly, Category="Skill Review|Combo")
+	TArray<TWeakObjectPtr<AActor>> FocusHiddenActors;
+
 private:
 	void OnReviewKeyPressed();
 	void OnReviewKeyReleased();
@@ -73,6 +79,7 @@ private:
 	void LeaveReviewCamera();
 	bool TryGetFlurryCameraTiming(double& SinceFifthImpact, double& SinceFinalImpact) const;
 	void RestoreReviewNameplate();
+	void RestoreReviewBackdrop(APlayerController* PC);
 
 	TWeakObjectPtr<APlayerController> Viewer;
 	TWeakObjectPtr<AActor> PreviousViewTarget;

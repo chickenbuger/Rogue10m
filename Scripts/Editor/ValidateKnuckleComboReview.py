@@ -39,6 +39,8 @@ FINISHER_ORBIT_END_LEAD_SECONDS = .018
 EARLY_ORBIT_AGE_WINDOW = (.70, .78)
 FLURRY_CAMERA_BUILD = (.20, .55)
 FLURRY_CAMERA_GRADE_END = (-.035, .18)
+FLURRY_CAMERA_RESIDUAL_END = (.30, .62)
+FLURRY_CAMERA_RESIDUAL_STRENGTH = .62
 FLURRY_CAMERA_LENS_END = (-.11, .07)
 FLURRY_CAMERA_ZOOM_DEGREES = 5.0
 FLURRY_CAMERA_FOLLOW = (-.17, .05)
@@ -47,6 +49,9 @@ FLURRY_CAMERA_CHARGE_OFFSETS = ((142, 130, -142), (-8, 0, -7))
 FLURRY_CAMERA_WAVE_OFFSETS = ((82, 54, -105), (-54, 0, -23))
 FLURRY_NAMEPLATE_LOCAL_CM = (120, 180, 146)
 RANGE_NAMEPLATE_LOCAL_CM = (-184, 154, 56)
+FOCUS_BACKGROUND_TAG = "SkillReviewBackgroundDisplay"
+COMBO_PLATFORM_TAG = "KnuckleComboReviewPlatform"
+COMBO_WEAPON_TAGS = ("KnuckleComboReviewWeapon_hand_l", "KnuckleComboReviewWeapon_hand_r")
 PULSE_HOLD = .16
 OPENING_GATHER_SECONDS = .450
 GATHER_HANDS = ("hand_l", "hand_r")
@@ -82,8 +87,10 @@ def smooth_step(start, end, seconds):
 
 def flurry_camera_weights(since_fifth, since_sixth):
     build = smooth_step(*FLURRY_CAMERA_BUILD, since_fifth)
-    return (build * (1.0 - smooth_step(*FLURRY_CAMERA_GRADE_END, since_sixth)),
-            build * (1.0 - smooth_step(*FLURRY_CAMERA_LENS_END, since_sixth)))
+    charge_grade = build * (1.0 - smooth_step(*FLURRY_CAMERA_GRADE_END, since_sixth))
+    residual = FLURRY_CAMERA_RESIDUAL_STRENGTH * build * (1.0 - smooth_step(*FLURRY_CAMERA_RESIDUAL_END, since_sixth))
+    lens = build * (1.0 - smooth_step(*FLURRY_CAMERA_LENS_END, since_sixth))
+    return charge_grade + (1.0 - charge_grade) * residual, lens
 
 
 def flurry_camera_move(since_fifth, since_sixth):
@@ -385,6 +392,7 @@ class ComboReview:
         require(len(combo) == 1, f"Expected one combined station, found {len(combo)}")
         self.originals = {actor.get_name() for actor in actors if actor.get_class() == self.station_class}
         require(len(self.originals) == 72, f"Expected 72 original stations, found {len(self.originals)}")
+        self.saved_focus_displays = {actor.get_name() for actor in actors if actor.actor_has_tag(FOCUS_BACKGROUND_TAG)}
         self.report["saved_shots"] = self.config(combo[0])
         self.handle = unreal.register_slate_post_tick_callback(self.tick)
         self.levels.editor_request_begin_play()
@@ -405,8 +413,10 @@ class ComboReview:
         self.world, self.controller, self.manager, self.combo = world, controller, manager, combo[0]
         self.shots = self.config(self.combo)
         require(self.shots == self.report["saved_shots"], "PIE shots differ from the saved map")
+        self.prepare_focus_inventory(actors)
         self.previous_view = self.controller.get_view_target()
         require(self.previous_view != self.combo, "Camera was active before opting in")
+        self.check_review_focus("before_k", active=False)
         self.initial_camera_fov = float(self.manager.get_fov_angle())
         initial_weights = self.camera_weights()
         require(math.isfinite(self.initial_camera_fov) and self.initial_camera_fov > 0.0 and max(initial_weights) <= .001,
@@ -425,6 +435,60 @@ class ComboReview:
         self.mode = "activate"
         self.command_clock = time.monotonic() + 5.0
         self.set_review_key(True)
+
+    def prepare_focus_inventory(self, skill_actors):
+        actors = unreal.GameplayStatics.get_all_actors_of_class(self.world, unreal.Actor)
+        stations = {actor.get_name(): actor for actor in skill_actors if actor.get_class() == self.station_class}
+        displays = {actor.get_name(): actor for actor in actors if actor.actor_has_tag(FOCUS_BACKGROUND_TAG)}
+        require(set(displays) == self.saved_focus_displays, "PIE changed the saved stage focus tags")
+        plates = [name for name, actor in displays.items() if isinstance(actor, unreal.StaticMeshActor)]
+        signs = [name for name, actor in displays.items() if isinstance(actor, unreal.TextRenderActor)]
+        require(len(plates) == len(stations) == 72 and signs and len(plates) + len(signs) == len(displays),
+                f"Unexpected background display inventory: {len(plates)} platforms, {len(signs)} signs")
+
+        hidden = {**stations, **displays}
+        pending = list(hidden.values())
+        while pending:
+            for attached in pending.pop().get_attached_actors():
+                name = attached.get_name()
+                if name not in hidden:
+                    hidden[name] = attached
+                    pending.append(attached)
+
+        protected = {self.combo.get_name(): self.combo}
+        for tag in (COMBO_PLATFORM_TAG, *COMBO_WEAPON_TAGS):
+            matches = [actor for actor in actors if actor.actor_has_tag(tag)]
+            require(len(matches) == 1, f"Expected one visible K stage actor tagged {tag}")
+            protected[matches[0].get_name()] = matches[0]
+        require(not (set(hidden) & set(protected)) and not any(prop(actor, "hidden") for actor in protected.values()),
+                "The focus inventory would hide the K platform, fighter or weapons")
+
+        self.focus_expected = set(hidden)
+        self.focus_protected = set(protected)
+        self.focus_world_actors = {**hidden, **protected}
+        self.focus_global_hidden = {name for name, actor in self.focus_world_actors.items() if prop(actor, "hidden")}
+        self.report["review_focus"] = {
+            "inventory": {"stations": sorted(stations), "platforms": sorted(plates), "signs": sorted(signs),
+                          "attachments": sorted(set(hidden) - set(stations) - set(displays)),
+                          "protected_stage_actors": sorted(protected), "globally_hidden_before": sorted(self.focus_global_hidden)},
+            "samples": {},
+        }
+
+    def check_review_focus(self, label, *, active):
+        tracked = list(prop(self.combo, "focus_hidden_actors"))
+        require(all(tracked), f"The K focus mask contains an invalid actor at {label}")
+        names = {actor.get_name() for actor in tracked}
+        expected = self.focus_expected if active else set()
+        require(len(names) == len(tracked) and names == expected and not (names & self.focus_protected),
+                f"Wrong K view mask at {label}: missing {sorted(expected - names)}, extra {sorted(names - expected)}")
+        globally_hidden = {name for name, actor in self.focus_world_actors.items() if prop(actor, "hidden")}
+        require(globally_hidden == self.focus_global_hidden, f"K changed global actor visibility at {label}")
+        view = self.controller.get_view_target()
+        require(view and (view == self.combo) == active, f"Focus state does not match the local view target at {label}")
+        sample = {"view_target": view.get_name(), "isolated_actors": len(names), "global_visibility_unchanged": True,
+                  "protected_stage_visible": True}
+        self.report["review_focus"]["samples"][label] = sample
+        return sample
 
     def set_review_key(self, pressed, key="K"):
         if pressed:
@@ -792,15 +856,22 @@ class ComboReview:
                 and row["seconds_since_expected_sixth_hit"] > FLURRY_CAMERA_FOLLOW[1] + FIXED_FRAME]
         lens_return = [row for row in samples if row["charge_grade"] >= .06 and row["charge_lens"] <= .001
                        and abs(row["fov_deg"] - row["authored_fov_deg"]) < .1]
-        clear = [row for row in samples if row["seconds_since_expected_sixth_hit"] >= FLURRY_CAMERA_GRADE_END[1]
+        residual = [row for row in samples if FLURRY_CAMERA_GRADE_END[1] < row["seconds_since_expected_sixth_hit"]
+                    <= FLURRY_CAMERA_RESIDUAL_END[0] and abs(row["charge_grade"] - FLURRY_CAMERA_RESIDUAL_STRENGTH) <= .003
+                    and row["charge_lens"] <= .001]
+        fading = [row for row in samples if row["seconds_since_expected_sixth_hit"] >= FLURRY_CAMERA_RETURN[1]
+                  and .05 < row["charge_grade"] < FLURRY_CAMERA_RESIDUAL_STRENGTH - .03 and row["charge_lens"] <= .001
+                  and row["framing_amount"] <= .001 and math.dist(row["location_cm"], base) < .8]
+        clear = [row for row in samples if row["seconds_since_expected_sixth_hit"] >= FLURRY_CAMERA_RESIDUAL_END[1]
                  and max(row["charge_grade"], row["charge_lens"]) <= .001
                  and row["framing_amount"] <= .001 and math.dist(row["location_cm"], base) < .8
                  and abs(row["fov_deg"] - row["authored_fov_deg"]) < .1]
-        require(pristine and peak and wave and lens_return and clear
+        require(pristine and peak and wave and lens_return and residual and fading and clear
                 and math.dist(peak[0]["location_cm"], wave[0]["location_cm"]) >= 50.0,
                 "Flurry camera did not demonstrate its neutral, charged, wave, lens-return, and recovered views")
         self.report["flurry_camera_curve"] = {"pristine": pristine[-1], "peak": peak[0],
                                              "wave": wave[0], "lens_return_before_grade": lens_return[0],
+                                             "residual_hold": residual[0], "residual_fade_at_neutral_pose": fading[0],
                                              "fully_cleared": clear[0]}
 
     def hold_geometry(self, attacker, defender):
@@ -886,6 +957,7 @@ class ComboReview:
                 self.report["beats"][-1].update(component_step_at_cut_cm=drift,
                                                  cumulative_attacker_advance_cm=total_step,
                                                  expected_attacker_advance_cm=expected_step)
+            self.check_review_focus(f"active_beat_{beat}", active=True)
         self.last_locations = locations
         row = self.report["beats"][beat]
         shot = self.shots[beat]
@@ -963,6 +1035,8 @@ class ComboReview:
                 row["early_finisher_orbit"] = {"world_seconds": now, "age_since_fifth_hit_seconds": age,
                                               **self.flurry_orbit_timing(age), **orbit}
                 row["early_finisher_light"] = self.charged_light("early Flurry orbit", attacker)
+        if beat == 2 and changes[0] and len(row["reactions"]) == 6:
+            self.check_review_focus("active_flurry_release", active=True)
         if beat == 2 and len(row["reactions"]) == 6 and now - row["reactions"][-1]["world_seconds"] >= .85:
             self.hold = self.hold_geometry(attacker, defender)
             self.report["finisher_hold"] = {"world_seconds": now, "age_seconds": now - row["reactions"][-1]["world_seconds"],
@@ -1211,6 +1285,7 @@ class ComboReview:
                 if visible:
                     return
                 self.report["range_toggle"] = {"off_beat": beat, "off_counts": self.counts()}
+                self.check_review_focus("g_range_hidden", active=True)
             require(not visible, "Range guide became visible again without G")
             if beat == self.report["range_toggle"]["off_beat"]:
                 return
@@ -1220,6 +1295,7 @@ class ComboReview:
             self.set_review_key(True, "G")
         elif visible:
             self.report["range_toggle"].update(on_beat=beat, on_counts=self.counts())
+            self.check_review_focus("g_range_restored", active=True)
             self.mode = "orbit_cancel_wait"
             self.command_clock = time.monotonic() + 15.0
 
@@ -1259,6 +1335,7 @@ class ComboReview:
                 return
             self.set_review_key(False)
             self.report["restored_view_target"] = self.previous_view.get_name()
+            self.check_review_focus("after_k_cancel", active=False)
             self.mode = "orbit_cancel_clear"
         require(beat < 0 and self.controller.get_view_target() == self.previous_view,
                 "K did not clear the interrupted Flurry review")
@@ -1281,6 +1358,29 @@ class ComboReview:
                           camera_location_after_cm=coords(self.manager.get_camera_location()),
                           camera_rotation_after_deg=rotation_values(self.manager.get_camera_rotation()),
                           nameplate_after_cm=nameplate)
+            self.mode = "external_focus_enter"
+            self.command_clock = time.monotonic() + 5.0
+            self.set_review_key(True)
+
+    def sample_external_focus_loss(self, now):
+        require(time.monotonic() < self.command_clock, f"External view transition did not finish at {self.mode}")
+        if self.mode == "external_focus_enter":
+            if self.controller.get_view_target() != self.combo:
+                return
+            self.set_review_key(False)
+            self.check_review_focus("before_external_view_change", active=True)
+            self.report["review_focus"]["external_blend"] = {"requested_seconds": now, "duration_seconds": .12}
+            self.controller.set_view_target_with_blend(self.previous_view, .12)
+            require(self.controller.get_view_target() == self.previous_view, "External blend did not replace the K view target")
+            self.check_review_focus("at_external_view_change", active=False)
+            self.mode = "external_focus_settled"
+            return
+        report = self.report["review_focus"]["external_blend"]
+        if now - report["requested_seconds"] >= report["duration_seconds"] + 2 * FIXED_FRAME:
+            require(self.controller.get_view_target() == self.previous_view and max(self.camera_weights()) <= .001,
+                    "The K presentation persisted after the external camera blend")
+            self.check_review_focus("after_external_view_blend", active=False)
+            report["verified_seconds"] = now
             self.finish()
 
     def tick(self, _delta):
@@ -1311,6 +1411,9 @@ class ComboReview:
             beat = int(prop(self.combo, "active_beat_index"))
             if self.mode.startswith("orbit_cancel_"):
                 self.sample_orbit_cancel(now, beat)
+                return
+            if self.mode.startswith("external_focus_"):
+                self.sample_external_focus_loss(now)
                 return
             cycle = int(prop(self.combo, "combo_start_count"))
             if self.mode == "numeric" and cycle <= self.start_counter:
