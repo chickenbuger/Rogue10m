@@ -33,7 +33,7 @@ GATHER_FEET = ("ball_l", "ball_r")
 FLURRY_FEET = ("foot_l", "foot_r", *GATHER_FEET)
 CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
             (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"),
-            (2, "flurry-weight"), (2, "flurry-ready"),
+            (2, "flurry-weight"), (2, "flurry-ready"), (2, "flurry-release-onset"),
             (2, "flurry-contact"), (2, "flurry-release"), (2, "flurry-ground"),
             (2, "flurry-scorch"), (2, "flurry-held"))
 GROUND_SECTIONS = {"wake": ("MeleeVfxMesh", 3), "scorch": ("KnuckleGroundScorch", 0)}
@@ -599,6 +599,8 @@ class ComboReview:
         elif label == "flurry-ready":
             last = self.shots[beat]["impact_delays_seconds"][-1]
             ready = count == 7 and (last - .20) <= now - start <= last - .045
+        elif label == "flurry-release-onset":
+            ready = count == 8 and .015 <= age <= .033
         elif label == "flurry-contact":
             ready = count == 8 and .035 <= age <= .065
         elif label == "flurry-release":
@@ -622,7 +624,8 @@ class ComboReview:
         guide = self.range_guide()
         contact_visible = RANGES["has_contact_layer"](guide)
         require(guide.is_visible() and not prop(guide, "hidden_in_game")
-                and contact_visible == (label.endswith("-contact") or label in ("jab-dust", "cross-lift", "flurry-release")),
+                and contact_visible == (label.endswith("-contact") or label in (
+                    "jab-dust", "cross-lift", "flurry-release-onset", "flurry-release")),
                 f"Wrong physical range section at {label}")
         geometry = self.report["beats"][beat]["range_layers"]["geometry"]
         screen_corners = [self.screen_position(unreal.Vector(*point), f"{label} range corner {i + 1}", size)

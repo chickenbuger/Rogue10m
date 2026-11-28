@@ -135,7 +135,7 @@ def renderer(client, path, layer, graph, prefix):
     return location, values
 
 
-def update_layers(client, path, layers, *, verify_only):
+def update_layers(client, path, layers, *, verify_only, renderer_overrides=None):
     before, after = {}, {}
     for layer, (source, changes, inputs) in layers.items():
         graph = topology(client, path, layer)
@@ -146,13 +146,20 @@ def update_layers(client, path, layers, *, verify_only):
             raise RuntimeError(f"Unexpected mesh on {path}/{layer}: {mesh['mesh']}")
         before[layer] = {"mesh": copy.deepcopy(mesh), "inputs": {}}
         desired = {**mesh, **changes}
-        if not matches(mesh, desired) and not verify_only:
+        overrides = (renderer_overrides or {}).get(layer, {})
+        previous_overrides = {key: values[key] for key in overrides}
+        renderer_changed = not matches(mesh, desired) or not matches(previous_overrides, overrides)
+        if renderer_changed and not verify_only:
             client.niagara("SetRendererData", {"renderer": loc, "rendererData": {
-                "propertyValues": json.dumps({"meshes": [desired]})}}, f"{layer}-set-renderer")
+                "propertyValues": json.dumps({"meshes": [desired], **overrides})}}, f"{layer}-set-renderer")
         _, checked = renderer(client, path, layer, graph, "after")
-        if not matches(checked["Meshes"][0], desired):
+        checked_overrides = {key: checked[key] for key in overrides}
+        if not matches(checked["Meshes"][0], desired) or not matches(checked_overrides, overrides):
             raise RuntimeError(f"Renderer readback failed on {path}/{layer}")
         after[layer] = {"mesh": checked["Meshes"][0], "inputs": {}}
+        if overrides:
+            before[layer]["renderer"] = previous_overrides
+            after[layer]["renderer"] = checked_overrides
 
         if any(script == UPDATE for script, *_ in inputs):
             present = any(module["moduleName"] == SCALE_MODULE for module in graph["particleUpdateScript"]["modules"])
@@ -190,7 +197,7 @@ def compile_state(client, path):
     return {"status": state["aggregateStatus"], "errors": issues["numErrors"], "warnings": issues["numWarnings"]}
 
 
-def tune_systems(port, report_path, mesh, tuning, *, verify_only):
+def tune_systems(port, report_path, mesh, tuning, *, verify_only, renderer_overrides=None):
     client = Client(f"http://127.0.0.1:{port}/mcp", report_path.parent / "rpc")
     schema = client.tool("describe_toolset", {"toolset_name": TOOLSET}, "niagara-schema")
     if schema.get("name") != TOOLSET:
@@ -203,7 +210,8 @@ def tune_systems(port, report_path, mesh, tuning, *, verify_only):
         raise RuntimeError(f"Author and save the new mesh first: {mesh}")
     report = {}
     for path, layers in tuning.items():
-        row = update_layers(client, path, layers, verify_only=verify_only)
+        row = update_layers(client, path, layers, verify_only=verify_only,
+                            renderer_overrides=(renderer_overrides or {}).get(path))
         row["compile"] = compile_state(client, path)
         report[path] = row
     if not verify_only and not client.tool("call_tool", {

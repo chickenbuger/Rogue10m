@@ -4102,3 +4102,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 파생 시퀀스의 후반 축기와 회복 키를 편집했다. 명중 전후 약 0.21초에 왼쪽 앞발 위치가 고정된다.
 - **검증** 새 세션의 SkillReview 720p 13장과 StartHub 프로그램 입력 18건·65장을 확인했다. 실전 6타는 수락 후 1.483333초, 100ms 뒤 오른손의 조준 축 차이는 +32.90cm였다.
 - **상태** 시퀀스 저장, 새 에디터 재로딩과 실전 렌더 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-finisher-weight-transfer.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-weight-transfer.md)
+
+### Sprint#63-1 — 백열난무 마지막 타격의 입체 방출 고리
+
+- **목표** 주먹에서 전방으로 열린 고리가 겹겹이 확대되도록 한다.
+- **변경** 기존 재질을 적용한 원호 3겹을 전용 Niagara의 한 파티클에 연결했다. 타격 방향을 따라 확장해 청백색 줄기와 지면 방전으로 이어진다.
+- **검증** SkillReview 720p 14장과 165×88cm 판정, StartHub 프로그램 입력 18건·65장, 기존 피해 시각 6개와 판정 밖 무피해를 확인했다.
+- **상태** Niagara 저장과 새 프로세스의 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-release-rings.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-release-rings.md)

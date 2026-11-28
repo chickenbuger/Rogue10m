@@ -1,13 +1,14 @@
-"""Tune the terminal Flurry stream and its amber front with the Unreal Niagara toolset."""
+"""Tune the terminal Flurry stream and its release rings with the Unreal Niagara toolset."""
 
 from TuneKnuckleJabDischargeMCP import (
-    EXPRESSION, FOLDER, SCALE, VECTOR, drift, mesh_properties, object_path,
-    planned_inputs, recipe_arguments, tune_systems, vector,
+    BURST, EXPRESSION, FOLDER, INTEGER, SCALE, UPDATE, VECTOR, drift, mesh_properties,
+    object_path, planned_inputs, recipe_arguments, tune_systems, vector,
 )
 
 
 SYSTEM = f"{FOLDER}/NS_KnuckleEnergy_FlurryFinisherLaunch"
 STREAM = f"{FOLDER}/SM_KnuckleFlurryFinisherStream"
+FRONTS = f"{FOLDER}/SM_KnuckleFlurryFinisherRings"
 COIL = object_path(f"{FOLDER}/SM_KnuckleStrikeCoil")
 
 
@@ -24,6 +25,10 @@ RING_SCALE = f"float3(1.0, {ring}, {ring})"
 RING_MESH = mesh_properties((.98, 1.29, 1.22), -6, pivot=(175, 0, -65))
 RING_MESH["rotation"]["yaw"] = -24
 
+open_fronts = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.78), 1.65)"
+FRONT_SCALE = (f"float3(lerp(0.58, 1.12, {open_fronts}), "
+               f"lerp(0.44, 1.12, {open_fronts}), lerp(0.49, 1.08, {open_fronts}))")
+
 
 TUNING = {
     SYSTEM: {
@@ -39,9 +44,12 @@ TUNING = {
             + drift((.99, 0, -.08), 290, 7) + expand(RING_SCALE),
         ),
         "DirectionalBurst": (
-            object_path(f"{FOLDER}/SM_KnuckleEnergyWisp"), mesh_properties((.48, .20, .17), -16),
-            planned_inputs(.006, (.061, .103), (2.18, 2.64, 4.60, .55))
-            + drift((.91, 0, -.42), 318, 17),
+            object_path(f"{FOLDER}/SM_KnuckleEnergyWisp"), mesh_properties((1.0, 1.0, 1.0), -5, asset=FRONTS),
+            [(*BURST, "Spawn Count", INTEGER, {"value": 1})]
+            + planned_inputs(.004, (.096, .096), (8.4, 4.05, .82, .88))
+            + drift((1, 0, 0), 330, 0)
+            + [(UPDATE, "GravityForce", "Gravity", VECTOR, vector((0, 0, 0)))]
+            + expand(FRONT_SCALE),
         ),
     },
 }
@@ -49,7 +57,8 @@ TUNING = {
 
 def main():
     args = recipe_arguments(__doc__)
-    report = tune_systems(args.port, args.report, STREAM, TUNING, verify_only=args.verify_only)
+    report = tune_systems(args.port, args.report, FRONTS, TUNING, verify_only=args.verify_only,
+                          renderer_overrides={SYSTEM: {"DirectionalBurst": {"FacingMode": "Default"}}})
     print(f"KNUCKLE_FLURRY_FINISHER_NIAGARA_READY systems={len(report)} report={args.report}")
 
 

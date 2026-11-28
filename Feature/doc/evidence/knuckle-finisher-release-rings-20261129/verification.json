@@ -1,0 +1,78 @@
+{
+  "baseline_commit": "f74ee2c9044c4a3d5377369ba82490225e0c4d56",
+  "mesh": {
+    "fronts": 3,
+    "vertices": 1106,
+    "triangles": 2176,
+    "bounds_cm": [
+      [
+        7.26,
+        -64.51,
+        -75.27
+      ],
+      [
+        104.37,
+        75.12,
+        40.64
+      ]
+    ],
+    "simple_collision_count": 0
+  },
+  "niagara": {
+    "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+    "compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "facing": "Default",
+    "particles": 1,
+    "delay_seconds": 0.004,
+    "lifetime_seconds": 0.096
+  },
+  "review": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "captures": 14,
+    "reaction_counts": [
+      1,
+      1,
+      6
+    ],
+    "range_size_cm": [
+      165.0,
+      88.0
+    ],
+    "fov": 48,
+    "matched_camera_and_age": true,
+    "sample_ages_ms": {
+      "flurry-release-onset": 16.667,
+      "flurry-contact": 50.417,
+      "flurry-release": 100.833,
+      "flurry-ground": 201.25
+    },
+    "new_log_errors": 0
+  },
+  "start_hub": {
+    "cases": 18,
+    "captures": 65,
+    "existing_saves_preserved": 22,
+    "new_log_errors": 0,
+    "damage_times_match": true,
+    "damage_times_seconds": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "finisher_receipts": [
+      "case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch"
+    ]
+  }
+}
