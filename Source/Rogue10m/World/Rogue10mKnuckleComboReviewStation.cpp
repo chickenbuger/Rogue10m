@@ -5,6 +5,7 @@
 #include "Camera/CameraTypes.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/InputComponent.h"
+#include "Components/WidgetComponent.h"
 #include "Engine/Scene.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -16,11 +17,22 @@ namespace
 constexpr double ContactHolds[] = { 1.10, 0.73, 1.20 };
 constexpr int32 FlurryBeat = 2;
 constexpr float FlurryFOVReduction = 5.0f;
+const FVector FlurryChargeEyeOffset(142.0, 130.0, -142.0);
+const FVector FlurryChargeAimOffset(-8.0, 0.0, -7.0);
+const FVector FlurryReleaseEyeOffset(82.0, 54.0, -105.0);
+const FVector FlurryReleaseAimOffset(-54.0, 0.0, -23.0);
+const FVector FlurryNameplateLocation(120.0, 180.0, 146.0);
 // Times are relative to the authored attack motion, before any review-only change in pace.
 constexpr FRogue10mReviewTempoChange JabTempo[] = { { 0.125, 0.55f } };
 constexpr FRogue10mReviewTempoChange FlurryTempo[] = { { 0.150, 0.35f }, { 0.605, 0.55f }, { 1.350, 1.0f } };
 const TArrayView<const FRogue10mReviewTempoChange> BeatTempos[] = { MakeArrayView(JabTempo), {}, MakeArrayView(FlurryTempo) };
 static_assert(UE_ARRAY_COUNT(BeatTempos) == UE_ARRAY_COUNT(ContactHolds));
+
+FVector2D FlurryCameraWeights(double Ramp, double SinceFinalImpact)
+{
+	return FVector2D(Ramp * (1.0 - FMath::SmoothStep(-0.035, 0.18, SinceFinalImpact)),
+		Ramp * (1.0 - FMath::SmoothStep(-0.11, 0.07, SinceFinalImpact)));
+}
 }
 
 ARogue10mKnuckleComboReviewStation::ARogue10mKnuckleComboReviewStation()
@@ -43,28 +55,57 @@ void ARogue10mKnuckleComboReviewStation::EnableInput(APlayerController* PlayerCo
 	}
 }
 
-FVector2D ARogue10mKnuckleComboReviewStation::GetFlurryCameraWeights() const
+bool ARogue10mKnuckleComboReviewStation::TryGetFlurryCameraTiming(double& SinceFifthImpact, double& SinceFinalImpact) const
 {
 	const APlayerController* Controller = Viewer.Get();
 	const UWorld* World = GetWorld();
 	if (ActiveBeatIndex != FlurryBeat || !Controller || Controller->GetViewTarget() != this || !World
 		|| LastCycleStartTime < static_cast<float>(BeatStartTime)
-		|| FifthImpactDelay < 0.0 || FinalImpactDelay <= FifthImpactDelay)
+		|| FifthImpactDelay < 0.0 || FinalImpactDelay <= FifthImpactDelay || !ShotViews.IsValidIndex(FlurryBeat))
 	{
-		return FVector2D::ZeroVector;
+		return false;
 	}
 
 	const double MotionTime = World->GetTimeSeconds() - LastCycleStartTime;
-	const double SinceFinalImpact = MotionTime - FinalImpactDelay;
-	const double Ramp = FMath::SmoothStep(0.20, 0.55, MotionTime - FifthImpactDelay);
-	return FVector2D(Ramp * (1.0 - FMath::SmoothStep(-0.035, 0.18, SinceFinalImpact)),
-		Ramp * (1.0 - FMath::SmoothStep(-0.11, 0.07, SinceFinalImpact)));
+	SinceFifthImpact = MotionTime - FifthImpactDelay;
+	SinceFinalImpact = MotionTime - FinalImpactDelay;
+	return true;
+}
+
+FVector2D ARogue10mKnuckleComboReviewStation::GetFlurryCameraWeights() const
+{
+	double SinceFifthImpact;
+	double SinceFinalImpact;
+	return TryGetFlurryCameraTiming(SinceFifthImpact, SinceFinalImpact)
+		? FlurryCameraWeights(FMath::SmoothStep(0.20, 0.55, SinceFifthImpact), SinceFinalImpact)
+		: FVector2D::ZeroVector;
 }
 
 void ARogue10mKnuckleComboReviewStation::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
 {
 	Super::CalcCamera(DeltaTime, OutResult);
-	const FVector2D Weights = GetFlurryCameraWeights();
+	double SinceFifthImpact;
+	double SinceFinalImpact;
+	if (!TryGetFlurryCameraTiming(SinceFifthImpact, SinceFinalImpact))
+	{
+		return;
+	}
+
+	const double Ramp = FMath::SmoothStep(0.20, 0.55, SinceFifthImpact);
+	const double FramingWeight = Ramp * (1.0 - FMath::SmoothStep(0.13, 0.33, SinceFinalImpact));
+	if (FramingWeight > 0.0)
+	{
+		// Look along the final punch as the camera glides out of the closer charge pose.
+		const double ReleaseWeight = FMath::SmoothStep(-0.17, 0.05, SinceFinalImpact);
+		const FVector EyeOffset = FMath::Lerp(FlurryChargeEyeOffset, FlurryReleaseEyeOffset, ReleaseWeight) * FramingWeight;
+		const FVector AimOffset = FMath::Lerp(FlurryChargeAimOffset, FlurryReleaseAimOffset, ReleaseWeight) * FramingWeight;
+		const FRogue10mKnuckleReviewShot& Shot = ShotViews[FlurryBeat];
+		const FTransform Stage = GetActorTransform();
+		OutResult.Location = Stage.TransformPosition(Shot.Eye + EyeOffset);
+		OutResult.Rotation = (Stage.TransformPosition(Shot.Aim + AimOffset) - OutResult.Location).Rotation();
+	}
+
+	const FVector2D Weights = FlurryCameraWeights(Ramp, SinceFinalImpact);
 	if (Weights.Y > 0.0)
 	{
 		OutResult.FOV = FMath::Max(20.0f, OutResult.FOV - FlurryFOVReduction * static_cast<float>(Weights.Y));
@@ -149,6 +190,7 @@ void ARogue10mKnuckleComboReviewStation::ToggleKnuckleReviewCamera()
 
 void ARogue10mKnuckleComboReviewStation::BeginBeat(int32 Index)
 {
+	RestoreReviewNameplate();
 	APlayerController* Controller = Viewer.Get();
 	const FRogue10mKnuckleReviewShot& Shot = ShotViews[Index];
 	const FVector Eye = GetActorTransform().TransformPosition(Shot.Eye);
@@ -167,6 +209,11 @@ void ARogue10mKnuckleComboReviewStation::BeginBeat(int32 Index)
 	FinalImpactDelay = -1.0;
 	if (Index == FlurryBeat)
 	{
+		if (Nameplate)
+		{
+			ReviewNameplateRestLocation = Nameplate->GetRelativeLocation();
+			Nameplate->SetRelativeLocation(FlurryNameplateLocation);
+		}
 		static const FName FifthImpact(TEXT("Impact05"));
 		static const FName FinalImpact(TEXT("Impact06"));
 		for (const FRogue10mSkillReviewCue& Cue : PhaseCues)
@@ -210,6 +257,7 @@ void ARogue10mKnuckleComboReviewStation::AdvanceBeat()
 void ARogue10mKnuckleComboReviewStation::LeaveReviewCamera()
 {
 	GetWorldTimerManager().ClearTimer(NextBeatTimer);
+	RestoreReviewNameplate();
 	if (APlayerController* Controller = Viewer.Get(); Controller && Controller->GetViewTarget() == this)
 	{
 		AActor* ReturnTarget = PreviousViewTarget.Get();
@@ -221,6 +269,18 @@ void ARogue10mKnuckleComboReviewStation::LeaveReviewCamera()
 	ActiveBeatIndex = INDEX_NONE;
 	BeatStartTime = -1.0;
 	StopLinkedBeats();
+}
+
+void ARogue10mKnuckleComboReviewStation::RestoreReviewNameplate()
+{
+	if (ReviewNameplateRestLocation.IsSet())
+	{
+		if (Nameplate)
+		{
+			Nameplate->SetRelativeLocation(ReviewNameplateRestLocation.GetValue());
+		}
+		ReviewNameplateRestLocation.Reset();
+	}
 }
 
 void ARogue10mKnuckleComboReviewStation::EndPlay(const EEndPlayReason::Type EndPlayReason)

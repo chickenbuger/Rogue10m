@@ -1,0 +1,91 @@
+{
+  "matched_frames": 403,
+  "cycle_seconds": 6.733333684504032,
+  "protected_content_packages": 17,
+  "unchanged_attack_motion_lens_range_light": true,
+  "native_camera_changes": {
+    "equal_view_frame_count": 306,
+    "reframed_flurry_frame_count": 97,
+    "first_framing_after_fifth_s": 0.20000001043081284,
+    "first_restored_after_sixth_s": 0.3166666831821203,
+    "peak_camera_offset": {
+      "frame": "frame_0274.png",
+      "world_seconds": 4.633333574980497,
+      "world_eye_delta_cm": 239.22374464086963,
+      "eye": [
+        -548.0,
+        520.0,
+        298.0
+      ],
+      "rotation": [
+        -18.42200086638604,
+        75.96375653207353,
+        0.0
+      ]
+    },
+    "launch_asset_sha256": "2d81dd238b74dd7e68c16fc49afb1a5a923b553358781b687fd2dcc1929b88db"
+  },
+  "horizon_720p_and_native": [
+    {
+      "passed": true,
+      "frame_size_px": [
+        1280,
+        720
+      ],
+      "sample_box_px": [
+        512,
+        0,
+        742,
+        86
+      ],
+      "near_black_all_rgb_lt": 12,
+      "boundary_row_fraction": 0.55,
+      "frames_checked": 18,
+      "maximum_near_black_row_share": 0.0,
+      "worst_frame_flagged_rows": 0,
+      "flagged": {}
+    },
+    {
+      "passed": true,
+      "frame_size_px": [
+        773,
+        338
+      ],
+      "sample_box_px": [
+        309,
+        0,
+        449,
+        41
+      ],
+      "near_black_all_rgb_lt": 12,
+      "boundary_row_fraction": 0.55,
+      "frames_checked": 403,
+      "maximum_near_black_row_share": 0.028953229398663696,
+      "worst_frame_flagged_rows": 0,
+      "flagged": {}
+    }
+  ],
+  "video": {
+    "file": "skill-review-knuckle-s82-release-framing.mp4",
+    "sha256": "ac8aa1dc8a548a60458e695145506b80cc1cc2032cfa3d138ad8684481c98c75",
+    "bytes": 2625626,
+    "seconds": 6.716667,
+    "stream": {
+      "codec_name": "h264",
+      "width": 774,
+      "height": 338,
+      "r_frame_rate": "60/1",
+      "nb_frames": "403",
+      "nb_read_frames": "403"
+    },
+    "source_png_size_px": [
+      773,
+      338
+    ],
+    "wrong_view_indices": [
+      [],
+      []
+    ]
+  },
+  "canonical_render_evidence": "framing-paired.json"
+}

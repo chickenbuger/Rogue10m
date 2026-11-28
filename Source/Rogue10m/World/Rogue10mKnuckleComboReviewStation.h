@@ -71,9 +71,12 @@ private:
 	void BeginBeat(int32 Index);
 	void AdvanceBeat();
 	void LeaveReviewCamera();
+	bool TryGetFlurryCameraTiming(double& SinceFifthImpact, double& SinceFinalImpact) const;
+	void RestoreReviewNameplate();
 
 	TWeakObjectPtr<APlayerController> Viewer;
 	TWeakObjectPtr<AActor> PreviousViewTarget;
+	TOptional<FVector> ReviewNameplateRestLocation;
 	FTimerHandle NextBeatTimer;
 	double FifthImpactDelay = -1.0;
 	double FinalImpactDelay = -1.0;

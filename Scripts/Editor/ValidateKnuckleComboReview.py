@@ -41,6 +41,12 @@ FLURRY_CAMERA_BUILD = (.20, .55)
 FLURRY_CAMERA_GRADE_END = (-.035, .18)
 FLURRY_CAMERA_LENS_END = (-.11, .07)
 FLURRY_CAMERA_ZOOM_DEGREES = 5.0
+FLURRY_CAMERA_FOLLOW = (-.17, .05)
+FLURRY_CAMERA_RETURN = (.13, .33)
+FLURRY_CAMERA_CHARGE_OFFSETS = ((142, 130, -142), (-8, 0, -7))
+FLURRY_CAMERA_WAVE_OFFSETS = ((82, 54, -105), (-54, 0, -23))
+FLURRY_NAMEPLATE_LOCAL_CM = (120, 180, 146)
+RANGE_NAMEPLATE_LOCAL_CM = (-184, 154, 56)
 PULSE_HOLD = .16
 OPENING_GATHER_SECONDS = .450
 GATHER_HANDS = ("hand_l", "hand_r")
@@ -78,6 +84,11 @@ def flurry_camera_weights(since_fifth, since_sixth):
     build = smooth_step(*FLURRY_CAMERA_BUILD, since_fifth)
     return (build * (1.0 - smooth_step(*FLURRY_CAMERA_GRADE_END, since_sixth)),
             build * (1.0 - smooth_step(*FLURRY_CAMERA_LENS_END, since_sixth)))
+
+
+def flurry_camera_move(since_fifth, since_sixth):
+    amount = smooth_step(*FLURRY_CAMERA_BUILD, since_fifth) * (1.0 - smooth_step(*FLURRY_CAMERA_RETURN, since_sixth))
+    return amount, smooth_step(*FLURRY_CAMERA_FOLLOW, since_sixth)
 
 
 def linked_seconds(beat, nominal_seconds):
@@ -205,6 +216,7 @@ class ComboReview:
         self.command_clock = None
         self.capture_index = 0
         self.range_projection_baselines = {}
+        self.flurry_range_focal_px = None
         self.beat = -1
         self.pressed_key = None
         self.mode = "initialize"
@@ -286,6 +298,12 @@ class ComboReview:
                                 linked_finisher_orbit_lead_seconds=FINISHER_ORBIT_LEAD_SECONDS * linked_charge / authored_charge,
                                 linked_finisher_weight_window_seconds=[
                                     lead + linked_seconds(index, impacts[-2] + offset) for offset in (.535, .565)])
+                origin = unreal.MathLibrary.transform_location(transform, unreal.Vector())
+                rows[-1]["camera_offsets_world_cm"] = {
+                    name: [coords(unreal.MathLibrary.transform_location(transform, unreal.Vector(*offset)) - origin)
+                           for offset in offsets]
+                    for name, offsets in (("charge", FLURRY_CAMERA_CHARGE_OFFSETS), ("wave", FLURRY_CAMERA_WAVE_OFFSETS))
+                }
         require(all(math.dist(a["eye_cm"], b["eye_cm"]) > 5 or abs(a["fov"] - b["fov"]) > 1
                     or rotation_distance(a["rotation"], b["rotation"]) > 1 for a, b in zip(rows, rows[1:])),
                 "Each authored camera cut must change framing")
@@ -394,7 +412,10 @@ class ComboReview:
         require(math.isfinite(self.initial_camera_fov) and self.initial_camera_fov > 0.0 and max(initial_weights) <= .001,
                 "K charge lighting was not inactive at the original view")
         self.report["camera_before_k"] = {"view_target": self.previous_view.get_name(),
-                                          "fov_deg": self.initial_camera_fov, "weights": initial_weights}
+                                          "fov_deg": self.initial_camera_fov, "weights": initial_weights,
+                                          "location_cm": coords(self.manager.get_camera_location()),
+                                          "rotation_deg": rotation_values(self.manager.get_camera_rotation()),
+                                          "nameplate_local_cm": self.nameplate_position()}
         self.report["finisher_light_before_k"] = self.finisher_light("before K", active=False)
         self.start_counts = self.counts()
         self.previous_counts = self.start_counts
@@ -695,6 +716,27 @@ class ComboReview:
         since_fifth, since_sixth = now - motion_start - fifth, now - motion_start - sixth
         return flurry_camera_weights(since_fifth, since_sixth), since_fifth, since_sixth
 
+    def expected_camera_view(self, beat, weights, since_fifth, since_sixth):
+        shot = self.shots[beat]
+        eye, rotation = shot["eye_cm"], shot["rotation"]
+        amount, follow = 0.0, 0.0
+        if beat == 2:
+            amount, follow = flurry_camera_move(since_fifth, since_sixth)
+            offsets = shot["camera_offsets_world_cm"]
+            eye, aim = [
+                [base + amount * (near + (far - near) * follow)
+                 for base, near, far in zip(point, charge, wave, strict=True)]
+                for point, charge, wave in zip((eye, shot["aim_cm"]), offsets["charge"], offsets["wave"], strict=True)
+            ]
+            rotation = rotation_values(unreal.MathLibrary.find_look_at_rotation(unreal.Vector(*eye), unreal.Vector(*aim)))
+        fov = shot["fov"] - FLURRY_CAMERA_ZOOM_DEGREES * weights[1]
+        return eye, rotation, fov, amount, follow
+
+    def nameplate_position(self):
+        nameplate = prop(self.combo, "nameplate")
+        require(nameplate and nameplate.get_owner() == self.combo, "The K review nameplate lost its station")
+        return coords(prop(nameplate, "relative_location"))
+
     def camera(self, beat, attacker, defender, now):
         camera = prop(self.combo, "review_camera")
         require(camera and camera.get_owner() == self.combo and self.controller.get_view_target() == self.combo,
@@ -703,20 +745,22 @@ class ComboReview:
         rotation = rotation_values(self.manager.get_camera_rotation())
         fov = float(self.manager.get_fov_angle())
         require(all(map(math.isfinite, (*position, *rotation, fov))), "Invalid actual camera transform")
-        shot = self.shots[beat]
-        require(math.dist(position, shot["eye_cm"]) < 0.8 and rotation_distance(rotation, shot["rotation"]) < 0.2,
-                f"Unexpected actual camera eye or aim in {SKILLS[beat]} at {now}: {position}, {rotation}")
         weights = self.camera_weights()
         expected, since_fifth, since_sixth = self.expected_camera_weights(beat, now)
         require(max(abs(actual - planned) for actual, planned in zip(weights, expected)) <= .003,
                 f"Unexpected K charge camera weights in {SKILLS[beat]} at {now}: {weights}, expected {expected}")
-        expected_fov = shot["fov"] - FLURRY_CAMERA_ZOOM_DEGREES * expected[1]
-        # The camera manager can still hold the previous fixed-tick POV when Slate samples it.
-        previous, _, _ = self.expected_camera_weights(beat, now - FIXED_FRAME)
-        previous_fov = shot["fov"] - FLURRY_CAMERA_ZOOM_DEGREES * previous[1]
-        low, high = sorted((expected_fov, previous_fov))
-        require(low - .1 <= fov <= high + .1,
-                f"Unexpected camera FOV in {SKILLS[beat]} at {now}: {fov:.3f}, expected {low:.3f}–{high:.3f}")
+        current = self.expected_camera_view(beat, expected, since_fifth, since_sixth)
+        previous = self.expected_camera_view(beat, *self.expected_camera_weights(beat, now - FIXED_FRAME))
+        # Slate can sample the previous fixed-tick camera view. Require one entire matching view.
+        matches = [lag for lag, (eye, aim, lens_fov, _, _) in enumerate((current, previous))
+                   if math.dist(position, eye) < .8 and rotation_distance(rotation, aim) < .2
+                   and abs(fov - lens_fov) < .1]
+        require(matches, f"Unexpected K camera at {now:.5f} in {SKILLS[beat]}: "
+                         f"actual {(position, rotation, fov)}, expected {current[:3]} or {previous[:3]}")
+        nameplate = self.nameplate_position()
+        expected_nameplate = FLURRY_NAMEPLATE_LOCAL_CM if beat == 2 else RANGE_NAMEPLATE_LOCAL_CM
+        require(math.dist(nameplate, expected_nameplate) < .1,
+                f"Wrong K nameplate position in {SKILLS[beat]}: {nameplate}, expected {expected_nameplate}")
         a, b = (coords(mesh.get_world_location()) for mesh in (attacker, defender))
         dx, dy = b[0] - a[0], b[1] - a[1]
         require(math.hypot(dx, dy) > 5.0, "The two fighters crossed or collapsed onto one another")
@@ -726,26 +770,38 @@ class ComboReview:
         require(side * self.report["camera_side_sign"] > 30.0, f"Camera crossed the fighter axis in shot {beat}")
         return {"beat": beat, "world_seconds": now, "location_cm": position,
                 "rotation_deg": rotation, "fov_deg": fov, "axis_side_cm": side,
-                "authored_fov_deg": shot["fov"], "expected_fov_deg": expected_fov,
+                "authored_fov_deg": self.shots[beat]["fov"], "expected_fov_deg": current[2],
+                "expected_location_cm": current[0], "expected_rotation_deg": current[1],
+                "camera_sample_lag_frames": matches[0], "framing_amount": current[3], "framing_follow": current[4],
+                "nameplate_local_cm": nameplate,
                 "charge_grade": weights[0], "charge_lens": weights[1],
                 "expected_charge_grade": expected[0], "expected_charge_lens": expected[1],
                 "seconds_since_expected_fifth_hit": since_fifth, "seconds_since_expected_sixth_hit": since_sixth}
 
     def check_flurry_camera_curve(self):
         samples = [row for row in self.report["camera_samples"] if row["beat"] == 2]
+        base = self.shots[2]["eye_cm"]
         pristine = [row for row in samples if row["seconds_since_expected_fifth_hit"] < FLURRY_CAMERA_BUILD[0]
-                    and max(row["charge_grade"], row["charge_lens"]) <= .001]
+                    and max(row["charge_grade"], row["charge_lens"], row["framing_amount"]) <= .001
+                    and math.dist(row["location_cm"], base) < .8]
         peak = [row for row in samples if min(row["charge_grade"], row["charge_lens"]) >= .995
+                and row["framing_amount"] >= .995 and row["framing_follow"] <= .001
+                and math.dist(row["location_cm"], base) >= 100.0
                 and abs(row["fov_deg"] - (row["authored_fov_deg"] - FLURRY_CAMERA_ZOOM_DEGREES)) < .1]
+        wave = [row for row in samples if row["framing_follow"] >= .995 and row["framing_amount"] >= .995
+                and row["seconds_since_expected_sixth_hit"] > FLURRY_CAMERA_FOLLOW[1] + FIXED_FRAME]
         lens_return = [row for row in samples if row["charge_grade"] >= .06 and row["charge_lens"] <= .001
                        and abs(row["fov_deg"] - row["authored_fov_deg"]) < .1]
         clear = [row for row in samples if row["seconds_since_expected_sixth_hit"] >= FLURRY_CAMERA_GRADE_END[1]
                  and max(row["charge_grade"], row["charge_lens"]) <= .001
+                 and row["framing_amount"] <= .001 and math.dist(row["location_cm"], base) < .8
                  and abs(row["fov_deg"] - row["authored_fov_deg"]) < .1]
-        require(pristine and peak and lens_return and clear,
-                "Flurry camera did not demonstrate its neutral, charged, lens-return, and fully recovered states")
+        require(pristine and peak and wave and lens_return and clear
+                and math.dist(peak[0]["location_cm"], wave[0]["location_cm"]) >= 50.0,
+                "Flurry camera did not demonstrate its neutral, charged, wave, lens-return, and recovered views")
         self.report["flurry_camera_curve"] = {"pristine": pristine[-1], "peak": peak[0],
-                                             "lens_return_before_grade": lens_return[0], "fully_cleared": clear[0]}
+                                             "wave": wave[0], "lens_return_before_grade": lens_return[0],
+                                             "fully_cleared": clear[0]}
 
     def hold_geometry(self, attacker, defender):
         a, b = (coords(mesh.get_world_location()) for mesh in (attacker, defender))
@@ -894,7 +950,12 @@ class ComboReview:
                         f"Cannot establish a neutral range projection for beat {beat}")
                 size = self.controller.get_viewport_size()
                 require(min(size) > 0, "PIE viewport has no size")
-                self.range_projection_baselines[beat] = self.projected_range_corners(row["range_layers"]["geometry"], size)
+                geometry = row["range_layers"]["geometry"]
+                corners = self.projected_range_corners(geometry, size)
+                self.range_projection_baselines[beat] = corners
+                if beat == 2:
+                    self.flurry_range_focal_px = self.calibrate_flurry_range(geometry, corners, camera)
+                    row["range_layers"]["neutral_focal_px"] = self.flurry_range_focal_px
         if beat == 2 and len(row["reactions"]) == 5 and "early_finisher_orbit" not in row:
             age = now - row["reactions"][-1]["world_seconds"]
             if EARLY_ORBIT_AGE_WINDOW[0] <= age <= EARLY_ORBIT_AGE_WINDOW[1]:
@@ -908,14 +969,15 @@ class ComboReview:
                                             "finisher_light": self.finisher_light("settled Flurry recovery", active=False),
                                             **self.hold}
 
-    def check_reset(self, defender):
+    def check_reset(self, now, attacker, defender):
         pose = DIRECTION["pose"](defender, POSE_BONES)
         standing_height = self.standing["head"][2] - self.standing["pelvis"][2]
         head_above_pelvis = pose["head"][2] - pose["pelvis"][2]
         require(max(self.reset_distances) < 5.0 and head_above_pelvis > standing_height - 9.0,
                 f"Loop did not reset the existing fighter pair: head offset {head_above_pelvis}, components {self.reset_distances}")
         self.report["loop_reset"] = {"component_drift_cm": self.reset_distances,
-                                     "defender_head_cm_above_pelvis": head_above_pelvis}
+                                     "defender_head_cm_above_pelvis": head_above_pelvis,
+                                     "camera": self.camera(0, attacker, defender, now)}
 
     def screen_position(self, world_point, label, size):
         point = self.controller.project_world_location_to_screen(world_point)
@@ -931,16 +993,52 @@ class ComboReview:
         return [self.screen_position(unreal.Vector(*point), f"range corner {index + 1}", size)
                 for index, point in enumerate(geometry["corners_world_cm"])]
 
-    def range_projection_scale(self, beat, screen_corners, camera):
+    def range_camera_coordinates(self, geometry, camera):
+        pitch, yaw, roll = camera["rotation_deg"]
+        view = unreal.Rotator(pitch=pitch, yaw=yaw, roll=roll)
+        forward, right, up = (coords(get_axis(view)) for get_axis in (
+            unreal.MathLibrary.get_forward_vector, unreal.MathLibrary.get_right_vector, unreal.MathLibrary.get_up_vector))
+        points = []
+        for corner in geometry["corners_world_cm"]:
+            offset = [value - eye for value, eye in zip(corner, camera["location_cm"], strict=True)]
+            depth, x, y = (sum(value * axis for value, axis in zip(offset, direction, strict=True))
+                           for direction in (forward, right, up))
+            require(depth > 1.0, "The range polygon fell behind the actual camera")
+            points.append((x / depth, -y / depth))
+        return points
+
+    def calibrate_flurry_range(self, geometry, screen_corners, camera):
+        # The native viewport and the 720p capture may use different aspect ratios.
+        # Measure the neutral focal lengths once, then project the live world polygon independently.
+        points = self.range_camera_coordinates(geometry, camera)
+        center = (WIDTH * .5, HEIGHT * .5)
+        focal = []
+        for axis, middle in enumerate(center):
+            ratios = [point[axis] for point in points]
+            denominator = sum(value * value for value in ratios)
+            require(denominator > 1e-6, "The neutral range does not calibrate the camera projection")
+            focal.append(sum(value * (corner[axis] - middle)
+                             for value, corner in zip(ratios, screen_corners, strict=True)) / denominator)
+        require(min(focal) > 0.0, f"Invalid measured focal lengths {focal}")
+        return focal
+
+    def range_projection_scale(self, beat, geometry, screen_corners, camera):
         neutral_fov = math.radians(camera["authored_fov_deg"])
         current_fov = math.radians(camera["fov_deg"])
         scale = math.tan(neutral_fov * .5) / math.tan(current_fov * .5)
         center = (WIDTH * .5, HEIGHT * .5)
-        baseline = self.range_projection_baselines[beat]
-        expected = [[c + (value - c) * scale for value, c in zip(point, center)] for point in baseline]
-        require(max(math.dist(actual, predicted) for actual, predicted in zip(screen_corners, expected)) <= 3.0,
-                f"Projected range corners diverged from the live FOV in {SKILLS[beat]}: {screen_corners}, expected {expected}")
-        return scale
+        if beat == 2:
+            points = self.range_camera_coordinates(geometry, camera)
+            expected = [[c + component * focal * scale
+                         for c, component, focal in zip(center, point, self.flurry_range_focal_px, strict=True)]
+                        for point in points]
+        else:
+            baseline = self.range_projection_baselines[beat]
+            expected = [[c + (value - c) * scale for value, c in zip(point, center, strict=True)] for point in baseline]
+        error = max(math.dist(actual, predicted) for actual, predicted in zip(screen_corners, expected, strict=True))
+        require(error <= 3.0, f"Range corners diverged from the live camera in {SKILLS[beat]}: "
+                              f"{screen_corners}, expected {expected}")
+        return {"projection_scale": scale, "predicted_corners_px": expected, "projection_max_error_px": error}
 
     def flurry_pose(self, mesh, size):
         spine = "spine_05" if mesh.does_socket_exist("spine_05") else "spine_03"
@@ -1035,11 +1133,11 @@ class ComboReview:
                 f"Wrong physical range section at {label}")
         geometry = self.report["beats"][beat]["range_layers"]["geometry"]
         screen_corners = self.projected_range_corners(geometry, size)
-        scale = self.range_projection_scale(beat, screen_corners, actual_camera)
+        projection = self.range_projection_scale(beat, geometry, screen_corners, actual_camera)
         self.pending = {"file": f"{label}.png", "camera": actual_camera, "beat_elapsed_seconds": now - start,
                         "last_reaction_age_seconds": age, "defender_reactions_this_cycle": count,
                         "range": {"neutral_visible": True, "contact_visible": contact_visible,
-                                  "corners_px": screen_corners, "projection_scale": scale},
+                                  "corners_px": screen_corners, **projection},
                         "attacker_screen_px": attacker_screen, "defender_screen_px": defender_screen,
                         "flurry_orbit": self.check_flurry_orbit_capture(label, attacker)}
         if label == "jab-gather":
@@ -1138,12 +1236,18 @@ class ComboReview:
             require(orbit["triangles"] > 0, "Attempted to interrupt without an active Flurry orbit")
             weights = self.camera_weights()
             fov = float(self.manager.get_fov_angle())
+            location = coords(self.manager.get_camera_location())
+            nameplate = self.nameplate_position()
             require(min(weights) >= .995 and abs(fov - (self.shots[2]["fov"] - FLURRY_CAMERA_ZOOM_DEGREES)) < .1,
                     "Attempted to interrupt without active charge grading and zoom")
+            require(math.dist(location, self.shots[2]["eye_cm"]) >= 100.0
+                    and math.dist(nameplate, FLURRY_NAMEPLATE_LOCAL_CM) < .1,
+                    "Attempted to interrupt without the Flurry camera and nameplate in their authored pose")
             light = self.finisher_light("K interruption request", active=True)
             self.report["flurry_orbit_cancel"] = {"requested_world_seconds": now, "planned_final_world_seconds": planned,
                                                  "triangles_before": orbit["triangles"], "pulse_counts_before": self.counts(),
                                                  "camera_weights_before": weights, "fov_before_deg": fov,
+                                                 "camera_location_before_cm": location, "nameplate_before_cm": nameplate,
                                                  "finisher_light_before": light}
             self.mode = "orbit_cancel_restore"
             self.command_clock = time.monotonic() + 5.0
@@ -1168,9 +1272,15 @@ class ComboReview:
         fov = float(self.manager.get_fov_angle())
         if now >= cancel["cleared_world_seconds"] + 2 * FIXED_FRAME:
             require(abs(fov - self.initial_camera_fov) < .15, f"K did not restore the original camera FOV: {fov:.3f}°")
+        nameplate = self.nameplate_position()
+        require(math.dist(nameplate, RANGE_NAMEPLATE_LOCAL_CM) < .1,
+                f"K did not restore the normal nameplate position: {nameplate}")
         if now >= cancel["planned_final_world_seconds"] + .12:
             cancel.update(verified_until_world_seconds=now, triangles_after=triangles, pulse_counts_after=self.counts(),
-                          camera_weights_after=weights, fov_after_deg=fov, finisher_light_after=light)
+                          camera_weights_after=weights, fov_after_deg=fov, finisher_light_after=light,
+                          camera_location_after_cm=coords(self.manager.get_camera_location()),
+                          camera_rotation_after_deg=rotation_values(self.manager.get_camera_rotation()),
+                          nameplate_after_cm=nameplate)
             self.finish()
 
     def tick(self, _delta):
@@ -1210,7 +1320,7 @@ class ComboReview:
                 self.numeric(now, beat, cycle, attacker, defender)
             elif self.mode == "reset":
                 if now - self.report["loop_reset_world_seconds"] >= .033:
-                    self.check_reset(defender)
+                    self.check_reset(now, attacker, defender)
                     self.mode = "capture"
             else:
                 self.capture(now, beat, attacker, defender)

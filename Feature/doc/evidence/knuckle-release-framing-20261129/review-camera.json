@@ -1,0 +1,1470 @@
+{
+  "compared_git_commit": "6be90454c70f3c94a291c6d11ca93ef2711e3035",
+  "editor_target": "Rogue10mEditor Win64 Development",
+  "editor_build": "Succeeded",
+  "range_cm": [
+    165.0,
+    88.0
+  ],
+  "fixed_hz": 60,
+  "hit_counts": [
+    1,
+    1,
+    6
+  ],
+  "range_pulse_counts": [
+    1,
+    1,
+    6
+  ],
+  "shots": 18,
+  "exact_reaction_times": true,
+  "exact_world_range": true,
+  "exact_final_contact_world_seconds": true,
+  "neutral_restored": {
+    "after_expected_contact_seconds": 0.3286267691715197,
+    "eye_cm": [
+      -689.9884557657786,
+      390.00760230058484,
+      439.98521774886274
+    ],
+    "rotation_deg": [
+      -23.366968827289643,
+      67.6604279103603,
+      0.0
+    ],
+    "fov": 48.0
+  },
+  "curve": {
+    "pristine": {
+      "beat": 2,
+      "world_seconds": 4.266666889190674,
+      "location_cm": [
+        -690.0,
+        390.0,
+        440.0
+      ],
+      "rotation_deg": [
+        -23.367296842020554,
+        67.65935204000584,
+        1.7323638121584423E-15
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 746.1185068886087,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -690.0,
+        390.0,
+        440.0
+      ],
+      "expected_rotation_deg": [
+        -23.36729684202054,
+        67.65935204000587,
+        2.0787624975260916E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.0,
+      "framing_follow": 0.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.0,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.0,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 0.1997068058360707,
+      "seconds_since_expected_sixth_hit": -1.3047066493467852
+    },
+    "peak": {
+      "beat": 2,
+      "world_seconds": 4.616666907444596,
+      "location_cm": [
+        -548.0002987810396,
+        519.9997264680622,
+        298.00029878103965
+      ],
+      "rotation_deg": [
+        -18.42201505666268,
+        75.96373431203746,
+        0.0
+      ],
+      "fov_deg": 43.0000114440918,
+      "axis_side_cm": 610.4920777672169,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 43.00001051887134,
+      "expected_location_cm": [
+        -548.000298735946,
+        519.9997265093452,
+        298.00029873594605
+      ],
+      "expected_rotation_deg": [
+        -18.422015054521015,
+        75.96373431539102,
+        1.859559782073764E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.9999978962257321,
+      "framing_follow": 0.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.9999978959081715,
+      "charge_lens": 0.9999978959081715,
+      "expected_charge_grade": 0.9999978962257321,
+      "expected_charge_lens": 0.9999978962257321,
+      "seconds_since_expected_fifth_hit": 0.5497068240899932,
+      "seconds_since_expected_sixth_hit": -0.9547066310928627
+    },
+    "wave": {
+      "beat": 2,
+      "world_seconds": 5.650000294670463,
+      "location_cm": [
+        -608.0,
+        444.0,
+        335.0
+      ],
+      "rotation_deg": [
+        -20.422088305833014,
+        76.36330221395006,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 688.8520998317415,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -608.0,
+        444.0,
+        335.0
+      ],
+      "expected_rotation_deg": [
+        -20.422088305833014,
+        76.36330221395006,
+        2.0640739167711956E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 1.0,
+      "framing_follow": 1.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.45730142095096493,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.4573014711602271,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 1.5830402113158595,
+      "seconds_since_expected_sixth_hit": 0.07862675613300363
+    },
+    "lens_return_before_grade": {
+      "beat": 2,
+      "world_seconds": 5.650000294670463,
+      "location_cm": [
+        -608.0,
+        444.0,
+        335.0
+      ],
+      "rotation_deg": [
+        -20.422088305833014,
+        76.36330221395006,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 688.8520998317415,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -608.0,
+        444.0,
+        335.0
+      ],
+      "expected_rotation_deg": [
+        -20.422088305833014,
+        76.36330221395006,
+        2.0640739167711956E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 1.0,
+      "framing_follow": 1.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.45730142095096493,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.4573014711602271,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 1.5830402113158595,
+      "seconds_since_expected_sixth_hit": 0.07862675613300363
+    },
+    "fully_cleared": {
+      "beat": 2,
+      "world_seconds": 5.900000307708979,
+      "location_cm": [
+        -689.9884557657786,
+        390.00760230058484,
+        439.98521774886274
+      ],
+      "rotation_deg": [
+        -23.366968827289643,
+        67.6604279103603,
+        0.0
+      ],
+      "fov_deg": 48.0,
+      "axis_side_cm": 746.110444732315,
+      "authored_fov_deg": 48.0,
+      "expected_fov_deg": 48.0,
+      "expected_location_cm": [
+        -689.9884556446631,
+        390.00760238034377,
+        439.98521759377593
+      ],
+      "expected_rotation_deg": [
+        -23.366968823848186,
+        67.66042792164792,
+        2.0787679680801433E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.00014078482118140556,
+      "framing_follow": 1.0,
+      "nameplate_local_cm": [
+        120.0,
+        180.0,
+        146.0
+      ],
+      "charge_grade": 0.0,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.0,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": 1.8330402243543755,
+      "seconds_since_expected_sixth_hit": 0.3286267691715197
+    }
+  },
+  "range_toggle": {
+    "off_beat": 2,
+    "off_counts": [
+      16,
+      16
+    ],
+    "still_hidden_after_cut": 0,
+    "on_beat": 0,
+    "on_counts": [
+      16,
+      16
+    ]
+  },
+  "canceled": {
+    "requested_world_seconds": 18.807500981201883,
+    "planned_final_world_seconds": 19.028874250028323,
+    "triangles_before": 496,
+    "pulse_counts_before": [
+      23,
+      23
+    ],
+    "camera_weights_before": [
+      1.0,
+      1.0
+    ],
+    "fov_before_deg": 43.0,
+    "camera_location_before_cm": [
+      -548.0,
+      520.0,
+      298.0
+    ],
+    "nameplate_before_cm": [
+      120.0,
+      180.0,
+      146.0
+    ],
+    "finisher_light_before": {
+      "active": true,
+      "component_count": 1,
+      "component": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mKnuckleComboReviewStation_0.PointLightComponent_2",
+      "position_world_cm": [
+        -292.2186980658571,
+        1095.7868177075875,
+        133.20375727262106
+      ],
+      "intensity_lm": 235.0,
+      "attenuation_radius_cm": 222.0,
+      "visible": true,
+      "attached": false
+    },
+    "cleared_world_seconds": 18.840834316273686,
+    "verified_until_world_seconds": 19.157500999455806,
+    "triangles_after": 0,
+    "pulse_counts_after": [
+      23,
+      23
+    ],
+    "camera_weights_after": [
+      0.0,
+      0.0
+    ],
+    "fov_after_deg": 90.0,
+    "finisher_light_after": {
+      "active": false,
+      "component_count": 0
+    },
+    "camera_location_after_cm": [
+      -695.0,
+      0.0,
+      180.0
+    ],
+    "camera_rotation_after_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nameplate_after_cm": [
+      -184.0,
+      154.0,
+      56.0
+    ]
+  },
+  "loop_reset": {
+    "component_drift_cm": [
+      0.0,
+      0.0
+    ],
+    "defender_head_cm_above_pelvis": 63.22761095298381,
+    "camera": {
+      "beat": 0,
+      "world_seconds": 6.8166670221835375,
+      "location_cm": [
+        -640.0,
+        485.0,
+        395.0
+      ],
+      "rotation_deg": [
+        -22.622152556821852,
+        64.732689499661,
+        -1.722829114749712E-15
+      ],
+      "fov_deg": 44.0,
+      "axis_side_cm": 645.6237614800352,
+      "authored_fov_deg": 44.0,
+      "expected_fov_deg": 44.0,
+      "expected_location_cm": [
+        -640.0,
+        485.0,
+        395.0
+      ],
+      "expected_rotation_deg": [
+        -22.622152556821828,
+        64.732689499661,
+        1.9288123368609604E-07
+      ],
+      "camera_sample_lag_frames": 0,
+      "framing_amount": 0.0,
+      "framing_follow": 0.0,
+      "nameplate_local_cm": [
+        -184.0,
+        154.0,
+        56.0
+      ],
+      "charge_grade": 0.0,
+      "charge_lens": 0.0,
+      "expected_charge_grade": 0.0,
+      "expected_charge_lens": 0.0,
+      "seconds_since_expected_fifth_hit": null,
+      "seconds_since_expected_sixth_hit": null
+    }
+  },
+  "frames": {
+    "flurry-ready": {
+      "seconds_after_last_reaction": 1.0670833890035283,
+      "camera_before": {
+        "beat": 2,
+        "world_seconds": 11.886250620038481,
+        "location_cm": [
+          -690.0,
+          390.0,
+          440.0
+        ],
+        "rotation_deg": [
+          -23.367296842020554,
+          67.65935204000584,
+          1.7323638121584423E-15
+        ],
+        "fov_deg": 43.0,
+        "axis_side_cm": 746.1185068886087,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 43.0,
+        "charge_grade": 1.0,
+        "charge_lens": 1.0,
+        "expected_charge_grade": 1.0,
+        "expected_charge_lens": 1.0,
+        "seconds_since_expected_fifth_hit": 1.0834564149797767,
+        "seconds_since_expected_sixth_hit": -0.4209570402030791
+      },
+      "camera_after": {
+        "beat": 2,
+        "world_seconds": 11.886250620038481,
+        "location_cm": [
+          -548.0,
+          520.0,
+          298.0
+        ],
+        "rotation_deg": [
+          -18.42200086638604,
+          75.96375653207353,
+          0.0
+        ],
+        "fov_deg": 43.0,
+        "axis_side_cm": 610.4917923961551,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 43.0,
+        "expected_location_cm": [
+          -548.0,
+          520.0,
+          298.0
+        ],
+        "expected_rotation_deg": [
+          -18.422000866386036,
+          75.96375653207353,
+          1.8595588915184534E-07
+        ],
+        "camera_sample_lag_frames": 0,
+        "framing_amount": 1.0,
+        "framing_follow": 0.0,
+        "nameplate_local_cm": [
+          120.0,
+          180.0,
+          146.0
+        ],
+        "charge_grade": 1.0,
+        "charge_lens": 1.0,
+        "expected_charge_grade": 1.0,
+        "expected_charge_lens": 1.0,
+        "seconds_since_expected_fifth_hit": 1.0834564149797767,
+        "seconds_since_expected_sixth_hit": -0.4209570402030791
+      },
+      "attacker_projected_bone_span_px": [
+        244.5914996446237,
+        339.8276063817493
+      ],
+      "guide_before": {
+        "neutral_visible": true,
+        "contact_visible": false,
+        "corners_px": [
+          [
+            524.4864771992238,
+            432.5644372341901
+          ],
+          [
+            728.4450295116429,
+            481.4381905279216
+          ],
+          [
+            685.9031876617076,
+            554.8818590514053
+          ],
+          [
+            467.6585745472186,
+            497.2062692134338
+          ]
+        ],
+        "projection_scale": 1.1302788650479016
+      },
+      "guide_after": {
+        "neutral_visible": true,
+        "contact_visible": false,
+        "corners_px": [
+          [
+            457.3489044307891,
+            468.53055513822113
+          ],
+          [
+            733.63144809185,
+            503.4383125982341
+          ],
+          [
+            702.6684791397154,
+            592.0683694873336
+          ],
+          [
+            394.4359940976714,
+            547.8291564580252
+          ]
+        ],
+        "projection_scale": 1.1302788650479016,
+        "predicted_corners_px": [
+          [
+            457.3490851286334,
+            468.53049268538734
+          ],
+          [
+            733.6315472681878,
+            503.4382780484842
+          ],
+          [
+            702.6685763787058,
+            592.0683374865719
+          ],
+          [
+            394.43618449536564,
+            547.8291323480489
+          ]
+        ],
+        "projection_max_error_px": 0.00019191814118702698
+      },
+      "movie_pose_seconds": 1.4893193244934082,
+      "world_attacker_bones_cm": {
+        "pelvis": [
+          -275.40670753860746,
+          1119.5410768071142,
+          90.69953911371677
+        ],
+        "spine_05": [
+          -279.9331129956637,
+          1120.4698687638324,
+          135.81235822718747
+        ],
+        "hand_l": [
+          -315.1684929413334,
+          1149.5469377226184,
+          134.90908312977734
+        ],
+        "hand_r": [
+          -280.6028285788573,
+          1078.8349528736378,
+          144.96944370410586
+        ],
+        "foot_l": [
+          -308.99979658517265,
+          1154.1257558100192,
+          36.223171993501055
+        ],
+        "foot_r": [
+          -235.65698036259528,
+          1080.0803745582564,
+          30.17677828038308
+        ],
+        "ball_l": [
+          -321.0114885148415,
+          1149.0048653121348,
+          25.68265712596704
+        ],
+        "ball_r": [
+          -242.57618407722777,
+          1068.078121672838,
+          20.706957854969247
+        ]
+      }
+    },
+    "flurry-release-onset": {
+      "seconds_after_last_reaction": 0.01666666753590107,
+      "camera_before": {
+        "beat": 2,
+        "world_seconds": 12.33750064362539,
+        "location_cm": [
+          -690.0,
+          390.0,
+          440.0
+        ],
+        "rotation_deg": [
+          -23.367296842020554,
+          67.65935204000584,
+          1.7323638121584423E-15
+        ],
+        "fov_deg": 47.37741470336914,
+        "axis_side_cm": 746.1185068886087,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 47.377416357697825,
+        "charge_grade": 0.7793364820587934,
+        "charge_lens": 0.12451668708134467,
+        "expected_charge_grade": 0.7793365246665405,
+        "expected_charge_lens": 0.12451672846043449,
+        "seconds_since_expected_fifth_hit": 1.534706438566685,
+        "seconds_since_expected_sixth_hit": 0.03029298338382924
+      },
+      "camera_after": {
+        "beat": 2,
+        "world_seconds": 12.33750064362539,
+        "location_cm": [
+          -606.6419160520578,
+          445.72023966739346,
+          334.16251489876896
+        ],
+        "rotation_deg": [
+          -20.382236628260337,
+          76.35524137012463,
+          0.0
+        ],
+        "fov_deg": 47.37741470336914,
+        "axis_side_cm": 687.0784352370067,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 47.377416357697825,
+        "expected_location_cm": [
+          -606.6419150885283,
+          445.7202408878642,
+          334.16251430459243
+        ],
+        "expected_rotation_deg": [
+          -20.382236599907852,
+          76.35524136439125,
+          2.060000127161603E-07
+        ],
+        "camera_sample_lag_frames": 0,
+        "framing_amount": 1.0,
+        "framing_follow": 0.9773652514754713,
+        "nameplate_local_cm": [
+          120.0,
+          180.0,
+          146.0
+        ],
+        "charge_grade": 0.7793364820587934,
+        "charge_lens": 0.12451668708134467,
+        "expected_charge_grade": 0.7793365246665405,
+        "expected_charge_lens": 0.12451672846043449,
+        "seconds_since_expected_fifth_hit": 1.534706438566685,
+        "seconds_since_expected_sixth_hit": 0.03029298338382924
+      },
+      "attacker_projected_bone_span_px": [
+        224.2672476683848,
+        273.74994582678437
+      ],
+      "guide_before": {
+        "neutral_visible": true,
+        "contact_visible": true,
+        "corners_px": [
+          [
+            536.2880518272963,
+            425.15081100915313
+          ],
+          [
+            719.408958602846,
+            469.03127817007214
+          ],
+          [
+            681.2134641817594,
+            534.9715121116864
+          ],
+          [
+            485.2660595892626,
+            483.18846211630915
+          ]
+        ],
+        "projection_scale": 1.014802645857636
+      },
+      "guide_after": {
+        "neutral_visible": true,
+        "contact_visible": true,
+        "corners_px": [
+          [
+            434.5988134702458,
+            409.4868424093935
+          ],
+          [
+            651.9856181274256,
+            436.39843822230955
+          ],
+          [
+            620.7019121927555,
+            505.0796960232526
+          ],
+          [
+            381.8381862467659,
+            472.018031735392
+          ]
+        ],
+        "projection_scale": 1.014802645857636,
+        "predicted_corners_px": [
+          [
+            434.59893449864956,
+            409.4868644220215
+          ],
+          [
+            651.9856712056924,
+            436.39847095094956
+          ],
+          [
+            620.701994153034,
+            505.07967857189124
+          ],
+          [
+            381.8382875686809,
+            472.0180049814063
+          ]
+        ],
+        "projection_max_error_px": 0.0001230139435728471
+      },
+      "movie_pose_seconds": 1.8905383348464966,
+      "world_attacker_bones_cm": {
+        "pelvis": [
+          -287.7535717295182,
+          1115.3225388379851,
+          92.76865435435394
+        ],
+        "spine_05": [
+          -295.2959496160322,
+          1113.0074343793633,
+          137.11503808070051
+        ],
+        "hand_l": [
+          -300.42357178441705,
+          1129.5791608389438,
+          131.80719190941295
+        ],
+        "hand_r": [
+          -364.93610905919587,
+          1114.8700525895674,
+          116.2672198231439
+        ],
+        "foot_l": [
+          -323.45616120868704,
+          1160.9978191514388,
+          23.789009226068593
+        ],
+        "foot_r": [
+          -243.7431963864743,
+          1072.308053216517,
+          31.456707624747885
+        ],
+        "ball_l": [
+          -335.77413302087854,
+          1151.8236492542596,
+          17.02817397374577
+        ],
+        "ball_r": [
+          -250.23658286106723,
+          1059.7796260579858,
+          22.37478061091164
+        ]
+      }
+    },
+    "flurry-contact": {
+      "seconds_after_last_reaction": 0.050416669313563034,
+      "camera_before": {
+        "beat": 2,
+        "world_seconds": 12.371250645403052,
+        "location_cm": [
+          -690.0,
+          390.0,
+          440.0
+        ],
+        "rotation_deg": [
+          -23.367296842020554,
+          67.65935204000584,
+          1.7323638121584423E-15
+        ],
+        "fov_deg": 47.98393249511719,
+        "axis_side_cm": 746.1185068886087,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 47.98393375140585,
+        "charge_grade": 0.5588806579376666,
+        "charge_lens": 0.003213242017554241,
+        "expected_charge_grade": 0.5588807079987955,
+        "expected_charge_lens": 0.0032132497188305242,
+        "seconds_since_expected_fifth_hit": 1.568456440344347,
+        "seconds_since_expected_sixth_hit": 0.0640429851614912
+      },
+      "camera_after": {
+        "beat": 2,
+        "world_seconds": 12.371250645403052,
+        "location_cm": [
+          -608.0,
+          444.0,
+          335.0
+        ],
+        "rotation_deg": [
+          -20.422088305833014,
+          76.36330221395006,
+          0.0
+        ],
+        "fov_deg": 47.98393249511719,
+        "axis_side_cm": 688.8520998317415,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 47.98393375140585,
+        "expected_location_cm": [
+          -608.0,
+          444.0,
+          335.0
+        ],
+        "expected_rotation_deg": [
+          -20.422088305833014,
+          76.36330221395006,
+          2.0640739167711956E-07
+        ],
+        "camera_sample_lag_frames": 0,
+        "framing_amount": 1.0,
+        "framing_follow": 1.0,
+        "nameplate_local_cm": [
+          120.0,
+          180.0,
+          146.0
+        ],
+        "charge_grade": 0.5588806579376666,
+        "charge_lens": 0.003213242017554241,
+        "expected_charge_grade": 0.5588807079987955,
+        "expected_charge_lens": 0.0032132497188305242,
+        "seconds_since_expected_fifth_hit": 1.568456440344347,
+        "seconds_since_expected_sixth_hit": 0.0640429851614912
+      },
+      "attacker_projected_bone_span_px": [
+        217.7945939464682,
+        265.41785606971155
+      ],
+      "guide_before": {
+        "neutral_visible": true,
+        "contact_visible": true,
+        "corners_px": [
+          [
+            537.7622695666236,
+            424.2247090537167
+          ],
+          [
+            718.2801887936611,
+            467.48142581014235
+          ],
+          [
+            680.6275772153946,
+            532.4843764446191
+          ],
+          [
+            487.4655360608021,
+            481.4373454257581
+          ]
+        ],
+        "projection_scale": 1.0003774758279202
+      },
+      "guide_after": {
+        "neutral_visible": true,
+        "contact_visible": true,
+        "corners_px": [
+          [
+            436.67751455368693,
+            407.82686673677887
+          ],
+          [
+            650.367985931436,
+            434.26982089612613
+          ],
+          [
+            619.4810701002588,
+            501.7638076691938
+          ],
+          [
+            384.74953003719276,
+            469.2981354301498
+          ]
+        ],
+        "projection_scale": 1.0003774758279202,
+        "predicted_corners_px": [
+          [
+            436.6775778042919,
+            407.826880572082
+          ],
+          [
+            650.3680004129437,
+            434.2697962108081
+          ],
+          [
+            619.4811018796828,
+            501.7637704324609
+          ],
+          [
+            384.749618128905,
+            469.2981064058773
+          ]
+        ],
+        "projection_max_error_px": 9.274997660648176E-05
+      },
+      "movie_pose_seconds": 1.932388424873352,
+      "world_attacker_bones_cm": {
+        "pelvis": [
+          -287.50683987504806,
+          1115.3518225025778,
+          92.62617951092346
+        ],
+        "spine_05": [
+          -295.98062975227685,
+          1113.7786849651868,
+          136.77674780086414
+        ],
+        "hand_l": [
+          -301.21317594125196,
+          1130.573522693839,
+          130.29356121770167
+        ],
+        "hand_r": [
+          -364.34546302122726,
+          1118.3193014476835,
+          114.49437414920905
+        ],
+        "foot_l": [
+          -323.49606643819703,
+          1160.8991303902947,
+          23.995543204932495
+        ],
+        "foot_r": [
+          -243.17423149426938,
+          1074.3746051509502,
+          29.10772978885578
+        ],
+        "ball_l": [
+          -335.7729407513139,
+          1151.8251572380432,
+          17.027897655003194
+        ],
+        "ball_r": [
+          -248.2283980634627,
+          1059.3524825505274,
+          23.59427478056745
+        ]
+      }
+    },
+    "flurry-release": {
+      "seconds_after_last_reaction": 0.10083333862712607,
+      "camera_before": {
+        "beat": 2,
+        "world_seconds": 12.421667314716615,
+        "location_cm": [
+          -690.0,
+          390.0,
+          440.0
+        ],
+        "rotation_deg": [
+          -23.367296842020554,
+          67.65935204000584,
+          1.7323638121584423E-15
+        ],
+        "fov_deg": 48.0,
+        "axis_side_cm": 746.1185068886087,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 48.0,
+        "charge_grade": 0.22212473633876362,
+        "charge_lens": 0.0,
+        "expected_charge_grade": 0.22212477903725947,
+        "expected_charge_lens": 0.0,
+        "seconds_since_expected_fifth_hit": 1.61887310965791,
+        "seconds_since_expected_sixth_hit": 0.11445965447505424
+      },
+      "camera_after": {
+        "beat": 2,
+        "world_seconds": 12.421667314716615,
+        "location_cm": [
+          -608.0,
+          444.0,
+          335.0
+        ],
+        "rotation_deg": [
+          -20.422088305833014,
+          76.36330221395006,
+          0.0
+        ],
+        "fov_deg": 48.0,
+        "axis_side_cm": 688.8520998317415,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 48.0,
+        "expected_location_cm": [
+          -608.0,
+          444.0,
+          335.0
+        ],
+        "expected_rotation_deg": [
+          -20.422088305833014,
+          76.36330221395006,
+          2.0640739167711956E-07
+        ],
+        "camera_sample_lag_frames": 0,
+        "framing_amount": 1.0,
+        "framing_follow": 1.0,
+        "nameplate_local_cm": [
+          120.0,
+          180.0,
+          146.0
+        ],
+        "charge_grade": 0.22212473633876362,
+        "charge_lens": 0.0,
+        "expected_charge_grade": 0.22212477903725947,
+        "expected_charge_lens": 0.0,
+        "seconds_since_expected_fifth_hit": 1.61887310965791,
+        "seconds_since_expected_sixth_hit": 0.11445965447505424
+      },
+      "attacker_projected_bone_span_px": [
+        215.52458452755172,
+        263.388018184865
+      ],
+      "guide_before": {
+        "neutral_visible": true,
+        "contact_visible": true,
+        "corners_px": [
+          [
+            537.8008772639068,
+            424.20049362634063
+          ],
+          [
+            718.2505760834412,
+            467.4408934102256
+          ],
+          [
+            680.6122655239327,
+            532.4192710741032
+          ],
+          [
+            487.5230938712807,
+            481.39154738928437
+          ]
+        ],
+        "projection_scale": 1.0
+      },
+      "guide_after": {
+        "neutral_visible": true,
+        "contact_visible": true,
+        "corners_px": [
+          [
+            436.7542751455369,
+            407.80885955991124
+          ],
+          [
+            650.3640948415265,
+            434.2417700050851
+          ],
+          [
+            619.4888522800776,
+            501.7102736975314
+          ],
+          [
+            384.84584714586026,
+            469.256887943787
+          ]
+        ],
+        "projection_scale": 1.0,
+        "predicted_corners_px": [
+          [
+            436.7542981438712,
+            407.8088338929264
+          ],
+          [
+            650.3640882201622,
+            434.2417717365556
+          ],
+          [
+            619.4888443451453,
+            501.710278227862
+          ],
+          [
+            384.84593262173587,
+            469.25686458046385
+          ]
+        ],
+        "projection_max_error_px": 8.86113433949862E-05
+      },
+      "movie_pose_seconds": 1.9949052333831787,
+      "world_attacker_bones_cm": {
+        "pelvis": [
+          -287.0379036413179,
+          1115.4869693818125,
+          92.47063802799843
+        ],
+        "spine_05": [
+          -295.97582530071656,
+          1114.4468739643958,
+          136.512258280127
+        ],
+        "hand_l": [
+          -301.9989765204481,
+          1131.1498957434248,
+          128.9986737054668
+        ],
+        "hand_r": [
+          -359.44719723303086,
+          1122.106645114804,
+          112.22333253515434
+        ],
+        "foot_l": [
+          -323.643483190216,
+          1160.605191960733,
+          24.59544250859767
+        ],
+        "foot_r": [
+          -238.98884451465756,
+          1076.583281831831,
+          30.372490818679992
+        ],
+        "ball_l": [
+          -335.7760072959584,
+          1151.822430101721,
+          17.027637732523992
+        ],
+        "ball_r": [
+          -245.47233010398492,
+          1063.6697913791136,
+          21.839429691495845
+        ]
+      }
+    },
+    "flurry-ground": {
+      "seconds_after_last_reaction": 0.20166667725425214,
+      "camera_before": {
+        "beat": 2,
+        "world_seconds": 12.52250065334374,
+        "location_cm": [
+          -690.0,
+          390.0,
+          440.0
+        ],
+        "rotation_deg": [
+          -23.367296842020554,
+          67.65935204000584,
+          1.7323638121584423E-15
+        ],
+        "fov_deg": 48.0,
+        "axis_side_cm": 746.1185068886087,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 48.0,
+        "charge_grade": 0.0,
+        "charge_lens": 0.0,
+        "expected_charge_grade": 0.0,
+        "expected_charge_lens": 0.0,
+        "seconds_since_expected_fifth_hit": 1.7197064482850362,
+        "seconds_since_expected_sixth_hit": 0.2152929931021803
+      },
+      "camera_after": {
+        "beat": 2,
+        "world_seconds": 12.52250065334374,
+        "location_cm": [
+          -640.0204069864739,
+          422.91339052110254,
+          376.0017406534117
+        ],
+        "rotation_deg": [
+          -21.732043833943216,
+          72.70084549948409,
+          0.0
+        ],
+        "fov_deg": 48.0,
+        "axis_side_cm": 711.2142176441071,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 48.0,
+        "expected_location_cm": [
+          -640.0204026421476,
+          422.9133933820004,
+          376.0017350905548
+        ],
+        "expected_rotation_deg": [
+          -21.732043671318486,
+          72.70084597257802,
+          2.0852193574877032E-07
+        ],
+        "camera_sample_lag_frames": 0,
+        "framing_amount": 0.6095072848518592,
+        "framing_follow": 1.0,
+        "nameplate_local_cm": [
+          120.0,
+          180.0,
+          146.0
+        ],
+        "charge_grade": 0.0,
+        "charge_lens": 0.0,
+        "expected_charge_grade": 0.0,
+        "expected_charge_lens": 0.0,
+        "seconds_since_expected_fifth_hit": 1.7197064482850362,
+        "seconds_since_expected_sixth_hit": 0.2152929931021803
+      },
+      "attacker_projected_bone_span_px": [
+        192.45009382800941,
+        217.84510505269967
+      ],
+      "guide_before": {
+        "neutral_visible": true,
+        "contact_visible": false,
+        "corners_px": [
+          [
+            537.8008772639068,
+            424.20049362634063
+          ],
+          [
+            718.2505760834412,
+            467.4408934102256
+          ],
+          [
+            680.6122655239327,
+            532.4192710741032
+          ],
+          [
+            487.5230938712807,
+            481.39154738928437
+          ]
+        ],
+        "projection_scale": 1.0
+      },
+      "guide_after": {
+        "neutral_visible": true,
+        "contact_visible": false,
+        "corners_px": [
+          [
+            480.5530401034929,
+            412.91886730306953
+          ],
+          [
+            680.1024822121605,
+            446.64858485114644
+          ],
+          [
+            646.0908695827943,
+            513.7095542772282
+          ],
+          [
+            429.29697606727035,
+            472.9845685789571
+          ]
+        ],
+        "projection_scale": 1.0,
+        "predicted_corners_px": [
+          [
+            480.5531504658717,
+            412.91887391562847
+          ],
+          [
+            680.1025678611641,
+            446.6485584965443
+          ],
+          [
+            646.0909569944066,
+            513.7095160805388
+          ],
+          [
+            429.2970915990604,
+            472.98454962317373
+          ]
+        ],
+        "projection_max_error_px": 0.0001170765400977313
+      },
+      "movie_pose_seconds": 2.1199381351470947,
+      "world_attacker_bones_cm": {
+        "pelvis": [
+          -282.6349342901628,
+          1117.4677212238885,
+          89.47710102165951
+        ],
+        "spine_05": [
+          -289.45465927968087,
+          1119.2247189819207,
+          134.0344262252916
+        ],
+        "hand_l": [
+          -308.1022189920662,
+          1125.5322485306622,
+          127.69933547764083
+        ],
+        "hand_r": [
+          -313.6777030341885,
+          1102.3998657034288,
+          120.46206348737434
+        ],
+        "foot_l": [
+          -323.77759226243495,
+          1160.6256609448337,
+          24.79200574328571
+        ],
+        "foot_r": [
+          -240.44738709257982,
+          1100.8782405976137,
+          32.20128267692516
+        ],
+        "ball_l": [
+          -335.77307618305053,
+          1151.8265930713576,
+          17.027246491028528
+        ],
+        "ball_r": [
+          -245.92677623495712,
+          1087.0387946467781,
+          24.451896658665397
+        ]
+      }
+    },
+    "flurry-aftermath": {
+      "seconds_after_last_reaction": 0.3520833517832216,
+      "camera_before": {
+        "beat": 2,
+        "world_seconds": 12.67291732787271,
+        "location_cm": [
+          -690.0,
+          390.0,
+          440.0
+        ],
+        "rotation_deg": [
+          -23.367296842020554,
+          67.65935204000584,
+          1.7323638121584423E-15
+        ],
+        "fov_deg": 48.0,
+        "axis_side_cm": 746.1185068886087,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 48.0,
+        "charge_grade": 0.0,
+        "charge_lens": 0.0,
+        "expected_charge_grade": 0.0,
+        "expected_charge_lens": 0.0,
+        "seconds_since_expected_fifth_hit": 1.8701231228140056,
+        "seconds_since_expected_sixth_hit": 0.36570966763114976
+      },
+      "camera_after": {
+        "beat": 2,
+        "world_seconds": 12.67291732787271,
+        "location_cm": [
+          -690.0,
+          390.0,
+          440.0
+        ],
+        "rotation_deg": [
+          -23.367296842020554,
+          67.65935204000584,
+          1.7323638121584423E-15
+        ],
+        "fov_deg": 48.0,
+        "axis_side_cm": 746.1185068886087,
+        "authored_fov_deg": 48.0,
+        "expected_fov_deg": 48.0,
+        "expected_location_cm": [
+          -690.0,
+          390.0,
+          440.0
+        ],
+        "expected_rotation_deg": [
+          -23.36729684202054,
+          67.65935204000587,
+          2.0787624975260916E-07
+        ],
+        "camera_sample_lag_frames": 0,
+        "framing_amount": 0.0,
+        "framing_follow": 1.0,
+        "nameplate_local_cm": [
+          120.0,
+          180.0,
+          146.0
+        ],
+        "charge_grade": 0.0,
+        "charge_lens": 0.0,
+        "expected_charge_grade": 0.0,
+        "expected_charge_lens": 0.0,
+        "seconds_since_expected_fifth_hit": 1.8701231228140056,
+        "seconds_since_expected_sixth_hit": 0.36570966763114976
+      },
+      "attacker_projected_bone_span_px": [
+        214.19392241528752,
+        214.19392241528752
+      ],
+      "guide_before": {
+        "neutral_visible": true,
+        "contact_visible": false,
+        "corners_px": [
+          [
+            537.8008772639068,
+            424.20049362634063
+          ],
+          [
+            718.2505760834412,
+            467.4408934102256
+          ],
+          [
+            680.6122655239327,
+            532.4192710741032
+          ],
+          [
+            487.5230938712807,
+            481.39154738928437
+          ]
+        ],
+        "projection_scale": 1.0
+      },
+      "guide_after": {
+        "neutral_visible": true,
+        "contact_visible": false,
+        "corners_px": [
+          [
+            537.8008772639068,
+            424.20049362634063
+          ],
+          [
+            718.2505760834412,
+            467.4408934102256
+          ],
+          [
+            680.6122655239327,
+            532.4192710741032
+          ],
+          [
+            487.5230938712807,
+            481.39154738928437
+          ]
+        ],
+        "projection_scale": 1.0,
+        "predicted_corners_px": [
+          [
+            537.8008577191641,
+            424.20050361805886
+          ],
+          [
+            718.2505873433533,
+            467.4408967846882
+          ],
+          [
+            680.6122544031612,
+            532.4192759073709
+          ],
+          [
+            487.52310978786363,
+            481.3915322533263
+          ]
+        ],
+        "projection_max_error_px": 2.196439933452536E-05
+      },
+      "movie_pose_seconds": 2.3064541816711426,
+      "world_attacker_bones_cm": {
+        "pelvis": [
+          -278.2338420843407,
+          1118.5106292420655,
+          96.73916059456162
+        ],
+        "spine_05": [
+          -276.7876202320668,
+          1117.973785360916,
+          142.24873947077
+        ],
+        "hand_l": [
+          -306.40629137852363,
+          1121.6675327298565,
+          135.66142579727227
+        ],
+        "hand_r": [
+          -293.8494891549132,
+          1102.3744762641604,
+          135.69106227909003
+        ],
+        "foot_l": [
+          -311.84723573212807,
+          1147.7305036420023,
+          28.315178197986597
+        ],
+        "foot_r": [
+          -242.14673367974157,
+          1112.9951398178762,
+          23.86312719945802
+        ],
+        "ball_l": [
+          -323.6421713296296,
+          1138.3230207793044,
+          20.967697227195835
+        ],
+        "ball_r": [
+          -247.0800083010781,
+          1098.7031624325098,
+          16.582389792687387
+        ]
+      }
+    }
+  },
+  "log_errors": 0
+}
