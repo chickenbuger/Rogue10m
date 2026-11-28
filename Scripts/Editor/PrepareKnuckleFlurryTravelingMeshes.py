@@ -1,4 +1,4 @@
-"""Author the open front and curved stream for the terminal Knuckle release."""
+"""Author the open fronts, curved stream and pressure wake for the terminal Knuckle release."""
 
 import math
 from pathlib import Path
@@ -12,6 +12,7 @@ MATERIAL = DISCHARGE["MATERIAL"]
 FOLDER = DISCHARGE["FOLDER"]
 FRONT = "SM_KnuckleFlurryTravelingFront"
 STREAM = "SM_KnuckleFlurryTravelingStream"
+PRESSURE = "SM_KnuckleFlurryPressureWake"
 
 # X runs down the punch. The end settles close to the floor before the residual wake.
 CENTER = (
@@ -60,6 +61,37 @@ def stream_strokes():
     )
 
 
+def pressure_shell(start, sweep, x_start, length, spread, rise, thickness, phase):
+    """A closed, tapered crescent whose turning edge sweeps ahead of its root."""
+    start = math.radians(start)
+    sweep = math.radians(sweep)
+
+    def sample(t):
+        envelope = math.sin(math.pi * t)
+        angle = start + sweep * t
+        ripple = 2.4 * math.sin(7 * angle + phase) * envelope
+        radius = 19 + spread * envelope ** .77 + ripple
+        point = (x_start + length * t + 12 * envelope,
+                 radius * math.cos(angle), rise + .64 * radius * math.sin(angle) - 10 * t)
+        broad_axis = (0, math.cos(angle), math.sin(angle))
+        width = thickness * envelope ** .64 * (1 + .13 * math.sin(10 * angle + phase))
+        return point, broad_axis, width
+
+    return sample, 24, .53
+
+
+def pressure_strokes():
+    stroke = DISCHARGE["path_stroke"]
+    return (
+        pressure_shell(-44, 165, 34, 125, 53, 9, 12.0, .29),
+        pressure_shell(161, 113, 62, 109, 52, 7, 8.4, 1.35),
+        stroke(((18, 0, 1), (41, 8, -2), (65, 23, 0), (89, 42, 7), (111, 46, 14)),
+               3.6, .41, taper=.63),
+        stroke(((29, 0, -1), (53, -9, 0), (84, -23, 10), (108, -43, 16), (128, -56, 11)),
+               2.55, 1.82, taper=.70),
+    )
+
+
 def build(unreal, name, strokes, material):
     vertices, faces, _, _ = GEOMETRY["geometry"](strokes)
     lower = [round(min(vertex[axis] for vertex in vertices), 3) for axis in range(3)]
@@ -68,8 +100,10 @@ def build(unreal, name, strokes, material):
         raise RuntimeError(f"Unexpected mesh data for {name}: {lower}, {upper}, {len(faces)}")
     if name == FRONT:
         expected = lower[0] >= -30 and upper[0] <= 31 and lower[1] < -50 and upper[1] > 45
-    else:
+    elif name == STREAM:
         expected = -8 < lower[0] <= 0 and 320 < upper[0] < 330 and -116 < lower[2] < -95 and upper[2] < 12
+    else:
+        expected = 10 < lower[0] < 30 and 155 < upper[0] < 180 and lower[1] < -60 and upper[1] > 50
     if not expected:
         raise RuntimeError(f"Unexpected forward or lateral bounds for {name}: {lower}, {upper}")
     GEOMETRY["author"](unreal, name, strokes, material)
@@ -88,7 +122,8 @@ def main():
     if not isinstance(material, unreal.Material):
         raise RuntimeError(f"Missing existing Knuckle energy material at {MATERIAL}")
     receipt = {name: build(unreal, name, strokes, material)
-               for name, strokes in ((FRONT, front_strokes()), (STREAM, stream_strokes()))}
+               for name, strokes in ((FRONT, front_strokes()), (STREAM, stream_strokes()),
+                                     (PRESSURE, pressure_strokes()))}
     unreal.log(f"KNUCKLE_FLURRY_TRAVELING_MESHES_READY {receipt}")
     return receipt
 

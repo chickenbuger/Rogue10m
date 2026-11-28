@@ -1,4 +1,4 @@
-"""Tune the Flurry's independently timed release fronts and streamer through Unreal MCP."""
+"""Tune the Flurry's traveling fronts, streamer, and pressure wake through Unreal MCP."""
 
 import json
 
@@ -12,11 +12,17 @@ SYSTEM = f"{FOLDER}/NS_KnuckleEnergy_FlurryFinisherLaunch"
 SYSTEM_REF = {"refPath": object_path(SYSTEM)}
 STREAM = f"{FOLDER}/SM_KnuckleFlurryTravelingStream"
 FRONT = f"{FOLDER}/SM_KnuckleFlurryTravelingFront"
+PRESSURE_MESH = f"{FOLDER}/SM_KnuckleFlurryPressureWake"
+STREAM_LAYER = "StormStroke"
 NEAR = "DirectionalBurst"
 MIDDLE = "JadeCurrent"
 OUTER = "TravelingFrontOuter"
+PRESSURE = "PressureWake"
 OUTER_TEMPLATE = f"{object_path(SYSTEM)}:{NEAR}"
-LAYERS = ("StormStroke", NEAR, MIDDLE, OUTER)
+PRESSURE_TEMPLATE = f"{object_path(SYSTEM)}:{STREAM_LAYER}_0"
+BASE_LAYERS = (STREAM_LAYER, NEAR, MIDDLE)
+TRAVELING_LAYERS = (*BASE_LAYERS, OUTER)
+LAYERS = (*TRAVELING_LAYERS, PRESSURE)
 BOOL = "/Script/Niagara.NiagaraBool"
 ENUM = "/Script/NiagaraEditor.NiagaraExt_StackInputData_Enum"
 SIMULATION_SPACE = {
@@ -24,6 +30,8 @@ SIMULATION_SPACE = {
     "enumName": "ENiagaraCoordinateSpace::Simulation",
     "displayName": "Simulation",
 }
+# The inherited falloff zeroes an exact zero-degree axial burst.
+NO_CONE_FALLOFF = (*CONE, "Module.Use Velocity Falloff On Cone Axis", BOOL, {"value": 0})
 
 
 def expand(scale_factor):
@@ -45,9 +53,7 @@ def wave_front(old_mesh, scale, position, pitch, yaw, roll, delay, lifetime, tin
             burst(delay, lifetime, tint)
             + [(*INITIALIZE, "UsePositionOffset", BOOL, {"value": -1}),
                (*INITIALIZE, "Position Offset Coordinate Space", ENUM, SIMULATION_SPACE),
-               (*INITIALIZE, "Position Offset", VECTOR, vector(position)),
-               # The inherited falloff zeroes an exact zero-degree axial burst.
-               (*CONE, "Module.Use Velocity Falloff On Cone Axis", BOOL, {"value": 0})]
+               (*INITIALIZE, "Position Offset", VECTOR, vector(position)), NO_CONE_FALLOFF]
             + drift((1, 0, 0), speed, 0)
             + expand(f"float3(1.0, {radial}, {radial})"))
 
@@ -56,8 +62,11 @@ def wave_front(old_mesh, scale, position, pitch, yaw, roll, delay, lifetime, tin
 # uses pow and saturate rather than the unsupported VectorVM smoothstep intrinsic.
 advance = "pow(saturate(Particles.NormalizedAge / 0.58), 0.86)"
 STREAM_SCALE = f"float3(lerp(0.23, 1.0, {advance}), lerp(0.58, 1.0, {advance}), lerp(0.19, 1.0, {advance}))"
+pressure_open = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)"
+PRESSURE_SCALE = (f"float3(lerp(0.72, 1.05, {pressure_open}), lerp(0.56, 1.0, {pressure_open}), "
+                  f"lerp(0.62, 1.0, {pressure_open}))")
 TUNING = {
-    "StormStroke": (
+    STREAM_LAYER: (
         object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherStream"),
         mesh_properties((1.02, 1.24, 1.04), asset=STREAM),
         burst(.008, .157, (.81, 1.43, 3.98, .78))
@@ -69,6 +78,12 @@ TUNING = {
                        .017, .095, (7.55, 3.70, .82, .91), 340, initial_radius=.56),
     OUTER: wave_front("SM_KnuckleFlurryTravelingFront", (1.05, 1.90, 1.92), (151, 5, -4), -9, 5, 21,
                       .033, .098, (6.70, 2.72, .45, .86), 390, initial_radius=.56),
+    PRESSURE: (
+        object_path(STREAM),
+        mesh_properties((1.0, 1.0, 1.0), asset=PRESSURE_MESH),
+        burst(.019, .140, (.57, 1.27, 3.24, .64))
+        + [NO_CONE_FALLOFF] + drift((1, 0, 0), 250, 0) + expand(PRESSURE_SCALE),
+    ),
 }
 
 
@@ -104,41 +119,44 @@ def main():
     if client.tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset",
                                  "tool_name": "IsPIERunning", "arguments": {}}, "pie-active") is not False:
         raise RuntimeError("Use an idle, isolated authoring editor")
-    for mesh in (STREAM, FRONT):
+    for mesh in (STREAM, FRONT, PRESSURE_MESH):
         if not asset_tool(client, "exists", {"path": mesh}, f"exists-{mesh.rsplit('/', 1)[-1]}"):
             raise RuntimeError(f"Author and save the new mesh first: {mesh}")
 
     current = emitters(client, "initial-emitters")
-    if set(current) not in (set(LAYERS[:-1]), set(LAYERS)):
+    allowed_layouts = (set(BASE_LAYERS), set(TRAVELING_LAYERS), set(LAYERS))
+    if set(current) not in allowed_layouts:
         raise RuntimeError(f"Unexpected final Flurry emitter set: {list(current)}")
     verify_layout(client, current, current)
 
-    overrides = {layer: {"FacingMode": "Default"} for layer in (NEAR, MIDDLE, OUTER)}
-    if OUTER not in current:
+    overrides = {layer: {"FacingMode": "Default"} for layer in (NEAR, MIDDLE, OUTER, PRESSURE)}
+    preflight = {"before": {}, "after": {}}
+    for layer, source, template in ((OUTER, NEAR, OUTER_TEMPLATE), (PRESSURE, STREAM_LAYER, PRESSURE_TEMPLATE)):
+        if layer in current:
+            continue
         if args.verify_only:
-            raise RuntimeError(f"Missing independently timed emitter {OUTER}")
-        # Tune the near front before taking its mesh-ready stack as the outer template.
-        first = update_layers(client, SYSTEM, {NEAR: TUNING[NEAR]}, verify_only=False,
-                              renderer_overrides=overrides)
-        client.niagara("AddEmitter", {"system": SYSTEM_REF, "templateEmitter": {"refPath": OUTER_TEMPLATE},
-                                     "emitterName": OUTER}, "add-traveling-front-outer")
-    else:
-        first = None
+            raise RuntimeError(f"Missing independently timed emitter {layer}")
+        # The added emitter inherits a mesh-ready and already tuned source stack.
+        source_report = update_layers(client, SYSTEM, {source: TUNING[source]}, verify_only=False,
+                                      renderer_overrides=overrides)
+        for state in preflight:
+            preflight[state].update(source_report[state])
+        client.niagara("AddEmitter", {"system": SYSTEM_REF, "templateEmitter": {"refPath": template},
+                                     "emitterName": layer}, f"add-{layer}")
 
     final = emitters(client, "traveling-front-emitters")
     if set(final) != set(LAYERS):
-        raise RuntimeError(f"Expected one streamer and three independent fronts, got {list(final)}")
+        raise RuntimeError(f"Expected a streamer, three independent fronts and a pressure wake, got {list(final)}")
     verify_layout(client, final, LAYERS)
-    layers = TUNING if first is None else {name: row for name, row in TUNING.items() if name != NEAR}
+    layers = {name: row for name, row in TUNING.items() if name not in preflight["after"]}
     report = update_layers(client, SYSTEM, layers, verify_only=args.verify_only, renderer_overrides=overrides)
-    if first is not None:
-        report["before"].update(first["before"])
-        report["after"].update(first["after"])
+    for state in preflight:
+        report[state].update(preflight[state])
     report.update(emitters=list(final.values()), compile=compile_state(client, SYSTEM))
     if not args.verify_only and not asset_tool(client, "save_assets", {"asset_paths": [SYSTEM]}, "save-system"):
         raise RuntimeError(f"Failed to save {SYSTEM}")
     args.report.write_text(json.dumps({SYSTEM: report}, indent=2) + "\n", encoding="utf-8")
-    print(f"KNUCKLE_FLURRY_FINISHER_NIAGARA_READY fronts=3 report={args.report}")
+    print(f"KNUCKLE_FLURRY_FINISHER_NIAGARA_READY fronts=3 pressure_wakes=1 report={args.report}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,342 @@
+{
+  "baseline": "3be1b7e71746b656d13978fe8b70e199f64a2c15",
+  "candidate_run": "FlurryPressure72",
+  "reference": "https://www.youtube.com/watch?v=AoS3bivvFNQ&t=7s",
+  "mesh": {
+    "path": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake",
+    "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume",
+    "vertices": 488,
+    "triangles": 960,
+    "min_cm": [
+      18.0,
+      -71.072,
+      -40.929
+    ],
+    "max_cm": [
+      171.0,
+      77.823,
+      51.038
+    ]
+  },
+  "niagara": {
+    "compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "renderer": {
+      "FacingMode": "Default"
+    },
+    "settings": {
+      "Spawn Count": {
+        "struct": {
+          "refPath": "/Script/Niagara.NiagaraInt32"
+        },
+        "value": {
+          "value": 1
+        }
+      },
+      "Spawn Time": {
+        "struct": {
+          "refPath": "/Script/Niagara.NiagaraFloat"
+        },
+        "value": {
+          "value": 0.01899999938905239
+        }
+      },
+      "Lifetime Min": {
+        "struct": {
+          "refPath": "/Script/Niagara.NiagaraFloat"
+        },
+        "value": {
+          "value": 0.14000000059604645
+        }
+      },
+      "Lifetime Max": {
+        "struct": {
+          "refPath": "/Script/Niagara.NiagaraFloat"
+        },
+        "value": {
+          "value": 0.14000000059604645
+        }
+      },
+      "Color": {
+        "struct": {
+          "refPath": "/Script/CoreUObject.LinearColor"
+        },
+        "value": {
+          "r": 0.5699999928474426,
+          "g": 1.2699999809265137,
+          "b": 3.240000009536743,
+          "a": 0.6399999856948853
+        }
+      },
+      "Module.Use Velocity Falloff On Cone Axis": {
+        "struct": {
+          "refPath": "/Script/Niagara.NiagaraBool"
+        },
+        "value": {
+          "value": 0
+        }
+      },
+      "Cone Axis": {
+        "struct": {
+          "refPath": "/Script/CoreUObject.Vector3f"
+        },
+        "value": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "Velocity Strength": {
+        "struct": {
+          "refPath": "/Script/Niagara.NiagaraFloat"
+        },
+        "value": {
+          "value": 250
+        }
+      },
+      "Cone Angle": {
+        "struct": {
+          "refPath": "/Script/Niagara.NiagaraFloat"
+        },
+        "value": {
+          "value": 0
+        }
+      },
+      "Initial Mesh Scale": {
+        "struct": {
+          "refPath": "/Script/CoreUObject.Vector3f"
+        },
+        "value": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "Scale Factor": {
+        "struct": {
+          "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_HlslExpression"
+        },
+        "value": {
+          "hlslExpression": "float3(lerp(0.72, 1.05, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)), lerp(0.56, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)), lerp(0.62, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)))"
+        }
+      }
+    },
+    "emitters": [
+      "DirectionalBurst",
+      "JadeCurrent",
+      "StormStroke",
+      "TravelingFrontOuter",
+      "PressureWake"
+    ]
+  },
+  "review": {
+    "input": "programmatic K and G press and release through the PIE PlayerController input path",
+    "captures": 18,
+    "fixed_fps": 60,
+    "range_cm": [
+      165.0,
+      88.0
+    ],
+    "pressure_cache": [
+      {
+        "frame": "flurry-release-onset",
+        "last_reaction_age_seconds": 0.01666666753590107,
+        "emitter": {
+          "position_sample_count": 0,
+          "live_particle_count": 0,
+          "particle_ages_seconds": [],
+          "positions_world_cm": [],
+          "axial_positions_from_launch_cm": [],
+          "particle_scales": []
+        }
+      },
+      {
+        "frame": "flurry-contact",
+        "last_reaction_age_seconds": 0.050416669313563034,
+        "emitter": {
+          "position_sample_count": 1,
+          "live_particle_count": 1,
+          "particle_ages_seconds": [
+            0.0315166674554348
+          ],
+          "positions_world_cm": [
+            [
+              -371.1994043440417,
+              1112.7765904474727,
+              117.89381089899473
+            ]
+          ],
+          "axial_positions_from_launch_cm": [
+            6.460916949182715
+          ],
+          "particle_scales": [
+            [
+              0.8800169229507446,
+              0.7733559608459473,
+              0.8042619824409485
+            ]
+          ]
+        }
+      },
+      {
+        "frame": "flurry-release",
+        "last_reaction_age_seconds": 0.10083333862712607,
+        "emitter": {
+          "position_sample_count": 1,
+          "live_particle_count": 1,
+          "particle_ages_seconds": [
+            0.08193333446979523
+          ],
+          "positions_world_cm": [
+            [
+              -381.53482079022086,
+              1112.7765904931764,
+              117.89381141458763
+            ]
+          ],
+          "axial_positions_from_launch_cm": [
+            16.79633339536189
+          ],
+          "particle_scales": [
+            [
+              1.0372262001037598,
+              0.982968270778656,
+              0.9852907657623291
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "start_hub": {
+    "input": "Production-route programmatic input",
+    "cases": 18,
+    "captures": 69,
+    "observations": [
+      "KNUCKLE_FINISHER_AFTERMATH case=7 miss=0 anchor=sixth_damage frame=1349 elapsed=0.200000 active_sites=5 filament_triangles=168",
+      "KNUCKLE_FINISHER_RELEASE case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "KNUCKLE_FINISHER_GROUND_HAZE case=7 miss=0 peak_sites=5 first_after_sixth=0.083333 remaining=0",
+      "KNUCKLE_FINISHER_GROUND_FILAMENTS case=7 miss=0 remaining_indices=0",
+      "KNUCKLE_FINISHER_AFTERMATH case=17 miss=1 anchor=last_launch frame=3464 elapsed=0.200000 active_sites=0 filament_triangles=0",
+      "KNUCKLE_FINISHER_RELEASE case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "KNUCKLE_FINISHER_GROUND_HAZE case=17 miss=1 peak_sites=0 first_after_sixth=-1.000000 remaining=0",
+      "KNUCKLE_FINISHER_GROUND_FILAMENTS case=17 miss=1 remaining_indices=0"
+    ],
+    "rear_blue_color_mask": {
+      "CropPx": {
+        "Left": 465,
+        "Top": 335,
+        "Right": 685,
+        "Bottom": 515
+      },
+      "RgbMask": {
+        "MinimumBlue": 120,
+        "BlueMinusRed": 16,
+        "BlueMinusGreen": 6
+      },
+      "Sample": "Unmodified 1280x720 rear-camera captures at 50ms after final launch",
+      "Cases": {
+        "hit": {
+          "Baseline": {
+            "BluePixels": 201,
+            "WidthPixels": 100,
+            "HeightPixels": 104,
+            "CountedFrom": "Two or more qualifying pixels per extremity column or row",
+            "ColumnExtremes": [
+              554,
+              653
+            ],
+            "Sha256": "A6F175E542DF9BA9DF677AC72C02DBEF9C477B00F71B39A12465ADEF158CB43A"
+          },
+          "Candidate": {
+            "BluePixels": 1301,
+            "WidthPixels": 111,
+            "HeightPixels": 104,
+            "CountedFrom": "Two or more qualifying pixels per extremity column or row",
+            "ColumnExtremes": [
+              543,
+              653
+            ],
+            "Sha256": "C4AF5B6F44F7B730C06C735D1C943C73A7EF1072FA3E2328407EAE504FE35668"
+          },
+          "VisibleBlueCountRatio": 6.473,
+          "WidthDelta": 11
+        },
+        "miss": {
+          "Baseline": {
+            "BluePixels": 520,
+            "WidthPixels": 121,
+            "HeightPixels": 111,
+            "CountedFrom": "Two or more qualifying pixels per extremity column or row",
+            "ColumnExtremes": [
+              533,
+              653
+            ],
+            "Sha256": "D7F5A1CEBF1641E7F8C8BA64F517DE98DBEDA3669E64169C295BE17B2348025E"
+          },
+          "Candidate": {
+            "BluePixels": 2251,
+            "WidthPixels": 140,
+            "HeightPixels": 111,
+            "CountedFrom": "Two or more qualifying pixels per extremity column or row",
+            "ColumnExtremes": [
+              514,
+              653
+            ],
+            "Sha256": "9E958D5206E43CBF9D84ED059E63DFED583CE1073F59E2BE153E2F6942F44CF1"
+          },
+          "VisibleBlueCountRatio": 4.329,
+          "WidthDelta": 19
+        }
+      }
+    },
+    "hit_times_from_acceptance_seconds": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "baseline_timing_match": true,
+    "right_wrist_world_cm_at_sixth_damage": [
+      189.163,
+      -2007.075,
+      2013.937
+    ],
+    "right_wrist_deltas_by_damage_frame_cm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "geometry": [
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+      "state": "Success",
+      "errors": 0
+    }
+  ],
+  "log_errors": {
+    "knuckle-finisher-pressure-wake72/asset.log": 0,
+    "knuckle-finisher-pressure-wake72/review.log": 0,
+    "FlurryPressure72/engine.log": 0,
+    "flurry-pressure-wake-72/engine.log": 0
+  }
+}

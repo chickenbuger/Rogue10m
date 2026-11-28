@@ -4165,3 +4165,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 열린 원호와 완만하게 굽는 줄기 메시를 제작했다. 세 원호가 다른 위치에서 시차를 두고 열리며 후방에서는 어깨 바깥으로 드러나도록 조율했다.
 - **검증** SkillReview 18장, StartHub 입력 18건·69장, 지오메트리 자동화 3건을 통과했다. 각 원호의 전진과 확대, 여섯 피해 시점과 165×88cm 범위를 확인했다.
 - **상태** 에디터 자산 저장 및 새 세션에서 실제 명중과 빗나감 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-traveling-fronts.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-traveling-fronts.md)
+
+### Sprint#72-1 — 백열난무 청백색 방출의 후방 가독성
+
+- **목표** 후방 카메라에서도 마지막 주먹 앞의 청백색 기운이 금빛 원호 안쪽에서 읽히게 한다.
+- **변경** 진행 방향을 감으며 열리는 청백색 입체 곡선과 Niagara 메시 이미터를 추가했다.
+- **검증** 17·50·101ms, StartHub 명중과 빗나감, 여섯 피해 시각, 165×88cm를 대조했다. SkillReview 18장, StartHub 18건·69장과 전투 기하 3건을 통과했다.
+- **상태** 에디터 저장과 새 세션의 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-pressure-wake.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-pressure-wake.md)
