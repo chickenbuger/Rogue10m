@@ -4011,3 +4011,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 권투 파생 시퀀스 2개와 공격 데이터 2개에 22cm 및 34cm 전진을 연결했다. SkillReview에서 사각형, 부채꼴, 원형, 투사체 경로를 바닥에 채우고 실제 공간 판정의 예정 시각에 강조한다.
 - **검증** UE 5.8 Editor 빌드와 TechniqueMotion 자동화 9건을 통과했다. StartHub 3인칭 프로그램 입력 17건과 720p 캡처 59장을 검증했다. SkillReview 스테이션 72개를 다시 열어 공격 70개의 사거리 도형과 판정 강조를 확인하고 720p 화면 6장을 확인했다.
 - **상태** 전진과 공격 범위 구현, 에셋 저장 및 렌더링 검증 완료. [전진 설계](../Feature/architect/2026-11-28_knuckle-combo-step.md) · [전진 결과](../Feature/doc/2026-11-28_knuckle-combo-step.md) · [공격 범위 설계](../Feature/architect/2026-11-28_skill-review-attack-ranges.md) · [공격 범위 결과](../Feature/doc/2026-11-28_skill-review-attack-ranges.md)
+
+### Sprint#50-1 — 너클 명중 지면 파편
+
+- **목표** 흙먼지와 기운 아래에서 구별되는 입체 파편을 세 권투 기술의 실제 명중에 연결한다.
+- **변경** 연환권은 낮은 파편, 붕권은 넓고 높은 파편, 백열난무는 마지막 명중의 3단계 파편을 구현했다. 정적 지면 검사와 48개 인스턴스 풀을 사용한다.
+- **검증** UE 5.8 빌드와 새 SkillReview의 세 기술 및 화면 5장, StartHub 3인칭 전투 17건과 720p 화면 59장을 확인했다. 빗나감과 벽 조건의 파편 생성은 0회였다.
+- **상태** 공격 데이터 저장 및 렌더링 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-ground-debris.md) · [결과](../Feature/doc/2026-11-28_knuckle-ground-debris.md)

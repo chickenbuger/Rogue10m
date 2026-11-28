@@ -66,6 +66,15 @@ enum class ERogue10mAttackHitMode : uint8
 };
 
 UENUM(BlueprintType)
+enum class ERogue10mGroundDebrisStyle : uint8
+{
+	None,
+	Low,
+	Burst,
+	Finisher
+};
+
+UENUM(BlueprintType)
 enum class ERogue10mSkillTreeNodeType : uint8
 {
 	ActiveTechnique UMETA(DisplayName="공격 무공"),
@@ -318,6 +327,10 @@ public:
 	/** Pose trails, range outlines and confirmed-hit sparks for third-person Knuckle and GreatSword attacks. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Melee")
 	bool bEnableMeleeReadabilityVfx = true;
+
+	/** Ground fragments on the first confirmed Knuckle hit, or on the confirmed final hit for Finisher. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Melee")
+	ERogue10mGroundDebrisStyle GroundDebrisStyle = ERogue10mGroundDebrisStyle::None;
 
 	/** 공격 동작이 시작될 때 손 소켓에 재생할 UE 5.8 Niagara Cue입니다. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara")

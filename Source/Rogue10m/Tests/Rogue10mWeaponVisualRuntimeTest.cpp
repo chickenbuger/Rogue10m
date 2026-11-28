@@ -12,6 +12,7 @@
 #include "CollisionQueryParams.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Containers/Ticker.h"
@@ -232,6 +233,10 @@ private:
  }
  bool IsMeleeMotionCase() const {return !bSwordTechniqueAudit&&bMeleeVfxRun&&(Index==0||Index==5||Index==10||Index==12);}
  bool IsKnuckleVolumeCase() const {return bKnuckleVolumeAudit&&((Index>=5&&Index<=7)||Index==KnuckleVolumeMissIndex);}
+ bool IsKnuckleGroundDebrisCase() const
+ {
+  return bKnuckleComboStepAudit&&(IsKnuckleVolumeCase()||IsKnuckleStepWallCase()||IsKnuckleStepForwardMiss());
+ }
  bool CanCheckRenderedLaunches() const {return !bMeleeVfxLogicOnly&&FApp::CanEverRender();}
  void SendTechniqueKey(bool bPressed)
  {
@@ -305,6 +310,14 @@ private:
  void BaselineVfx()
  {
   if(bMeleeVfxRun){CaseContactLaunchStart=Character->GetCombatComponent()->GetContactLaunchEffectSpawnCount();}
+  if(IsKnuckleGroundDebrisCase())
+  {
+   const auto* Vfx=Character->FindComponentByClass<URogue10mMeleeVfxComponent>();
+   CaseGroundDebrisStart=Vfx?Vfx->GetGroundDebrisSpawnCount():0;
+   CaseGroundDebrisSpawnTime=-1.;
+   PeakGroundDebrisCount=0;
+   PeakGroundDebrisInstances=0;
+  }
   if(!IsVfxCase()&&!(IsKnuckleVolumeCase()&&CanCheckRenderedLaunches())){return;}
   VfxExcluded.Reset();VfxObservations.Reset();FirstImpactComponent.Reset();bFirstImpactObserved=false;
   const auto* Skill=Skills[Index].Get();
@@ -1695,10 +1708,83 @@ private:
   UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_STEP RESULT case=%d skill=%s forward_cm=%.6f peak_cm=%.6f first_damage_s=%.6f end_overlap=%d wall=%d wall_clearance_cm=%.6f"),
    Index,*Skill.GetName(),FinalTravel,KnuckleStepPeakTravel,KnuckleStepFirstDamageTime,bEndOverlap,bWall,bWall?KnuckleStepWallGapCm-FinalTravel:-1.);
  }
+ const UInstancedStaticMeshComponent* FindKnuckleGroundDebrisMesh() const
+ {
+  TInlineComponentArray<UInstancedStaticMeshComponent*> Meshes(Character.Get());
+  for(const auto* Mesh:Meshes)
+  {
+   if(Mesh->GetName().StartsWith(TEXT("KnuckleGroundDebris"))){return Mesh;}
+  }
+  return nullptr;
+ }
+ int32 CountDrawnKnuckleGroundFragments(const UInstancedStaticMeshComponent& Mesh)
+ {
+  int32 Drawn=0;
+  for(int32 InstanceIndex=0;InstanceIndex<Mesh.GetInstanceCount();++InstanceIndex)
+  {
+   FTransform Instance;
+   const bool bValid=Mesh.GetInstanceTransform(InstanceIndex,Instance,true)&&!Instance.ContainsNaN();
+   Check(bValid,TEXT("knuckle_ground_debris_requires_finite_world_instances"));
+   if(bValid&&Instance.GetScale3D().GetMin()>1.e-4){++Drawn;}
+  }
+  return Drawn;
+ }
+ void ObserveKnuckleGroundDebris(const URogue10mMeleeVfxComponent& Vfx,double Now,double Damage)
+ {
+  const int32 Active=Vfx.GetActiveGroundDebrisCount();
+  Check(Active>=0&&Active<=48,TEXT("knuckle_ground_debris_exceeds_instance_budget"));
+  const int32 Bursts=Vfx.GetGroundDebrisSpawnCount()-CaseGroundDebrisStart;
+  if(Bursts<=0){return;}
+  if(CaseGroundDebrisSpawnTime<0.)
+  {
+   CaseGroundDebrisSpawnTime=Vfx.GetLastGroundDebrisSpawnTime();
+   const int32 ExpectedPulse=Index==7?6:1;
+   Check(Bursts==1&&!IsMeleeMissCase()&&PulseCount==ExpectedPulse&&Damage>.01,
+    TEXT("knuckle_ground_debris_requires_confirmed_single_or_final_damage"));
+   Check(CaseGroundDebrisSpawnTime>=Accepted&&FMath::IsNearlyEqual(CaseGroundDebrisSpawnTime,Now,1.e-3),
+    TEXT("knuckle_ground_debris_spawn_clock_differs_from_current_contact"));
+   UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_GROUND_DEBRIS CONTACT case=%d pulse=%d elapsed_s=%.6f queued=%d"),
+    Index,PulseCount,CaseGroundDebrisSpawnTime-Accepted,Active);
+  }
+  PeakGroundDebrisCount=FMath::Max(PeakGroundDebrisCount,Active);
+  if(CanCheckRenderedLaunches())
+  {
+   const auto* Mesh=FindKnuckleGroundDebrisMesh();
+   const int32 Instances=Mesh?CountDrawnKnuckleGroundFragments(*Mesh):0;
+   if(Instances>0&&PeakGroundDebrisInstances==0)
+   {
+    Check(Mesh->IsRegistered()&&Mesh->IsVisible()&&Mesh->GetStaticMesh()&&Mesh->GetInstanceCount()==48
+     &&Mesh->GetCollisionEnabled()==ECollisionEnabled::NoCollision,
+     TEXT("knuckle_ground_debris_requires_visible_noncolliding_world_instances"));
+   }
+   Check(Instances<=48,TEXT("knuckle_ground_debris_rendered_instances_exceed_budget"));
+   PeakGroundDebrisInstances=FMath::Max(PeakGroundDebrisInstances,Instances);
+  }
+ }
+ void CheckKnuckleGroundDebrisRecovery(const URogue10mMeleeVfxComponent& Vfx)
+ {
+  const int32 ExpectedBursts=IsMeleeMissCase()?0:1;
+  const int32 Bursts=Vfx.GetGroundDebrisSpawnCount()-CaseGroundDebrisStart;
+  const int32 Active=Vfx.GetActiveGroundDebrisCount();
+  Check(Bursts==ExpectedBursts&&((CaseGroundDebrisSpawnTime>=0.)==(ExpectedBursts>0)),
+   TEXT("knuckle_ground_debris_expected_one_confirmed_burst_or_none_on_miss"));
+  Check(ExpectedBursts==0||PeakGroundDebrisCount>0,TEXT("knuckle_ground_debris_queue_missing_after_confirmed_contact"));
+  Check(Active==0,TEXT("knuckle_ground_debris_queue_did_not_expire_by_recovery"));
+  if(CanCheckRenderedLaunches())
+  {
+   const auto* Mesh=FindKnuckleGroundDebrisMesh();
+   Check(ExpectedBursts==0||PeakGroundDebrisInstances>0,TEXT("knuckle_ground_debris_world_instances_never_drawn"));
+   Check(!Mesh||(!Mesh->IsVisible()&&CountDrawnKnuckleGroundFragments(*Mesh)==0),
+    TEXT("knuckle_ground_debris_world_instances_did_not_clear"));
+  }
+  UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_GROUND_DEBRIS RESULT case=%d bursts=%d peak_queued=%d peak_drawn=%d remaining=%d"),
+   Index,Bursts,PeakGroundDebrisCount,PeakGroundDebrisInstances,Active);
+ }
  bool ObserveMeleeVfx(const URogue10mAttackSkillData& Skill, double Now, double Damage)
  {
   auto* Vfx=Character->FindComponentByClass<URogue10mMeleeVfxComponent>();
   if(!Vfx){return false;}
+  if(IsKnuckleGroundDebrisCase()){ObserveKnuckleGroundDebris(*Vfx,Now,Damage);}
   TInlineComponentArray<UProceduralMeshComponent*> Meshes(Character.Get());
   UProceduralMeshComponent* CueMesh=nullptr;
   for(auto* Mesh:Meshes)
@@ -1769,6 +1855,7 @@ private:
   const auto* Vfx=Character->FindComponentByClass<URogue10mMeleeVfxComponent>();
   Check(Vfx!=nullptr,TEXT("accepted_action_did_not_create_production_vfx"));
   if(!Vfx){return;}
+  if(IsKnuckleGroundDebrisCase()){CheckKnuckleGroundDebrisRecovery(*Vfx);}
   Check(bSawMeleeTrail&&bSawMeleeRange,TEXT("motion_trail_or_query_outline_missing"));
   Check(bSawMeleeImpact!=IsMeleeMissCase(),TEXT("confirmed_hit_marker_missing_or_miss_marker_present"));
   if(IsMeleeMotionCase()){Check(bMotionCaptured,TEXT("representative_visible_motion_capture_missing"));}
@@ -2224,6 +2311,8 @@ private:
   if(Accepted>=0&&!Playing&&Now-Accepted>Expected+.7&&!C->IsWeaponChangeBlocked())
   {
    if(bCapturePending){return;}
+   // The last wave can land and settle slightly after the montage finishes.
+   if(IsKnuckleGroundDebrisCase()&&CaseGroundDebrisSpawnTime>=0.&&Now-CaseGroundDebrisSpawnTime<.52){return;}
    if(IsVfxCase()&&!bVfxTimedOut&&(!bAcceptanceRequested||!bImpactResidualRequested)){return;}
    const int32 Wanted=IsMeleeMissCase()?0:Skill->HitMode==ERogue10mAttackHitMode::Single?1:Skill->HitCount;
    Check(PulseCount==Wanted,TEXT("actual_damage_count_mismatch"));Check(MontageSamples>5,TEXT("montage_instance_not_playing_enough_samples"));
@@ -2416,6 +2505,8 @@ private:
  FString KnuckleStepRows;
   bool bSawKnuckleGroundWake=false,bSawKnuckleHandGather=false;
  uint32 CaseContactLaunchStart=0;
+ int32 CaseGroundDebrisStart=0,PeakGroundDebrisCount=0,PeakGroundDebrisInstances=0;
+ double CaseGroundDebrisSpawnTime=-1.;
  int32 CasePresentationTier=INDEX_NONE,FirstTrailMeshFrame=INDEX_NONE,TrailTrianglesThisFrame=0;
  ERogue10mAttackInputSlot CaseSlot=ERogue10mAttackInputSlot::Primary;
  int32 Index=0,Frame=0,Failures=0,Uses=0,PulseCount=0,MontageSamples=0,CompletedCaptures=0;double CaseStartedAt=0,Pressed=0,Accepted=-1,Expected=0,PreviousHealth=0,OldDelta=1./60.,CaptureRequestedAt=0,RenderedHandMaxTravelCm=0;

@@ -1,0 +1,35 @@
+{
+  "mesh": "/Game/StarterContent/Props/SM_Rock.SM_Rock",
+  "source": "Epic Starter Content from current project",
+  "mesh_half_extent_cm": [
+    92.06376647949219,
+    116.99427795410156,
+    144.54376220703125
+  ],
+  "material_slots": [
+    "/Game/StarterContent/Props/Materials/M_Rock.M_Rock"
+  ],
+  "changed": 3,
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "skills": [
+    {
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "name": "연환권",
+      "style": "<Rogue10mGroundDebrisStyle.LOW: 1>",
+      "hits": 1
+    },
+    {
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "name": "붕권",
+      "style": "<Rogue10mGroundDebrisStyle.BURST: 2>",
+      "hits": 1
+    },
+    {
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "name": "백열난무",
+      "style": "<Rogue10mGroundDebrisStyle.FINISHER: 3>",
+      "hits": 6
+    }
+  ],
+  "triangles_lod0": 1228
+}

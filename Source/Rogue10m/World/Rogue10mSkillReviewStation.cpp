@@ -522,7 +522,8 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 		}
 	}
 	Effect->Activate(true);
-	const bool bShowFlurryAccents = RangeVfx && FindRangeLaunch()
+	const bool bHasContactPresentation = RangeVfx && FindRangeLaunch();
+	const bool bShowFlurryAccents = bHasContactPresentation
 		&& RangeAttackData->HitMode != ERogue10mAttackHitMode::Single && RangeAttackData->HitCount > 1;
 	if (bShowFlurryAccents
 		&& Cue.System == RangeAttackData->ContactLaunchEffect && CueIndex + 3 == PhaseCues.Num() - 1
@@ -536,6 +537,24 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 	{
 		const FVector Feet = PreviewMeshComponent->GetComponentLocation();
 		RangeVfx->ShowGroundWake(Feet, Effect->GetForwardVector(), Feet.Z, RangeAttackData->AttackRange);
+	}
+	if (bHasContactPresentation && RangeAttackData->bEnableAttackEffects
+		&& RangeAttackData->InputSlot == ERogue10mAttackInputSlot::Primary
+		&& RangeAttackData->GroundDebrisStyle != ERogue10mGroundDebrisStyle::None
+		&& Cue.System == RangeAttackData->ImpactEffect)
+	{
+		const int32 Pulse = RangeAttackData->GroundDebrisStyle != ERogue10mGroundDebrisStyle::Finisher ? 1
+			: RangeAttackData->AuthoredContactTimes.IsEmpty() ? GetAttackPulseCount(*RangeAttackData)
+			: RangeAttackData->AuthoredContactTimes.Num();
+		// Generated contact cues have a bare first phase and numbered follow-ups. FName ignores case.
+		const FName Phase = Pulse == 1 ? FName(TEXT("Impact")) : FName(*FString::Printf(TEXT("Impact%02d"), Pulse));
+		if (Cue.Phase == Phase && PhaseCues.IndexOfByPredicate([&Cue](const FRogue10mSkillReviewCue& Other)
+			{ return Other.Phase == Cue.Phase && Other.System == Cue.System; }) == CueIndex)
+		{
+			const FVector Feet = PreviewMeshComponent->GetComponentLocation();
+			RangeVfx->ShowGroundDebris(Effect->GetComponentLocation(), Effect->GetForwardVector(), Feet.Z,
+				RangeAttackData->GroundDebrisStyle);
+		}
 	}
 	++CueActivationCount;
 	++CueActivationCounts[CueIndex];

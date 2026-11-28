@@ -1,0 +1,16 @@
+Build: UE 5.8 development editor
+Programmatic 60 Hz StartHub third-person tests
+[2026.11.28-09.22.44:232][222]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS CONTACT case=5 pulse=1 elapsed_s=0.116667 queued=7
+[2026.11.28-09.22.44:771][264]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS RESULT case=5 bursts=1 peak_queued=7 peak_drawn=7 remaining=0
+[2026.11.28-09.22.45:555][346]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS CONTACT case=6 pulse=1 elapsed_s=0.116667 queued=18
+[2026.11.28-09.22.46:077][388]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS RESULT case=6 bursts=1 peak_queued=18 peak_drawn=18 remaining=0
+[2026.11.28-09.22.47:710][566]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS CONTACT case=7 pulse=6 elapsed_s=1.483333 queued=18
+[2026.11.28-09.22.47:956][602]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS RESULT case=7 bursts=1 peak_queued=18 peak_drawn=18 remaining=0
+[2026.11.28-09.23.01:532][243]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS RESULT case=14 bursts=0 peak_queued=0 peak_drawn=0 remaining=0
+[2026.11.28-09.23.02:723][367]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS RESULT case=15 bursts=0 peak_queued=0 peak_drawn=0 remaining=0
+[2026.11.28-09.23.03:965][491]LogRogue10m: Display: KNUCKLE_GROUND_DEBRIS RESULT case=16 bursts=0 peak_queued=0 peak_drawn=0 remaining=0
+[2026.11.28-09.22.44:771][264]LogRogue10m: Display: KNUCKLE_STEP RESULT case=5 skill=DA_Attack_Knuckle_Primary01 forward_cm=22.000000 peak_cm=22.000000 first_damage_s=0.116667 end_overlap=1 wall=0 wall_clearance_cm=-1.000000
+[2026.11.28-09.22.46:077][388]LogRogue10m: Display: KNUCKLE_STEP RESULT case=6 skill=DA_Attack_Knuckle_Primary02 forward_cm=34.000000 peak_cm=34.000000 first_damage_s=0.116667 end_overlap=1 wall=0 wall_clearance_cm=-1.000000
+[2026.11.28-09.23.02:722][367]LogRogue10m: Display: KNUCKLE_STEP RESULT case=15 skill=DA_Attack_Knuckle_Primary02 forward_cm=7.240546 peak_cm=7.240546 first_damage_s=-1.000000 end_overlap=1 wall=1 wall_clearance_cm=0.759454
+[2026.11.28-09.23.03:964][491]LogRogue10m: Display: KNUCKLE_STEP RESULT case=16 skill=DA_Attack_Knuckle_Primary02 forward_cm=34.000000 peak_cm=34.000000 first_damage_s=-1.000000 end_overlap=0 wall=0 wall_clearance_cm=-1.000000
+RESULT=MELEE_VFX_PASSED completed=17 failures=0 completed_captures=59

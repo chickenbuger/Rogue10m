@@ -2227,15 +2227,29 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 	{
 		MeleeVfx->ShowImpact(MeleeImpact->Location, MeleeImpact->Normal, Execution.MeleeVfxTier, bSwordVfx,
 			HasContactLaunchEffect(SkillData) && SkillData.ImpactEffect != nullptr);
+		const bool bKnuckleContact = UsesKnuckleContactPresentation(SkillData, Execution.AcceptedWeaponType);
+		const ERogue10mGroundDebrisStyle DebrisStyle = SkillData.GroundDebrisStyle;
+		const bool bShowGroundDebris = bKnuckleContact && !Execution.bConfirmedKnuckleDebrisSent
+			&& DebrisStyle != ERogue10mGroundDebrisStyle::None
+			&& (DebrisStyle != ERogue10mGroundDebrisStyle::Finisher || PulseIndex == AllowedHits);
 		const int32 FinalPulse = FMath::Clamp(SkillData.HitCount, 1, 64);
-		if (!Execution.bConfirmedKnuckleWakeSent && UsesKnuckleContactPresentation(SkillData, Execution.AcceptedWeaponType)
-			&& SkillData.HitMode != ERogue10mAttackHitMode::Single && FinalPulse > 1 && PulseIndex == FinalPulse)
+		const bool bShowGroundWake = bKnuckleContact && !Execution.bConfirmedKnuckleWakeSent
+			&& SkillData.HitMode != ERogue10mAttackHitMode::Single && FinalPulse > 1 && PulseIndex == FinalPulse;
+		if (bShowGroundDebris || bShowGroundWake)
 		{
 			const UCapsuleComponent* Capsule = Character->GetCapsuleComponent();
 			const FVector Feet = Capsule->GetComponentLocation() - FVector::UpVector * Capsule->GetScaledCapsuleHalfHeight();
-			const float RangeScale = FMath::Clamp(Execution.IdentityEffect.RangeMultiplier, 1.0f, 2.0f);
-			MeleeVfx->ShowGroundWake(Feet, DamageDirection, Feet.Z, SkillData.AttackRange * RangeScale);
-			Execution.bConfirmedKnuckleWakeSent = true;
+			if (bShowGroundDebris)
+			{
+				Execution.bConfirmedKnuckleDebrisSent = true;
+				MeleeVfx->ShowGroundDebris(MeleeImpact->Location, DamageDirection, Feet.Z, DebrisStyle);
+			}
+			if (bShowGroundWake)
+			{
+				const float RangeScale = FMath::Clamp(Execution.IdentityEffect.RangeMultiplier, 1.0f, 2.0f);
+				MeleeVfx->ShowGroundWake(Feet, DamageDirection, Feet.Z, SkillData.AttackRange * RangeScale);
+				Execution.bConfirmedKnuckleWakeSent = true;
+			}
 		}
 	}
 	SpawnImpactEffect(SkillData, TargetActor, bBrawlerPresentation, MeleeImpact.IsSet() ? &MeleeImpact.GetValue() : nullptr);

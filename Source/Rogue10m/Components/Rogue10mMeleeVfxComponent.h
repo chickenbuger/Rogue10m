@@ -6,10 +6,13 @@
 
 class UAnimInstance;
 class UAnimMontage;
+class UInstancedStaticMeshComponent;
 class UMaterialInterface;
 class UProceduralMeshComponent;
 class USkeletalMeshComponent;
+class UStaticMesh;
 class UStaticMeshComponent;
+enum class ERogue10mGroundDebrisStyle : uint8;
 
 /** Short, world-space presentation of melee motion, query range and confirmed impact. */
 UCLASS(ClassGroup=(Rogue10m))
@@ -33,6 +36,7 @@ public:
 	void HideReviewRangePulse();
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
 	void ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double AttackReachCm);
+	void ShowGroundDebris(const FVector& Contact, const FVector& AttackForward, double FallbackFeetZ, ERogue10mGroundDebrisStyle Style);
 	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0);
 	void EndHandGather(uint32 ExecutionId);
 
@@ -43,6 +47,9 @@ public:
 	TOptional<FVector> GetLastImpactPoint(double EarliestTime = -1.0) const;
 	const TArray<FVector>* GetLastRangeOutline(double EarliestTime = -1.0) const;
 	int32 GetLastPresentationTier() const;
+	int32 GetActiveGroundDebrisCount() const { return GroundFragments.Num(); }
+	int32 GetGroundDebrisSpawnCount() const { return GroundDebrisSpawnCount; }
+	double GetLastGroundDebrisSpawnTime() const { return LastGroundDebrisSpawnTime; }
 #endif
 
 protected:
@@ -125,17 +132,35 @@ private:
 		double Time = 0.0;
 	};
 
+	struct FGroundFragment
+	{
+		FVector Start = FVector::ZeroVector;
+		FVector Landing = FVector::ZeroVector;
+		FVector SpinAxis = FVector::UpVector;
+		FQuat StartRotation = FQuat::Identity;
+		double SpawnTime = 0.0;
+		double FlightTime = 0.0;
+		double Apex = 0.0;
+		double Spin = 0.0;
+		double Scale = 1.0;
+	};
+
 	bool EnsureMesh();
+	bool EnsureGroundDebrisMesh();
 	void SampleTrails(double Now);
 	static void AddTrailSample(FTrailTrack& Track, FTrailSample Sample, double MinimumSpeed);
 	void DrawCues(double Now);
 	void DrawGroundWakes(double Now, const FVector& Origin);
+	void DrawGroundDebris(double Now);
 
 	UPROPERTY(EditDefaultsOnly, Category="Rogue10m|Visual")
 	TObjectPtr<UMaterialInterface> CueMaterial;
 
 	UPROPERTY(EditDefaultsOnly, Category="Rogue10m|Visual")
 	TObjectPtr<UMaterialInterface> GroundScorchMaterial;
+
+	UPROPERTY(EditDefaultsOnly, Category="Rogue10m|Visual")
+	TObjectPtr<UStaticMesh> GroundDebrisMesh;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UProceduralMeshComponent> CueMesh;
@@ -146,12 +171,21 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UProceduralMeshComponent> GroundScorchMesh;
 
+	UPROPERTY(Transient)
+	TObjectPtr<UInstancedStaticMeshComponent> GroundDebrisInstances;
+
 	TArray<FTrail> Trails;
 	TArray<FRangeCue> Ranges;
 	TArray<FImpactCue> Impacts;
 	TArray<FGroundWake> GroundWakes;
+	TArray<FGroundFragment> GroundFragments;
+	TArray<FTransform> GroundDebrisTransforms;
 	TWeakObjectPtr<USkeletalMeshComponent> GatheringHands;
 	double GatherStart = 0.0;
 	double GatherEnd = 0.0;
 	uint32 GatheringExecutionId = 0;
+#if !UE_BUILD_SHIPPING
+	int32 GroundDebrisSpawnCount = 0;
+	double LastGroundDebrisSpawnTime = -1.0;
+#endif
 };

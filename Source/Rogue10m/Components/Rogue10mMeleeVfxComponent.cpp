@@ -4,15 +4,18 @@
 #include "Animation/AnimMontage.h"
 #include "Camera/PlayerCameraManager.h"
 #include "CollisionQueryParams.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "Engine/HitResult.h"
+#include "Engine/StaticMesh.h"
 #include "GameFramework/Actor.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
 #include "Math/RandomStream.h"
 #include "ProceduralMeshComponent.h"
+#include "Rogue10mAttackSkillData.h"
 #include "Rogue10mMeleeVfxGeometry.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -20,6 +23,7 @@ namespace
 {
 constexpr TCHAR MaterialPath[] = TEXT("/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability");
 constexpr TCHAR GroundScorchMaterialPath[] = TEXT("/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_KnuckleGroundScorch.M_KnuckleGroundScorch");
+constexpr TCHAR GroundDebrisMeshPath[] = TEXT("/Game/StarterContent/Props/SM_Rock.SM_Rock");
 constexpr int32 MaxTrails = 4;
 constexpr int32 MaxSamplesPerTrack = 24;
 constexpr int32 MaxRanges = 4;
@@ -38,6 +42,35 @@ constexpr double GroundScorchDuration = 0.82;
 constexpr double GroundWakeDelay = 0.018;
 constexpr double GroundSurfaceDeviationCm = 5.0;
 constexpr double EmphasizedRangeDuration = 0.60;
+constexpr int32 MaxGroundFragments = 48;
+constexpr double GroundFragmentSettleSeconds = 0.060;
+constexpr double GroundFragmentMaxStepCm = 24.0;
+
+struct FGroundDebrisProfile
+{
+	int32 Count = 0;
+	int32 Waves = 1;
+	FVector2D Diameter;
+	FVector2D Apex;
+	FVector2D Distance;
+	FVector2D FlightTime;
+	float FanHalfAngle = 0.0f;
+};
+
+FGroundDebrisProfile GetGroundDebrisProfile(ERogue10mGroundDebrisStyle Style)
+{
+	switch (Style)
+	{
+	case ERogue10mGroundDebrisStyle::Low:
+		return {7, 1, {10.0, 17.0}, {12.0, 28.0}, {45.0, 105.0}, {0.215, 0.290}, 78.0f};
+	case ERogue10mGroundDebrisStyle::Burst:
+		return {11, 1, {11.0, 20.0}, {24.0, 56.0}, {65.0, 145.0}, {0.255, 0.345}, 112.0f};
+	case ERogue10mGroundDebrisStyle::Finisher:
+		return {18, 3, {12.0, 23.0}, {27.0, 68.0}, {55.0, 155.0}, {0.265, 0.385}, 155.0f};
+	default:
+		return {};
+	}
+}
 
 struct FGroundWakeSurfacePoint
 {
@@ -252,8 +285,10 @@ URogue10mMeleeVfxComponent::URogue10mMeleeVfxComponent()
 
 	static ConstructorHelpers::FObjectFinderOptional<UMaterialInterface> Material(MaterialPath, LOAD_NoWarn);
 	static ConstructorHelpers::FObjectFinderOptional<UMaterialInterface> ScorchMaterial(GroundScorchMaterialPath, LOAD_NoWarn);
+	static ConstructorHelpers::FObjectFinderOptional<UStaticMesh> DebrisMesh(GroundDebrisMeshPath, LOAD_NoWarn);
 	CueMaterial = Material.Get();
 	GroundScorchMaterial = ScorchMaterial.Get();
+	GroundDebrisMesh = DebrisMesh.Get();
 }
 
 bool URogue10mMeleeVfxComponent::EnsureMesh()
@@ -1057,10 +1092,165 @@ void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVe
 	SetComponentTickEnabled(true);
 }
 
+bool URogue10mMeleeVfxComponent::EnsureGroundDebrisMesh()
+{
+	if (GroundDebrisInstances)
+	{
+		return true;
+	}
+	if (!GroundDebrisMesh || !GetOwner())
+	{
+		return false;
+	}
+
+	GroundDebrisInstances = NewObject<UInstancedStaticMeshComponent>(GetOwner(), TEXT("KnuckleGroundDebris"), RF_Transient);
+	GroundDebrisInstances->SetMobility(EComponentMobility::Movable);
+	GroundDebrisInstances->SetStaticMesh(GroundDebrisMesh);
+	GroundDebrisInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	GroundDebrisInstances->SetGenerateOverlapEvents(false);
+	GroundDebrisInstances->SetCanEverAffectNavigation(false);
+	GroundDebrisInstances->SetCastShadow(false);
+	GroundDebrisInstances->SetReceivesDecals(false);
+	GroundDebrisInstances->SetWorldLocation(GetOwner()->GetActorLocation());
+	GroundDebrisInstances->SetVisibility(false);
+	GroundDebrisTransforms.Init(FTransform(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector), MaxGroundFragments);
+	GroundDebrisInstances->AddInstances(GroundDebrisTransforms, false, false, false);
+	GroundDebrisInstances->RegisterComponent();
+	return true;
+}
+
+void URogue10mMeleeVfxComponent::ShowGroundDebris(const FVector& Contact, const FVector& AttackForward,
+	double FallbackFeetZ, ERogue10mGroundDebrisStyle Style)
+{
+	const UWorld* World = GetWorld();
+	const FVector Direction = AttackForward.GetSafeNormal2D();
+	const FGroundDebrisProfile Profile = GetGroundDebrisProfile(Style);
+	if (Profile.Count == 0 || !World || World->GetNetMode() == NM_DedicatedServer || !GroundDebrisMesh
+		|| Contact.ContainsNaN() || Direction.ContainsNaN() || Direction.IsNearlyZero() || !FMath::IsFinite(FallbackFeetZ))
+	{
+		return;
+	}
+
+	const FBox Bounds = GroundDebrisMesh->GetBoundingBox();
+	const double MeshDiameter = Bounds.GetSize().GetMax();
+	if (!FMath::IsFinite(MeshDiameter) || MeshDiameter < UE_SMALL_NUMBER)
+	{
+		return;
+	}
+	const FCollisionQueryParams Query(SCENE_QUERY_STAT(Rogue10mKnuckleGroundDebris), false, GetOwner());
+	const FCollisionObjectQueryParams StaticObjects(ECC_WorldStatic);
+	const auto GroundAt = [World, &Query, &StaticObjects](const FVector& Point, double SurfaceZ) -> TOptional<FVector>
+	{
+		const FVector Center(Point.X, Point.Y, SurfaceZ);
+		FHitResult Hit;
+		if (World->LineTraceSingleByObjectType(Hit, Center + FVector::UpVector * 46.0,
+			Center - FVector::UpVector * 56.0, StaticObjects, Query) && Hit.ImpactNormal.Z >= 0.55)
+		{
+			return Hit.ImpactPoint;
+		}
+		return {};
+	};
+	const auto FloorUnderContact = GroundAt(Contact, FallbackFeetZ);
+	if (!FloorUnderContact)
+	{
+		return;
+	}
+
+	const double Now = World->GetTimeSeconds();
+	FRandomStream Random(static_cast<int32>(HashCombine(GetTypeHash(Contact), GetTypeHash(Direction))));
+	const auto InRange = [&Random](const FVector2D& Range) { return FMath::Lerp(Range.X, Range.Y, Random.GetFraction()); };
+	TArray<FGroundFragment, TInlineAllocator<18>> Burst;
+	const int32 FragmentsPerWave = FMath::DivideAndRoundUp(Profile.Count, Profile.Waves);
+	for (int32 Wave = 0; Wave < Profile.Waves; ++Wave)
+	{
+		// Release the finisher in separate groups along the existing ground wake.
+		const auto EmitterFloor = GroundAt(*FloorUnderContact + Direction * (90.0 * Wave), FloorUnderContact->Z);
+		if (!EmitterFloor || FMath::Abs(EmitterFloor->Z - FloorUnderContact->Z) > GroundFragmentMaxStepCm)
+		{
+			break;
+		}
+		for (int32 Index = 0; Index < FragmentsPerWave; ++Index)
+		{
+			const float Fraction = (Index + Random.FRandRange(0.15f, 0.85f)) / FragmentsPerWave;
+			const float Yaw = FMath::Lerp(-Profile.FanHalfAngle, Profile.FanHalfAngle, Fraction);
+			const FVector Outward = Direction.RotateAngleAxis(Yaw, FVector::UpVector);
+			const auto Start = GroundAt(*EmitterFloor + Outward * Random.FRandRange(9.0f, 23.0f), EmitterFloor->Z);
+			if (!Start || FMath::Abs(Start->Z - EmitterFloor->Z) > GroundFragmentMaxStepCm)
+			{
+				continue;
+			}
+			const auto Landing = GroundAt(*Start + Outward * InRange(Profile.Distance), Start->Z);
+			if (!Landing || FMath::Abs(Landing->Z - Start->Z) > GroundFragmentMaxStepCm
+				|| World->LineTraceTestByObjectType(*Start + FVector::UpVector * 18.0,
+					*Landing + FVector::UpVector * 18.0, StaticObjects, Query))
+			{
+				continue;
+			}
+			const double Diameter = InRange(Profile.Diameter);
+			const FVector CenterLift = FVector::UpVector * (0.30 * Diameter);
+			const double BeginAt = Now + 0.004 + Wave * 0.021 + Random.FRandRange(0.0f, 0.006f);
+			const FQuat StartRotation = FRotator(Random.FRandRange(-45.0f, 45.0f), Random.FRandRange(-180.0f, 180.0f),
+				Random.FRandRange(-45.0f, 45.0f)).Quaternion();
+			Burst.Add({*Start + CenterLift, *Landing + CenterLift, Random.VRand(), StartRotation, BeginAt,
+				InRange(Profile.FlightTime), InRange(Profile.Apex), Random.FRandRange(9.0f, 22.0f), Diameter / MeshDiameter});
+		}
+	}
+	if (Burst.IsEmpty() || !EnsureGroundDebrisMesh())
+	{
+		return;
+	}
+	const int32 Excess = GroundFragments.Num() + Burst.Num() - MaxGroundFragments;
+	if (Excess > 0)
+	{
+		GroundFragments.RemoveAt(0, Excess, EAllowShrinking::No);
+	}
+	GroundFragments.Append(MoveTemp(Burst));
+#if !UE_BUILD_SHIPPING
+	++GroundDebrisSpawnCount;
+	LastGroundDebrisSpawnTime = Now;
+#endif
+	SetComponentTickEnabled(true);
+}
+
+void URogue10mMeleeVfxComponent::DrawGroundDebris(double Now)
+{
+	if (!GroundDebrisInstances || (GroundFragments.IsEmpty() && !GroundDebrisInstances->IsVisible()))
+	{
+		return;
+	}
+	GroundFragments.RemoveAll([Now](const FGroundFragment& Fragment)
+	{
+		return Now >= Fragment.SpawnTime + Fragment.FlightTime + GroundFragmentSettleSeconds;
+	});
+
+	const FTransform Hidden(FQuat::Identity, GroundDebrisInstances->GetComponentLocation(), FVector::ZeroVector);
+	GroundDebrisTransforms.Init(Hidden, MaxGroundFragments);
+	const FVector PivotOffset = GroundDebrisMesh->GetBoundingBox().GetCenter();
+	for (int32 Index = 0; Index < GroundFragments.Num(); ++Index)
+	{
+		const FGroundFragment& Fragment = GroundFragments[Index];
+		const double Age = Now - Fragment.SpawnTime;
+		if (Age < 0.0)
+		{
+			continue;
+		}
+		const double Flight = FMath::Min(1.0, Age / Fragment.FlightTime);
+		const double Settle = FMath::Clamp((Age - Fragment.FlightTime) / GroundFragmentSettleSeconds, 0.0, 1.0);
+		const double Height = Fragment.Apex * (4.0 * Flight * (1.0 - Flight) + 0.4 * Settle * (1.0 - Settle));
+		const FVector Position = FMath::Lerp(Fragment.Start, Fragment.Landing, Flight) + FVector::UpVector * Height;
+		const double Scale = Fragment.Scale * (1.0 - Settle * Settle);
+		const double SpinTime = Fragment.FlightTime * Flight + Settle * GroundFragmentSettleSeconds * 0.25;
+		const FQuat Rotation = FQuat(Fragment.SpinAxis, Fragment.Spin * SpinTime) * Fragment.StartRotation;
+		GroundDebrisTransforms[Index] = FTransform(Rotation, Position - Rotation.RotateVector(PivotOffset * Scale), FVector(Scale));
+	}
+	GroundDebrisInstances->BatchUpdateInstancesTransforms(0, GroundDebrisTransforms, true, true, false);
+	GroundDebrisInstances->SetVisibility(!GroundFragments.IsEmpty());
+}
+
 void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-	if (!CueMesh || !GetOwner() || !GetWorld())
+	if ((!CueMesh && !GroundDebrisInstances) || !GetOwner() || !GetWorld())
 	{
 		SetComponentTickEnabled(false);
 		return;
@@ -1078,8 +1268,13 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 	{
 		EndHandGather(0);
 	}
-	DrawCues(Now);
-	if (Trails.IsEmpty() && Ranges.IsEmpty() && Impacts.IsEmpty() && GroundWakes.IsEmpty() && !GatheringHands.IsValid())
+	if (CueMesh)
+	{
+		DrawCues(Now);
+	}
+	DrawGroundDebris(Now);
+	if (Trails.IsEmpty() && Ranges.IsEmpty() && Impacts.IsEmpty() && GroundWakes.IsEmpty()
+		&& GroundFragments.IsEmpty() && !GatheringHands.IsValid())
 	{
 		SetComponentTickEnabled(false);
 	}
@@ -1102,6 +1297,11 @@ void URogue10mMeleeVfxComponent::EndPlay(const EEndPlayReason::Type EndPlayReaso
 	{
 		GroundScorchMesh->DestroyComponent();
 		GroundScorchMesh = nullptr;
+	}
+	if (GroundDebrisInstances)
+	{
+		GroundDebrisInstances->DestroyComponent();
+		GroundDebrisInstances = nullptr;
 	}
 	Super::EndPlay(EndPlayReason);
 }

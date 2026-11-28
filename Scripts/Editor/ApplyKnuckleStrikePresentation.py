@@ -111,6 +111,27 @@ def configure_combo_steps(skills):
     return changed
 
 
+def configure_ground_debris(skills):
+    """Set only the three owned boxing attack profiles and save edited data assets."""
+    get = BOXING["get"]
+    assets = unreal.EditorAssetLibrary
+    changed = 0
+    styles = (unreal.Rogue10mGroundDebrisStyle.LOW, unreal.Rogue10mGroundDebrisStyle.BURST,
+              unreal.Rogue10mGroundDebrisStyle.FINISHER)
+    for index, (skill, style) in enumerate(zip(skills, styles, strict=True), start=1):
+        hits = 6 if index == 3 else 1
+        if (not skill.get_name().endswith(f"_Primary{index:02d}") or int(get(skill, "hit_count")) != hits
+                or not get(skill, "impact_effect")):
+            raise RuntimeError(f"Unexpected boxing impact binding on {skill.get_path_name()}")
+        if get(skill, "ground_debris_style") == style:
+            continue
+        skill.set_editor_property("ground_debris_style", style)
+        if get(skill, "ground_debris_style") != style or not assets.save_loaded_asset(skill, only_if_is_dirty=False):
+            raise RuntimeError(f"Could not save ground debris on {skill.get_path_name()}")
+        changed += 1
+    return changed
+
+
 def compose_combo_feet(samples, timing, step):
     first_contact = timing["montage_seconds"][0]
     world_feet = {}
@@ -186,6 +207,7 @@ def main():
     for skill in step_skills:
         if not assets.save_loaded_asset(skill, only_if_is_dirty=False):
             raise RuntimeError(f"Could not save grounded combo step on {path(skill)}")
+    configure_ground_debris(skills)
     ENERGY["main"]()
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps({"foot_pose_space": "Skeletal mesh component space, centimeters",
