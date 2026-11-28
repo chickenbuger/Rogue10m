@@ -1,0 +1,235 @@
+{
+  "passed": true,
+  "base_commit": "18e31b206a10eab2b3c16866ef0832a65a1e4c69",
+  "gold_mask_srgb": "R>=217, G>=196, 0<=R-G<=46, G-B>=10",
+  "practice_camera": {
+    "clean_outside_at_83ms": {
+      "live_left_of_attacker": {
+        "rect_xyxy_px": [
+          388,
+          395,
+          440,
+          457
+        ],
+        "baseline": {
+          "count": 1118,
+          "bounds_xyxy": [
+            403,
+            409,
+            439,
+            456
+          ],
+          "width_px": 37
+        },
+        "candidate": {
+          "count": 1194,
+          "bounds_xyxy": [
+            403,
+            409,
+            439,
+            456
+          ],
+          "width_px": 37
+        }
+      },
+      "live_right_of_attacker": {
+        "rect_xyxy_px": [
+          495,
+          394,
+          622,
+          469
+        ],
+        "baseline": {
+          "count": 2049,
+          "bounds_xyxy": [
+            495,
+            403,
+            576,
+            468
+          ],
+          "width_px": 82
+        },
+        "candidate": {
+          "count": 2675,
+          "bounds_xyxy": [
+            495,
+            402,
+            590,
+            468
+          ],
+          "width_px": 96
+        }
+      }
+    },
+    "matched_fields": [
+      "skill",
+      "frame",
+      "actual_sim_age_s",
+      "target_overlap",
+      "damage_pulses",
+      "active_launch_asset",
+      "release_world_x",
+      "release_world_y",
+      "release_world_z",
+      "forward_x",
+      "forward_y",
+      "forward_z",
+      "aim100_world_x",
+      "aim100_world_y",
+      "aim100_world_z",
+      "release_screen_x",
+      "release_screen_y",
+      "aim100_screen_x",
+      "aim100_screen_y",
+      "viewport_width",
+      "viewport_height"
+    ],
+    "observations": {
+      "5": {
+        "skill": "DA_Attack_Knuckle_Primary01",
+        "frame": "997",
+        "actual_sim_age_s": "0.083333",
+        "target_overlap": "1",
+        "damage_pulses": "1",
+        "active_launch_asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabLaunch.NS_KnuckleEnergy_JabLaunch",
+        "release_world_x": "84.698205",
+        "release_world_y": "-2077.315173",
+        "release_world_z": "2026.896947",
+        "forward_x": "0.989726",
+        "forward_y": "0.142974",
+        "forward_z": "0.000000",
+        "aim100_world_x": "183.670846",
+        "aim100_world_y": "-2063.017753",
+        "aim100_world_z": "2026.896947",
+        "release_screen_x": "439.149323",
+        "release_screen_y": "414.236786",
+        "aim100_screen_x": "498.331329",
+        "aim100_screen_y": "385.612061",
+        "viewport_width": "1280",
+        "viewport_height": "720"
+      },
+      "17": {
+        "skill": "DA_Attack_Knuckle_Primary01",
+        "frame": "3347",
+        "actual_sim_age_s": "0.083333",
+        "target_overlap": "0",
+        "damage_pulses": "0",
+        "active_launch_asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabLaunch.NS_KnuckleEnergy_JabLaunch",
+        "release_world_x": "345.202383",
+        "release_world_y": "-2058.596330",
+        "release_world_z": "2026.896947",
+        "forward_x": "0.989726",
+        "forward_y": "0.142974",
+        "forward_z": "0.000000",
+        "aim100_world_x": "444.175025",
+        "aim100_world_y": "-2044.298909",
+        "aim100_world_z": "2026.896947",
+        "release_screen_x": "435.004333",
+        "release_screen_y": "416.826996",
+        "aim100_screen_x": "495.321411",
+        "aim100_screen_y": "387.154816",
+        "viewport_width": "1280",
+        "viewport_height": "720"
+      }
+    },
+    "excluded_first_hit": {
+      "case": 5,
+      "frame": 997,
+      "reason": "Both images show Preparing Shaders while the rock material compiles for instancing.",
+      "baseline_sha256": "61251525e2fedb78ee578e4b376e466e6248048686df0552525c69ef071072d8",
+      "candidate_sha256": "018213ec083b4128a5f6fd6401f300b821c70cc527569f22fe1c062bffce093f"
+    }
+  },
+  "review_camera": {
+    "at_67ms": {
+      "side_distal": {
+        "rect_xyxy_px": [
+          758,
+          277,
+          1050,
+          486
+        ],
+        "baseline": {
+          "count": 17755,
+          "bounds_xyxy": [
+            758,
+            330,
+            1007,
+            471
+          ],
+          "width_px": 250
+        },
+        "candidate": {
+          "count": 20984,
+          "bounds_xyxy": [
+            758,
+            319,
+            997,
+            483
+          ],
+          "width_px": 240
+        }
+      }
+    },
+    "matched_fields": [
+      "map",
+      "beats",
+      "camera_samples",
+      "saved_shots",
+      "range_toggle",
+      "pair",
+      "screenshots except particle sim_cache"
+    ],
+    "requested_captures": 18
+  },
+  "starthub_qa": [
+    {
+      "label": "KnuckleJabView93Base",
+      "cases": 19,
+      "captures": 73,
+      "unreal_log_errors": 0,
+      "outside_damage": 0,
+      "outside_impact": 0,
+      "outside_launches": 1,
+      "developer_material_warning_count": 1
+    },
+    {
+      "label": "KnuckleJabView93Test",
+      "cases": 19,
+      "captures": 73,
+      "unreal_log_errors": 0,
+      "outside_damage": 0,
+      "outside_impact": 0,
+      "outside_launches": 1,
+      "developer_material_warning_count": 1
+    }
+  ],
+  "niagara": {
+    "author_compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "cold_compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "changed": [
+      "StormStroke.Meshes[0].scale.y"
+    ],
+    "scale_before": {
+      "x": 1.05,
+      "y": 1.14,
+      "z": 1
+    },
+    "scale_after": {
+      "x": 1.05,
+      "y": 1.62,
+      "z": 1
+    },
+    "editor_log_errors": 0,
+    "skill_review_log_errors": 0,
+    "launch_sha256": "116787be95b2d30e2f6f11f66c2b0d1cea3a3bdc67cd5fae033e9611abdac206"
+  }
+}

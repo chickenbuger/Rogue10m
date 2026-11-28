@@ -77,7 +77,7 @@ TUNING = {
     LAUNCH: {
         "StormStroke": (
             object_path(f"{FOLDER}/SM_KnuckleStrikeArc"),
-            mesh_properties((1.05, 1.14, 1.0), asset=DISCHARGE),
+            mesh_properties((1.05, 1.62, 1.0), asset=DISCHARGE),
             planned_inputs(.016, (.122, .146), (5.50, 3.30, .91, .78))
             + drift((1, 0, .0), 95, 7)
             + [(*SCALE, "Initial Mesh Scale", VECTOR, vector((1, 1, 1))),

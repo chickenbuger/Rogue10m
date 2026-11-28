@@ -4312,3 +4312,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 방출 Niagara의 두 이미터에서 수명과 알파를 보정하고 성장 시간을 초 단위로 고정했다. 통합 리뷰의 재생 검증에서 마지막 명중 전용 Niagara를 Data Asset 기준으로 확인한다.
 - **검증** 50ms의 파동 폭이 일치했고 168ms에는 두 이미터의 입자가 각 1개 보였다. SkillReview 18장·403프레임, StartHub 18건·69장, 전투 지오메트리 3건을 확인했다. 통합 맵 72개 스테이션·190개 VFX 큐와 70개 공격 범위를 통과했다.
 - **상태** Unreal 저작, 새 세션의 Niagara 컴파일과 실제 D3D11 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-air-handoff.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-air-handoff.md)
+
+### Sprint#93-1 — 기본 3인칭에서 보이는 연환권의 금빛 방출
+
+- **목표** 낮게 뻗는 금빛이 공격자와 상대 옆으로 드러나도록 한다.
+- **변경** 기존 발사 Niagara 입체 메시의 로컬 가로 배율을 1.14→1.62로 조정했다.
+- **검증** StartHub 19건·73장, SkillReview 18장. 같은 후방 범위 밖 83ms의 오른쪽 구역에서 금빛 분류 픽셀이 2,049→2,675개였다. 첫 명중 사진은 셰이더 준비 표시 때문에 수치 비교에서 제외했다.
+- **상태** Unreal 저작, 새 세션의 Niagara 컴파일과 실제 D3D11 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-jab-rear-readability.md) · [결과](../Feature/doc/2026-11-29_knuckle-jab-rear-readability.md)
