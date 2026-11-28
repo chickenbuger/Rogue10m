@@ -1,0 +1,880 @@
+{
+  "toolset": "NiagaraToolsets.NiagaraToolset_System",
+  "mesh": {
+    "asset": "SM_KnuckleJabDischarge",
+    "strands": 9,
+    "vertices": 1226,
+    "triangles": 2416,
+    "local_bounds_min_cm": [
+      -8,
+      -43.71,
+      -64.4
+    ],
+    "local_bounds_max_cm": [
+      220,
+      45.1,
+      2
+    ]
+  },
+  "systems": {
+    "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabLaunch": {
+      "compile": {
+        "status": "UpToDate",
+        "errors": 0,
+        "warnings": 0
+      },
+      "changed_emitter_values": {
+        "StormStroke": {
+          "mesh": {
+            "meshParameterBinding": {
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              }
+            },
+            "lODMode": "LODLevel",
+            "lODLevelBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODBiasBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODLevel": 0,
+            "lODBias": 0,
+            "lODDistanceFactor": 1,
+            "bUseLODRange": false,
+            "lODRange": {
+              "x": 0,
+              "y": 8
+            },
+            "mesh": {
+              "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleJabDischarge.SM_KnuckleJabDischarge"
+            },
+            "scale": {
+              "x": 1.05,
+              "y": 1.14,
+              "z": 1
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "pivotOffset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "pivotOffsetSpace": "Mesh"
+          },
+          "inputs": {
+            "Spawn Time": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.01600000075995922
+              }
+            },
+            "Lifetime Min": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.12200000137090683
+              }
+            },
+            "Lifetime Max": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.1459999978542328
+              }
+            },
+            "Color": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.LinearColor"
+              },
+              "value": {
+                "r": 5.5,
+                "g": 3.299999952316284,
+                "b": 0.9100000262260437,
+                "a": 0.7799999713897705
+              }
+            },
+            "Cone Axis": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              },
+              "value": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "Velocity Strength": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 95
+              }
+            },
+            "Cone Angle": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 7
+              }
+            },
+            "Initial Mesh Scale": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              },
+              "value": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              }
+            },
+            "Scale Factor": {
+              "struct": {
+                "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_HlslExpression"
+              },
+              "value": {
+                "hlslExpression": "float3(lerp(0.26, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.66), 2.15)), lerp(0.62, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.66), 2.15)), lerp(0.44, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.66), 2.15)))"
+              }
+            }
+          }
+        },
+        "JadeCurrent": {
+          "mesh": {
+            "meshParameterBinding": {
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              }
+            },
+            "lODMode": "LODLevel",
+            "lODLevelBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODBiasBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODLevel": 0,
+            "lODBias": 0,
+            "lODDistanceFactor": 1,
+            "bUseLODRange": false,
+            "lODRange": {
+              "x": 0,
+              "y": 8
+            },
+            "mesh": {
+              "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStrikeCoil.SM_KnuckleStrikeCoil"
+            },
+            "scale": {
+              "x": 0.9,
+              "y": 1.1,
+              "z": 0.66
+            },
+            "rotation": {
+              "pitch": -15,
+              "yaw": 0,
+              "roll": 0
+            },
+            "pivotOffset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "pivotOffsetSpace": "Mesh"
+          },
+          "inputs": {
+            "Spawn Time": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.012000000104308128
+              }
+            },
+            "Lifetime Min": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.03500000014901161
+              }
+            },
+            "Lifetime Max": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.052000001072883606
+              }
+            },
+            "Color": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.LinearColor"
+              },
+              "value": {
+                "r": 2.049999952316284,
+                "g": 0.9599999785423279,
+                "b": 0.23999999463558197,
+                "a": 0.3799999952316284
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabImpact": {
+      "compile": {
+        "status": "UpToDate",
+        "errors": 0,
+        "warnings": 0
+      },
+      "changed_emitter_values": {
+        "JadeSeal": {
+          "mesh": {
+            "meshParameterBinding": {
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              }
+            },
+            "lODMode": "LODLevel",
+            "lODLevelBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODBiasBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODLevel": 0,
+            "lODBias": 0,
+            "lODDistanceFactor": 1,
+            "bUseLODRange": false,
+            "lODRange": {
+              "x": 0,
+              "y": 8
+            },
+            "mesh": {
+              "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleStrikeCoil.SM_KnuckleStrikeCoil"
+            },
+            "scale": {
+              "x": 1.22,
+              "y": 2.15,
+              "z": 1.1
+            },
+            "rotation": {
+              "pitch": -25,
+              "yaw": 0,
+              "roll": 0
+            },
+            "pivotOffset": {
+              "x": 0,
+              "y": 0,
+              "z": -58
+            },
+            "pivotOffsetSpace": "Local"
+          },
+          "inputs": {
+            "Spawn Time": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.024000000208616257
+              }
+            },
+            "Lifetime Min": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.09399999678134918
+              }
+            },
+            "Lifetime Max": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.1289999932050705
+              }
+            },
+            "Color": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.LinearColor"
+              },
+              "value": {
+                "r": 3.5799999237060547,
+                "g": 1.7400000095367432,
+                "b": 0.27000001072883606,
+                "a": 0.5199999809265137
+              }
+            }
+          }
+        },
+        "ImpactHaze": {
+          "mesh": {
+            "meshParameterBinding": {
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              }
+            },
+            "lODMode": "LODLevel",
+            "lODLevelBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODBiasBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODLevel": 0,
+            "lODBias": 0,
+            "lODDistanceFactor": 1,
+            "bUseLODRange": false,
+            "lODRange": {
+              "x": 0,
+              "y": 8
+            },
+            "mesh": {
+              "refPath": "/Engine/BasicShapes/Sphere.Sphere"
+            },
+            "scale": {
+              "x": 1.8,
+              "y": 1.29,
+              "z": 0.72
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "pivotOffset": {
+              "x": 44,
+              "y": -63,
+              "z": -107
+            },
+            "pivotOffsetSpace": "Local"
+          },
+          "inputs": {
+            "Spawn Count": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraInt32"
+              },
+              "value": {
+                "value": 5
+              }
+            },
+            "Spawn Time": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.019999999552965164
+              }
+            },
+            "Lifetime Min": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.18000000715255737
+              }
+            },
+            "Lifetime Max": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.23100000619888306
+              }
+            },
+            "Color": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.LinearColor"
+              },
+              "value": {
+                "r": 0.3700000047683716,
+                "g": 0.27000001072883606,
+                "b": 0.1550000011920929,
+                "a": 0.9900000095367432
+              }
+            },
+            "Cone Axis": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              },
+              "value": {
+                "x": 0.9399999976158142,
+                "y": -0.3400000035762787,
+                "z": 0.07999999821186066
+              }
+            }
+          }
+        },
+        "GroundDustNear": {
+          "mesh": {
+            "meshParameterBinding": {
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              }
+            },
+            "lODMode": "LODLevel",
+            "lODLevelBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODBiasBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODLevel": 0,
+            "lODBias": 0,
+            "lODDistanceFactor": 1,
+            "bUseLODRange": false,
+            "lODRange": {
+              "x": 0,
+              "y": 8
+            },
+            "mesh": {
+              "refPath": "/Engine/BasicShapes/Sphere.Sphere"
+            },
+            "scale": {
+              "x": 1.48,
+              "y": 1.29,
+              "z": 0.62
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "pivotOffset": {
+              "x": -55,
+              "y": 44,
+              "z": -112
+            },
+            "pivotOffsetSpace": "Local"
+          },
+          "inputs": {
+            "Spawn Count": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraInt32"
+              },
+              "value": {
+                "value": 4
+              }
+            },
+            "Spawn Time": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.035999998450279236
+              }
+            },
+            "Lifetime Min": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.17599999904632568
+              }
+            },
+            "Lifetime Max": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.22200000286102295
+              }
+            },
+            "Color": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.LinearColor"
+              },
+              "value": {
+                "r": 0.33000001311302185,
+                "g": 0.25,
+                "b": 0.15600000321865082,
+                "a": 1
+              }
+            },
+            "Cone Axis": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              },
+              "value": {
+                "x": -0.7300000190734863,
+                "y": 0.6700000166893005,
+                "z": 0.09000000357627869
+              }
+            }
+          }
+        },
+        "GroundDustFar": {
+          "mesh": {
+            "meshParameterBinding": {
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 105
+                }
+              }
+            },
+            "lODMode": "LODLevel",
+            "lODLevelBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODBiasBinding": {
+              "defaultValue": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "resolvedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              },
+              "aliasedParameter": {
+                "name": "None",
+                "typeDefHandle": {
+                  "registeredTypeIndex": 110
+                }
+              }
+            },
+            "lODLevel": 0,
+            "lODBias": 0,
+            "lODDistanceFactor": 1,
+            "bUseLODRange": false,
+            "lODRange": {
+              "x": 0,
+              "y": 8
+            },
+            "mesh": {
+              "refPath": "/Engine/BasicShapes/Sphere.Sphere"
+            },
+            "scale": {
+              "x": 1.82,
+              "y": 1.34,
+              "z": 0.63
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "pivotOffset": {
+              "x": 143,
+              "y": 62,
+              "z": -116
+            },
+            "pivotOffsetSpace": "Local"
+          },
+          "inputs": {
+            "Spawn Count": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraInt32"
+              },
+              "value": {
+                "value": 4
+              }
+            },
+            "Spawn Time": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.05000000074505806
+              }
+            },
+            "Lifetime Min": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.1809999942779541
+              }
+            },
+            "Lifetime Max": {
+              "struct": {
+                "refPath": "/Script/Niagara.NiagaraFloat"
+              },
+              "value": {
+                "value": 0.23499999940395355
+              }
+            },
+            "Color": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.LinearColor"
+              },
+              "value": {
+                "r": 0.4000000059604645,
+                "g": 0.30000001192092896,
+                "b": 0.18000000715255737,
+                "a": 0.9800000190734863
+              }
+            },
+            "Cone Axis": {
+              "struct": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              },
+              "value": {
+                "x": 0.8999999761581421,
+                "y": 0.41999998688697815,
+                "z": 0.07000000029802322
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "asset_sha256": {
+    "NS_KnuckleEnergy_JabLaunch": "04d2509ffd730b001876bab445cf65cb83a27f6a0eff865419a26d36dee1cc44",
+    "NS_KnuckleEnergy_JabImpact": "d710be4e9f544e53c1cd65024cbf7a2c0604f49d32d999e895bbe2e73db4b960",
+    "SM_KnuckleJabDischarge": "cfaaa18e0d3bca0fdb1d51d284fcce62c898dbc8e9a45a86a8f1a77826b76f93"
+  }
+}

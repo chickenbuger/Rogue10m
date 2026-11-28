@@ -29,7 +29,7 @@ PULSE_HOLD = .16
 OPENING_GATHER_SECONDS = .450
 GATHER_HANDS = ("hand_l", "hand_r")
 GATHER_FEET = ("ball_l", "ball_r")
-CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (1, "cross-contact"), (2, "flurry-ready"),
+CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"), (1, "cross-contact"), (2, "flurry-ready"),
             (2, "flurry-contact"), (2, "flurry-ground"), (2, "flurry-held"))
 
 
@@ -491,6 +491,8 @@ class ComboReview:
         if label == "jab-gather":
             ready = count == 0 and self.counts()[1] == self.reset_baseline[1] and .185 <= now - start <= .315 \
                 and float(prop(self.combo, "last_cycle_start_time")) < start
+        elif label == "jab-dust":
+            ready = count == 1 and .125 <= age <= .150
         elif label == "flurry-ready":
             last = self.shots[beat]["impact_delays_seconds"][-1]
             ready = count == 7 and (last - .20) <= now - start <= last - .045
@@ -513,7 +515,8 @@ class ComboReview:
         guide = self.range_guide()
         contact_visible = RANGES["has_contact_layer"](guide)
         require(guide.is_visible() and not prop(guide, "hidden_in_game")
-                and contact_visible == label.endswith("-contact"), f"Wrong physical range section at {label}")
+                and contact_visible == (label.endswith("-contact") or label == "jab-dust"),
+                f"Wrong physical range section at {label}")
         geometry = self.report["beats"][beat]["range_layers"]["geometry"]
         screen_corners = [self.screen_position(unreal.Vector(*point), f"{label} range corner {i + 1}", size)
                           for i, point in enumerate(geometry["corners_world_cm"])]

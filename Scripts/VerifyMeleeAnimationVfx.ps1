@@ -7,6 +7,7 @@ param(
     [switch]$LogicOnly,
     [switch]$KnuckleVolume,
     [switch]$KnuckleComboStep,
+    [switch]$KnuckleJabDischarge,
     [switch]$CapstoneBrace,
     [switch]$CapstoneBraceRender,
     [ValidateSet('HumanMale','HumanFemale','DwarfMale','DwarfFemale','OrcMale','OrcFemale')][string]$SwordEquipAppearance,
@@ -19,6 +20,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($KnuckleJabDischarge -and $LogicOnly) { throw 'Jab discharge verification requires rendered flight captures.' }
+if ($KnuckleJabDischarge) { $KnuckleComboStep = $true }
 if ($CapstoneBraceRender -and $LogicOnly) { throw 'Capstone brace rendering requires D3D11.' }
 if ($CapstoneBraceRender) { $CapstoneBrace = $true }
 if ($KnuckleComboStep -and ($CapstoneBrace -or $RequireAuthoredSword)) { throw 'The Knuckle combo step requires the full volume fixture.' }
@@ -71,6 +74,7 @@ else { $argsList += '-d3d11' }
 if ($RequireAuthoredSword) { $argsList += '-RogueRequireAuthoredSword' }
 if ($KnuckleVolume) { $argsList += '-RogueKnuckleVolumeQA' }
 if ($KnuckleComboStep) { $argsList += '-RogueKnuckleComboStepQA' }
+if ($KnuckleJabDischarge) { $argsList += '-RogueKnuckleJabDischargeQA' }
 if ($CapstoneBrace) { $argsList += '-RogueCapstoneBraceQA' }
 if ($CapstoneBraceRender) { $argsList += '-RogueCapstoneBraceRender' }
 if ($softwareRender) { $argsList += @('-AllowSoftwareRendering', '-graphicsadapter=1') }
@@ -105,8 +109,8 @@ try {
         }
     }
     $result = if ($ShoulderBash) { 'SHOULDER_BASH' } elseif ($BreakingKick) { 'BREAKING_KICK' } elseif ($CapstoneBraceRender) { 'CAPSTONE_BRACE_RENDER' } elseif ($CapstoneBrace) { 'CAPSTONE_BRACE' }
-    elseif ($LogicOnly) { 'MELEE_VFX_LOGIC' } else { 'MELEE_VFX' }
-    $expectedCases = if ($focusedKnuckle) { 1 } elseif ($CapstoneBraceRender) { 2 } elseif ($CapstoneBrace) { 4 } elseif ($KnuckleComboStep) { 17 } elseif ($KnuckleVolume) { 15 } else { 14 }
+    elseif ($KnuckleJabDischarge) { 'KNUCKLE_JAB_DISCHARGE' } elseif ($LogicOnly) { 'MELEE_VFX_LOGIC' } else { 'MELEE_VFX' }
+    $expectedCases = if ($focusedKnuckle) { 1 } elseif ($CapstoneBraceRender) { 2 } elseif ($CapstoneBrace) { 4 } elseif ($KnuckleJabDischarge) { 18 } elseif ($KnuckleComboStep) { 17 } elseif ($KnuckleVolume) { 15 } else { 14 }
     $expected = if ($SwordEquipAppearance) { "RESULT=SWORD_EQUIP_POSE_PASSED appearance=$SwordEquipAppearance frames=88 failures=0" }
     else { "RESULT=${result}_PASSED completed=$expectedCases failures=0" }
     if ($process.ExitCode -ne 0 -or $logCheck -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch $expected -Quiet)) {
@@ -203,7 +207,7 @@ try {
     $captures = @(Import-Csv -LiteralPath (Join-Path $output 'captures.csv'))
     $requests = @($captures | Where-Object event -eq 'request')
     $processed = @($captures | Where-Object event -eq 'processed')
-    $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } elseif ($KnuckleComboStep) { 59 } elseif ($KnuckleVolume) { 53 } else { 46 }
+    $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } elseif ($KnuckleJabDischarge) { 63 } elseif ($KnuckleComboStep) { 59 } elseif ($KnuckleVolume) { 53 } else { 46 }
     if ($requests.Count -ne $expectedCaptures -or $processed.Count -ne $expectedCaptures -or
         ($expectedCaptures -gt 0 -and @($requests.file | Select-Object -Unique).Count -ne $expectedCaptures)) {
         throw "Expected $expectedCaptures unique requested and processed screenshots."
@@ -215,7 +219,9 @@ try {
     }
     if ($KnuckleComboStep) {
         $steps = @(Import-Csv -LiteralPath (Join-Path $output 'knuckle-combo-step.csv'))
-        foreach ($case in @('5', '6', '15', '16')) {
+        $stepCases = @('5', '6', '15', '16')
+        if ($KnuckleJabDischarge) { $stepCases += '17' }
+        foreach ($case in $stepCases) {
             if (@($steps | Where-Object case -eq $case).Count -lt 8) { throw "Missing travel and foot samples for combo step case $case." }
             $marker = @(Select-String -LiteralPath $log -SimpleMatch "KNUCKLE_STEP RESULT case=$case ")
             if ($marker.Count -ne 1) { throw "Missing unique combo step result for case $case." }
@@ -224,10 +230,30 @@ try {
     }
     if ($KnuckleVolume -and -not $LogicOnly) {
         $flightSamples = @($processed | Where-Object phase -eq 'launch_in_flight')
-        foreach ($skill in @('DA_Attack_Knuckle_Primary01','DA_Attack_Knuckle_Primary02','DA_Attack_Knuckle_Primary03','DA_Attack_Knuckle_Primary02_Outside')) {
+        $flightSkills = @('DA_Attack_Knuckle_Primary01','DA_Attack_Knuckle_Primary02','DA_Attack_Knuckle_Primary03','DA_Attack_Knuckle_Primary02_Outside')
+        if ($KnuckleJabDischarge) { $flightSkills += 'DA_Attack_Knuckle_Primary01_ForwardOutside' }
+        foreach ($skill in $flightSkills) {
             $sample = @($flightSamples | Where-Object skill -eq $skill)
             if ($sample.Count -ne 1) { throw "Expected one mid-flight launch capture for $skill." }
             Write-Output $sample[0].file
+        }
+    }
+    if ($KnuckleJabDischarge) {
+        $launches = @(Import-Csv -LiteralPath (Join-Path $output 'knuckle-jab-discharge.csv'))
+        $hit = @($launches | Where-Object case -eq '5')
+        $miss = @($launches | Where-Object case -eq '17')
+        if ($launches.Count -ne 2 -or $hit.Count -ne 1 -or $miss.Count -ne 1 -or
+            $hit[0].target_overlap -ne '1' -or $hit[0].damage_pulses -ne '1' -or
+            $miss[0].target_overlap -ne '0' -or $miss[0].damage_pulses -ne '0' -or
+            $hit[0].active_launch_asset -ne $miss[0].active_launch_asset) {
+            throw 'Expected one matched release for a real Jab hit and a direct forward miss outside the query.'
+        }
+        foreach ($launch in $launches) {
+            $age = [double]$launch.actual_sim_age_s
+            $request = @($requests | Where-Object { $_.file -eq $launch.file -and $_.fixture_frame -eq $launch.frame })
+            if ($age -lt .080 -or $age -gt .105 -or $request.Count -ne 1) {
+                throw "Missing timed Jab launch evidence for case $($launch.case)."
+            }
         }
     }
     if ($focusedKnuckle) {

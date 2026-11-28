@@ -1,0 +1,97 @@
+{
+  "render_resolution_px": [
+    1280,
+    720
+  ],
+  "simulated_hz": 60,
+  "input": "programmatic K and production Primary",
+  "review_capture_request_reaction_age_seconds": {
+    "contact": 0.06666667014360428,
+    "dust": 0.13375000699306838
+  },
+  "review_hit_counts": [
+    1,
+    1,
+    6
+  ],
+  "review_range_pulse_counts": [
+    1,
+    1,
+    6
+  ],
+  "study": {
+    "previous_commit": "df746367",
+    "region_inclusive_px": [
+      870,
+      320,
+      1119,
+      549
+    ],
+    "palette_threshold": "R >= 220; R - G >= 4; G - B >= 19 in 8-bit screenshot",
+    "before_pixels": 0,
+    "after_pixels": 5336
+  },
+  "live_cases": [
+    {
+      "case": 5,
+      "frame": 997,
+      "niagara_sim_age_seconds": 0.083333,
+      "accepted_overlap": true,
+      "damage_pulses": 1,
+      "launch_asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabLaunch.NS_KnuckleEnergy_JabLaunch",
+      "release_world_cm": [
+        84.698205,
+        -2077.315173,
+        2026.896947
+      ],
+      "attack_direction": [
+        0.989726,
+        0.142974,
+        0.0
+      ],
+      "release_screen_px": [
+        439.149323,
+        414.236786
+      ],
+      "forward_100_cm_screen_px": [
+        498.331329,
+        385.612061
+      ]
+    },
+    {
+      "case": 17,
+      "frame": 3335,
+      "niagara_sim_age_seconds": 0.083333,
+      "accepted_overlap": false,
+      "damage_pulses": 0,
+      "launch_asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabLaunch.NS_KnuckleEnergy_JabLaunch",
+      "release_world_cm": [
+        345.202383,
+        -2058.59633,
+        2026.896947
+      ],
+      "attack_direction": [
+        0.989726,
+        0.142974,
+        0.0
+      ],
+      "release_screen_px": [
+        435.004333,
+        416.826996
+      ],
+      "forward_100_cm_screen_px": [
+        495.321411,
+        387.154816
+      ]
+    }
+  ],
+  "gate_logs": [
+    "KNUCKLE_STEP RESULT case=5 skill=DA_Attack_Knuckle_Primary01 forward_cm=22.000000 peak_cm=22.000000 first_damage_s=0.116667 end_overlap=1 wall=0 wall_clearance_cm=-1.000000",
+    "MELEE_VFX CASE index=5 skill=DA_Attack_Knuckle_Primary01 miss=0 tier=0 damage_pulses=1 trail=1 range=1 impact=1 launch_spawns=1 launch_checked=1",
+    "KNUCKLE_STEP RESULT case=17 skill=DA_Attack_Knuckle_Primary01 forward_cm=22.000000 peak_cm=22.000000 first_damage_s=-1.000000 end_overlap=0 wall=0 wall_clearance_cm=-1.000000",
+    "MELEE_VFX CASE index=17 skill=DA_Attack_Knuckle_Primary01 miss=1 tier=0 damage_pulses=0 trail=1 range=1 impact=0 launch_spawns=1 launch_checked=1",
+    "RESULT=KNUCKLE_JAB_DISCHARGE_PASSED completed=18 failures=0"
+  ],
+  "live_first_hit_picture_observation": "Development shader preparation indicator remained on initial hit capture, reproduced in the older verified baseline",
+  "live_outside_picture": "live-forward-miss.png"
+}
