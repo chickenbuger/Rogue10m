@@ -1,0 +1,40 @@
+{
+  "material": "95BD4BF92A0FFD41457FB77E7D21628409C8DC9921226592D8C673F42DAEF2E1",
+  "recovery": {
+    "failure": "The original engine session asserted !IsRooted() from DeleteAllMaterialExpressions before asset save.",
+    "fix": "Reuse and reconnect all six existing material expressions without deleting graph objects.",
+    "upgraded": "[2026.11.28-14.09.50:328][  0]LogPython: RESULT=KNUCKLE_SCORCH_READY path=/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_KnuckleGroundScorch.M_KnuckleGroundScorch version=2 action=upgraded",
+    "cold_readback": "[2026.11.28-14.12.06:696][  0]LogPython: RESULT=KNUCKLE_SCORCH_READY path=/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_KnuckleGroundScorch.M_KnuckleGroundScorch version=2 action=verified",
+    "readback_preserved_package_sha256": true
+  },
+  "review": {
+    "before": "[2026.11.28-14.06.34:864][703]LogPython: KNUCKLE_COMBO_REVIEW_PASSED beats=3 hits=8 range_pulses=8 screenshots=11",
+    "after": "[2026.11.28-14.10.30:389][918]LogPython: KNUCKLE_COMBO_REVIEW_PASSED beats=3 hits=8 range_pulses=8 screenshots=11",
+    "resolution_px": [
+      1280,
+      720
+    ]
+  },
+  "start_hub": {
+    "final_result": [
+      "KNUCKLE_ACCENTS case=5 hand_gather=0 ground_wake=0",
+      "KNUCKLE_ACCENTS case=6 hand_gather=1 ground_wake=0",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=1 elapsed=0.150000 expected=0.142315 blade_target_cm=62.736",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=2 elapsed=0.266667 expected=0.142315 blade_target_cm=6.366",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=3 elapsed=0.383333 expected=0.142315 blade_target_cm=62.544",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=4 elapsed=0.483333 expected=0.142315 blade_target_cm=8.470",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=5 elapsed=0.600000 expected=0.142315 blade_target_cm=63.611",
+      "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=6 elapsed=1.483333 expected=0.142315 blade_target_cm=11.925",
+      "KNUCKLE_GROUND_DEBRIS CONTACT case=7 pulse=6 elapsed_s=1.483333 queued=18",
+      "KNUCKLE_ACCENTS case=7 hand_gather=1 ground_wake=1",
+      "KNUCKLE_ACCENTS case=14 hand_gather=1 ground_wake=0",
+      "RESULT=MELEE_VFX_PASSED completed=17 failures=0"
+    ],
+    "captures": [
+      "requested_captures=59",
+      "completed_captures=59"
+    ],
+    "errors": 0,
+    "preserved_saves": 10
+  }
+}

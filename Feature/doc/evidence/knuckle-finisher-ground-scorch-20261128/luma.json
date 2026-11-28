@@ -1,0 +1,94 @@
+{
+  "threshold_luma": [
+    35,
+    65
+  ],
+  "regions": {
+    "middle": [
+      771,
+      519,
+      870,
+      554
+    ],
+    "far": [
+      871,
+      519,
+      953,
+      562
+    ]
+  },
+  "runs": {
+    "scorch-before": {
+      "flurry-ground": {
+        "since_final_hit_s": 0.20041667713667266,
+        "results": {
+          "middle": {
+            "area_px": 3600,
+            "mean_luma_drop": 40.19,
+            "darker_by_35_px": 2189,
+            "darker_by_65_px": 552
+          },
+          "far": {
+            "area_px": 3652,
+            "mean_luma_drop": 3.42,
+            "darker_by_35_px": 57,
+            "darker_by_65_px": 0
+          }
+        }
+      },
+      "flurry-scorch": {
+        "since_final_hit_s": 0.5175000270246528,
+        "results": {
+          "middle": {
+            "area_px": 3600,
+            "mean_luma_drop": 33.89,
+            "darker_by_35_px": 1508,
+            "darker_by_65_px": 74
+          },
+          "far": {
+            "area_px": 3652,
+            "mean_luma_drop": 6.34,
+            "darker_by_35_px": 21,
+            "darker_by_65_px": 0
+          }
+        }
+      }
+    },
+    "scorch-after": {
+      "flurry-ground": {
+        "since_final_hit_s": 0.20041667713667266,
+        "results": {
+          "middle": {
+            "area_px": 3600,
+            "mean_luma_drop": 71.71,
+            "darker_by_35_px": 2821,
+            "darker_by_65_px": 2344
+          },
+          "far": {
+            "area_px": 3652,
+            "mean_luma_drop": 8.09,
+            "darker_by_35_px": 420,
+            "darker_by_65_px": 14
+          }
+        }
+      },
+      "flurry-scorch": {
+        "since_final_hit_s": 0.5175000270246528,
+        "results": {
+          "middle": {
+            "area_px": 3600,
+            "mean_luma_drop": 51.36,
+            "darker_by_35_px": 3084,
+            "darker_by_65_px": 660
+          },
+          "far": {
+            "area_px": 3652,
+            "mean_luma_drop": 10.01,
+            "darker_by_35_px": 168,
+            "darker_by_65_px": 0
+          }
+        }
+      }
+    }
+  }
+}

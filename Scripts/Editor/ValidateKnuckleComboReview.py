@@ -31,7 +31,7 @@ GATHER_HANDS = ("hand_l", "hand_r")
 GATHER_FEET = ("ball_l", "ball_r")
 CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
             (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"), (2, "flurry-ready"),
-            (2, "flurry-contact"), (2, "flurry-ground"), (2, "flurry-held"))
+            (2, "flurry-contact"), (2, "flurry-ground"), (2, "flurry-scorch"), (2, "flurry-held"))
 
 
 def rotation_values(rotation):
@@ -507,6 +507,8 @@ class ComboReview:
             ready = count == 8 and .035 <= age <= .065
         elif label == "flurry-ground":
             ready = count == 8 and .20 <= age <= .43
+        elif label == "flurry-scorch":
+            ready = count == 8 and .510 <= age <= .545
         elif label == "flurry-held":
             ready = count == 8 and age >= .85
         else:
