@@ -1,0 +1,401 @@
+{
+  "package_hashes": {
+    "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.uasset": {
+      "before": "93AB46C4C43E70484F123C084D1A182BD8345E867EA5ADCED6FD4F3DC14F0106",
+      "after": "14E430CFE286CB697AD267F7094D91E72CB3774B0800E29EBEAF83C0F46205EF"
+    },
+    "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.uasset": {
+      "before": "1FC806BBF10CB633026BE455BA9C4574F826B93AA0D95E0E544C3B73A3EAC4C1",
+      "after": "1FC806BBF10CB633026BE455BA9C4574F826B93AA0D95E0E544C3B73A3EAC4C1"
+    },
+    "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset": {
+      "before": "34B5E0A35E04C4112DCB9525331319A54D5B23A76F934CDE9B651DE207C6251E",
+      "after": "34B5E0A35E04C4112DCB9525331319A54D5B23A76F934CDE9B651DE207C6251E"
+    },
+    "Content/Rogue10m/Maps/Preview/SkillReview.umap": {
+      "before": "91E0D89D926838907096D933ED55BA56E1618601D6350BAB98DBC70900A46C3F",
+      "after": "91E0D89D926838907096D933ED55BA56E1618601D6350BAB98DBC70900A46C3F"
+    }
+  },
+  "authored": {
+    "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry",
+    "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry",
+    "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03",
+    "frame_rate": 120,
+    "frames": 316,
+    "authored_contacts": [0.18000000715255737, 0.32260001083612444, 0.4652000145196915, 0.6078000182032586, 0.7504000218868256, 1.8602000067710875],
+    "edited_key_window": [160, 269],
+    "lead_plant_runtime_seconds_relative_to_contact": [-0.09274193548387097, 0.12258064516129032],
+    "selected_bones": [
+      "pelvis",
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "spine_04",
+      "spine_05",
+      "neck_01",
+      "neck_02",
+      "head",
+      "clavicle_l",
+      "upperarm_l",
+      "lowerarm_l",
+      "hand_l",
+      "clavicle_r",
+      "upperarm_r",
+      "lowerarm_r",
+      "hand_r",
+      "ik_hand_root",
+      "ik_hand_gun",
+      "ik_hand_l",
+      "ik_hand_r",
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "ik_foot_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r",
+      "ik_foot_r"
+    ],
+    "status": "saved",
+    "lead_plant_cm": [31.82421096865228, 59.77547710792284, 2.028950295139637],
+    "plant_reach_fraction": 0.94,
+    "ready_floor_toe_z_cm": 1.578950295139637,
+    "telemetry": {
+      "before": {
+        "max_lead_toe_drift_cm": 19.34200009926004,
+        "lead_toe_z_cm": [9.502358421566445, 16.883323420603354],
+        "stages": {
+          "-0.150": {
+            "frame": 201,
+            "pelvis": [-0.7453292976887973, -0.07524285821408028, 76.77528889683857],
+            "hand_r": [-40.45542760303253, 8.541182857466861, 130.4321524148797],
+            "ball_l": [28.990112197251047, 44.95323794813258, 10.716534250190971],
+            "ball_r": [-51.92550737768391, -33.42078681020614, 5.705787209408431]
+          },
+          "-0.083": {
+            "frame": 211,
+            "pelvis": [-0.8026191791392601, 0.02289718996346446, 76.90686737088284],
+            "hand_r": [-40.51264491066976, 9.02448290218631, 130.19288776275295],
+            "ball_l": [29.07043916282519, 44.97311139163986, 10.68782898237345],
+            "ball_r": [-51.90102698531817, -33.409330936498506, 5.677566543445229]
+          },
+          "+0.000": {
+            "frame": 223,
+            "pelvis": [-4.6735527019145815, 11.878591414030044, 77.89534552505651],
+            "hand_r": [-7.248766879294289, 88.73124461813534, 102.91651462620148],
+            "ball_l": [32.93677054291885, 60.77583231768187, 16.13506712682218],
+            "ball_r": [-59.307073104545964, -25.452657577171944, 7.128008079994025]
+          },
+          "+0.050": {
+            "frame": 231,
+            "pelvis": [-4.529471348837666, 11.08971759125069, 77.48102043784898],
+            "hand_r": [1.9468109229245822, 84.20482933298024, 97.50729278179261],
+            "ball_l": [28.803936898933618, 56.110606265908416, 16.780100573156712],
+            "ball_r": [-60.811615332925726, -27.444448414123936, 8.395109609558741]
+          },
+          "+0.100": {
+            "frame": 238,
+            "pelvis": [-3.591839955954586, 7.706796140418945, 77.21282565268832],
+            "hand_r": [-5.100264845559273, 54.78876676301769, 94.34685982467748],
+            "ball_l": [32.40483559653085, 50.530214539858, 14.0845067288756],
+            "ball_r": [-58.01438414117388, -29.398769305046027, 7.195342200809684]
+          },
+          "+0.200": {
+            "frame": 253,
+            "pelvis": [-1.847866899412159, -0.012800335438673427, 78.33162385535795],
+            "hand_r": [-14.926027721567703, 27.96990324585268, 113.90600303545072],
+            "ball_l": [14.755039458093819, 34.8211189269676, -2.7668836023668817],
+            "ball_r": [-37.04694776232378, -25.091387582999186, -2.918890743214579]
+          }
+        }
+      },
+      "after": {
+        "max_lead_toe_drift_cm": 5.735756215469165e-05,
+        "lead_toe_z_cm": [2.028920009619478, 2.0289522828905966],
+        "stages": {
+          "-0.150": {
+            "frame": 201,
+            "pelvis": [0.05467066068859472, 4.024757155753743, 73.47528799172052],
+            "hand_r": [-39.65544440428508, 14.96787570527464, 126.55622746112036],
+            "ball_l": [31.332909846325325, 57.20614598257952, 3.5349115239566977],
+            "ball_r": [-51.92551907964815, -33.42075446973388, 5.7057782601673726]
+          },
+          "-0.083": {
+            "frame": 211,
+            "pelvis": [-0.182307427210592, 3.201995416975304, 74.34808047457284],
+            "hand_r": [-39.89233749530147, 13.994535914782293, 127.18230816354938],
+            "ball_l": [31.82420523203487, 59.775459471656006, 2.0289356787183195],
+            "ball_r": [-51.90104787227624, -33.40927366160719, 5.677553663618788]
+          },
+          "+0.000": {
+            "frame": 223,
+            "pelvis": [-4.6735527019145815, 11.878591414030044, 77.89534552505651],
+            "hand_r": [-7.248683847049261, 88.73124759321999, 102.91649700110308],
+            "ball_l": [31.824208892980142, 59.77546507655508, 2.028947948026598],
+            "ball_r": [-59.30708804286965, -25.452618651725587, 7.128001548412467]
+          },
+          "+0.050": {
+            "frame": 231,
+            "pelvis": [-4.652567932936677, 11.531407139093401, 77.63841349540125],
+            "hand_r": [-1.9914288436499703, 88.44350395046288, 99.63584441991222],
+            "ball_l": [31.824225479506183, 59.775458856234465, 2.0289443165405583],
+            "ball_r": [-60.81160391690851, -27.44444755196457, 8.395110346528071]
+          },
+          "+0.100": {
+            "frame": 238,
+            "pelvis": [-4.575637290623609, 11.243382432764472, 77.52623704244482],
+            "hand_r": [0.9479589778093978, 86.09996041060936, 98.18187995856965],
+            "ball_l": [31.824232864261884, 59.77542717954395, 2.0289294334677805],
+            "ball_r": [-58.014382721784415, -29.398770299288966, 7.195347184768988]
+          },
+          "+0.200": {
+            "frame": 253,
+            "pelvis": [-2.830326176728871, 1.741815807080519, 77.75831213628047],
+            "hand_r": [-18.884074672214304, 31.356270493954845, 110.17031574919064],
+            "ball_l": [23.13688436491767, 47.07502186679934, 1.7189441545470654],
+            "ball_r": [-37.04697122023134, -25.091335565105886, 1.718942353457134]
+          }
+        }
+      }
+    },
+    "wrist_contact_deviation_cm": [6.62368671287777e-05, 6.74244178782685e-05, 5.256145518848462e-05, 2.3868538381513046e-05, 1.5840686737768117e-05, 8.311932406153655e-05],
+    "outside_window_local_deltas": [0.0, 8.543133976528221e-07, 0.0],
+    "key_fingerprint": "1:9be230af51bc376c603a2974a3938bb9b4f655924f4d896f263c8b11603521ac"
+  },
+  "cold_readback": "verified",
+  "review": {
+    "count": 6,
+    "samples": {
+      "flurry-weight": {
+        "before": {
+          "reaction_age_s": 0.5166666936129332,
+          "animation_position_s": 1.4053341150283813,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 75.29206981186927,
+          "pelvis_forward_cm": -0.7865128637176326,
+          "upper_spine_forward_cm": 3.8471288194190265,
+          "right_wrist_forward_cm": 4.772831733612634,
+          "left_ball_above_floor_cm": 10.717806403265023,
+          "right_ball_above_floor_cm": 5.706496298961454
+        },
+        "after": {
+          "reaction_age_s": 0.5166666936129332,
+          "animation_position_s": 1.4053341150283813,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 75.29259300830824,
+          "pelvis_forward_cm": -0.7871231863621801,
+          "upper_spine_forward_cm": 3.8463804871965976,
+          "right_wrist_forward_cm": 4.768806996228591,
+          "left_ball_above_floor_cm": 10.718682654997249,
+          "right_ball_above_floor_cm": 5.707209172406962
+        }
+      },
+      "flurry-ready": {
+        "before": {
+          "reaction_age_s": 0.6837500356778037,
+          "animation_position_s": 1.6125179529190063,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 76.47634128612509,
+          "pelvis_forward_cm": -0.21867240383852504,
+          "upper_spine_forward_cm": 4.100527589168109,
+          "right_wrist_forward_cm": 7.79757983819411,
+          "left_ball_above_floor_cm": 10.716030414955526,
+          "right_ball_above_floor_cm": 5.704990268994809
+        },
+        "after": {
+          "reaction_age_s": 0.6837500356778037,
+          "animation_position_s": 1.6125179529190063,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 74.11447088457912,
+          "pelvis_forward_cm": 2.7160348020256606,
+          "upper_spine_forward_cm": 8.377502263618567,
+          "right_wrist_forward_cm": 12.42491027214885,
+          "left_ball_above_floor_cm": 6.380569600212642,
+          "right_ball_above_floor_cm": 5.705003370726359
+        }
+      },
+      "flurry-contact": {
+        "before": {
+          "reaction_age_s": 0.05000000260770321,
+          "animation_position_s": 1.9230353832244873,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 77.4959823931049,
+          "pelvis_forward_cm": 11.140571324642792,
+          "upper_spine_forward_cm": 20.06266998687755,
+          "right_wrist_forward_cm": 84.87159059782209,
+          "left_ball_above_floor_cm": 16.753180066076197,
+          "right_ball_above_floor_cm": 8.31579747507601
+        },
+        "after": {
+          "reaction_age_s": 0.05000000260770321,
+          "animation_position_s": 1.9230353832244873,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 77.64286645068601,
+          "pelvis_forward_cm": 11.540504346374973,
+          "upper_spine_forward_cm": 19.91550965884403,
+          "right_wrist_forward_cm": 88.47768499126181,
+          "left_ball_above_floor_cm": 2.0280821820467594,
+          "right_ball_above_floor_cm": 8.31487089997793
+        }
+      },
+      "flurry-release": {
+        "before": {
+          "reaction_age_s": 0.10041667192126624,
+          "animation_position_s": 1.985552191734314,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 77.21439768812854,
+          "pelvis_forward_cm": 7.519715843449376,
+          "upper_spine_forward_cm": 15.571271821739515,
+          "right_wrist_forward_cm": 53.97110310781778,
+          "left_ball_above_floor_cm": 13.752672314197891,
+          "right_ball_above_floor_cm": 7.12074715093069
+        },
+        "after": {
+          "reaction_age_s": 0.10041667192126624,
+          "animation_position_s": 1.985552191734314,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 77.51612789987578,
+          "pelvis_forward_cm": 11.208617997380998,
+          "upper_spine_forward_cm": 20.092004148988906,
+          "right_wrist_forward_cm": 85.70190527306426,
+          "left_ball_above_floor_cm": 2.029812753488006,
+          "right_ball_above_floor_cm": 7.121572916747098
+        }
+      },
+      "flurry-ground": {
+        "before": {
+          "reaction_age_s": 0.20083334384253249,
+          "animation_position_s": 2.1100685596466064,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 78.35106993404841,
+          "pelvis_forward_cm": -0.014871619721816387,
+          "upper_spine_forward_cm": 1.0127210878555388,
+          "right_wrist_forward_cm": 28.00112732650456,
+          "left_ball_above_floor_cm": -2.753019922109896,
+          "right_ball_above_floor_cm": -2.984956212492774
+        },
+        "after": {
+          "reaction_age_s": 0.20083334384253249,
+          "animation_position_s": 2.1100685596466064,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 77.78979261069034,
+          "pelvis_forward_cm": 1.5969122338304373,
+          "upper_spine_forward_cm": 3.9316348923225632,
+          "right_wrist_forward_cm": 30.922604602354056,
+          "left_ball_above_floor_cm": 1.7078821580164885,
+          "right_ball_above_floor_cm": 1.6969498072766065
+        }
+      },
+      "flurry-held": {
+        "before": {
+          "reaction_age_s": 0.8516667111543939,
+          "animation_position_s": 2.441250801086426,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 95.89678192138672,
+          "pelvis_forward_cm": 2.2808661460876465,
+          "upper_spine_forward_cm": 0.5250973638396772,
+          "right_wrist_forward_cm": 15.698805229060724,
+          "left_ball_above_floor_cm": 0.7508352529555005,
+          "right_ball_above_floor_cm": 0.7514300524490665
+        },
+        "after": {
+          "reaction_age_s": 0.8516667111543939,
+          "animation_position_s": 2.441250801086426,
+          "stage_z_cm": 15.0,
+          "pelvis_above_floor_cm": 95.89678192138672,
+          "pelvis_forward_cm": 2.2808661460876465,
+          "upper_spine_forward_cm": 0.5250973638396772,
+          "right_wrist_forward_cm": 15.698805229060724,
+          "left_ball_above_floor_cm": 0.7508352529555005,
+          "right_ball_above_floor_cm": 0.7514300524490665
+        }
+      }
+    },
+    "right_wrist_forward_50_to_100ms_cm": [-30.90048749000431, -2.7757797181975548]
+  },
+  "game": {
+    "markers": [
+      "KNUCKLE_FINISHER_RELEASE case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "KNUCKLE_FINISHER_RELEASE case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "RESULT=MELEE_VFX_PASSED completed=18 failures=0"
+    ],
+    "observation": {
+      "event": "HP-drop frame in the StartHub world-post-actor-tick fixture. Pose evaluation and damage can occur at different instants.",
+      "wrist_basis": "Rendered body hand sockets; +forward and +lateral use the horizontal setup aim, rounded in Unreal's log. Staged forward loss is relative to each run's sixth damage wrist.",
+      "rotation_proxy": "Angle between the right visible knuckle mesh's longitudinal axes (local +Z), resolved in each run's aim basis. Full wrist or knuckle rotation including roll is unavailable.",
+      "foot_proxy": "Minimum Z of visible foot_l and foot_r socket positions, relative to recorded capsule bottom. Individual left/right markers, toes and surface contact are unavailable in both case-7 frame logs."
+    },
+    "before_damage_times": [0.15, 0.266667, 0.383333, 0.483333, 0.6, 1.483333],
+    "after_damage_times": [0.15, 0.266667, 0.383333, 0.483333, 0.6, 1.483333],
+    "damage_times_match": true,
+    "right_wrist_after_6th": {
+      "0.000": {
+        "right_wrist_position_delta_world_cm": [-0.001999999999981128, 0.0009999999999763531, -0.0019999999999527063],
+        "left_wrist_position_delta_world_cm": [-0.001999999999995339, -0.0020000000004074536, -0.0009999999999763531],
+        "right_wrist_position_delta_aim_space_cm": [-0.001925288806565728, 0.0011372172225172505, -0.0019999999999527063],
+        "right_wrist_position_distance_cm": 0.0029999999999479935,
+        "left_wrist_position_delta_aim_space_cm": [-0.0021347761897061446, -0.0018554596792874634, -0.0009999999999763531],
+        "left_wrist_position_distance_cm": 0.0030000000002584214,
+        "right_knuckle_long_axis_delta_degrees": 0.0014567775380409076,
+        "right_wrist_forward_loss_delta_cm": 0.0,
+        "lowest_foot_socket_gap_delta_cm": -9.549,
+        "montage_seconds_delta": 0.0
+      },
+      "0.050": {
+        "right_wrist_position_delta_world_cm": [8.978999999999985, 5.649999999999864, 6.461999999999989],
+        "left_wrist_position_delta_world_cm": [-1.1069999999999993, 0.22800000000006548, 1.7829999999999018],
+        "right_wrist_position_delta_aim_space_cm": [9.351616537469155, 5.009212426732528, 6.461999999999989],
+        "right_wrist_position_distance_cm": 12.42185111003984,
+        "left_wrist_position_delta_aim_space_cm": [-1.0883767355101952, 0.3047442888721612, 1.7829999999999018],
+        "left_wrist_position_distance_cm": 2.111047607231935,
+        "right_knuckle_long_axis_delta_degrees": 22.277447119626608,
+        "right_wrist_forward_loss_delta_cm": -9.35354182627572,
+        "lowest_foot_socket_gap_delta_cm": -6.170000000000002,
+        "montage_seconds_delta": 0.0
+      },
+      "0.100": {
+        "right_wrist_position_delta_world_cm": [33.36700000000002, -5.511999999999944, 5.5499999999999545],
+        "left_wrist_position_delta_world_cm": [0.23099999999999454, 0.94399999999996, -2.6259999999999764],
+        "right_wrist_position_delta_aim_space_cm": [32.900651904732754, -7.8285335308476185, 5.5499999999999545],
+        "right_wrist_position_distance_cm": 34.27158200316992,
+        "left_wrist_position_delta_aim_space_cm": [0.29635481795843077, 0.9255651364829802, -2.6259999999999764],
+        "left_wrist_position_distance_cm": 2.8000666063506077,
+        "right_knuckle_long_axis_delta_degrees": 26.364471403837506,
+        "right_wrist_forward_loss_delta_cm": -32.902577193539315,
+        "lowest_foot_socket_gap_delta_cm": -6.479999999999999,
+        "montage_seconds_delta": 0.0
+      },
+      "0.150": {
+        "right_wrist_position_delta_world_cm": [18.908000000000015, -10.577999999999975, -16.567000000000007],
+        "left_wrist_position_delta_world_cm": [-7.259, -6.4699999999998, -2.0739999999998417],
+        "right_wrist_position_delta_aim_space_cm": [18.123192437904194, -11.872507900974075, -16.567000000000007],
+        "right_wrist_position_distance_cm": 27.27401761750549,
+        "left_wrist_position_delta_aim_space_cm": [-7.693074998699515, -5.947316879432453, -2.0739999999998417],
+        "left_wrist_position_distance_cm": 9.942608158828198,
+        "right_knuckle_long_axis_delta_degrees": 2.6602883028348483,
+        "right_wrist_forward_loss_delta_cm": -18.125117726710776,
+        "lowest_foot_socket_gap_delta_cm": -0.927999999999999,
+        "montage_seconds_delta": 0.0
+      },
+      "0.200": {
+        "right_wrist_position_delta_world_cm": [-1.149000000000001, 0.08599999999978536, 1.8470000000002074],
+        "left_wrist_position_delta_world_cm": [1.6949999999999932, -0.8540000000000418, -4.08199999999988],
+        "right_wrist_position_delta_aim_space_cm": [-1.1401899482635471, 0.16602373890116695, 1.8470000000002074],
+        "right_wrist_position_distance_cm": 2.1769258140783574,
+        "left_wrist_position_delta_aim_space_cm": [1.6312283742493037, -0.9702757293903463, -4.08199999999988],
+        "left_wrist_position_distance_cm": 4.501673577681862,
+        "right_knuckle_long_axis_delta_degrees": 4.422661520071168,
+        "right_wrist_forward_loss_delta_cm": 1.1382646594569863,
+        "lowest_foot_socket_gap_delta_cm": 2.1270000000000007,
+        "montage_seconds_delta": 0.0
+      }
+    },
+    "errors": 0,
+    "sessions_preserved": 20,
+    "captures": 65
+  },
+  "earlier_probe": "UE Python did not expose pos_keys from the raw transform track; switched to integer-frame RAW bone poses before any asset save."
+}

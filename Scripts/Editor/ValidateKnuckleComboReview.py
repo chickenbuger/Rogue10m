@@ -30,8 +30,10 @@ PULSE_HOLD = .16
 OPENING_GATHER_SECONDS = .450
 GATHER_HANDS = ("hand_l", "hand_r")
 GATHER_FEET = ("ball_l", "ball_r")
+FLURRY_FEET = ("foot_l", "foot_r", *GATHER_FEET)
 CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
-            (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"), (2, "flurry-ready"),
+            (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"),
+            (2, "flurry-weight"), (2, "flurry-ready"),
             (2, "flurry-contact"), (2, "flurry-release"), (2, "flurry-ground"),
             (2, "flurry-scorch"), (2, "flurry-held"))
 GROUND_SECTIONS = {"wake": ("MeleeVfxMesh", 3), "scorch": ("KnuckleGroundScorch", 0)}
@@ -552,6 +554,13 @@ class ComboReview:
     def screen_positions(self, mesh, size):
         return {bone: self.screen_position(mesh.get_socket_location(bone), bone, size) for bone in VIEW_BONES}
 
+    def flurry_pose(self, mesh, size):
+        spine = "spine_05" if mesh.does_socket_exist("spine_05") else "spine_03"
+        bones = {bone: mesh.get_socket_location(bone) for bone in ("pelvis", spine, *GATHER_HANDS, *FLURRY_FEET)}
+        return {"animation_position_seconds": float(mesh.get_position()), "upper_spine_bone": spine,
+                "bones_world_cm": {bone: coords(point) for bone, point in bones.items()},
+                "feet_screen_px": {bone: self.screen_position(bones[bone], bone, size) for bone in FLURRY_FEET}}
+
     def capture(self, now, beat, attacker, defender):
         if self.pending:
             label = CAPTURES[self.capture_index][1]
@@ -585,6 +594,8 @@ class ComboReview:
             ready = count == 2 and .062 <= age <= .16
         elif label == "cross-smoke":
             ready = count == 2 and .225 <= age <= .275
+        elif label == "flurry-weight":
+            ready = count == 7 and .515 <= age <= .580
         elif label == "flurry-ready":
             last = self.shots[beat]["impact_delays_seconds"][-1]
             ready = count == 7 and (last - .20) <= now - start <= last - .045
@@ -636,6 +647,8 @@ class ComboReview:
                 "right_wrist_plus_100_cm_world": coords(upper),
                 "right_wrist_plus_100_cm_screen": self.screen_position(upper, "right wrist vertical reference", size),
             }
+        if label.startswith("flurry-"):
+            self.pending["attacker_pose"] = self.flurry_pose(attacker, size)
         if label in ("flurry-contact", "flurry-release"):
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
             self.pending["launch"] = self.runtime_launch(beat, EXPECTED_HITS[beat], stamp)

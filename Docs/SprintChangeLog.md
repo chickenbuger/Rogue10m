@@ -4095,3 +4095,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 굵은 금빛 중심과 바깥으로 뻗는 주요 가지를 추가하고 그을음 폭을 넓혔다. 지면에 닿는 구간을 따라 방전이 진행된다.
 - **검증** UE 자동화 3건, 동일 카메라 720p 전후 비교, StartHub 프로그램 입력 18건·65장을 확인했다. 평지 전방 305.25cm, 틈 앞 전방 154.24cm다.
 - **상태** 지면 투영과 명중·빗나감 렌더 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-finisher-ground-lightning.md) · [결과](../Feature/doc/2026-11-28_knuckle-finisher-ground-lightning.md)
+
+### Sprint#62-1 — 백열난무 마지막 타격의 체중 이동
+
+- **목표** 마지막 권투 타격이 앞발 지지와 상체의 전방 움직임을 거쳐 가드로 돌아오도록 한다.
+- **변경** 기존 파생 시퀀스의 후반 축기와 회복 키를 편집했다. 명중 전후 약 0.21초에 왼쪽 앞발 위치가 고정된다.
+- **검증** 새 세션의 SkillReview 720p 13장과 StartHub 프로그램 입력 18건·65장을 확인했다. 실전 6타는 수락 후 1.483333초, 100ms 뒤 오른손의 조준 축 차이는 +32.90cm였다.
+- **상태** 시퀀스 저장, 새 에디터 재로딩과 실전 렌더 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-finisher-weight-transfer.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-weight-transfer.md)
