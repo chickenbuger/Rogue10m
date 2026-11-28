@@ -4144,3 +4144,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 권투 시퀀스의 마지막 상체 이동을 재보간했다. 명중 뒤 골반·가슴과 양발을 맞추고 측면 리뷰에 명중 직전과 후속 자세를 추가했다.
 - **검증** 새 에디터의 지문 확인, SkillReview 18장, StartHub 프로그램 입력 18건·69장을 통과했다. 손목의 최대 프레임 이동은 41.23cm에서 23.83cm로 줄었다. 여섯 피해 시각, 165×88cm 범위와 마지막 방출을 확인했다.
 - **상태** 시퀀스 저장, 새 세션 재로딩과 통합 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-weighted-release.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-weighted-release.md)
+
+### Sprint#69-1 — 백열난무 지면 연무의 퍼지는 결
+
+- **목표** 둥근 잔류 연무를 낮게 퍼지면서 경계가 흐트러지는 연무로 만든다.
+- **변경** 기존 연기 텍스처의 두 월드 좌표 샘플과 부드러운 입자 경계를 쓰는 전용 재질을 만들었다. Niagara의 입자별 너비와 높이, 확산 방향 및 투명도를 조정했다.
+- **검증** D3D11 셰이더와 Niagara 읽기 검증, SkillReview 18장, StartHub 프로그램 입력 18건·69장 및 기하 자동화 3건을 통과했다.
+- **상태** 재질과 Niagara 에디터 저장, 새 세션의 리뷰와 실전 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-drifting-dust.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-drifting-dust.md)

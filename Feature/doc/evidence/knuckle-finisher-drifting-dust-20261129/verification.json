@@ -1,0 +1,335 @@
+{
+  "baseline_commit": "dfdb8c630e0ca0c2ddc38af11642c90fd8ae5566",
+  "material": {
+    "status": "verified",
+    "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.M_KnuckleFlurryDriftingDust",
+    "source_material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+    "texture": "/Game/StarterContent/Textures/T_Smoke_Tiled_D.T_Smoke_Tiled_D",
+    "shader_model_pixel_instructions": 218,
+    "pixel_texture_samples": 6,
+    "samplers": 3,
+    "vertex_factories": [
+      "FLocalVertexFactory",
+      "FNiagaraMeshVertexFactory"
+    ]
+  },
+  "final_packages_sha256": {
+    "NS_KnuckleEnergy_FlurryGroundHaze.uasset": "F0A8F7A3C7999DAFD157675EC64F03C39A622636606BACE5443DF107DDFF0A56",
+    "M_KnuckleFlurryDriftingDust.uasset": "3CD5BE3FD506274903D2B5E8CD60413C47575E1643BF8BB35727B1A6CF0F0766"
+  },
+  "niagara": {
+    "system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze",
+    "source": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact",
+    "compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "bound_material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.M_KnuckleFlurryDriftingDust",
+    "scale": [
+      0.72,
+      0.78,
+      0.4
+    ],
+    "particle_alpha": 1.45,
+    "particles_per_site": 3,
+    "life_seconds": [
+      0.49,
+      0.56
+    ],
+    "final_author_new_errors": 0
+  },
+  "rejected_candidates": [
+    "Initial material author attempts hit world-coordinate and OneMinus pin naming before save",
+    "The original rendered v1 showed separate hard opaque ellipses",
+    "Editor DeleteAllMaterialExpressions asserted !IsRooted before save; final material created in a fresh package",
+    "Soft material with Niagara alpha 1.05 was visually too faint"
+  ],
+  "review": {
+    "resolution_px": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "fov_deg": 48,
+    "screenshots": 18,
+    "reactions": 8,
+    "range_pulses": 8,
+    "range_size_cm": [
+      165.0,
+      88.0
+    ],
+    "ages": [
+      {
+        "label": "flurry-ground",
+        "age_ms": 201.667,
+        "haze_sites": 5
+      },
+      {
+        "label": "flurry-aftermath",
+        "age_ms": 352.083,
+        "haze_sites": 5
+      },
+      {
+        "label": "flurry-scorch",
+        "age_ms": 519.167,
+        "haze_sites": 5
+      },
+      {
+        "label": "flurry-held",
+        "age_ms": 852.917,
+        "haze_sites": 0
+      }
+    ],
+    "matched_floor_proxy_note": "Clear lower flank patches relative to later same-build held floor. Heuristic image intensity, partial patches, no matched haze-off control.",
+    "floor_patches": {
+      "flurry-ground": {
+        "captures": {
+          "baseline": {
+            "file": "flurry-ground.png",
+            "age_seconds": 0.20166667725425214,
+            "source_seconds": 2.112135171890259,
+            "capture_wait_seconds": 0.000416666705859825,
+            "reaction_count": 8,
+            "pulse_fill_visible": false,
+            "position_cm": [
+              -690.0,
+              390.0,
+              440.0
+            ],
+            "rotation_deg": [
+              -23.367296842020554,
+              67.65935204000584,
+              1.7323638121584423E-15
+            ],
+            "fov_deg": 48.0,
+            "haze_components": 5
+          },
+          "candidate": {
+            "file": "flurry-ground.png",
+            "age_seconds": 0.20166667725425214,
+            "source_seconds": 2.112135171890259,
+            "capture_wait_seconds": 0.000416666705859825,
+            "reaction_count": 8,
+            "pulse_fill_visible": false,
+            "position_cm": [
+              -690.0,
+              390.0,
+              440.0
+            ],
+            "rotation_deg": [
+              -23.367296842020554,
+              67.65935204000584,
+              1.7323638121584423E-15
+            ],
+            "fov_deg": 48.0,
+            "haze_components": 5
+          }
+        },
+        "floor_control_xyxy_exclusive_px": [
+          730,
+          631,
+          855,
+          660
+        ],
+        "floor_control_p95": {
+          "baseline": 0.007156,
+          "candidate": 0.007059
+        },
+        "low_signal_threshold": 0.015,
+        "high_signal_threshold": 0.045,
+        "clear_lower_flank_patch": {
+          "baseline": {
+            "roi_xyxy_exclusive_px": [
+              698,
+              567,
+              742,
+              604
+            ],
+            "patch_px": 1628,
+            "low_support_px": 967,
+            "high_support_px": 951,
+            "low_support_fraction": 0.59398,
+            "low_without_high_fraction": 0.01655,
+            "mean_signal": 0.139998,
+            "p90_signal": 0.295841,
+            "p90_boundary_signal_step": 0.08523,
+            "support_touches_crop": true,
+            "median_low_boundary_to_high_support_l1_px": 0.0,
+            "p90_low_boundary_to_high_support_l1_px": 1.0,
+            "low_boundary_px": 42,
+            "boundary_connected_to_high_fraction": 1.0
+          },
+          "candidate": {
+            "roi_xyxy_exclusive_px": [
+              698,
+              567,
+              742,
+              604
+            ],
+            "patch_px": 1628,
+            "low_support_px": 705,
+            "high_support_px": 650,
+            "low_support_fraction": 0.43305,
+            "low_without_high_fraction": 0.07801,
+            "mean_signal": 0.056054,
+            "p90_signal": 0.173653,
+            "p90_boundary_signal_step": 0.039704,
+            "support_touches_crop": true,
+            "median_low_boundary_to_high_support_l1_px": 1.0,
+            "p90_low_boundary_to_high_support_l1_px": 2.0,
+            "low_boundary_px": 42,
+            "boundary_connected_to_high_fraction": 1.0
+          }
+        }
+      },
+      "flurry-aftermath": {
+        "captures": {
+          "baseline": {
+            "file": "flurry-aftermath.png",
+            "age_seconds": 0.3520833517832216,
+            "source_seconds": 2.2986512184143066,
+            "capture_wait_seconds": 0.000416666705859825,
+            "reaction_count": 8,
+            "pulse_fill_visible": false,
+            "position_cm": [
+              -690.0,
+              390.0,
+              440.0
+            ],
+            "rotation_deg": [
+              -23.367296842020554,
+              67.65935204000584,
+              1.7323638121584423E-15
+            ],
+            "fov_deg": 48.0,
+            "haze_components": 5
+          },
+          "candidate": {
+            "file": "flurry-aftermath.png",
+            "age_seconds": 0.3520833517832216,
+            "source_seconds": 2.2986512184143066,
+            "capture_wait_seconds": 0.000416666705859825,
+            "reaction_count": 8,
+            "pulse_fill_visible": false,
+            "position_cm": [
+              -690.0,
+              390.0,
+              440.0
+            ],
+            "rotation_deg": [
+              -23.367296842020554,
+              67.65935204000584,
+              1.7323638121584423E-15
+            ],
+            "fov_deg": 48.0,
+            "haze_components": 5
+          }
+        },
+        "floor_control_xyxy_exclusive_px": [
+          730,
+          631,
+          855,
+          660
+        ],
+        "floor_control_p95": {
+          "baseline": 0.004229,
+          "candidate": 0.004377
+        },
+        "low_signal_threshold": 0.015,
+        "high_signal_threshold": 0.045,
+        "clear_lower_flank_patch": {
+          "baseline": {
+            "roi_xyxy_exclusive_px": [
+              716,
+              574,
+              749,
+              612
+            ],
+            "patch_px": 1254,
+            "low_support_px": 746,
+            "high_support_px": 724,
+            "low_support_fraction": 0.5949,
+            "low_without_high_fraction": 0.02949,
+            "mean_signal": 0.09803,
+            "p90_signal": 0.244803,
+            "p90_boundary_signal_step": 0.045856,
+            "support_touches_crop": true,
+            "median_low_boundary_to_high_support_l1_px": 1.0,
+            "p90_low_boundary_to_high_support_l1_px": 1.0,
+            "low_boundary_px": 31,
+            "boundary_connected_to_high_fraction": 1.0
+          },
+          "candidate": {
+            "roi_xyxy_exclusive_px": [
+              716,
+              574,
+              749,
+              612
+            ],
+            "patch_px": 1254,
+            "low_support_px": 524,
+            "high_support_px": 477,
+            "low_support_fraction": 0.41786,
+            "low_without_high_fraction": 0.08969,
+            "mean_signal": 0.042763,
+            "p90_signal": 0.127564,
+            "p90_boundary_signal_step": 0.043457,
+            "support_touches_crop": true,
+            "median_low_boundary_to_high_support_l1_px": 1.0,
+            "p90_low_boundary_to_high_support_l1_px": 2.0,
+            "low_boundary_px": 31,
+            "boundary_connected_to_high_fraction": 1.0
+          }
+        }
+      }
+    },
+    "first_rejected_202ms_edge_step_p90": 0.203327,
+    "errors": 0
+  },
+  "geometry": [
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+      "state": "Success",
+      "errors": 0
+    }
+  ],
+  "start_hub": {
+    "programmatic_input_cases": 18,
+    "screenshots": 69,
+    "preserved_saves": 42,
+    "hit_and_miss_haze_sites_at_200ms": [
+      5,
+      0
+    ],
+    "first_hit_haze_after_damage_six_seconds": 0.083333,
+    "matching_damage_times": true,
+    "damage_times_seconds_since_acceptance": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "sixth_damage_wrist_delta_cm": 0.0,
+    "errors": 0,
+    "warm_capture_repeat": {
+      "screenshots": 69,
+      "verified_cases": 18,
+      "preserved_saves": 44,
+      "log_errors": 0,
+      "output_capture": "live-hit-200ms.png"
+    }
+  }
+}
