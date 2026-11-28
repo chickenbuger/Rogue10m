@@ -38,12 +38,13 @@ ORBIT_SECTION = 5
 ORBIT_CAPTURES = ("flurry-weight", "flurry-ready", "flurry-orbit-late")
 CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
             (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"),
-            (2, "flurry-weight"), (2, "flurry-ready"), (2, "flurry-orbit-late"), (2, "flurry-release-onset"),
-            (2, "flurry-contact"), (2, "flurry-release"), (2, "flurry-ground"),
+            (2, "flurry-weight"), (2, "flurry-ready"), (2, "flurry-orbit-late"), (2, "flurry-drive"),
+            (2, "flurry-release-onset"), (2, "flurry-contact"), (2, "flurry-release"),
+            (2, "flurry-follow-through"), (2, "flurry-ground"),
             (2, "flurry-aftermath"), (2, "flurry-scorch"), (2, "flurry-held"))
 GROUND_SECTIONS = {"wake": ("MeleeVfxMesh", 3), "scorch": ("KnuckleGroundScorch", 0)}
-HAZE_CAPTURES = ("jab-dust", "cross-smoke", "flurry-release-onset", "flurry-contact", "flurry-release",
-                 "flurry-ground", "flurry-aftermath", "flurry-scorch", "flurry-held")
+HAZE_CAPTURES = ("jab-dust", "cross-smoke", "flurry-drive", "flurry-release-onset", "flurry-contact", "flurry-release",
+                 "flurry-follow-through", "flurry-ground", "flurry-aftermath", "flurry-scorch", "flurry-held")
 
 
 def rotation_values(rotation):
@@ -337,6 +338,9 @@ class ComboReview:
 
     def check_flurry_orbit_capture(self, label, attacker):
         orbit = self.flurry_orbit_geometry()
+        if label == "flurry-drive":
+            # The compact wrist orbit can still be fading on this pre-contact frame.
+            return orbit
         if label not in ORBIT_CAPTURES:
             require(orbit["triangles"] == 0, f"Flurry orbit leaked into {label}")
             return orbit
@@ -433,9 +437,9 @@ class ComboReview:
         require(vfx, f"Missing the production melee VFX component at {label}")
         active = int(vfx.get_active_ground_haze_count())
         require(0 <= active <= 5, f"Ground haze exceeds the component budget at {label}: {active}")
-        if label in ("jab-dust", "cross-smoke", "flurry-release-onset", "flurry-held"):
+        if label in ("jab-dust", "cross-smoke", "flurry-drive", "flurry-release-onset", "flurry-held"):
             require(active == 0, f"Ground haze appeared outside its aftermath window at {label}: {active}")
-        elif label in ("flurry-ground", "flurry-aftermath"):
+        elif label in ("flurry-follow-through", "flurry-ground", "flurry-aftermath"):
             require(active > 0, f"Ground haze is missing from the aftermath at {label}")
         return {"asset": FLURRY_GROUND_HAZE, "active_components": active}
 
@@ -691,12 +695,17 @@ class ComboReview:
         elif label == "flurry-orbit-late":
             last = self.shots[beat]["impact_delays_seconds"][-1]
             ready = count == 7 and last - .092 <= now - start <= last - .058
+        elif label == "flurry-drive":
+            last = self.shots[beat]["impact_delays_seconds"][-1]
+            ready = count == 7 and last - .042 <= now - start <= last - .025
         elif label == "flurry-release-onset":
             ready = count == 8 and .015 <= age <= .033
         elif label == "flurry-contact":
             ready = count == 8 and .035 <= age <= .065
         elif label == "flurry-release":
             ready = count == 8 and .095 <= age <= .129
+        elif label == "flurry-follow-through":
+            ready = count == 8 and .167 <= age <= .185
         elif label == "flurry-ground":
             ready = count == 8 and .200 <= age <= .234
         elif label == "flurry-aftermath":
@@ -753,10 +762,13 @@ class ComboReview:
         if label in ("flurry-release-onset", "flurry-contact", "flurry-release", "flurry-ground"):
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
             impact = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "impacts")
+            if label == "flurry-release-onset":
+                drive = self.report["screenshots"]["flurry-drive"]
+                drive["seconds_from_final_reaction"] = drive["camera"]["world_seconds"] - stamp
             if label in ("flurry-release-onset", "flurry-contact"):
                 require(impact["active_observed"], f"The final impact was inactive at {label}")
             self.pending["impact"] = impact
-        if label in ("flurry-release", "flurry-ground", "flurry-aftermath", "flurry-scorch"):
+        if label in ("flurry-release", "flurry-follow-through", "flurry-ground", "flurry-aftermath", "flurry-scorch"):
             self.pending["ground_geometry"] = self.flurry_ground_geometry(label)
         if label in HAZE_CAPTURES:
             self.pending["ground_haze"] = self.ground_haze(label)

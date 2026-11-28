@@ -1,0 +1,259 @@
+{
+  "baseline_commit": "2aea1fb645639d78dcb7ef2cec43972815f49e58",
+  "animation": {
+    "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry",
+    "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry",
+    "skill_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03",
+    "raw_hz": 120,
+    "play_rate": 1.24,
+    "authored_contacts_seconds": [
+      0.18000000715255737,
+      0.32260001083612444,
+      0.4652000145196915,
+      0.6078000182032586,
+      0.7504000218868256,
+      1.8602000067710875
+    ],
+    "baseline_key_fingerprint": "1c03aab3d76b57364268433e368b1175406f4af20fc39b8b6d9701a21395f1fa",
+    "candidate_key_fingerprint": "24a38aa502b6d7c57aac82a71418afdab3c300f6579f59bfeb579a3d8dbff012",
+    "package_sha256": "8F2B08D43F4BBE88A575F58C0B24DEACAC307B9236EA1D072D2FD1C67214E785",
+    "confirmed_cold_reload": true,
+    "first_attempt_stopped_before_save": "Controller RAW quaternion readback delta 2.663026071487842e-06 exceeded 2e-6",
+    "max_candidate_key_quaternion_delta": 2.663026071487842E-06,
+    "max_guarded_pose_delta_cm": 9.120870222928057E-05,
+    "max_guarded_pose_quaternion_delta": 8.943258337354971E-07,
+    "raw_max_forward_cm_per_key": [
+      13.737288939780882,
+      8.261713740604435
+    ],
+    "maximum_posture_offsets_at_key_252_cm": [
+      0,
+      5.8,
+      -3.5
+    ],
+    "min_pose_windows_relative_to_authored_hit_seconds": {
+      "drive": [
+        -0.10903226352507053,
+        -0.0015053818046404448
+      ],
+      "recovery": [
+        0.11946236013084335,
+        0.40172042464697244
+      ]
+    },
+    "largest_planned_toe_position_delta_cm": 1.134024035910243E-12,
+    "author_final_new_errors": 0,
+    "cold_new_errors": 0
+  },
+  "skill_review": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "fov_deg": 48,
+    "screenshots": 18,
+    "reactions": 8,
+    "range_pulses": 8,
+    "range_cm": [
+      165.0,
+      88.0
+    ],
+    "drive_capture_seconds_relative_to_sixth_hit": -0.033750001777661964,
+    "follow_through_capture_seconds_after_sixth_hit": 0.16791667547659017,
+    "before_after_blended_pose_at_200ms": {
+      "ages_comparable_at_60_hz": true,
+      "candidate_minus_baseline": {
+        "seconds_from_sixth_reaction": 0.000416666705859825,
+        "animation_position_seconds": 0.0010333061218261719,
+        "signed_spine_forward_lean_degrees": 5.798871900677196,
+        "pelvis_forward_from_lead_toe_cm": 5.899170447466247,
+        "pelvis_height_above_guide_cm": -3.479136719613706,
+        "right_wrist_forward_from_beat_start_cm": 8.295482107631983,
+        "right_wrist_forward_from_pelvis_cm": 2.5773537970934512,
+        "left_wrist_forward_from_pelvis_cm": 3.9374215460858295,
+        "rear_ankle_height_above_rear_toe_cm": 0.8543599813634799
+      }
+    },
+    "errors": 0
+  },
+  "start_hub": {
+    "programmatic_input_cases": 18,
+    "screenshots": 69,
+    "preserved_saves": 36,
+    "matching_damage_times": true,
+    "damage_times_seconds_since_acceptance": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "max_consecutive_forward_cm_per_simulation_frame": [
+      41.231596033791604,
+      23.825209567316705
+    ],
+    "baseline_wrist_approach": {
+      "samples": [
+        {
+          "fixture_frame": 1330,
+          "frames_from_sixth_hp_drop": -7,
+          "seconds_from_sixth_hp_drop": -0.116666,
+          "montage_seconds": 1.728561,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -87.01381666153121,
+          "adjacent_forward_increment_cm": null
+        },
+        {
+          "fixture_frame": 1331,
+          "frames_from_sixth_hp_drop": -6,
+          "seconds_from_sixth_hp_drop": -0.1,
+          "montage_seconds": 1.749641,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -86.82938795968607,
+          "adjacent_forward_increment_cm": 0.18442870184513538
+        },
+        {
+          "fixture_frame": 1332,
+          "frames_from_sixth_hp_drop": -5,
+          "seconds_from_sixth_hp_drop": -0.083333,
+          "montage_seconds": 1.770721,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -85.1740186584319,
+          "adjacent_forward_increment_cm": 1.6553693012541686
+        },
+        {
+          "fixture_frame": 1333,
+          "frames_from_sixth_hp_drop": -4,
+          "seconds_from_sixth_hp_drop": -0.066666,
+          "montage_seconds": 1.791801,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -61.43006026898889,
+          "adjacent_forward_increment_cm": 23.743958389443016
+        },
+        {
+          "fixture_frame": 1334,
+          "frames_from_sixth_hp_drop": -3,
+          "seconds_from_sixth_hp_drop": -0.05,
+          "montage_seconds": 1.812881,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -20.19846423519728,
+          "adjacent_forward_increment_cm": 41.231596033791604
+        },
+        {
+          "fixture_frame": 1335,
+          "frames_from_sixth_hp_drop": -2,
+          "seconds_from_sixth_hp_drop": -0.033333,
+          "montage_seconds": 1.833961,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -1.5927625004763704,
+          "adjacent_forward_increment_cm": 18.60570173472091
+        },
+        {
+          "fixture_frame": 1336,
+          "frames_from_sixth_hp_drop": -1,
+          "seconds_from_sixth_hp_drop": -0.016666,
+          "montage_seconds": 1.855041,
+          "right_wrist_forward_from_sixth_hp_drop_cm": 0.11803117699220628,
+          "adjacent_forward_increment_cm": 1.7107936774685766
+        },
+        {
+          "fixture_frame": 1337,
+          "frames_from_sixth_hp_drop": 0,
+          "seconds_from_sixth_hp_drop": 0.0,
+          "montage_seconds": 1.876121,
+          "right_wrist_forward_from_sixth_hp_drop_cm": 0.0,
+          "adjacent_forward_increment_cm": -0.11803117699220628
+        }
+      ],
+      "sustained_contact_band_onset_seconds": {
+        "1": -0.016666,
+        "2": -0.033333,
+        "5": -0.033333
+      }
+    },
+    "candidate_wrist_approach": {
+      "samples": [
+        {
+          "fixture_frame": 1330,
+          "frames_from_sixth_hp_drop": -7,
+          "seconds_from_sixth_hp_drop": -0.116666,
+          "montage_seconds": 1.728561,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -86.93063021926129,
+          "adjacent_forward_increment_cm": null
+        },
+        {
+          "fixture_frame": 1331,
+          "frames_from_sixth_hp_drop": -6,
+          "seconds_from_sixth_hp_drop": -0.1,
+          "montage_seconds": 1.749641,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -81.60173007032873,
+          "adjacent_forward_increment_cm": 5.328900148932561
+        },
+        {
+          "fixture_frame": 1332,
+          "frames_from_sixth_hp_drop": -5,
+          "seconds_from_sixth_hp_drop": -0.083333,
+          "montage_seconds": 1.770721,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -65.51964303509303,
+          "adjacent_forward_increment_cm": 16.082087035235702
+        },
+        {
+          "fixture_frame": 1333,
+          "frames_from_sixth_hp_drop": -4,
+          "seconds_from_sixth_hp_drop": -0.066666,
+          "montage_seconds": 1.791801,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -42.31860611351683,
+          "adjacent_forward_increment_cm": 23.201036921576197
+        },
+        {
+          "fixture_frame": 1334,
+          "frames_from_sixth_hp_drop": -3,
+          "seconds_from_sixth_hp_drop": -0.05,
+          "montage_seconds": 1.812881,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -18.493396546200124,
+          "adjacent_forward_increment_cm": 23.825209567316705
+        },
+        {
+          "fixture_frame": 1335,
+          "frames_from_sixth_hp_drop": -2,
+          "seconds_from_sixth_hp_drop": -0.033333,
+          "montage_seconds": 1.833961,
+          "right_wrist_forward_from_sixth_hp_drop_cm": -3.1578028372558347,
+          "adjacent_forward_increment_cm": 15.33559370894429
+        },
+        {
+          "fixture_frame": 1336,
+          "frames_from_sixth_hp_drop": -1,
+          "seconds_from_sixth_hp_drop": -0.016666,
+          "montage_seconds": 1.855041,
+          "right_wrist_forward_from_sixth_hp_drop_cm": 0.11439008676212904,
+          "adjacent_forward_increment_cm": 3.272192924017964
+        },
+        {
+          "fixture_frame": 1337,
+          "frames_from_sixth_hp_drop": 0,
+          "seconds_from_sixth_hp_drop": 0.0,
+          "montage_seconds": 1.876121,
+          "right_wrist_forward_from_sixth_hp_drop_cm": 0.0,
+          "adjacent_forward_increment_cm": -0.11439008676212904
+        }
+      ],
+      "sustained_contact_band_onset_seconds": {
+        "1": -0.016666,
+        "2": -0.016666,
+        "5": -0.033333
+      }
+    },
+    "sixth_damage_wrist_delta_cm": 0.0022360679776629194,
+    "at_200ms_hit_wrist_delta_aim_space_cm": [
+      5.603428376689919,
+      -0.39023509235595455,
+      -8.295000000000073
+    ],
+    "hit_and_miss_launches": [
+      6,
+      6
+    ],
+    "hit_and_miss_ground_haze_sites_at_200ms": [
+      5,
+      0
+    ],
+    "errors": 0
+  }
+}
