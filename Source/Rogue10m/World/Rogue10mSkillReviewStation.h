@@ -83,6 +83,7 @@ protected:
 	void StopLinkedBeats();
 	void ToggleReviewRange();
 	double GetLinkedBeatDuration(double ContactHold) const;
+	double GetReviewTime(double MotionSeconds) const;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
 	FText SkillName;
@@ -153,7 +154,6 @@ private:
 	void BuildPhaseComponents();
 	void PrepareAdditivePlayback();
 	void BeginMotion();
-	double GetReviewTime(double MotionSeconds) const;
 	void SetReviewTempo(float RateMultiplier);
 	void ClearReviewTempoTimers();
 	void UpdatePreviewStep();

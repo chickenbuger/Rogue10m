@@ -2,8 +2,10 @@
 
 #include "Animation/AnimSequence.h"
 #include "Camera/CameraComponent.h"
+#include "Camera/CameraTypes.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/InputComponent.h"
+#include "Engine/Scene.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
@@ -12,6 +14,8 @@
 namespace
 {
 constexpr double ContactHolds[] = { 1.10, 0.73, 1.20 };
+constexpr int32 FlurryBeat = 2;
+constexpr float FlurryFOVReduction = 5.0f;
 // Times are relative to the authored attack motion, before any review-only change in pace.
 constexpr FRogue10mReviewTempoChange JabTempo[] = { { 0.125, 0.55f } };
 constexpr FRogue10mReviewTempoChange FlurryTempo[] = { { 0.150, 0.35f }, { 0.605, 0.55f }, { 1.350, 1.0f } };
@@ -36,6 +40,57 @@ void ARogue10mKnuckleComboReviewStation::EnableInput(APlayerController* PlayerCo
 		InputComponent->BindKey(EKeys::G, IE_Pressed, this, &ThisClass::OnRangeKeyPressed).bConsumeInput = false;
 		InputComponent->BindKey(EKeys::G, IE_Released, this, &ThisClass::OnRangeKeyReleased).bConsumeInput = false;
 		bCameraInputBound = true;
+	}
+}
+
+FVector2D ARogue10mKnuckleComboReviewStation::GetFlurryCameraWeights() const
+{
+	const APlayerController* Controller = Viewer.Get();
+	const UWorld* World = GetWorld();
+	if (ActiveBeatIndex != FlurryBeat || !Controller || Controller->GetViewTarget() != this || !World
+		|| LastCycleStartTime < static_cast<float>(BeatStartTime)
+		|| FifthImpactDelay < 0.0 || FinalImpactDelay <= FifthImpactDelay)
+	{
+		return FVector2D::ZeroVector;
+	}
+
+	const double MotionTime = World->GetTimeSeconds() - LastCycleStartTime;
+	const double SinceFinalImpact = MotionTime - FinalImpactDelay;
+	const double Ramp = FMath::SmoothStep(0.20, 0.55, MotionTime - FifthImpactDelay);
+	return FVector2D(Ramp * (1.0 - FMath::SmoothStep(-0.035, 0.18, SinceFinalImpact)),
+		Ramp * (1.0 - FMath::SmoothStep(-0.11, 0.07, SinceFinalImpact)));
+}
+
+void ARogue10mKnuckleComboReviewStation::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
+{
+	Super::CalcCamera(DeltaTime, OutResult);
+	const FVector2D Weights = GetFlurryCameraWeights();
+	if (Weights.Y > 0.0)
+	{
+		OutResult.FOV = FMath::Max(20.0f, OutResult.FOV - FlurryFOVReduction * static_cast<float>(Weights.Y));
+		OutResult.DesiredFOV = OutResult.FOV;
+	}
+	if (Weights.X > 0.0)
+	{
+		// Blend only the camera's charge treatment into the level's normal post-process result.
+		FPostProcessSettings& Grade = OutResult.PostProcessSettings;
+		Grade.bOverride_ColorGainShadows = true;
+		Grade.ColorGainShadows = FVector4(0.54, 0.65, 0.78, 1.0);
+		Grade.bOverride_ColorGammaShadows = true;
+		Grade.ColorGammaShadows = FVector4(0.91, 0.95, 0.99, 1.0);
+		Grade.bOverride_ColorGainMidtones = true;
+		Grade.ColorGainMidtones = FVector4(0.56, 0.66, 0.80, 1.0);
+		Grade.bOverride_ColorGammaMidtones = true;
+		Grade.ColorGammaMidtones = FVector4(0.83, 0.89, 0.95, 1.0);
+		Grade.bOverride_ColorCorrectionShadowsMax = true;
+		Grade.ColorCorrectionShadowsMax = 0.15f;
+		Grade.bOverride_ColorCorrectionHighlightsMin = true;
+		Grade.ColorCorrectionHighlightsMin = 0.33f;
+		Grade.bOverride_ColorCorrectionHighlightsMax = true;
+		Grade.ColorCorrectionHighlightsMax = 0.66f;
+		Grade.bOverride_VignetteIntensity = true;
+		Grade.VignetteIntensity = 0.46f;
+		OutResult.PostProcessBlendWeight = static_cast<float>(Weights.X);
 	}
 }
 
@@ -108,6 +163,28 @@ void ARogue10mKnuckleComboReviewStation::BeginBeat(int32 Index)
 	}
 	ActiveBeatIndex = Index;
 	BeatStartTime = GetWorld()->GetTimeSeconds();
+	FifthImpactDelay = -1.0;
+	FinalImpactDelay = -1.0;
+	if (Index == FlurryBeat)
+	{
+		static const FName FifthImpact(TEXT("Impact05"));
+		static const FName FinalImpact(TEXT("Impact06"));
+		for (const FRogue10mSkillReviewCue& Cue : PhaseCues)
+		{
+			if (!Cue.System || !FMath::IsFinite(Cue.Delay) || Cue.Delay < 0.0f)
+			{
+				continue;
+			}
+			if (Cue.Phase == FifthImpact)
+			{
+				FifthImpactDelay = GetReviewTime(Cue.Delay);
+			}
+			else if (Cue.Phase == FinalImpact)
+			{
+				FinalImpactDelay = GetReviewTime(Cue.Delay);
+			}
+		}
+	}
 	ComboStartCount += Index == 0 ? 1 : 0;
 	ReviewCamera->SetWorldLocationAndRotation(Eye, (Aim - Eye).Rotation());
 	ReviewCamera->SetFieldOfView(FMath::Clamp(Shot.FieldOfView, 20.0f, 100.0f));

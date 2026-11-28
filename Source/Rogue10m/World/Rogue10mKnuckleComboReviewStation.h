@@ -29,9 +29,14 @@ class ROGUE10M_API ARogue10mKnuckleComboReviewStation final : public ARogue10mSk
 public:
 	ARogue10mKnuckleComboReviewStation();
 	virtual void EnableInput(APlayerController* PlayerController) override;
+	virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
 
 	UFUNCTION(BlueprintCallable, Category="Skill Review")
 	void ToggleKnuckleReviewCamera();
+
+	/** The camera-local weights for the Flurry charge, with grade in X and lens in Y. */
+	UFUNCTION(BlueprintPure, Category="Skill Review|Combo")
+	FVector2D GetFlurryCameraWeights() const;
 
 protected:
 	virtual bool ShouldLoopAutomatically() const override { return false; }
@@ -70,6 +75,8 @@ private:
 	TWeakObjectPtr<APlayerController> Viewer;
 	TWeakObjectPtr<AActor> PreviousViewTarget;
 	FTimerHandle NextBeatTimer;
+	double FifthImpactDelay = -1.0;
+	double FinalImpactDelay = -1.0;
 	bool bCameraInputBound = false;
 	bool bReviewKeyHeld = false;
 	bool bRangeKeyHeld = false;

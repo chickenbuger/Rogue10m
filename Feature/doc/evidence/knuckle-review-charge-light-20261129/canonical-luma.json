@@ -1,0 +1,168 @@
+{
+  "method": "Luma/chroma measured on baseline world patches reprojected into the observed lens around frame center.",
+  "gray_patch_boxes_ltrb_at_base_fov": {
+    "gray_floor": [
+      985,
+      170,
+      1115,
+      250
+    ],
+    "near_slab": [
+      245,
+      480,
+      345,
+      545
+    ]
+  },
+  "stages": {
+    "flurry-ready": [
+      {
+        "beat": 2,
+        "beat_elapsed_seconds": 2.5337501321628224,
+        "fov_deg": 48.0,
+        "reprojection_scale": 1.0,
+        "range_corner_max_difference_from_zoom_projection_px": 0.0,
+        "image_regions": {
+          "gray_floor": {
+            "pixels_sampled": 2600,
+            "mean_y": 137.0932061298077,
+            "median_y": 137.0,
+            "p10_y": 129.92578125,
+            "p90_y": 144.0,
+            "mean_rgb": [
+              136.94,
+              137.19153846153847,
+              136.58153846153846
+            ],
+            "max_rgb_ge_250_fraction": 0.0
+          },
+          "near_slab": {
+            "pixels_sampled": 1650,
+            "mean_y": 198.40326704545456,
+            "median_y": 198.4140625,
+            "p10_y": 193.265625,
+            "p90_y": 203.63671875,
+            "mean_rgb": [
+              196.3678787878788,
+              199.95090909090908,
+              189.28181818181818
+            ],
+            "max_rgb_ge_250_fraction": 0.0
+          },
+          "attacker_torso_patch": {
+            "pixels_sampled": 36,
+            "mean_y": 152.69639756944446,
+            "median_y": 151.95703125,
+            "p10_y": 147.2109375,
+            "p90_y": 158.703125,
+            "mean_rgb": [
+              153.16666666666666,
+              152.72222222222223,
+              151.11111111111111
+            ],
+            "max_rgb_ge_250_fraction": 0.0
+          }
+        },
+        "ground_guide": {
+          "min_corner_to_screen_edge_px": 187.58072892589678,
+          "mint_detections_out_of_20_by_edge": [
+            18,
+            8,
+            18,
+            3
+          ]
+        },
+        "guide_contact_visible": false
+      },
+      {
+        "beat": 2,
+        "beat_elapsed_seconds": 2.5337501321628224,
+        "fov_deg": 43.0,
+        "reprojection_scale": 1.1302788650479016,
+        "range_corner_max_difference_from_zoom_projection_px": 6.040848752616145E-05,
+        "image_regions": {
+          "gray_floor": {
+            "pixels_sampled": 2600,
+            "mean_y": 77.52233400042618,
+            "median_y": 77.49162752329967,
+            "p10_y": 70.39308736929927,
+            "p90_y": 84.85418784923537,
+            "mean_rgb": [
+              49.690971758454566,
+              83.15652047945731,
+              102.35588323220361
+            ],
+            "max_rgb_ge_250_fraction": 0.0
+          },
+          "near_slab": {
+            "pixels_sampled": 1650,
+            "mean_y": 164.32466620519693,
+            "median_y": 163.64432538419305,
+            "p10_y": 146.87743055079576,
+            "p90_y": 182.87702110321592,
+            "mean_rgb": [
+              149.29786823625503,
+              168.76114068753893,
+              164.3021535764746
+            ],
+            "max_rgb_ge_250_fraction": 0.0
+          },
+          "attacker_torso_patch": {
+            "pixels_sampled": 36,
+            "mean_y": 101.31186512028549,
+            "median_y": 101.3494380710169,
+            "p10_y": 94.91782694907829,
+            "p90_y": 106.21488753457857,
+            "mean_rgb": [
+              73.0919912261952,
+              107.06417474701033,
+              126.11189294082396
+            ],
+            "max_rgb_ge_250_fraction": 0.0
+          }
+        },
+        "ground_guide": {
+          "min_corner_to_screen_edge_px": 165.11814094859471,
+          "mint_detections_out_of_20_by_edge": [
+            19,
+            6,
+            16,
+            3
+          ]
+        },
+        "guide_contact_visible": false
+      }
+    ]
+  },
+  "charge_highlights_8bit_y": {
+    "gold_outer_arc": {
+      "baseline_color_roi_ltrb_px": [
+        332,
+        197,
+        568,
+        432
+      ],
+      "baseline_color_pixels": 5707,
+      "luma_p90_before_after": [
+        238.64453125,
+        237.91552217929043
+      ],
+      "retained_luma_fraction": 0.9969452094003953
+    },
+    "blue_glove": {
+      "baseline_color_roi_ltrb_px": [
+        420,
+        235,
+        575,
+        298
+      ],
+      "baseline_color_pixels": 828,
+      "luma_p90_before_after": [
+        218.7265625,
+        216.9561115492325
+      ],
+      "retained_luma_fraction": 0.9919056426867793
+    }
+  },
+  "charge_highlight_method": "p90 over corresponding reprojected baseline gold or blue pixels. Gold thresholds R>=175,G>=140,R-B>=22,G-B>=12. Blue thresholds B>=129,B-R>=22,B-G>=7."
+}
