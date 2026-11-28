@@ -4200,3 +4200,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 몸통 원호의 시작과 수렴 시점을 다듬고, 전용 Niagara의 세 원호와 중심을 넓혔다. 기존 청색 곡면을 활용한 백금색 층을 더했다.
 - **검증** 60Hz 실제 리뷰의 8회 피격·범위 강조, 18장, 전후 영상 403프레임. StartHub 18건·69장 및 전투 기하 3건을 통과했다.
 - **상태** 에디터 빌드와 Niagara 저장, 새 세션 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-charge-and-release.md) · [결과](../Feature/doc/2026-11-29_knuckle-charge-and-release.md)
+
+### Sprint#77-1 — 백열난무 파동 끝의 가지 방전
+
+- **목표** 마지막 파동 외곽에 불규칙한 방전과 점차 걷히는 연무를 더한다.
+- **변경** 기존 발광 재질로 닫힌 입체 획 메시를 만들고, 마지막 Niagara에 가지 1개와 연무 2개를 스폰하는 이미터를 추가했다.
+- **검증** 60Hz 피격과 범위 각 8회, 720p 18장과 연속 403프레임. StartHub 18건·69장, 전투 지오메트리 3건을 통과했다.
+- **상태** Niagara 및 메시 저장 후 별도 렌더 세션에서 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-distal-filaments.md) · [결과](../Feature/doc/2026-11-29_knuckle-distal-filaments.md)

@@ -1,10 +1,11 @@
-"""Tune the Flurry's traveling fronts, streamer, and release core through Unreal MCP."""
+"""Tune the Flurry's traveling fronts, branching edge, and release wake through Unreal MCP."""
 
 import json
 
 from TuneKnuckleJabDischargeMCP import (
-    ASSET_TOOLSET, BURST, CONE, Client, EXPRESSION, FOLDER, INITIALIZE, INTEGER, MESH_RENDERER, SCALE, TOOLSET, VECTOR,
-    compile_state, drift, mesh_properties, object_path, planned_inputs, recipe_arguments, ref, update_layers, vector,
+    ASSET_TOOLSET, BURST, CONE, Client, EXPRESSION, FOLDER, INITIALIZE, INTEGER, MESH_RENDERER, SCALE, TOOLSET, UPDATE,
+    VECTOR, compile_state, drift, mesh_properties, object_path, planned_inputs, recipe_arguments, ref, renderer,
+    topology, update_layers, vector,
 )
 
 
@@ -13,18 +14,26 @@ SYSTEM_REF = {"refPath": object_path(SYSTEM)}
 STREAM = f"{FOLDER}/SM_KnuckleFlurryTravelingStream"
 FRONT = f"{FOLDER}/SM_KnuckleFlurryTravelingFront"
 PRESSURE_MESH = f"{FOLDER}/SM_KnuckleFlurryPressureWake"
+FILAMENT_MESH = f"{FOLDER}/SM_KnuckleFlurryDistalFilaments"
+DUST_MATERIAL = f"{FOLDER}/M_KnuckleFlurryDriftingDust"
+DUST_SYSTEM = f"{FOLDER}/NS_KnuckleEnergy_FlurryGroundHaze"
+SPHERE = "/Engine/BasicShapes/Sphere.Sphere"
 STREAM_LAYER = "StormStroke"
 NEAR = "DirectionalBurst"
 MIDDLE = "JadeCurrent"
 OUTER = "TravelingFrontOuter"
 PRESSURE = "PressureWake"
 CORE = "ReleaseCore"
+FILAMENTS = "DistalFilaments"
+DUST = "AirborneDust"
 OUTER_TEMPLATE = f"{object_path(SYSTEM)}:{NEAR}"
 PRESSURE_TEMPLATE = f"{object_path(SYSTEM)}:{STREAM_LAYER}_0"
+DUST_TEMPLATE = f"{object_path(DUST_SYSTEM)}:ImpactHaze_0"
 BASE_LAYERS = (STREAM_LAYER, NEAR, MIDDLE)
 TRAVELING_LAYERS = (*BASE_LAYERS, OUTER)
 PRESSURE_LAYERS = (*TRAVELING_LAYERS, PRESSURE)
-LAYERS = (*PRESSURE_LAYERS, CORE)
+CORE_LAYERS = (*PRESSURE_LAYERS, CORE)
+LAYERS = (*CORE_LAYERS, FILAMENTS, DUST)
 BOOL = "/Script/Niagara.NiagaraBool"
 ENUM = "/Script/NiagaraEditor.NiagaraExt_StackInputData_Enum"
 SIMULATION_SPACE = {
@@ -45,6 +54,12 @@ def burst(delay, lifetime, tint):
     return [(*BURST, "Spawn Count", INTEGER, {"value": 1})] + planned_inputs(delay, (lifetime, lifetime), tint)
 
 
+def local_offset(position):
+    return [(*INITIALIZE, "UsePositionOffset", BOOL, {"value": -1}),
+            (*INITIALIZE, "Position Offset Coordinate Space", ENUM, SIMULATION_SPACE),
+            (*INITIALIZE, "Position Offset", VECTOR, vector(position))]
+
+
 def wave_front(old_mesh, scale, position, pitch, yaw, roll, delay, lifetime, tint, speed, *, initial_radius=.47):
     # Expand across the attack while preserving the front's authored axial depth.
     progress = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.72), 1.55)"
@@ -53,9 +68,7 @@ def wave_front(old_mesh, scale, position, pitch, yaw, roll, delay, lifetime, tin
     mesh["rotation"].update(yaw=yaw, roll=roll)
     return (object_path(f"{FOLDER}/{old_mesh}"), mesh,
             burst(delay, lifetime, tint)
-            + [(*INITIALIZE, "UsePositionOffset", BOOL, {"value": -1}),
-               (*INITIALIZE, "Position Offset Coordinate Space", ENUM, SIMULATION_SPACE),
-               (*INITIALIZE, "Position Offset", VECTOR, vector(position)), NO_CONE_FALLOFF]
+            + local_offset(position) + [NO_CONE_FALLOFF]
             + drift((1, 0, 0), speed, 0)
             + expand(f"float3(1.0, {radial}, {radial})"))
 
@@ -69,6 +82,11 @@ PRESSURE_SCALE = (f"float3(lerp(0.72, 1.05, {pressure_open}), lerp(0.56, 1.0, {p
                   f"lerp(0.62, 1.0, {pressure_open}))")
 CORE_SCALE = (f"float3(lerp(0.54, 1.06, {pressure_open}), lerp(0.46, 1.0, {pressure_open}), "
               f"lerp(0.52, 1.0, {pressure_open}))")
+FILAMENT_RADIUS = f"lerp(0.66, 1.04, {pressure_open})"
+DUST_SPREAD = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)"
+DUST_SCALE = (f"float3(lerp(0.62, 1.20, {DUST_SPREAD}), lerp(0.71, 1.45, {DUST_SPREAD}), "
+              f"lerp(0.60, 1.04, {DUST_SPREAD}))")
+DUST_ALPHA = "saturate(Particles.NormalizedAge / 0.19) * (1.0 - 0.52 * Particles.NormalizedAge)"
 TUNING = {
     STREAM_LAYER: (
         object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherStream"),
@@ -92,10 +110,24 @@ TUNING = {
         object_path(STREAM),
         mesh_properties((.90, 1.35, 1.19), 2, asset=PRESSURE_MESH),
         burst(.028, .094, (7.50, 5.85, 3.40, .72))
-        + [(*INITIALIZE, "UsePositionOffset", BOOL, {"value": -1}),
-           (*INITIALIZE, "Position Offset Coordinate Space", ENUM, SIMULATION_SPACE),
-           (*INITIALIZE, "Position Offset", VECTOR, vector((28, 0, 9))), NO_CONE_FALLOFF]
+        + local_offset((28, 0, 9)) + [NO_CONE_FALLOFF]
         + drift((1, 0, 0), 360, 0) + expand(CORE_SCALE),
+    ),
+    FILAMENTS: (
+        object_path(STREAM),
+        mesh_properties((1.06, 1.05, 1.06), -6, asset=FILAMENT_MESH, pivot=(0, 0, 0)),
+        burst(.052, .139, (7.25, 5.54, 2.92, .68))
+        + local_offset((149, 0, -2)) + [NO_CONE_FALLOFF]
+        + drift((1, 0, 0), 370, 0) + expand(f"float3(1.0, {FILAMENT_RADIUS}, {FILAMENT_RADIUS})"),
+    ),
+    DUST: (
+        SPHERE,
+        mesh_properties((2.10, 1.42, .59), pivot=(0, 0, 0)),
+        [(*BURST, "Spawn Count", INTEGER, {"value": 2})]
+        + planned_inputs(.080, (.174, .198), (.21, .18, .148, .55))
+        + local_offset((172, 4, -95))
+        + drift((.97, .05, .20), 142, 27) + expand(DUST_SCALE)
+        + [(UPDATE, "ScaleColor", "Scale Alpha", EXPRESSION, {"hlslExpression": DUST_ALPHA})],
     ),
 }
 
@@ -132,26 +164,29 @@ def main():
     if client.tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset",
                                  "tool_name": "IsPIERunning", "arguments": {}}, "pie-active") is not False:
         raise RuntimeError("Use an idle, isolated authoring editor")
-    for mesh in (STREAM, FRONT, PRESSURE_MESH):
+    for mesh in (STREAM, FRONT, PRESSURE_MESH, FILAMENT_MESH, DUST_MATERIAL):
         if not asset_tool(client, "exists", {"path": mesh}, f"exists-{mesh.rsplit('/', 1)[-1]}"):
-            raise RuntimeError(f"Author and save the new mesh first: {mesh}")
+            raise RuntimeError(f"Missing the local release dependency: {mesh}")
 
     current = emitters(client, "initial-emitters")
-    allowed_layouts = (set(BASE_LAYERS), set(TRAVELING_LAYERS), set(PRESSURE_LAYERS), set(LAYERS))
+    allowed_layouts = (set(BASE_LAYERS), set(TRAVELING_LAYERS), set(PRESSURE_LAYERS), set(CORE_LAYERS),
+                       set((*CORE_LAYERS, FILAMENTS)), set(LAYERS))
     if set(current) not in allowed_layouts:
         raise RuntimeError(f"Unexpected final Flurry emitter set: {list(current)}")
     verify_layout(client, current, current)
 
-    overrides = {layer: {"FacingMode": "Default"} for layer in (NEAR, MIDDLE, OUTER, PRESSURE, CORE)}
+    overrides = {layer: {"FacingMode": "Default"} for layer in (NEAR, MIDDLE, OUTER, PRESSURE, CORE, FILAMENTS, DUST)}
     preflight = {"before": {}, "after": {}}
     for layer, source, template in ((OUTER, NEAR, OUTER_TEMPLATE), (PRESSURE, STREAM_LAYER, PRESSURE_TEMPLATE),
-                                    (CORE, STREAM_LAYER, PRESSURE_TEMPLATE)):
+                                    (CORE, STREAM_LAYER, PRESSURE_TEMPLATE),
+                                    (FILAMENTS, STREAM_LAYER, PRESSURE_TEMPLATE),
+                                    (DUST, None, DUST_TEMPLATE)):
         if layer in current:
             continue
         if args.verify_only:
             raise RuntimeError(f"Missing independently timed emitter {layer}")
         # The added emitter inherits a mesh-ready and already tuned source stack.
-        if source not in preflight["after"]:
+        if source and source not in preflight["after"]:
             source_report = update_layers(client, SYSTEM, {source: TUNING[source]}, verify_only=False,
                                           renderer_overrides=overrides)
             for state in preflight:
@@ -161,8 +196,12 @@ def main():
 
     final = emitters(client, "traveling-front-emitters")
     if set(final) != set(LAYERS):
-        raise RuntimeError(f"Expected three fronts, streamer, pressure wake and release core, got {list(final)}")
+        raise RuntimeError(f"Unexpected release layer set: {list(final)}")
     verify_layout(client, final, LAYERS)
+    _, dust_properties = renderer(client, SYSTEM, DUST, topology(client, SYSTEM, DUST), "wake")
+    materials = [member["explicitMat"]["refPath"] for member in dust_properties["OverrideMaterials"]]
+    if not dust_properties["bOverrideMaterials"] or materials != [object_path(DUST_MATERIAL)]:
+        raise RuntimeError(f"Incorrect Niagara haze material on the release wake: {materials}")
     layers = {name: row for name, row in TUNING.items() if name not in preflight["after"]}
     report = update_layers(client, SYSTEM, layers, verify_only=args.verify_only, renderer_overrides=overrides)
     for state in preflight:
@@ -171,7 +210,7 @@ def main():
     if not args.verify_only and not asset_tool(client, "save_assets", {"asset_paths": [SYSTEM]}, "save-system"):
         raise RuntimeError(f"Failed to save {SYSTEM}")
     args.report.write_text(json.dumps({SYSTEM: report}, indent=2) + "\n", encoding="utf-8")
-    print(f"KNUCKLE_FLURRY_FINISHER_NIAGARA_READY fronts=3 pressure_wakes=1 release_cores=1 report={args.report}")
+    print(f"KNUCKLE_FLURRY_FINISHER_NIAGARA_READY fronts=3 distal_filaments=1 airy_wakes=1 report={args.report}")
 
 
 if __name__ == "__main__":

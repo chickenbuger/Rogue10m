@@ -1,0 +1,969 @@
+{
+  "baseline_commit": "59614dd2e5c64981db0c840d9378b6501c1f14e6",
+  "review": {
+    "renderer": "D3D11 1280x720 fixed 60 Hz PIE",
+    "input": "programmatic K and G press and release through the PIE PlayerController input path",
+    "passed": true,
+    "screenshots": 18,
+    "matched_frame_poses": true,
+    "range_cm": [
+      165.0,
+      88.0
+    ],
+    "range_toggle": {
+      "off_beat": 2,
+      "off_counts": [
+        16,
+        16
+      ],
+      "still_hidden_after_cut": 0,
+      "on_beat": 0,
+      "on_counts": [
+        16,
+        16
+      ]
+    },
+    "orbit_cancel": {
+      "requested_world_seconds": 18.807500981201883,
+      "planned_final_world_seconds": 19.028874250028323,
+      "triangles_before": 496,
+      "pulse_counts_before": [
+        23,
+        23
+      ],
+      "cleared_world_seconds": 18.840834316273686,
+      "verified_until_world_seconds": 19.157500999455806,
+      "triangles_after": 0,
+      "pulse_counts_after": [
+        23,
+        23
+      ]
+    },
+    "frame_samples": {
+      "flurry-ready": {
+        "world_seconds": 11.886250620038481,
+        "capture_completed_world_seconds": 11.886667286744341,
+        "last_reaction_age_seconds": 1.0670833890035283,
+        "range": {
+          "neutral_visible": true,
+          "contact_visible": false,
+          "corners_px": [
+            [
+              537.8008772639068,
+              424.20049362634063
+            ],
+            [
+              718.2505760834412,
+              467.4408934102256
+            ],
+            [
+              680.6122655239327,
+              532.4192710741032
+            ],
+            [
+              487.5230938712807,
+              481.39154738928437
+            ]
+          ]
+        },
+        "attacker_pose": {
+          "animation_position_seconds": 1.4893193244934082,
+          "upper_spine_bone": "spine_05",
+          "bones_world_cm": {
+            "pelvis": [
+              -275.40670753860746,
+              1119.5410768071142,
+              90.69953911371677
+            ],
+            "spine_05": [
+              -279.9331129956637,
+              1120.4698687638324,
+              135.81235822718747
+            ],
+            "hand_l": [
+              -315.1684929413334,
+              1149.5469377226184,
+              134.90908312977734
+            ],
+            "hand_r": [
+              -280.6028285788573,
+              1078.8349528736378,
+              144.96944370410586
+            ],
+            "foot_l": [
+              -308.99979658517265,
+              1154.1257558100192,
+              36.223171993501055
+            ],
+            "foot_r": [
+              -235.65698036259528,
+              1080.0803745582564,
+              30.17677828038308
+            ],
+            "ball_l": [
+              -321.0114885148415,
+              1149.0048653121348,
+              25.68265712596704
+            ],
+            "ball_r": [
+              -242.57618407722777,
+              1068.078121672838,
+              20.706957854969247
+            ]
+          },
+          "feet_screen_px": {
+            "foot_l": [
+              566.5076710058215,
+              410.2055367915588
+            ],
+            "foot_r": [
+              445.4336796571798,
+              446.4589244233081
+            ],
+            "ball_l": [
+              577.0876455368693,
+              430.9314398229475
+            ],
+            "ball_r": [
+              445.80287839586026,
+              469.93995801936944
+            ]
+          }
+        },
+        "new_layers": null,
+        "advanced_niagara_simulation": null
+      },
+      "flurry-release-onset": {
+        "world_seconds": 12.33750064362539,
+        "capture_completed_world_seconds": 12.33791731033125,
+        "last_reaction_age_seconds": 0.01666666753590107,
+        "range": {
+          "neutral_visible": true,
+          "contact_visible": true,
+          "corners_px": [
+            [
+              537.8008772639068,
+              424.20049362634063
+            ],
+            [
+              718.2505760834412,
+              467.4408934102256
+            ],
+            [
+              680.6122655239327,
+              532.4192710741032
+            ],
+            [
+              487.5230938712807,
+              481.39154738928437
+            ]
+          ]
+        },
+        "attacker_pose": {
+          "animation_position_seconds": 1.8905383348464966,
+          "upper_spine_bone": "spine_05",
+          "bones_world_cm": {
+            "pelvis": [
+              -287.7535717295182,
+              1115.3225388379851,
+              92.76865435435394
+            ],
+            "spine_05": [
+              -295.2959496160322,
+              1113.0074343793633,
+              137.11503808070051
+            ],
+            "hand_l": [
+              -300.42357178441705,
+              1129.5791608389438,
+              131.80719190941295
+            ],
+            "hand_r": [
+              -364.93610905919587,
+              1114.8700525895674,
+              116.2672198231439
+            ],
+            "foot_l": [
+              -323.45616120868704,
+              1160.9978191514388,
+              23.789009226068593
+            ],
+            "foot_r": [
+              -243.7431963864743,
+              1072.308053216517,
+              31.456707624747885
+            ],
+            "ball_l": [
+              -335.77413302087854,
+              1151.8236492542596,
+              17.02817397374577
+            ],
+            "ball_r": [
+              -250.23658286106723,
+              1059.7796260579858,
+              22.37478061091164
+            ]
+          },
+          "feet_screen_px": {
+            "foot_l": [
+              585.7987346377749,
+              426.6989081568972
+            ],
+            "foot_r": [
+              448.91650832794306,
+              452.0553534693972
+            ],
+            "ball_l": [
+              594.6715819049159,
+              444.8783233462001
+            ],
+            "ball_r": [
+              448.48004932082796,
+              475.545715693186
+            ]
+          }
+        },
+        "new_layers": {
+          "DistalFilaments": {
+            "position_sample_count": 0,
+            "live_particle_count": 0,
+            "particle_ages_seconds": [],
+            "positions_world_cm": [],
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          },
+          "AirborneDust": {
+            "position_sample_count": 0,
+            "live_particle_count": 0,
+            "particle_ages_seconds": [],
+            "positions_world_cm": [],
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          }
+        },
+        "advanced_niagara_simulation": false
+      },
+      "flurry-contact": {
+        "world_seconds": 12.371250645403052,
+        "capture_completed_world_seconds": 12.371667312108912,
+        "last_reaction_age_seconds": 0.050416669313563034,
+        "range": {
+          "neutral_visible": true,
+          "contact_visible": true,
+          "corners_px": [
+            [
+              537.8008772639068,
+              424.20049362634063
+            ],
+            [
+              718.2505760834412,
+              467.4408934102256
+            ],
+            [
+              680.6122655239327,
+              532.4192710741032
+            ],
+            [
+              487.5230938712807,
+              481.39154738928437
+            ]
+          ]
+        },
+        "attacker_pose": {
+          "animation_position_seconds": 1.932388424873352,
+          "upper_spine_bone": "spine_05",
+          "bones_world_cm": {
+            "pelvis": [
+              -287.50683987504806,
+              1115.3518225025778,
+              92.62617951092346
+            ],
+            "spine_05": [
+              -295.98062975227685,
+              1113.7786849651868,
+              136.77674780086414
+            ],
+            "hand_l": [
+              -301.21317594125196,
+              1130.573522693839,
+              130.29356121770167
+            ],
+            "hand_r": [
+              -364.34546302122726,
+              1118.3193014476835,
+              114.49437414920905
+            ],
+            "foot_l": [
+              -323.49606643819703,
+              1160.8991303902947,
+              23.995543204932495
+            ],
+            "foot_r": [
+              -243.17423149426938,
+              1074.3746051509502,
+              29.10772978885578
+            ],
+            "ball_l": [
+              -335.7729407513139,
+              1151.8251572380432,
+              17.027897655003194
+            ],
+            "ball_r": [
+              -248.2283980634627,
+              1059.3524825505274,
+              23.59427478056745
+            ]
+          },
+          "feet_screen_px": {
+            "foot_l": [
+              585.7877688389392,
+              426.48795765532543
+            ],
+            "foot_r": [
+              449.8509257761966,
+              453.8564937072393
+            ],
+            "ball_l": [
+              594.671076568564,
+              444.87741323617786
+            ],
+            "ball_r": [
+              445.90596701164293,
+              473.5152602336816
+            ]
+          }
+        },
+        "new_layers": {
+          "DistalFilaments": {
+            "position_sample_count": 0,
+            "live_particle_count": 0,
+            "particle_ages_seconds": [],
+            "positions_world_cm": [],
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          },
+          "AirborneDust": {
+            "position_sample_count": 0,
+            "live_particle_count": 0,
+            "particle_ages_seconds": [],
+            "positions_world_cm": [],
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          }
+        },
+        "advanced_niagara_simulation": false
+      },
+      "flurry-release": {
+        "world_seconds": 12.421667314716615,
+        "capture_completed_world_seconds": 12.422083981422475,
+        "last_reaction_age_seconds": 0.10083333862712607,
+        "range": {
+          "neutral_visible": true,
+          "contact_visible": true,
+          "corners_px": [
+            [
+              537.8008772639068,
+              424.20049362634063
+            ],
+            [
+              718.2505760834412,
+              467.4408934102256
+            ],
+            [
+              680.6122655239327,
+              532.4192710741032
+            ],
+            [
+              487.5230938712807,
+              481.39154738928437
+            ]
+          ]
+        },
+        "attacker_pose": {
+          "animation_position_seconds": 1.9949052333831787,
+          "upper_spine_bone": "spine_05",
+          "bones_world_cm": {
+            "pelvis": [
+              -287.0379036413179,
+              1115.4869693818125,
+              92.47063802799843
+            ],
+            "spine_05": [
+              -295.97582530071656,
+              1114.4468739643958,
+              136.512258280127
+            ],
+            "hand_l": [
+              -301.9989765204481,
+              1131.1498957434248,
+              128.9986737054668
+            ],
+            "hand_r": [
+              -359.44719723303086,
+              1122.106645114804,
+              112.22333253515434
+            ],
+            "foot_l": [
+              -323.643483190216,
+              1160.605191960733,
+              24.59544250859767
+            ],
+            "foot_r": [
+              -238.98884451465756,
+              1076.583281831831,
+              30.372490818679992
+            ],
+            "ball_l": [
+              -335.7760072959584,
+              1151.822430101721,
+              17.027637732523992
+            ],
+            "ball_r": [
+              -245.47233010398492,
+              1063.6697913791136,
+              21.839429691495845
+            ]
+          },
+          "feet_screen_px": {
+            "foot_l": [
+              585.7860001617076,
+              425.88725253675113
+            ],
+            "foot_r": [
+              446.69550452781374,
+              449.418439695821
+            ],
+            "ball_l": [
+              594.6730473803364,
+              444.8803385898206
+            ],
+            "ball_r": [
+              445.92668580206987,
+              472.2132503351516
+            ]
+          }
+        },
+        "new_layers": {
+          "DistalFilaments": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.04893333464860916
+            ],
+            "positions_world_cm": [
+              [
+                -501.764870476972,
+                1112.7765904701337,
+                116.25380941797096
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              137.026383082113
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.9259088635444641,
+                0.9259088635444641
+              ]
+            ]
+          },
+          "AirborneDust": {
+            "position_sample_count": 2,
+            "live_particle_count": 2,
+            "particle_ages_seconds": [
+              0.020933333784341812,
+              0.020933333784341812
+            ],
+            "positions_world_cm": [
+              [
+                -508.212348142901,
+                1109.3639962447198,
+                39.98948203258314
+              ],
+              [
+                -508.202713743571,
+                1109.394894357701,
+                40.226225499756396
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              143.473860748042,
+              143.46422634871197
+            ],
+            "particle_scales": [
+              [
+                0.7338119745254517,
+                0.8552083969116211,
+                0.6863400936126709
+              ],
+              [
+                0.7339766025543213,
+                0.8554183840751648,
+                0.6864650249481201
+              ]
+            ]
+          }
+        },
+        "advanced_niagara_simulation": false
+      },
+      "flurry-follow-through": {
+        "world_seconds": 12.488750651566079,
+        "capture_completed_world_seconds": 12.489167318271939,
+        "last_reaction_age_seconds": 0.16791667547659017,
+        "range": {
+          "neutral_visible": true,
+          "contact_visible": false,
+          "corners_px": [
+            [
+              537.8008772639068,
+              424.20049362634063
+            ],
+            [
+              718.2505760834412,
+              467.4408934102256
+            ],
+            [
+              680.6122655239327,
+              532.4192710741032
+            ],
+            [
+              487.5230938712807,
+              481.39154738928437
+            ]
+          ]
+        },
+        "attacker_pose": {
+          "animation_position_seconds": 2.0780882835388184,
+          "upper_spine_bone": "spine_05",
+          "bones_world_cm": {
+            "pelvis": [
+              -285.66332714615805,
+              1116.861167172798,
+              89.33411520885369
+            ],
+            "spine_05": [
+              -295.0919962533699,
+              1114.9708063490232,
+              133.14253414736476
+            ],
+            "hand_l": [
+              -307.3319605059505,
+              1129.7970156101162,
+              126.62192461091159
+            ],
+            "hand_r": [
+              -325.27848664736547,
+              1107.263396659332,
+              105.47096224213985
+            ],
+            "foot_l": [
+              -323.7738039003616,
+              1160.625304387451,
+              24.792100436760244
+            ],
+            "foot_r": [
+              -238.6882594842691,
+              1087.6452020817842,
+              33.80082923962484
+            ],
+            "ball_l": [
+              -335.7692273934753,
+              1151.8258912233605,
+              17.027639131184376
+            ],
+            "ball_r": [
+              -244.66848226447968,
+              1074.3450212213397,
+              25.49727109638191
+            ]
+          },
+          "feet_screen_px": {
+            "foot_l": [
+              585.9311832956015,
+              425.6391825478458
+            ],
+            "foot_r": [
+              453.23905441461835,
+              437.1783049995377
+            ],
+            "ball_l": [
+              594.6673876131954,
+              444.87634060650885
+            ],
+            "ball_r": [
+              451.7382054495472,
+              459.4296174359745
+            ]
+          }
+        },
+        "new_layers": null,
+        "advanced_niagara_simulation": null
+      },
+      "flurry-ground": {
+        "world_seconds": 12.52250065334374,
+        "capture_completed_world_seconds": 12.5229173200496,
+        "last_reaction_age_seconds": 0.20166667725425214,
+        "range": {
+          "neutral_visible": true,
+          "contact_visible": false,
+          "corners_px": [
+            [
+              537.8008772639068,
+              424.20049362634063
+            ],
+            [
+              718.2505760834412,
+              467.4408934102256
+            ],
+            [
+              680.6122655239327,
+              532.4192710741032
+            ],
+            [
+              487.5230938712807,
+              481.39154738928437
+            ]
+          ]
+        },
+        "attacker_pose": {
+          "animation_position_seconds": 2.1199381351470947,
+          "upper_spine_bone": "spine_05",
+          "bones_world_cm": {
+            "pelvis": [
+              -282.6349342901628,
+              1117.4677212238885,
+              89.47710102165951
+            ],
+            "spine_05": [
+              -289.45465927968087,
+              1119.2247189819207,
+              134.0344262252916
+            ],
+            "hand_l": [
+              -308.1022189920662,
+              1125.5322485306622,
+              127.69933547764083
+            ],
+            "hand_r": [
+              -313.6777030341885,
+              1102.3998657034288,
+              120.46206348737434
+            ],
+            "foot_l": [
+              -323.77759226243495,
+              1160.6256609448337,
+              24.79200574328571
+            ],
+            "foot_r": [
+              -240.44738709257982,
+              1100.8782405976137,
+              32.20128267692516
+            ],
+            "ball_l": [
+              -335.77307618305053,
+              1151.8265930713576,
+              17.027246491028528
+            ],
+            "ball_r": [
+              -245.92677623495712,
+              1087.0387946467781,
+              24.451896658665397
+            ]
+          },
+          "feet_screen_px": {
+            "foot_l": [
+              585.9353775873221,
+              425.64006015393863
+            ],
+            "foot_r": [
+              463.5849571474774,
+              431.37144551474665
+            ],
+            "ball_l": [
+              594.6719356403622,
+              444.87744574010725
+            ],
+            "ball_r": [
+              461.29987669793013,
+              452.72607205182135
+            ]
+          }
+        },
+        "new_layers": null,
+        "advanced_niagara_simulation": null
+      },
+      "flurry-aftermath": {
+        "world_seconds": 12.67291732787271,
+        "capture_completed_world_seconds": 12.67333399457857,
+        "last_reaction_age_seconds": 0.3520833517832216,
+        "range": {
+          "neutral_visible": true,
+          "contact_visible": false,
+          "corners_px": [
+            [
+              537.8008772639068,
+              424.20049362634063
+            ],
+            [
+              718.2505760834412,
+              467.4408934102256
+            ],
+            [
+              680.6122655239327,
+              532.4192710741032
+            ],
+            [
+              487.5230938712807,
+              481.39154738928437
+            ]
+          ]
+        },
+        "attacker_pose": {
+          "animation_position_seconds": 2.3064541816711426,
+          "upper_spine_bone": "spine_05",
+          "bones_world_cm": {
+            "pelvis": [
+              -278.2338420843407,
+              1118.5106292420655,
+              96.73916059456162
+            ],
+            "spine_05": [
+              -276.7876202320668,
+              1117.973785360916,
+              142.24873947077
+            ],
+            "hand_l": [
+              -306.40629137852363,
+              1121.6675327298565,
+              135.66142579727227
+            ],
+            "hand_r": [
+              -293.8494891549132,
+              1102.3744762641604,
+              135.69106227909003
+            ],
+            "foot_l": [
+              -311.84723573212807,
+              1147.7305036420023,
+              28.315178197986597
+            ],
+            "foot_r": [
+              -242.14673367974157,
+              1112.9951398178762,
+              23.86312719945802
+            ],
+            "ball_l": [
+              -323.6421713296296,
+              1138.3230207793044,
+              20.967697227195835
+            ],
+            "ball_r": [
+              -247.0800083010781,
+              1098.7031624325098,
+              16.582389792687387
+            ]
+          },
+          "feet_screen_px": {
+            "foot_l": [
+              566.4917529107374,
+              425.74953338803624
+            ],
+            "foot_r": [
+              473.418903622251,
+              435.70558446398854
+            ],
+            "ball_l": [
+              574.5820363033636,
+              444.9192457932692
+            ],
+            "ball_r": [
+              470.390625,
+              456.31034535063793
+            ]
+          }
+        },
+        "new_layers": null,
+        "advanced_niagara_simulation": null
+      }
+    }
+  },
+  "niagara": {
+    "compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "baseline_six_layers_identical_on_readback": true,
+    "bounds": {
+      "system": {
+        "bFixedBounds": false,
+        "FixedBounds": {
+          "min": {
+            "x": -100,
+            "y": -100,
+            "z": -100
+          },
+          "max": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "isValid": true
+        },
+        "bUseInitialStreamingBounds": false,
+        "InitialStreamingBounds": {
+          "min": {
+            "x": -100,
+            "y": -100,
+            "z": -100
+          },
+          "max": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "isValid": true
+        }
+      },
+      "emitters": {
+        "DistalFilaments": {
+          "bLocalSpace": true,
+          "CalculateBoundsMode": "Dynamic",
+          "FixedBounds": {
+            "min": {
+              "x": -100,
+              "y": -100,
+              "z": -100
+            },
+            "max": {
+              "x": 100,
+              "y": 100,
+              "z": 100
+            },
+            "isValid": true
+          }
+        },
+        "AirborneDust": {
+          "bLocalSpace": true,
+          "CalculateBoundsMode": "Dynamic",
+          "FixedBounds": {
+            "min": {
+              "x": -100,
+              "y": -100,
+              "z": -100
+            },
+            "max": {
+              "x": 100,
+              "y": 100,
+              "z": 100
+            },
+            "isValid": true
+          }
+        }
+      }
+    },
+    "layers": {
+      "DistalFilaments": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments.SM_KnuckleFlurryDistalFilaments",
+        "renderer_scale": {
+          "x": 1.06,
+          "y": 1.05,
+          "z": 1.06
+        },
+        "inputs": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0.052000001072883606
+          },
+          "Lifetime Min": {
+            "value": 0.13899999856948853
+          },
+          "Lifetime Max": {
+            "value": 0.13899999856948853
+          },
+          "Color": {
+            "r": 7.25,
+            "g": 5.539999961853027,
+            "b": 2.9200000762939453,
+            "a": 0.6800000071525574
+          },
+          "Position Offset": {
+            "x": 149,
+            "y": 0,
+            "z": -2
+          },
+          "Velocity Strength": {
+            "value": 370
+          },
+          "Scale Factor": {
+            "hlslExpression": "float3(1.0, lerp(0.66, 1.04, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)), lerp(0.66, 1.04, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)))"
+          }
+        }
+      },
+      "AirborneDust": {
+        "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+        "renderer_scale": {
+          "x": 2.1,
+          "y": 1.42,
+          "z": 0.59
+        },
+        "inputs": {
+          "Spawn Count": {
+            "value": 2
+          },
+          "Spawn Time": {
+            "value": 0.07999999821186066
+          },
+          "Lifetime Min": {
+            "value": 0.17399999499320984
+          },
+          "Lifetime Max": {
+            "value": 0.1979999989271164
+          },
+          "Color": {
+            "r": 0.20999999344348907,
+            "g": 0.18000000715255737,
+            "b": 0.14800000190734863,
+            "a": 0.550000011920929
+          },
+          "Position Offset": {
+            "x": 172,
+            "y": 4,
+            "z": -95
+          },
+          "Velocity Strength": {
+            "value": 142
+          },
+          "Scale Factor": {
+            "hlslExpression": "float3(lerp(0.62, 1.20, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)), lerp(0.71, 1.45, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)), lerp(0.60, 1.04, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)))"
+          }
+        }
+      }
+    }
+  },
+  "mesh": {
+    "package": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments",
+    "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume",
+    "closed_strands": 21,
+    "vertices": 1186,
+    "triangles": 2288,
+    "min_cm": [
+      -36.224,
+      -115.582,
+      -59.811
+    ],
+    "max_cm": [
+      44.0,
+      113.979,
+      118.97
+    ]
+  },
+  "sha256": {
+    "NS_KnuckleEnergy_FlurryFinisherLaunch.uasset": "e0dcd8dcac3679cc8ef500384af6616f5ccba719afa54f47513886fe24049027",
+    "SM_KnuckleFlurryDistalFilaments.uasset": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f"
+  },
+  "errors_in_author_and_review_logs": 0
+}
