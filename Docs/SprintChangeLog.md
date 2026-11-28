@@ -4179,3 +4179,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 Manny 복싱 파생 시퀀스에서 뒷발을 들어 먼저 디디고 앞발을 거두도록 후반 다리 키를 보정했다.
 - **검증** 낮은 측면의 167~200ms 앞발 수평 이동 9.36→0.004cm, 기본 SkillReview 18장, StartHub 18건·69장, 전투 기하 3건을 확인했다. 여섯 타격 시각과 165×88cm 범위를 대조했다.
 - **상태** 애니메이션 저장과 새 세션 읽기, 준비·방출·발 교대 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-recovery-footwork.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-recovery-footwork.md)
+
+### Sprint#74-1 — 붕권 상승 방전과 낮은 연무
+
+- **목표** 상승 방전에서 갈래가 읽히고, 타격 후 연무가 지면 가까이에서 흩어지게 한다.
+- **변경** 기존 방전 재질의 파생 메시와 세 명중 연무 레이어를 조정했다.
+- **검증** SkillReview 18장, StartHub 18건·69장, 지오메트리 자동화 3건. 165×88cm, 34cm와 첫 피해 시점을 검증했다.
+- **상태** 두 Niagara가 에디터에 저장됐고 새 세션에서 렌더를 확인했다. [설계](../Feature/architect/2026-11-29_knuckle-cross-branching-storm.md) · [결과](../Feature/doc/2026-11-29_knuckle-cross-branching-storm.md)
