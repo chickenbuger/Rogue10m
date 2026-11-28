@@ -1,0 +1,97 @@
+"""Author the open front and curved stream for the terminal Knuckle release."""
+
+import math
+from pathlib import Path
+import runpy
+
+
+HERE = Path(__file__).resolve().parent
+DISCHARGE = runpy.run_path(str(HERE / "PrepareKnuckleFighterDischargeMeshes.py"))
+GEOMETRY = DISCHARGE["GEOMETRY"]
+MATERIAL = DISCHARGE["MATERIAL"]
+FOLDER = DISCHARGE["FOLDER"]
+FRONT = "SM_KnuckleFlurryTravelingFront"
+STREAM = "SM_KnuckleFlurryTravelingStream"
+
+# X runs down the punch. The end settles close to the floor before the residual wake.
+CENTER = (
+    (-2, 0, 0), (14, 0, -1), (32, 2, -3), (55, -1, -5), (77, -3, -10),
+    (101, 0, -15), (123, 3, -23), (144, 4, -35), (166, 2, -50), (187, -1, -68),
+    (208, -3, -84), (229, -1, -94), (252, 2, -97), (275, 4, -96),
+    (300, 0, -97), (324, -2, -97),
+)
+
+
+def front_strokes():
+    arc = DISCHARGE["coil_arc"]
+    # The openings are unequal and interrupt the bottom so the range and ground can show through.
+    return (
+        arc(-52, 195, 51, -2, 16, 3.6, .44),
+        arc(156, 103, 49, 2, -21, 2.25, 1.72),
+        arc(222, 59, 44, -4, 14, 1.65, 2.36),
+        arc(15, 71, 43, -9, 16, .91, 1.15),
+        arc(154, 56, 56, 8, -12, 1.03, 2.81),
+    )
+
+
+def stream_strokes():
+    stroke = DISCHARGE["path_stroke"]
+    wrapped = []
+    for phase, radius in ((.15, 2.65), (math.pi + .15, 2.25)):
+        strand = []
+        for x, y, z in CENTER:
+            progress = max(0.0, x) / CENTER[-1][0]
+            swell = math.sin(math.pi * progress) ** 1.22
+            angle = phase + progress * 7.7
+            strand.append((x, y + math.cos(angle) * 27.5 * swell, z + math.sin(angle) * 17.0 * swell))
+        wrapped.append(stroke(tuple(strand), radius, phase, taper=.57))
+    forks = (
+        (CENTER[4], (95, -10, -11), (116, -22, -14), (134, -24, -24), (158, -28, -32)),
+        (CENTER[5], (108, 8, -13), (128, 13, -13), (150, 24, -20), (172, 29, -30)),
+        (CENTER[7], (157, -6, -38), (171, -18, -48), (189, -27, -65), (210, -24, -78)),
+        (CENTER[9], (205, 6, -72), (226, 17, -79), (250, 25, -87), (278, 27, -91)),
+        (CENTER[11], (239, -8, -93), (255, -16, -92), (274, -24, -93), (294, -20, -96)),
+    )
+    return (
+        stroke(CENTER, 7.4, .23, taper=.40),
+        *wrapped,
+        *(stroke(points, 1.18 + .10 * index, .47 + .38 * index)
+          for index, points in enumerate(forks)),
+    )
+
+
+def build(unreal, name, strokes, material):
+    vertices, faces, _, _ = GEOMETRY["geometry"](strokes)
+    lower = [round(min(vertex[axis] for vertex in vertices), 3) for axis in range(3)]
+    upper = [round(max(vertex[axis] for vertex in vertices), 3) for axis in range(3)]
+    if not all(math.isfinite(number) for number in (*lower, *upper)) or not 0 < len(faces) <= 2200:
+        raise RuntimeError(f"Unexpected mesh data for {name}: {lower}, {upper}, {len(faces)}")
+    if name == FRONT:
+        expected = lower[0] >= -30 and upper[0] <= 31 and lower[1] < -50 and upper[1] > 45
+    else:
+        expected = -8 < lower[0] <= 0 and 320 < upper[0] < 330 and -116 < lower[2] < -95 and upper[2] < 12
+    if not expected:
+        raise RuntimeError(f"Unexpected forward or lateral bounds for {name}: {lower}, {upper}")
+    GEOMETRY["author"](unreal, name, strokes, material)
+    return {"path": f"{FOLDER}/{name}", "material": MATERIAL, "vertices": len(vertices),
+            "triangles": len(faces), "min_cm": lower, "max_cm": upper}
+
+
+def main():
+    import unreal
+
+    project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
+    editor = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    if project != HERE.parents[1].resolve() or not editor or editor.is_in_play_in_editor():
+        raise RuntimeError("Author the release meshes in the isolated project outside PIE")
+    material = unreal.load_asset(MATERIAL)
+    if not isinstance(material, unreal.Material):
+        raise RuntimeError(f"Missing existing Knuckle energy material at {MATERIAL}")
+    receipt = {name: build(unreal, name, strokes, material)
+               for name, strokes in ((FRONT, front_strokes()), (STREAM, stream_strokes()))}
+    unreal.log(f"KNUCKLE_FLURRY_TRAVELING_MESHES_READY {receipt}")
+    return receipt
+
+
+if __name__ == "__main__":
+    main()

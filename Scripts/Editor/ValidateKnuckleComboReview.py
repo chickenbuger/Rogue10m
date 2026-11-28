@@ -157,6 +157,7 @@ class ComboReview:
         self.combo_class = unreal.load_class(None, COMBO_CLASS)
         self.station_class = unreal.load_class(None, STATION_CLASS)
         self.melee_vfx_class = unreal.load_class(None, MELEE_VFX_CLASS)
+        self.capture_finisher_sim_cache = os.environ.get("ROGUE_KNUCKLE_FINISHER_IMPACT_QA") == "1"
         self.report = {"map": LEVEL, "input": "programmatic K and G press and release through the PIE PlayerController input path",
                        "keyboard": [], "beats": [], "camera_samples": [], "screenshots": {}}
         self.deadline = time.monotonic() + 175.0
@@ -243,6 +244,53 @@ class ComboReview:
                 and abs(fired - reaction_time) <= FIXED_FRAME + .004,
                 f"{SKILLS[beat]} played the wrong system or timing for {planned['phase']}")
         return {**planned, "activated_seconds": fired, "active_observed": bool(component.is_active())}
+
+    def finisher_sim_cache(self, component):
+        origin = coords(component.get_world_location())
+        forward = coords(component.get_forward_vector())
+        sample = {
+            "component": component.get_path_name(),
+            "advanced_simulation": False,
+            "basis": {
+                "origin_world_cm": origin,
+                "forward_world": forward,
+                "right_world": coords(component.get_right_vector()),
+                "up_world": coords(component.get_up_vector()),
+                "scale": coords(component.get_world_transform().scale3d),
+            },
+        }
+        if not component.is_active() or component.is_paused():
+            return {**sample, "status": "unavailable", "reason": "The existing launch component is inactive or paused."}
+        try:
+            api = unreal.NiagaraSimCacheFunctionLibrary
+            cache = api.create_niagara_sim_cache(self.world)
+            params = unreal.NiagaraSimCacheCreateParameters()
+            params.set_editor_property("attribute_capture_mode", unreal.NiagaraSimCacheAttributeCaptureMode.ALL)
+            captured = api.capture_niagara_sim_cache_immediate(cache, params, component, False, FIXED_FRAME)
+            if not captured or captured.get_num_frames() != 1:
+                return {**sample, "status": "unavailable", "reason": "Immediate capture did not return one completed frame."}
+            emitters = {}
+            for name in captured.get_emitter_names():
+                positions = [coords(value) for value in captured.read_position_attribute("Position", name, True, 0)]
+                axial = [sum((coordinate - start) * axis for coordinate, start, axis in
+                             zip(position, origin, forward, strict=True)) for position in positions]
+                ages = [float(value) for value in captured.read_float_attribute("Age", name, 0)]
+                scales = [coords(value) for value in captured.read_vector_attribute("Scale", name, 0)]
+                emitters[str(name)] = {
+                    "position_sample_count": len(positions),
+                    "live_particle_count": len(positions) if len(ages) == len(positions) else None,
+                    "particle_ages_seconds": ages,
+                    "positions_world_cm": positions,
+                    "axial_positions_from_launch_cm": axial,
+                    "particle_scales": scales,
+                }
+            if not any(row["position_sample_count"] for row in emitters.values()):
+                return {**sample, "status": "unavailable", "reason": "The cache did not return any particle positions.",
+                        "system_simulated_age_seconds": float(captured.get_start_seconds()), "emitters": emitters}
+            return {**sample, "status": "captured", "system_simulated_age_seconds": float(captured.get_start_seconds()),
+                    "emitters": emitters}
+        except (AttributeError, RuntimeError, TypeError, ValueError) as error:
+            return {**sample, "status": "unavailable", "reason": f"{type(error).__name__}: {error}"}
 
     def start(self):
         require(self.combo_class and self.station_class and self.melee_vfx_class,
@@ -764,9 +812,13 @@ class ComboReview:
             }
         if label.startswith("flurry-"):
             self.pending["attacker_pose"] = self.flurry_pose(attacker, size)
-        if label in ("flurry-contact", "flurry-release"):
+        if label in ("flurry-release-onset", "flurry-contact", "flurry-release"):
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
-            self.pending["launch"] = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "launches")
+            launch = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "launches")
+            if self.capture_finisher_sim_cache:
+                component = prop(self.combo, "phase_components")[launch["cue_index"]]
+                launch["sim_cache"] = self.finisher_sim_cache(component)
+            self.pending["launch"] = launch
         if label in ("flurry-release-onset", "flurry-contact", "flurry-release", "flurry-ground"):
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
             impact = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "impacts")

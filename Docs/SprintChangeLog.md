@@ -4158,3 +4158,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 지면에 투영한 별도 잔가지 경로와 순차 페이드를 사용했다. 명중 약 519ms에는 시작점과 그을음의 먼 쪽에서 잔광이 보인다.
 - **검증** UE 5.8 Editor 빌드, 전투 기하 자동화 3건, SkillReview 18장, StartHub 18건·69장을 통과했다. 165×88cm와 여섯 피해 시각을 확인했다.
 - **상태** 통합 빌드 및 명중·빗나감 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-ground-filaments.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-ground-filaments.md)
+
+### Sprint#71-1 — 백열난무 마지막 방출의 세 겹 전방 원호
+
+- **목표** 마지막 주먹 뒤 청백색 기운과 입체 원호가 전방으로 퍼지도록 한다.
+- **변경** 열린 원호와 완만하게 굽는 줄기 메시를 제작했다. 세 원호가 다른 위치에서 시차를 두고 열리며 후방에서는 어깨 바깥으로 드러나도록 조율했다.
+- **검증** SkillReview 18장, StartHub 입력 18건·69장, 지오메트리 자동화 3건을 통과했다. 각 원호의 전진과 확대, 여섯 피해 시점과 165×88cm 범위를 확인했다.
+- **상태** 에디터 자산 저장 및 새 세션에서 실제 명중과 빗나감 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-traveling-fronts.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-traveling-fronts.md)

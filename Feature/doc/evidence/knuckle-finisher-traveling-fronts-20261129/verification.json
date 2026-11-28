@@ -1,0 +1,626 @@
+{
+  "base": "631d45ce38daeab86ed1797fb34d2aaabda8afea",
+  "review_run": "review-runtime-final",
+  "start_hub_run": "FlurryFronts71Rear",
+  "reference": "https://www.youtube.com/watch?v=AoS3bivvFNQ&t=7s",
+  "mesh": {
+    "SM_KnuckleFlurryTravelingFront": {
+      "path": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume",
+      "vertices": 522,
+      "triangles": 1024,
+      "min_cm": [
+        -15.752,
+        -56.127,
+        -42.596
+      ],
+      "max_cm": [
+        17.473,
+        56.992,
+        45.049
+      ]
+    },
+    "SM_KnuckleFlurryTravelingStream": {
+      "path": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume",
+      "vertices": 992,
+      "triangles": 1952,
+      "min_cm": [
+        -2.0,
+        -28.0,
+        -104.568
+      ],
+      "max_cm": [
+        324.0,
+        30.392,
+        4.004
+      ]
+    }
+  },
+  "authoring": {
+    "compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "emitters": {
+      "StormStroke": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream.SM_KnuckleFlurryTravelingStream",
+        "mesh_scale": {
+          "x": 1.02,
+          "y": 1.24,
+          "z": 1.04
+        },
+        "input_values": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0.00800000037997961
+          },
+          "Lifetime Min": {
+            "value": 0.15700000524520874
+          },
+          "Lifetime Max": {
+            "value": 0.15700000524520874
+          },
+          "Color": {
+            "r": 0.8100000023841858,
+            "g": 1.4299999475479126,
+            "b": 3.9800000190734863,
+            "a": 0.7799999713897705
+          },
+          "Cone Axis": {
+            "x": 0.9900000095367432,
+            "y": 0,
+            "z": 0.019999999552965164
+          },
+          "Velocity Strength": {
+            "value": 60
+          },
+          "Cone Angle": {
+            "value": 3
+          },
+          "Initial Mesh Scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "Scale Factor": {
+            "hlslExpression": "float3(lerp(0.23, 1.0, pow(saturate(Particles.NormalizedAge / 0.58), 0.86)), lerp(0.58, 1.0, pow(saturate(Particles.NormalizedAge / 0.58), 0.86)), lerp(0.19, 1.0, pow(saturate(Particles.NormalizedAge / 0.58), 0.86)))"
+          }
+        }
+      },
+      "DirectionalBurst": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.SM_KnuckleFlurryTravelingFront",
+        "mesh_scale": {
+          "x": 0.93,
+          "y": 0.68,
+          "z": 0.68
+        },
+        "input_values": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0.004000000189989805
+          },
+          "Lifetime Min": {
+            "value": 0.09200000017881393
+          },
+          "Lifetime Max": {
+            "value": 0.09200000017881393
+          },
+          "Color": {
+            "r": 6.050000190734863,
+            "g": 4.349999904632568,
+            "b": 2.4200000762939453,
+            "a": 0.8199999928474426
+          },
+          "UsePositionOffset": {
+            "value": -1
+          },
+          "Position Offset Coordinate Space": {
+            "enum": {
+              "refPath": "/Script/Niagara.ENiagaraCoordinateSpace"
+            },
+            "enumName": "ENiagaraCoordinateSpace::Simulation",
+            "displayName": "Simulation"
+          },
+          "Position Offset": {
+            "x": 20,
+            "y": 0,
+            "z": 1
+          },
+          "Module.Use Velocity Falloff On Cone Axis": {
+            "value": 0
+          },
+          "Cone Axis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "Velocity Strength": {
+            "value": 285
+          },
+          "Cone Angle": {
+            "value": 0
+          },
+          "Initial Mesh Scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "Scale Factor": {
+            "hlslExpression": "float3(1.0, lerp(0.47, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.72), 1.55)), lerp(0.47, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.72), 1.55)))"
+          }
+        }
+      },
+      "JadeCurrent": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.SM_KnuckleFlurryTravelingFront",
+        "mesh_scale": {
+          "x": 0.98,
+          "y": 1.45,
+          "z": 1.52
+        },
+        "input_values": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0.017000000923871994
+          },
+          "Lifetime Min": {
+            "value": 0.0949999988079071
+          },
+          "Lifetime Max": {
+            "value": 0.0949999988079071
+          },
+          "Color": {
+            "r": 7.550000190734863,
+            "g": 3.700000047683716,
+            "b": 0.8199999928474426,
+            "a": 0.9100000262260437
+          },
+          "UsePositionOffset": {
+            "value": -1
+          },
+          "Position Offset Coordinate Space": {
+            "enum": {
+              "refPath": "/Script/Niagara.ENiagaraCoordinateSpace"
+            },
+            "enumName": "ENiagaraCoordinateSpace::Simulation",
+            "displayName": "Simulation"
+          },
+          "Position Offset": {
+            "x": 85,
+            "y": -6,
+            "z": 6
+          },
+          "Module.Use Velocity Falloff On Cone Axis": {
+            "value": 0
+          },
+          "Cone Axis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "Velocity Strength": {
+            "value": 340
+          },
+          "Cone Angle": {
+            "value": 0
+          },
+          "Initial Mesh Scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "Scale Factor": {
+            "hlslExpression": "float3(1.0, lerp(0.56, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.72), 1.55)), lerp(0.56, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.72), 1.55)))"
+          }
+        }
+      },
+      "TravelingFrontOuter": {
+        "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.SM_KnuckleFlurryTravelingFront",
+        "mesh_scale": {
+          "x": 1.05,
+          "y": 1.9,
+          "z": 1.92
+        },
+        "input_values": {
+          "Spawn Count": {
+            "value": 1
+          },
+          "Spawn Time": {
+            "value": 0.032999999821186066
+          },
+          "Lifetime Min": {
+            "value": 0.09799999743700027
+          },
+          "Lifetime Max": {
+            "value": 0.09799999743700027
+          },
+          "Color": {
+            "r": 6.699999809265137,
+            "g": 2.7200000286102295,
+            "b": 0.44999998807907104,
+            "a": 0.8600000143051147
+          },
+          "UsePositionOffset": {
+            "value": -1
+          },
+          "Position Offset Coordinate Space": {
+            "enum": {
+              "refPath": "/Script/Niagara.ENiagaraCoordinateSpace"
+            },
+            "enumName": "ENiagaraCoordinateSpace::Simulation",
+            "displayName": "Simulation"
+          },
+          "Position Offset": {
+            "x": 151,
+            "y": 5,
+            "z": -4
+          },
+          "Module.Use Velocity Falloff On Cone Axis": {
+            "value": 0
+          },
+          "Cone Axis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "Velocity Strength": {
+            "value": 390
+          },
+          "Cone Angle": {
+            "value": 0
+          },
+          "Initial Mesh Scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "Scale Factor": {
+            "hlslExpression": "float3(1.0, lerp(0.56, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.72), 1.55)), lerp(0.56, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.72), 1.55)))"
+          }
+        }
+      }
+    }
+  },
+  "review": {
+    "input": "programmatic K and G press and release through the PIE PlayerController input path",
+    "screenshot_count": 18,
+    "range_size_cm": [
+      165,
+      88
+    ],
+    "hit_reactions": 8,
+    "range_pulses": 8,
+    "samples": [
+      {
+        "capture": "flurry-release-onset",
+        "seconds_after_defender_reaction": 0.01666666753590107,
+        "system_simulated_age_seconds": 0.03333333507180214,
+        "emitters": {
+          "DirectionalBurst": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.01276666671037674
+            ],
+            "positions_world_cm": [
+              [
+                -384.12205740095413,
+                1112.7765906248326,
+                118.71381056953268
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              19.383570006095162
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.6196774244308472,
+                0.6196774244308472
+              ]
+            ]
+          },
+          "JadeCurrent": {
+            "position_sample_count": 0,
+            "live_particle_count": 0,
+            "particle_ages_seconds": [],
+            "positions_world_cm": [],
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          },
+          "StormStroke": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.008766666986048222
+            ],
+            "positions_world_cm": [
+              [
+                -365.1696431871492,
+                1112.7683900984093,
+                117.90243770975592
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              0.43115579229021234
+            ],
+            "particle_scales": [
+              [
+                0.33287423849105835,
+                0.6361132264137268,
+                0.29821833968162537
+              ]
+            ]
+          },
+          "TravelingFrontOuter": {
+            "position_sample_count": 0,
+            "live_particle_count": 0,
+            "particle_ages_seconds": [],
+            "positions_world_cm": [],
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          }
+        }
+      },
+      {
+        "capture": "flurry-contact",
+        "seconds_after_defender_reaction": 0.050416669313563034,
+        "system_simulated_age_seconds": 0.06708333641290665,
+        "emitters": {
+          "DirectionalBurst": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.04651666805148125
+            ],
+            "positions_world_cm": [
+              [
+                -392.00943358337616,
+                1112.7765911692313,
+                118.71381056953268
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              27.27094618851719
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.9189488887786865,
+                0.9189488887786865
+              ]
+            ]
+          },
+          "JadeCurrent": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.033516667783260345
+            ],
+            "positions_world_cm": [
+              [
+                -443.78292823370373,
+                1117.6965903759867,
+                122.81381131578283
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              79.04444083884474
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.845056414604187,
+                0.845056414604187
+              ]
+            ]
+          },
+          "StormStroke": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.04251667112112045
+            ],
+            "positions_world_cm": [
+              [
+                -366.8295109934105,
+                1112.7368204241855,
+                117.93565053519666
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              2.0910235985515433
+            ],
+            "particle_scales": [
+              [
+                0.6299722790718079,
+                0.7981666922569275,
+                0.6107500791549683
+              ]
+            ]
+          },
+          "TravelingFrontOuter": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.017516667023301125
+            ],
+            "positions_world_cm": [
+              [
+                -494.1603139637139,
+                1108.6765904546648,
+                114.61381060529547
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              129.4218265688549
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.7172747254371643,
+                0.7172747254371643
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "capture": "flurry-release",
+        "seconds_after_defender_reaction": 0.10083333862712607,
+        "system_simulated_age_seconds": 0.11749999970197678,
+        "emitters": {
+          "DirectionalBurst": {
+            "position_sample_count": 0,
+            "live_particle_count": 0,
+            "particle_ages_seconds": [],
+            "positions_world_cm": [],
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          },
+          "JadeCurrent": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.08393333107233047
+            ],
+            "positions_world_cm": [
+              [
+                -457.8390914411751,
+                1117.6965903759867,
+                122.81381248880223
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              93.10060404631612
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "StormStroke": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.09293333441019058
+            ],
+            "positions_world_cm": [
+              [
+                -369.30906676935916,
+                1112.6896607860429,
+                117.98526475308832
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              4.570579374500197
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "TravelingFrontOuter": {
+            "position_sample_count": 1,
+            "live_particle_count": 1,
+            "particle_ages_seconds": [
+              0.0679333359003067
+            ],
+            "positions_world_cm": [
+              [
+                -510.2835688279595,
+                1108.6765904546648,
+                114.61381060529547
+              ]
+            ],
+            "axial_positions_from_launch_cm": [
+              145.5450814331005
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.997319221496582,
+                0.997319221496582
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "runtime": {
+    "input": "in-game programmatic attack input in the StartHub QA fixture at 720p",
+    "cases": 18,
+    "screenshot_count": 69,
+    "six_damage_times_seconds_from_acceptance": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "right_wrist_damage_frame_deltas_cm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sixth_contact_right_wrist_world_cm": [
+      189.163,
+      -2007.075,
+      2013.937
+    ],
+    "right_wrist_forward_recovery_delta_50ms_cm": 0.0,
+    "release_and_ground_checks": [
+      "[2026.11.28-17.37.33:990][582]LogRogue10m: Display: KNUCKLE_FINISHER_AFTERMATH case=7 miss=0 anchor=sixth_damage frame=1349 elapsed=0.200000 active_sites=5 filament_triangles=168",
+      "[2026.11.28-17.37.34:396][618]LogRogue10m: Display: KNUCKLE_FINISHER_RELEASE case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "[2026.11.28-17.37.34:396][618]LogRogue10m: Display: KNUCKLE_FINISHER_GROUND_HAZE case=7 miss=0 peak_sites=5 first_after_sixth=0.083333 remaining=0",
+      "[2026.11.28-17.37.34:396][618]LogRogue10m: Display: KNUCKLE_FINISHER_GROUND_FILAMENTS case=7 miss=0 remaining_indices=0",
+      "[2026.11.28-17.37.53:595][697]LogRogue10m: Display: KNUCKLE_FINISHER_AFTERMATH case=17 miss=1 anchor=last_launch frame=3464 elapsed=0.200000 active_sites=0 filament_triangles=0",
+      "[2026.11.28-17.37.53:902][721]LogRogue10m: Display: KNUCKLE_FINISHER_RELEASE case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "[2026.11.28-17.37.53:902][721]LogRogue10m: Display: KNUCKLE_FINISHER_GROUND_HAZE case=17 miss=1 peak_sites=0 first_after_sixth=-1.000000 remaining=0",
+      "[2026.11.28-17.37.53:902][721]LogRogue10m: Display: KNUCKLE_FINISHER_GROUND_FILAMENTS case=17 miss=1 remaining_indices=0"
+    ]
+  },
+  "geometry_automation": [
+    {
+      "test": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+      "state": "Success"
+    },
+    {
+      "test": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+      "state": "Success"
+    },
+    {
+      "test": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+      "state": "Success"
+    }
+  ],
+  "new_log_errors": {
+    "mesh_readback": 0,
+    "official_niagara_authoring": 0,
+    "skill_review": 0,
+    "start_hub": 0,
+    "geometry_automation": 0
+  },
+  "candidate_issues": [
+    "First Review: near/outer centers held at 16.40/123.82 cm; the inherited velocity falloff canceled axial movement at cone angle zero.",
+    "Second candidate StartHub +50ms: most gold was hidden behind the defender from the rear camera. Enlarged and raised the middle/outer arcs and moved the bursts earlier."
+  ]
+}
