@@ -1,0 +1,758 @@
+{
+  "baseline": {
+    "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+    "camera": {
+      "relative_eye_cm": [
+        -395,
+        -638,
+        234
+      ],
+      "relative_aim_cm": [
+        -133,
+        0,
+        91
+      ],
+      "fov_degrees": 49.0,
+      "capture_source": "PIE LocalPlayer console HighResShot"
+    },
+    "capture_age_windows_seconds": {
+      "impact-085": [
+        0.079,
+        0.091
+      ],
+      "impact-145": [
+        0.139,
+        0.151
+      ]
+    },
+    "numeric_completed_seconds": 8.572620410472155,
+    "screenshots": {
+      "jab_pre-impact": {
+        "file": "jab_pre-impact.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.900901794433594,
+        "request_world_seconds": 9.953436168609187,
+        "requested_montage_seconds": 0.07039570808410645,
+        "impact_age_seconds": null,
+        "impact_at_seconds": 6.991317272186279,
+        "launch_at_seconds": 6.991317272186279,
+        "launch_active": false,
+        "impact_active": false,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 9.953759118565358
+      },
+      "jab_impact-085": {
+        "file": "jab_impact-085.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.900901794433594,
+        "request_world_seconds": 10.123750235768966,
+        "requested_montage_seconds": 0.29861658811569214,
+        "impact_age_seconds": 0.0819907448021695,
+        "impact_at_seconds": 10.041759490966797,
+        "launch_at_seconds": 10.041759490966797,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 10.12406806575018
+      },
+      "jab_impact-145": {
+        "file": "jab_impact-145.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.900901794433594,
+        "request_world_seconds": 10.182444604084594,
+        "requested_montage_seconds": 0.377267062664032,
+        "impact_age_seconds": 0.1406851131177973,
+        "impact_at_seconds": 10.041759490966797,
+        "launch_at_seconds": 10.041759490966797,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 10.182827784097753
+      },
+      "cross_pre-impact": {
+        "file": "cross_pre-impact.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.051029205322266,
+        "request_world_seconds": 13.10396103176754,
+        "requested_montage_seconds": 0.07410482317209244,
+        "impact_age_seconds": null,
+        "impact_at_seconds": 10.159679412841797,
+        "launch_at_seconds": 10.159679412841797,
+        "launch_active": false,
+        "impact_active": false,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.104259073763387
+      },
+      "cross_impact-085": {
+        "file": "cross_impact-085.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.051029205322266,
+        "request_world_seconds": 13.24631452516769,
+        "requested_montage_seconds": 0.2733997404575348,
+        "impact_age_seconds": 0.07959985689376481,
+        "impact_at_seconds": 13.166714668273926,
+        "launch_at_seconds": 13.166714668273926,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.24688849717495
+      },
+      "cross_impact-145": {
+        "file": "cross_impact-145.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.051029205322266,
+        "request_world_seconds": 13.308537183591397,
+        "requested_montage_seconds": 0.36051145195961,
+        "impact_age_seconds": 0.1418225153174717,
+        "impact_at_seconds": 13.166714668273926,
+        "launch_at_seconds": 13.166714668273926,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.308931503561325
+      }
+    }
+  },
+  "candidate-scale": {
+    "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+    "camera": {
+      "relative_eye_cm": [
+        -395,
+        -638,
+        234
+      ],
+      "relative_aim_cm": [
+        -133,
+        0,
+        91
+      ],
+      "fov_degrees": 49.0,
+      "capture_source": "PIE LocalPlayer console HighResShot"
+    },
+    "capture_age_windows_seconds": {
+      "impact-085": [
+        0.079,
+        0.091
+      ],
+      "impact-145": [
+        0.139,
+        0.151
+      ]
+    },
+    "numeric_completed_seconds": 8.57854100316763,
+    "screenshots": {
+      "jab_pre-impact": {
+        "file": "jab_pre-impact.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.901415824890137,
+        "request_world_seconds": 9.952074430184439,
+        "requested_montage_seconds": 0.06788241118192673,
+        "impact_age_seconds": null,
+        "impact_at_seconds": 6.977272987365723,
+        "launch_at_seconds": 6.977272987365723,
+        "launch_active": false,
+        "impact_active": false,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 9.952339876181213
+      },
+      "jab_impact-085": {
+        "file": "jab_impact-085.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.901415824890137,
+        "request_world_seconds": 10.120238331583096,
+        "requested_montage_seconds": 0.293222039937973,
+        "impact_age_seconds": 0.07989886167342775,
+        "impact_at_seconds": 10.040339469909668,
+        "launch_at_seconds": 10.040339469909668,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 10.120524375524838
+      },
+      "jab_impact-145": {
+        "file": "jab_impact-145.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.901415824890137,
+        "request_world_seconds": 10.182523522584233,
+        "requested_montage_seconds": 0.37668418884277344,
+        "impact_age_seconds": 0.14218405267456546,
+        "impact_at_seconds": 10.040339469909668,
+        "launch_at_seconds": 10.040339469909668,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 10.182898276572814
+      },
+      "cross_pre-impact": {
+        "file": "cross_pre-impact.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.052586555480957,
+        "request_world_seconds": 13.104986130114412,
+        "requested_montage_seconds": 0.07335950434207916,
+        "impact_age_seconds": null,
+        "impact_at_seconds": 10.155747413635254,
+        "launch_at_seconds": 10.155747413635254,
+        "launch_active": false,
+        "impact_active": false,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.105261042073835
+      },
+      "cross_impact-085": {
+        "file": "cross_impact-085.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.052586555480957,
+        "request_world_seconds": 13.248049005458597,
+        "requested_montage_seconds": 0.2736474871635437,
+        "impact_age_seconds": 0.08060859102988616,
+        "impact_at_seconds": 13.167440414428711,
+        "launch_at_seconds": 13.167440414428711,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.248361825448228
+      },
+      "cross_impact-145": {
+        "file": "cross_impact-145.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.052586555480957,
+        "request_world_seconds": 13.307187315978808,
+        "requested_montage_seconds": 0.35644111037254333,
+        "impact_age_seconds": 0.1397469015500974,
+        "impact_at_seconds": 13.167440414428711,
+        "launch_at_seconds": 13.167440414428711,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.307532125996659
+      }
+    }
+  },
+  "candidate": {
+    "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+    "camera": {
+      "relative_eye_cm": [
+        -395,
+        -638,
+        234
+      ],
+      "relative_aim_cm": [
+        -133,
+        0,
+        91
+      ],
+      "fov_degrees": 49.0,
+      "capture_source": "PIE LocalPlayer console HighResShot"
+    },
+    "capture_age_windows_seconds": {
+      "impact-085": [
+        0.079,
+        0.091
+      ],
+      "impact-145": [
+        0.139,
+        0.151
+      ]
+    },
+    "numeric_completed_seconds": 8.57212870568037,
+    "screenshots": {
+      "jab_pre-impact": {
+        "file": "jab_pre-impact.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.902205467224121,
+        "request_world_seconds": 9.954723272006959,
+        "requested_montage_seconds": 0.07037374377250671,
+        "impact_age_seconds": null,
+        "impact_at_seconds": 6.987392902374268,
+        "launch_at_seconds": 6.987392902374268,
+        "launch_active": false,
+        "impact_active": false,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 9.95496635606105
+      },
+      "jab_impact-085": {
+        "file": "jab_impact-085.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.902205467224121,
+        "request_world_seconds": 10.124468655107194,
+        "requested_montage_seconds": 0.29783257842063904,
+        "impact_age_seconds": 0.08150276613014285,
+        "impact_at_seconds": 10.04296588897705,
+        "launch_at_seconds": 10.04296588897705,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 10.124765059168567
+      },
+      "jab_impact-145": {
+        "file": "jab_impact-145.png",
+        "station": "연환권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+        "cycle_start_seconds": 9.902205467224121,
+        "request_world_seconds": 10.18397676172026,
+        "requested_montage_seconds": 0.3775734305381775,
+        "impact_age_seconds": 0.1410108727432089,
+        "impact_at_seconds": 10.04296588897705,
+        "launch_at_seconds": 10.04296588897705,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          466.32098073046325,
+          -445.92467709390206,
+          126.74733500403994
+        ],
+        "impact_anchor_screen_xy": [
+          578.981349349711,
+          305.6699494392641
+        ],
+        "projected_floor_under_impact_xy": [
+          580.8495303468208,
+          512.2047417284706
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -1108.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 10.184302571738954
+      },
+      "cross_pre-impact": {
+        "file": "cross_pre-impact.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.052603721618652,
+        "request_world_seconds": 13.104307686953689,
+        "requested_montage_seconds": 0.07238517701625824,
+        "impact_age_seconds": null,
+        "impact_at_seconds": 10.159066200256348,
+        "launch_at_seconds": 10.159066200256348,
+        "launch_active": false,
+        "impact_active": false,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.104654886978096
+      },
+      "cross_impact-085": {
+        "file": "cross_impact-085.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.052603721618652,
+        "request_world_seconds": 13.24870221967285,
+        "requested_montage_seconds": 0.2745375335216522,
+        "impact_age_seconds": 0.08170049542968627,
+        "impact_at_seconds": 13.167001724243164,
+        "launch_at_seconds": 13.167001724243164,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.249010691666626
+      },
+      "cross_impact-145": {
+        "file": "cross_impact-145.png",
+        "station": "붕권",
+        "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+        "cycle_start_seconds": 13.052603721618652,
+        "request_world_seconds": 13.307183134849765,
+        "requested_montage_seconds": 0.35641083121299744,
+        "impact_age_seconds": 0.14018141060660128,
+        "impact_at_seconds": 13.167001724243164,
+        "launch_at_seconds": 13.167001724243164,
+        "launch_active": true,
+        "impact_active": true,
+        "impact_anchor_world_cm": [
+          460.11569326567655,
+          -5.838515664225543,
+          122.50223246476858
+        ],
+        "impact_anchor_screen_xy": [
+          566.6026011560693,
+          323.7211194016417
+        ],
+        "projected_floor_under_impact_xy": [
+          568.848040101156,
+          529.9660397015409
+        ],
+        "platform_surface_z_cm": 13.0,
+        "camera_world_cm": [
+          155.0,
+          -638.0,
+          249.0
+        ],
+        "viewport_px": [
+          1280,
+          720
+        ],
+        "file_finished_world_seconds": 13.307522496863385
+      }
+    }
+  }
+}

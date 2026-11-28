@@ -1,0 +1,349 @@
+{
+  "method": "Fixed-camera comparison to each strike's pre-impact frame. Neutral floor changes also include character, shadow and light changes.",
+  "stages": {
+    "jab_impact-085": {
+      "camera_position_delta_cm": 0.0,
+      "impact_screen_position_delta_px": 0.0,
+      "baseline": {
+        "file": "jab_impact-085.png",
+        "impact_age_seconds": 0.0819907448021695,
+        "chroma": {
+          "center_white_px": 23,
+          "center_warm_px": 1376,
+          "center_cool_px": 0,
+          "warm_forward_px": 2362,
+          "cyan_forward_px": 30,
+          "violet_forward_px": 0,
+          "warm_near_floor_px": 4883,
+          "neutral_light_changed_near_floor_px": 408,
+          "forward_warm_to_cool_ratio": 78.73333333333333
+        },
+        "floor": {
+          "box_min_exclusive_max_px": [
+            509,
+            462,
+            871,
+            599
+          ],
+          "light_neutral_changes": {
+            "total_px": 199,
+            "largest_connected_px": 122,
+            "regions_at_least_32px": 2
+          },
+          "dark_neutral_changes": {
+            "total_px": 275,
+            "largest_connected_px": 208,
+            "regions_at_least_32px": 2
+          }
+        }
+      },
+      "candidate": {
+        "file": "jab_impact-085.png",
+        "impact_age_seconds": 0.07989886167342775,
+        "chroma": {
+          "center_white_px": 31,
+          "center_warm_px": 1382,
+          "center_cool_px": 0,
+          "warm_forward_px": 2837,
+          "cyan_forward_px": 25,
+          "violet_forward_px": 0,
+          "warm_near_floor_px": 7989,
+          "neutral_light_changed_near_floor_px": 24,
+          "forward_warm_to_cool_ratio": 113.48
+        },
+        "floor": {
+          "box_min_exclusive_max_px": [
+            509,
+            462,
+            871,
+            599
+          ],
+          "light_neutral_changes": {
+            "total_px": 211,
+            "largest_connected_px": 117,
+            "regions_at_least_32px": 2
+          },
+          "dark_neutral_changes": {
+            "total_px": 569,
+            "largest_connected_px": 271,
+            "regions_at_least_32px": 3
+          }
+        }
+      },
+      "absolute_age_difference_seconds": 0.002091883128741756,
+      "forward_hue": {
+        "expected": "warm gold",
+        "baseline": {
+          "expected_hue_px": 2362,
+          "alternate_hue_px": 30,
+          "expected_hue_share": 0.9874581939799331
+        },
+        "candidate": {
+          "expected_hue_px": 2837,
+          "alternate_hue_px": 25,
+          "expected_hue_share": 0.9912648497554158
+        },
+        "candidate_to_baseline_expected_px_ratio": 1.2011007620660457
+      },
+      "largest_light_neutral_region_change_px": -5
+    },
+    "jab_impact-145": {
+      "camera_position_delta_cm": 0.0,
+      "impact_screen_position_delta_px": 0.0,
+      "baseline": {
+        "file": "jab_impact-145.png",
+        "impact_age_seconds": 0.1406851131177973,
+        "chroma": {
+          "center_white_px": 0,
+          "center_warm_px": 593,
+          "center_cool_px": 0,
+          "warm_forward_px": 993,
+          "cyan_forward_px": 38,
+          "violet_forward_px": 0,
+          "warm_near_floor_px": 62,
+          "neutral_light_changed_near_floor_px": 2105,
+          "forward_warm_to_cool_ratio": 26.13157894736842
+        },
+        "floor": {
+          "box_min_exclusive_max_px": [
+            509,
+            462,
+            871,
+            599
+          ],
+          "light_neutral_changes": {
+            "total_px": 153,
+            "largest_connected_px": 114,
+            "regions_at_least_32px": 1
+          },
+          "dark_neutral_changes": {
+            "total_px": 226,
+            "largest_connected_px": 161,
+            "regions_at_least_32px": 2
+          }
+        }
+      },
+      "candidate": {
+        "file": "jab_impact-145.png",
+        "impact_age_seconds": 0.14218405267456546,
+        "chroma": {
+          "center_white_px": 0,
+          "center_warm_px": 392,
+          "center_cool_px": 0,
+          "warm_forward_px": 833,
+          "cyan_forward_px": 62,
+          "violet_forward_px": 0,
+          "warm_near_floor_px": 239,
+          "neutral_light_changed_near_floor_px": 636,
+          "forward_warm_to_cool_ratio": 13.435483870967742
+        },
+        "floor": {
+          "box_min_exclusive_max_px": [
+            509,
+            462,
+            871,
+            599
+          ],
+          "light_neutral_changes": {
+            "total_px": 145,
+            "largest_connected_px": 105,
+            "regions_at_least_32px": 1
+          },
+          "dark_neutral_changes": {
+            "total_px": 231,
+            "largest_connected_px": 167,
+            "regions_at_least_32px": 2
+          }
+        }
+      },
+      "absolute_age_difference_seconds": 0.001498939556768164,
+      "forward_hue": {
+        "expected": "warm gold",
+        "baseline": {
+          "expected_hue_px": 993,
+          "alternate_hue_px": 38,
+          "expected_hue_share": 0.9631425800193987
+        },
+        "candidate": {
+          "expected_hue_px": 833,
+          "alternate_hue_px": 62,
+          "expected_hue_share": 0.9307262569832402
+        },
+        "candidate_to_baseline_expected_px_ratio": 0.8388721047331319
+      },
+      "largest_light_neutral_region_change_px": -9
+    },
+    "cross_impact-085": {
+      "camera_position_delta_cm": 0.0,
+      "impact_screen_position_delta_px": 0.0,
+      "baseline": {
+        "file": "cross_impact-085.png",
+        "impact_age_seconds": 0.07959985689376481,
+        "chroma": {
+          "center_white_px": 266,
+          "center_warm_px": 11,
+          "center_cool_px": 1357,
+          "warm_forward_px": 0,
+          "cyan_forward_px": 4186,
+          "violet_forward_px": 0,
+          "warm_near_floor_px": 0,
+          "neutral_light_changed_near_floor_px": 10680,
+          "forward_warm_to_cool_ratio": 0.0
+        },
+        "floor": {
+          "box_min_exclusive_max_px": [
+            497,
+            480,
+            859,
+            617
+          ],
+          "light_neutral_changes": {
+            "total_px": 25235,
+            "largest_connected_px": 14169,
+            "regions_at_least_32px": 18
+          },
+          "dark_neutral_changes": {
+            "total_px": 0,
+            "largest_connected_px": 0,
+            "regions_at_least_32px": 0
+          }
+        }
+      },
+      "candidate": {
+        "file": "cross_impact-085.png",
+        "impact_age_seconds": 0.08060859102988616,
+        "chroma": {
+          "center_white_px": 389,
+          "center_warm_px": 14,
+          "center_cool_px": 1709,
+          "warm_forward_px": 0,
+          "cyan_forward_px": 4569,
+          "violet_forward_px": 0,
+          "warm_near_floor_px": 0,
+          "neutral_light_changed_near_floor_px": 4684,
+          "forward_warm_to_cool_ratio": 0.0
+        },
+        "floor": {
+          "box_min_exclusive_max_px": [
+            497,
+            480,
+            859,
+            617
+          ],
+          "light_neutral_changes": {
+            "total_px": 240,
+            "largest_connected_px": 131,
+            "regions_at_least_32px": 2
+          },
+          "dark_neutral_changes": {
+            "total_px": 4966,
+            "largest_connected_px": 2901,
+            "regions_at_least_32px": 4
+          }
+        }
+      },
+      "absolute_age_difference_seconds": 0.0010087341361213475,
+      "forward_hue": {
+        "expected": "cyan or violet",
+        "baseline": {
+          "expected_hue_px": 4186,
+          "alternate_hue_px": 0,
+          "expected_hue_share": 1.0
+        },
+        "candidate": {
+          "expected_hue_px": 4569,
+          "alternate_hue_px": 0,
+          "expected_hue_share": 1.0
+        },
+        "candidate_to_baseline_expected_px_ratio": 1.0914954610606784
+      },
+      "largest_light_neutral_region_change_px": -14038
+    },
+    "cross_impact-145": {
+      "camera_position_delta_cm": 0.0,
+      "impact_screen_position_delta_px": 0.0,
+      "baseline": {
+        "file": "cross_impact-145.png",
+        "impact_age_seconds": 0.1418225153174717,
+        "chroma": {
+          "center_white_px": 113,
+          "center_warm_px": 0,
+          "center_cool_px": 33,
+          "warm_forward_px": 0,
+          "cyan_forward_px": 959,
+          "violet_forward_px": 0,
+          "warm_near_floor_px": 0,
+          "neutral_light_changed_near_floor_px": 2124,
+          "forward_warm_to_cool_ratio": 0.0
+        },
+        "floor": {
+          "box_min_exclusive_max_px": [
+            497,
+            480,
+            859,
+            617
+          ],
+          "light_neutral_changes": {
+            "total_px": 4049,
+            "largest_connected_px": 3450,
+            "regions_at_least_32px": 4
+          },
+          "dark_neutral_changes": {
+            "total_px": 0,
+            "largest_connected_px": 0,
+            "regions_at_least_32px": 0
+          }
+        }
+      },
+      "candidate": {
+        "file": "cross_impact-145.png",
+        "impact_age_seconds": 0.1397469015500974,
+        "chroma": {
+          "center_white_px": 164,
+          "center_warm_px": 4,
+          "center_cool_px": 27,
+          "warm_forward_px": 0,
+          "cyan_forward_px": 913,
+          "violet_forward_px": 0,
+          "warm_near_floor_px": 0,
+          "neutral_light_changed_near_floor_px": 3682,
+          "forward_warm_to_cool_ratio": 0.0
+        },
+        "floor": {
+          "box_min_exclusive_max_px": [
+            497,
+            480,
+            859,
+            617
+          ],
+          "light_neutral_changes": {
+            "total_px": 54,
+            "largest_connected_px": 29,
+            "regions_at_least_32px": 0
+          },
+          "dark_neutral_changes": {
+            "total_px": 8,
+            "largest_connected_px": 2,
+            "regions_at_least_32px": 0
+          }
+        }
+      },
+      "absolute_age_difference_seconds": 0.002075613767374307,
+      "forward_hue": {
+        "expected": "cyan or violet",
+        "baseline": {
+          "expected_hue_px": 959,
+          "alternate_hue_px": 0,
+          "expected_hue_share": 1.0
+        },
+        "candidate": {
+          "expected_hue_px": 913,
+          "alternate_hue_px": 0,
+          "expected_hue_share": 1.0
+        },
+        "candidate_to_baseline_expected_px_ratio": 0.9520333680917622
+      },
+      "largest_light_neutral_region_change_px": -3421
+    }
+  }
+}

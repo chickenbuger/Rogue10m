@@ -1,0 +1,552 @@
+{
+  "NS_KnuckleEnergy_JabImpact": {
+    "compile": "UpToDate",
+    "errors": 0,
+    "warnings": 0,
+    "previous_haze": {
+      "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+      "scale_xyz": [
+        2.92,
+        2.3,
+        0.58
+      ],
+      "facing": "Default",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+      "rotation": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0
+      },
+      "pivot_offset": {
+        "x": 0,
+        "y": 0,
+        "z": -92
+      },
+      "pivot_offset_space": "Local",
+      "inputs": {
+        "Spawn Count": {
+          "value": 7
+        },
+        "Spawn Time": {
+          "value": 0.03799999877810478
+        },
+        "Lifetime Min": {
+          "value": 0.12600000202655792
+        },
+        "Lifetime Max": {
+          "value": 0.18199999630451202
+        },
+        "Color": {
+          "r": 0.4300000071525574,
+          "g": 0.3100000023841858,
+          "b": 0.17000000178813934,
+          "a": 0.5400000214576721
+        },
+        "Cone Axis": {
+          "x": -1,
+          "y": 0,
+          "z": -0.46000000834465027
+        }
+      }
+    },
+    "dust": {
+      "ImpactHaze": {
+        "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+        "scale_xyz": [
+          1.23,
+          0.87,
+          0.64
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "pivot_offset": {
+          "x": 29,
+          "y": -61,
+          "z": -121
+        },
+        "pivot_offset_space": "Local",
+        "inputs": {
+          "Spawn Count": {
+            "value": 4
+          },
+          "Spawn Time": {
+            "value": 0.026000000536441803
+          },
+          "Lifetime Min": {
+            "value": 0.15299999713897705
+          },
+          "Lifetime Max": {
+            "value": 0.1899999976158142
+          },
+          "Color": {
+            "r": 0.1979999989271164,
+            "g": 0.1289999932050705,
+            "b": 0.0820000022649765,
+            "a": 0.9399999976158142
+          },
+          "Cone Axis": {
+            "x": 0.9100000262260437,
+            "y": -0.3700000047683716,
+            "z": 0.15000000596046448
+          },
+          "Cone Angle": {
+            "value": 32
+          },
+          "Velocity Strength": {
+            "value": 173
+          }
+        },
+        "expansion": "float3(lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.78, 1.13, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)))",
+        "explicit_initial_mesh_scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "GroundDustNear": {
+        "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+        "scale_xyz": [
+          1.07,
+          0.74,
+          0.6
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "pivot_offset": {
+          "x": -65,
+          "y": 12,
+          "z": -117
+        },
+        "pivot_offset_space": "Local",
+        "inputs": {
+          "Spawn Count": {
+            "value": 3
+          },
+          "Spawn Time": {
+            "value": 0.0430000014603138
+          },
+          "Lifetime Min": {
+            "value": 0.1379999965429306
+          },
+          "Lifetime Max": {
+            "value": 0.17399999499320984
+          },
+          "Color": {
+            "r": 0.16599999368190765,
+            "g": 0.10999999940395355,
+            "b": 0.07400000095367432,
+            "a": 0.9200000166893005
+          },
+          "Cone Axis": {
+            "x": -0.800000011920929,
+            "y": 0.5600000023841858,
+            "z": 0.18000000715255737
+          },
+          "Cone Angle": {
+            "value": 33
+          },
+          "Velocity Strength": {
+            "value": 149
+          }
+        },
+        "expansion": "float3(lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.78, 1.13, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)))",
+        "explicit_initial_mesh_scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "GroundDustFar": {
+        "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+        "scale_xyz": [
+          1.2,
+          0.79,
+          0.59
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "pivot_offset": {
+          "x": 105,
+          "y": 53,
+          "z": -125
+        },
+        "pivot_offset_space": "Local",
+        "inputs": {
+          "Spawn Count": {
+            "value": 3
+          },
+          "Spawn Time": {
+            "value": 0.05999999865889549
+          },
+          "Lifetime Min": {
+            "value": 0.125
+          },
+          "Lifetime Max": {
+            "value": 0.15800000727176666
+          },
+          "Color": {
+            "r": 0.20200000703334808,
+            "g": 0.13300000131130219,
+            "b": 0.0820000022649765,
+            "a": 0.9399999976158142
+          },
+          "Cone Axis": {
+            "x": 0.8999999761581421,
+            "y": 0.41999998688697815,
+            "z": 0.12999999523162842
+          },
+          "Cone Angle": {
+            "value": 30
+          },
+          "Velocity Strength": {
+            "value": 188
+          }
+        },
+        "expansion": "float3(lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.78, 1.13, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)))",
+        "explicit_initial_mesh_scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    "previous_initial_mesh_scale": {
+      "ImpactHaze": {
+        "struct": {
+          "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_Linked"
+        },
+        "value": {
+          "linkedVariable": {
+            "name": "Particles.Initial.Scale",
+            "type": {
+              "classStructOrEnum": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              }
+            }
+          }
+        }
+      },
+      "GroundDustNear": {
+        "struct": {
+          "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_Linked"
+        },
+        "value": {
+          "linkedVariable": {
+            "name": "Particles.Initial.Scale",
+            "type": {
+              "classStructOrEnum": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              }
+            }
+          }
+        }
+      },
+      "GroundDustFar": {
+        "struct": {
+          "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_Linked"
+        },
+        "value": {
+          "linkedVariable": {
+            "name": "Particles.Initial.Scale",
+            "type": {
+              "classStructOrEnum": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              }
+            }
+          }
+        }
+      }
+    },
+    "package_sha256": "32a2e1a576ef3778523012df3c807c9a50e25f1bc6820fc64590ab52f40b8ece"
+  },
+  "NS_KnuckleEnergy_CrossImpact": {
+    "compile": "UpToDate",
+    "errors": 0,
+    "warnings": 0,
+    "previous_haze": {
+      "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+      "scale_xyz": [
+        3.4,
+        2.87,
+        0.48
+      ],
+      "facing": "Default",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+      "rotation": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0
+      },
+      "pivot_offset": {
+        "x": 0,
+        "y": 0,
+        "z": -81
+      },
+      "pivot_offset_space": "Local",
+      "inputs": {
+        "Spawn Count": {
+          "value": 9
+        },
+        "Spawn Time": {
+          "value": 0.03799999877810478
+        },
+        "Lifetime Min": {
+          "value": 0.12600000202655792
+        },
+        "Lifetime Max": {
+          "value": 0.18199999630451202
+        },
+        "Color": {
+          "r": 0.28999999165534973,
+          "g": 0.3400000035762787,
+          "b": 0.47999998927116394,
+          "a": 0.550000011920929
+        },
+        "Cone Axis": {
+          "x": -1,
+          "y": 0,
+          "z": -0.46000000834465027
+        }
+      }
+    },
+    "dust": {
+      "ImpactHaze": {
+        "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+        "scale_xyz": [
+          0.94,
+          0.83,
+          0.68
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "pivot_offset": {
+          "x": 51,
+          "y": -95,
+          "z": -80
+        },
+        "pivot_offset_space": "Local",
+        "inputs": {
+          "Spawn Count": {
+            "value": 4
+          },
+          "Spawn Time": {
+            "value": 0.032999999821186066
+          },
+          "Lifetime Min": {
+            "value": 0.15600000321865082
+          },
+          "Lifetime Max": {
+            "value": 0.18400000035762787
+          },
+          "Color": {
+            "r": 0.16500000655651093,
+            "g": 0.16599999368190765,
+            "b": 0.15700000524520874,
+            "a": 0.949999988079071
+          },
+          "Cone Axis": {
+            "x": 0.4000000059604645,
+            "y": -0.8899999856948853,
+            "z": 0.20000000298023224
+          },
+          "Cone Angle": {
+            "value": 30
+          },
+          "Velocity Strength": {
+            "value": 146
+          }
+        },
+        "expansion": "float3(lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.78, 1.13, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)))",
+        "explicit_initial_mesh_scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "GroundDustNear": {
+        "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+        "scale_xyz": [
+          0.83,
+          0.75,
+          0.61
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "pivot_offset": {
+          "x": -49,
+          "y": -9,
+          "z": -82
+        },
+        "pivot_offset_space": "Local",
+        "inputs": {
+          "Spawn Count": {
+            "value": 3
+          },
+          "Spawn Time": {
+            "value": 0.04699999839067459
+          },
+          "Lifetime Min": {
+            "value": 0.1420000046491623
+          },
+          "Lifetime Max": {
+            "value": 0.1720000058412552
+          },
+          "Color": {
+            "r": 0.14399999380111694,
+            "g": 0.15399999916553497,
+            "b": 0.1599999964237213,
+            "a": 0.9399999976158142
+          },
+          "Cone Axis": {
+            "x": -0.9200000166893005,
+            "y": -0.14000000059604645,
+            "z": 0.2800000011920929
+          },
+          "Cone Angle": {
+            "value": 29
+          },
+          "Velocity Strength": {
+            "value": 132
+          }
+        },
+        "expansion": "float3(lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.78, 1.13, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)))",
+        "explicit_initial_mesh_scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "GroundDustFar": {
+        "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+        "scale_xyz": [
+          0.95,
+          0.86,
+          0.69
+        ],
+        "facing": "Default",
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleStrikeHaze.M_KnuckleStrikeHaze",
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "pivot_offset": {
+          "x": 43,
+          "y": 93,
+          "z": -86
+        },
+        "pivot_offset_space": "Local",
+        "inputs": {
+          "Spawn Count": {
+            "value": 4
+          },
+          "Spawn Time": {
+            "value": 0.06300000101327896
+          },
+          "Lifetime Min": {
+            "value": 0.12800000607967377
+          },
+          "Lifetime Max": {
+            "value": 0.1550000011920929
+          },
+          "Color": {
+            "r": 0.17000000178813934,
+            "g": 0.1770000010728836,
+            "b": 0.17399999499320984,
+            "a": 0.9599999785423279
+          },
+          "Cone Axis": {
+            "x": 0.3700000047683716,
+            "y": 0.8999999761581421,
+            "z": 0.23000000417232513
+          },
+          "Cone Angle": {
+            "value": 33
+          },
+          "Velocity Strength": {
+            "value": 154
+          }
+        },
+        "expansion": "float3(lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.70, 1.29, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)), lerp(0.78, 1.13, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 2.7)))",
+        "explicit_initial_mesh_scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    "previous_initial_mesh_scale": {
+      "ImpactHaze": {
+        "struct": {
+          "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_Linked"
+        },
+        "value": {
+          "linkedVariable": {
+            "name": "Particles.Initial.Scale",
+            "type": {
+              "classStructOrEnum": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              }
+            }
+          }
+        }
+      },
+      "GroundDustNear": {
+        "struct": {
+          "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_Linked"
+        },
+        "value": {
+          "linkedVariable": {
+            "name": "Particles.Initial.Scale",
+            "type": {
+              "classStructOrEnum": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              }
+            }
+          }
+        }
+      },
+      "GroundDustFar": {
+        "struct": {
+          "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_Linked"
+        },
+        "value": {
+          "linkedVariable": {
+            "name": "Particles.Initial.Scale",
+            "type": {
+              "classStructOrEnum": {
+                "refPath": "/Script/CoreUObject.Vector3f"
+              }
+            }
+          }
+        }
+      }
+    },
+    "package_sha256": "d48c38d7b90cc0408f30ede3c8751152fe39b22e335fa551750aff150cbe088e"
+  }
+}
