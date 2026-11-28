@@ -3949,3 +3949,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 너클 기본 3연계가 공유하는 Niagara 두 개의 메시 크기를 세 축 모두 3배 확대하고, 명중 불티와 연무가 퍼지는 범위를 넓혔다.
 - Niagara 컴파일, SkillReview 효과 16개, 실제 3인칭 전투 15개와 렌더링 캡처 53장을 검증했다. 1인칭 추가 검증은 기존 테스트 맵과 대상 조건에서 막혔다.
 - [설계](../Feature/architect/2026-11-28_knuckle-vfx-scale.md) · [결과](../Feature/doc/2026-11-28_knuckle-vfx-scale.md)
+
+### Sprint#41-1 — 너클 기본 3연계 공격 범위 시각화
+
+- 실제 3인칭 판정의 지면 투영을 민트색으로 표시한다. SkillReview의 세 스테이션은 스킬 데이터를 직접 읽어 기본 범위를 보여준다.
+- Editor 빌드와 투영 자동화, SkillReview의 세 범위, 실제 3인칭 전투 15개와 캡처 53장을 통과했다.
+- [설계](../Feature/architect/2026-11-28_knuckle-attack-range.md) · [결과](../Feature/doc/2026-11-28_knuckle-attack-range.md)

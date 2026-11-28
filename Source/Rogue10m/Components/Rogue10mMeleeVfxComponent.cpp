@@ -24,6 +24,7 @@ constexpr int32 MaxImpacts = 24;
 constexpr int32 TrailSection = 0;
 constexpr int32 RangeSection = 1;
 constexpr int32 ImpactSection = 2;
+constexpr double EmphasizedRangeDuration = 0.60;
 
 double TrailDuration(int32 Tier) { return 0.15 + 0.03 * Tier; }
 double RangeDuration(int32 Tier) { return 0.24 + 0.03 * Tier; }
@@ -121,6 +122,39 @@ struct FCueGeometry
 	TArray<int32> Indices;
 	TArray<FLinearColor> Colors;
 };
+
+void DrawEmphasizedRange(FCueGeometry& Geometry, const TArray<FVector>& Outline, float Alpha)
+{
+	const FLinearColor Border(0.12f, 0.96f, 0.63f);
+	const FLinearColor Band(0.01f, 0.66f, 0.39f);
+	const FLinearColor OuterColor = Opacity(Border, 0.82f * Alpha);
+	const FLinearColor InnerColor = Opacity(Band, 0.28f * Alpha);
+	const FLinearColor Clear = Opacity(Band, 0.0f);
+	FVector Center = FVector::ZeroVector;
+	for (const FVector& Point : Outline)
+	{
+		Center += Point;
+	}
+	Center /= Outline.Num();
+
+	// Keep the visible edge on the query boundary. The short band fades inward, using the
+	// projected height of each endpoint so it follows the outline on uneven ground.
+	const auto Inset = [&Center](const FVector& Point, double Fraction)
+	{
+		FVector Inner = FMath::Lerp(Point, Center, Fraction);
+		Inner.Z = Point.Z;
+		return Inner;
+	};
+	for (int32 Index = 0; Index < Outline.Num(); ++Index)
+	{
+		const FVector& A = Outline[Index];
+		const FVector& B = Outline[(Index + 1) % Outline.Num()];
+		const FVector EdgeA = Inset(A, 0.075);
+		const FVector EdgeB = Inset(B, 0.075);
+		Geometry.Quad(A, EdgeA, B, EdgeB, OuterColor, InnerColor, OuterColor, InnerColor);
+		Geometry.Quad(EdgeA, Inset(A, 0.23), EdgeB, Inset(B, 0.23), InnerColor, Clear, InnerColor, Clear);
+	}
+}
 }
 
 URogue10mMeleeVfxComponent::URogue10mMeleeVfxComponent()
@@ -212,7 +246,8 @@ void URogue10mMeleeVfxComponent::EndTrail(uint32 ExecutionId)
 	}
 }
 
-void URogue10mMeleeVfxComponent::ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword)
+void URogue10mMeleeVfxComponent::ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword,
+	bool bEmphasized, float DurationOverride)
 {
 	if (WorldPolyline.Num() < 3 || WorldPolyline.Num() > MaxRangePoints
 		|| WorldPolyline.ContainsByPredicate([](const FVector& Point) { return Point.ContainsNaN(); }) || !EnsureMesh())
@@ -223,7 +258,11 @@ void URogue10mMeleeVfxComponent::ShowRange(const TArray<FVector>& WorldPolyline,
 	{
 		Ranges.RemoveAt(0, EAllowShrinking::No);
 	}
-	Ranges.Add({WorldPolyline, GetWorld()->GetTimeSeconds(), FMath::Clamp(Tier, 0, 3), bSword});
+	const int32 ClampedTier = FMath::Clamp(Tier, 0, 3);
+	const double DefaultDuration = bEmphasized ? EmphasizedRangeDuration : RangeDuration(ClampedTier);
+	const double Duration = FMath::IsFinite(DurationOverride) && DurationOverride > 0.0f
+		? DurationOverride : DefaultDuration;
+	Ranges.Add({WorldPolyline, GetWorld()->GetTimeSeconds(), Duration, ClampedTier, bSword, bEmphasized});
 	SetComponentTickEnabled(true);
 }
 
@@ -452,7 +491,16 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 	FCueGeometry RangeGeometry(Origin);
 	for (const FRangeCue& Range : Ranges)
 	{
-		const float Alpha = Fade(Now - Range.Time, RangeDuration(Range.Tier)) * (0.31f + 0.04f * Range.Tier);
+		const double Age = Now - Range.Time;
+		if (Range.bEmphasized)
+		{
+			const float Progress = static_cast<float>(Age / Range.Duration);
+			const float Alpha = 1.0f - FMath::SmoothStep(0.52f, 1.0f, Progress);
+			DrawEmphasizedRange(RangeGeometry, Range.Outline, Alpha);
+			continue;
+		}
+
+		const float Alpha = Fade(Age, Range.Duration) * (0.31f + 0.04f * Range.Tier);
 		const FLinearColor Color = Tint(Range.bSword);
 		double Perimeter = 0.0;
 		for (int32 Index = 0; Index < Range.Outline.Num(); ++Index)
@@ -535,7 +583,7 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 	}
 	const double Now = GetWorld()->GetTimeSeconds();
 	SampleTrails(Now);
-	Ranges.RemoveAll([Now](const FRangeCue& Range) { return Now - Range.Time >= RangeDuration(Range.Tier); });
+	Ranges.RemoveAll([Now](const FRangeCue& Range) { return Now - Range.Time >= Range.Duration; });
 	Impacts.RemoveAll([Now](const FImpactCue& Impact) { return Now - Impact.Time >= ImpactDuration(Impact.Tier); });
 	DrawCues(Now);
 	if (Trails.IsEmpty() && Ranges.IsEmpty() && Impacts.IsEmpty())

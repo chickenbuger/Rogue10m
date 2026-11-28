@@ -11,6 +11,9 @@
 #include "NiagaraComponent.h"
 #include "NiagaraSystem.h"
 #include "Rogue10m.h"
+#include "Rogue10mAttackSkillData.h"
+#include "Rogue10mMeleeVfxComponent.h"
+#include "Rogue10mMeleeVfxGeometry.h"
 #include "Styling/CoreStyle.h"
 #include "TimerManager.h"
 #include "UObject/UObjectGlobals.h"
@@ -86,6 +89,11 @@ void ARogue10mSkillReviewStation::BeginPlay()
 {
 	BuildPhaseComponents();
 	PrepareAdditivePlayback();
+	if (RangeAttackData && GetNetMode() != NM_DedicatedServer)
+	{
+		RangeVfx = NewObject<URogue10mMeleeVfxComponent>(this, NAME_None, RF_Transient);
+		RangeVfx->RegisterComponent();
+	}
 	Super::BeginPlay();
 	RefreshNameplate();
 }
@@ -215,7 +223,38 @@ void ARogue10mSkillReviewStation::StartCycle()
 
 void ARogue10mSkillReviewStation::BeginMotion()
 {
+	ShowAttackRange();
 	Super::StartCycle();
+}
+
+void ARogue10mSkillReviewStation::ShowAttackRange()
+{
+	if (!RangeVfx || !RangeAttackData || !RangeAttackData->bEnableMeleeReadabilityVfx)
+	{
+		return;
+	}
+	const FRogue10mSkillReviewCue* Launch = PhaseCues.FindByPredicate([this](const FRogue10mSkillReviewCue& Cue)
+	{
+		return Cue.Phase == TEXT("Launch") && Cue.System == RangeAttackData->ContactLaunchEffect;
+	});
+	if (!Launch || !FMath::IsFinite(Launch->Delay))
+	{
+		return;
+	}
+
+	// This station previews the neutral, level footprint from the mannequin's planted origin.
+	const FVector Feet = PreviewMeshComponent->GetComponentLocation();
+	const FVector Forward = GetActorTransform().TransformRotation(Launch->Rotation.Quaternion())
+		.GetForwardVector().GetSafeNormal2D();
+	const auto Query = Rogue10m::MeleeVfx::ResolveMeleeQuery(*RangeAttackData, Feet, Forward,
+		Forward.ToOrientationQuat(), 1.0f);
+	if (!Query.IsSet())
+	{
+		return;
+	}
+	const auto Outline = Rogue10m::MeleeVfx::MakeRangeOutline(*GetWorld(), this, RangeAttackData->AttackShape,
+		Query->Center, Query->Rotation, Query->Shape.GetExtent(), Forward, RangeAttackData->ArcAngleDegrees, Feet.Z);
+	RangeVfx->ShowRange(Outline, 0, false, true, FMath::Max(0.0f, Launch->Delay) + 0.75f);
 }
 
 void ARogue10mSkillReviewStation::PrepareAdditivePlayback()

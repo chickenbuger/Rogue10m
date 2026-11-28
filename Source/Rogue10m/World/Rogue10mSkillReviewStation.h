@@ -7,6 +7,8 @@
 
 class UNiagaraComponent;
 class UNiagaraSystem;
+class URogue10mAttackSkillData;
+class URogue10mMeleeVfxComponent;
 class UWidgetComponent;
 
 /** A single-node instance with the engine's additive preview evaluation enabled in the editor. */
@@ -78,6 +80,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
 	TArray<FRogue10mSkillReviewCue> PhaseCues;
 
+	/** Base melee footprint reviewed alongside the station's first launch. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Skill Review")
+	TObjectPtr<URogue10mAttackSkillData> RangeAttackData;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Skill Review")
 	TObjectPtr<UWidgetComponent> Nameplate;
 
@@ -98,6 +104,7 @@ private:
 	void BuildPhaseComponents();
 	void PrepareAdditivePlayback();
 	void BeginMotion();
+	void ShowAttackRange();
 	void PlayCue(int32 CueIndex);
 	void EndCue(int32 CueIndex);
 
@@ -108,4 +115,7 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> AdditivePlaybackAsset;
+
+	UPROPERTY(Transient)
+	TObjectPtr<URogue10mMeleeVfxComponent> RangeVfx;
 };

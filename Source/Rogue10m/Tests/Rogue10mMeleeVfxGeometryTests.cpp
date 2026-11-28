@@ -15,6 +15,17 @@ bool FRogue10mMeleeVfxRangeTest::RunTest(const FString& Parameters)
 	const FVector Center(120.0, -40.0, 150.0);
 	const FVector BoxExtent(130.0, 42.0, 70.0);
 	const FQuat BoxRotation = FRotator(-32.0, 22.0, 5.0).Quaternion();
+	URogue10mAttackSkillData* Data = NewObject<URogue10mAttackSkillData>();
+	Data->AttackShape = EShape::LinearBox;
+	Data->AttackRange = 130.0f;
+	Data->BoxHalfWidth = 28.0f;
+	Data->BoxHalfHeight = 70.0f;
+	const FVector QueryForward = BoxRotation.GetForwardVector();
+	const auto Query = Rogue10m::MeleeVfx::ResolveMeleeQuery(*Data, Center, QueryForward, BoxRotation, 1.5f);
+	TestTrue(TEXT("Shared query applies range bonuses to reach and width and retains the resolved aim"),
+		Query && Query->Shape.GetExtent().Equals(FVector(97.5, 42.0, 70.0)) &&
+		Query->Center.Equals(Center + QueryForward * 97.5) && Query->Rotation.Equals(BoxRotation));
+
 	const auto Box = MakeRangeFootprint(EShape::LinearBox, Center, BoxRotation, BoxExtent, FVector::ForwardVector, 0.0f);
 	if (!TestTrue(TEXT("Projected box is a bounded convex outline"), Box.Num() >= 4 && Box.Num() <= 6))
 	{

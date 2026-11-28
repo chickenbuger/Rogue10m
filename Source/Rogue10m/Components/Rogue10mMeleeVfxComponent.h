@@ -25,7 +25,8 @@ public:
 		int32 Tier, bool bSword, float SecondsToFirstContact, bool bReducedOverlay);
 	/** Stop sampling the execution (or all executions when ID is zero), retaining the short fade. */
 	void EndTrail(uint32 ExecutionId);
-	void ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword);
+	void ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword,
+		bool bEmphasized = false, float DurationOverride = 0.0f);
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
 
 #if !UE_BUILD_SHIPPING
@@ -79,8 +80,10 @@ private:
 	{
 		TArray<FVector> Outline;
 		double Time = 0.0;
+		double Duration = 0.0;
 		int32 Tier = 0;
 		bool bSword = false;
+		bool bEmphasized = false;
 	};
 
 	struct FImpactCue

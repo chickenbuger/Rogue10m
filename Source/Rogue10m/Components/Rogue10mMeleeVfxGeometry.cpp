@@ -125,6 +125,24 @@ FVector ResolveSurfaceNormal(const FVector& Preferred, const FVector& FromOrigin
 }
 }
 
+TOptional<FMeleeQuery> ResolveMeleeQuery(const URogue10mAttackSkillData& Skill, const FVector& Origin,
+	const FVector& Forward, const FQuat& Rotation, float RangeScale)
+{
+	const float Range = Skill.AttackRange * RangeScale;
+	switch (Skill.AttackShape)
+	{
+	case ERogue10mAttackShape::LinearBox:
+		return FMeleeQuery{Origin + Forward * (Range * 0.5f), Rotation, FCollisionShape::MakeBox(FVector(
+			Range * 0.5f, Skill.BoxHalfWidth * RangeScale, Skill.BoxHalfHeight))};
+	case ERogue10mAttackShape::Arc:
+		return FMeleeQuery{Origin, FQuat::Identity, FCollisionShape::MakeSphere(Range)};
+	case ERogue10mAttackShape::Circle:
+		return FMeleeQuery{Origin + Forward * Skill.CircleForwardOffset, FQuat::Identity, FCollisionShape::MakeSphere(Range)};
+	default:
+		return {};
+	}
+}
+
 TArray<FVector> MakeRangeFootprint(ERogue10mAttackShape Shape, const FVector& QueryCenter,
 	const FQuat& QueryRotation, const FVector& QueryExtent, const FVector& Forward, float ArcAngleDegrees)
 {

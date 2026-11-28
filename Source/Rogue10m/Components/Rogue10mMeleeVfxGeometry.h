@@ -1,14 +1,27 @@
 #pragma once
 
+#include "CollisionShape.h"
 #include "CoreMinimal.h"
 
 class AActor;
+class URogue10mAttackSkillData;
 class UStaticMeshComponent;
 class UWorld;
 enum class ERogue10mAttackShape : uint8;
 
 namespace Rogue10m::MeleeVfx
 {
+struct FMeleeQuery
+{
+	FVector Center = FVector::ZeroVector;
+	FQuat Rotation = FQuat::Identity;
+	FCollisionShape Shape;
+};
+
+/** Build the same non-projectile overlap volume for combat and review. */
+TOptional<FMeleeQuery> ResolveMeleeQuery(const URogue10mAttackSkillData& Skill, const FVector& Origin,
+	const FVector& Forward, const FQuat& Rotation, float RangeScale);
+
 struct FImpactPoint
 {
 	FVector Location = FVector::ZeroVector;

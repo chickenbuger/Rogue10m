@@ -1911,15 +1911,7 @@ void URogue10mCombatComponent::GatherAttackTargets(
 	const float RangeScale = FMath::Clamp(Execution.IdentityEffect.RangeMultiplier, 1.0f, 2.0f);
 	const float AttackRange = SkillData.AttackRange * RangeScale;
 
-	switch (SkillData.AttackShape)
-	{
-	case ERogue10mAttackShape::LinearBox:
-		QueryCenter = Origin + Forward * (AttackRange * 0.5f);
-		QueryShape = FCollisionShape::MakeBox(FVector(
-			AttackRange * 0.5f, SkillData.BoxHalfWidth * RangeScale, SkillData.BoxHalfHeight));
-		QueryRotation = Rotation;
-		break;
-	case ERogue10mAttackShape::Projectile:
+	if (SkillData.AttackShape == ERogue10mAttackShape::Projectile)
 	{
 		const int32 PulseCount = SkillData.HitMode == ERogue10mAttackHitMode::Single
 			? 1 : FMath::Clamp(SkillData.HitCount, 1, 64);
@@ -1929,18 +1921,17 @@ void URogue10mCombatComponent::GatherAttackTargets(
 		QueryShape = FCollisionShape::MakeBox(FVector(
 			SegmentLength * 0.5f, SkillData.AttackTraceRadius, SkillData.AttackTraceRadius));
 		QueryRotation = Rotation;
-		break;
 	}
-	case ERogue10mAttackShape::Arc:
-		QueryCenter = Origin;
-		QueryShape = FCollisionShape::MakeSphere(AttackRange);
-		break;
-	case ERogue10mAttackShape::Circle:
-		QueryCenter = Origin + Forward * SkillData.CircleForwardOffset;
-		QueryShape = FCollisionShape::MakeSphere(AttackRange);
-		break;
-	default:
-		return;
+	else
+	{
+		const auto MeleeQuery = Rogue10m::MeleeVfx::ResolveMeleeQuery(SkillData, Origin, Forward, Rotation, RangeScale);
+		if (!MeleeQuery)
+		{
+			return;
+		}
+		QueryCenter = MeleeQuery->Center;
+		QueryRotation = MeleeQuery->Rotation;
+		QueryShape = MeleeQuery->Shape;
 	}
 
 	GetWorld()->OverlapMultiByObjectType(
@@ -1951,7 +1942,10 @@ void URogue10mCombatComponent::GatherAttackTargets(
 			- Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 		const auto Outline = Rogue10m::MeleeVfx::MakeRangeOutline(*GetWorld(), Character, SkillData.AttackShape,
 			QueryCenter, QueryRotation, QueryShape.GetExtent(), Forward, SkillData.ArcAngleDegrees, FeetZ);
-		MeleeVfx->ShowRange(Outline, Execution.MeleeVfxTier, Execution.AcceptedWeaponType == ERogue10mWeaponType::GreatSword);
+		const bool bEmphasized = Execution.AcceptedWeaponType == ERogue10mWeaponType::Knuckle
+			&& SkillData.InputSlot == ERogue10mAttackInputSlot::Primary && HasContactLaunchEffect(SkillData);
+		MeleeVfx->ShowRange(Outline, Execution.MeleeVfxTier,
+			Execution.AcceptedWeaponType == ERogue10mWeaponType::GreatSword, bEmphasized);
 	}
 
 	TSet<TWeakObjectPtr<AActor>> UniqueActors;
