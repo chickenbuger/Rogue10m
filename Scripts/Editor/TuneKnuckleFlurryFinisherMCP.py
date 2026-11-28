@@ -13,7 +13,8 @@ SYSTEM = f"{FOLDER}/NS_KnuckleEnergy_FlurryFinisherLaunch"
 SYSTEM_REF = {"refPath": object_path(SYSTEM)}
 STREAM = f"{FOLDER}/SM_KnuckleFlurryTravelingStream"
 SURGE_MESH = f"{FOLDER}/SM_KnuckleFlurryTerminalSurge"
-STREAM_TEMPLATE_MESHES = (object_path(STREAM), object_path(SURGE_MESH))
+ROLLING_SURGE_MESH = f"{FOLDER}/SM_KnuckleFlurryRollingSurge"
+STREAM_TEMPLATE_MESHES = tuple(object_path(mesh) for mesh in (STREAM, SURGE_MESH, ROLLING_SURGE_MESH))
 FRONT = f"{FOLDER}/SM_KnuckleFlurryTravelingFront"
 PRESSURE_FRONT = f"{FOLDER}/SM_KnuckleFlurryPressureFront"
 PRESSURE_MESH = f"{FOLDER}/SM_KnuckleFlurryPressureWake"
@@ -119,8 +120,8 @@ def vapor(scale, delay, lifetime, tint, position, axis, speed, angle, growth):
 
 TUNING = {
     STREAM_LAYER: (
-        (object_path(STREAM), object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherStream")),
-        mesh_properties((1.15, 1.46, 1.30), asset=SURGE_MESH),
+        (*STREAM_TEMPLATE_MESHES, object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherStream")),
+        mesh_properties((1.15, 1.46, 1.30), asset=ROLLING_SURGE_MESH),
         burst(.008, .157, (2.65, 3.68, 5.05, .91))
         + drift((.99, 0, .02), 60, 3) + expand(STREAM_SCALE),
     ),
@@ -213,7 +214,7 @@ def main():
     if client.tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset",
                                  "tool_name": "IsPIERunning", "arguments": {}}, "pie-active") is not False:
         raise RuntimeError("Use an idle, isolated authoring editor")
-    for mesh in (SURGE_MESH, FRONT, PRESSURE_FRONT, PRESSURE_MESH, FILAMENT_MESH, DUST_MATERIAL):
+    for mesh in (ROLLING_SURGE_MESH, FRONT, PRESSURE_FRONT, PRESSURE_MESH, FILAMENT_MESH, DUST_MATERIAL):
         if not asset_tool(client, "exists", {"path": mesh}, f"exists-{mesh.rsplit('/', 1)[-1]}"):
             raise RuntimeError(f"Missing the local release dependency: {mesh}")
 

@@ -1,0 +1,216 @@
+{
+  "passed": true,
+  "mode": "production",
+  "runs": [
+    {
+      "label": "KnuckleFlashContrast88",
+      "completed_skills": 18,
+      "requested_captures": 69,
+      "completed_captures": 69,
+      "failures": 0,
+      "new_unreal_errors": 0
+    },
+    {
+      "label": "KnuckleRollingCore89",
+      "completed_skills": 18,
+      "requested_captures": 69,
+      "completed_captures": 69,
+      "failures": 0,
+      "new_unreal_errors": 0
+    }
+  ],
+  "identical_damage_timing_release_ground_and_light_rows": [
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=1 elapsed=0.150000 expected=0.142315 blade_target_cm=62.735",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=2 elapsed=0.266667 expected=0.142315 blade_target_cm=6.367",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=3 elapsed=0.383333 expected=0.142315 blade_target_cm=62.542",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=4 elapsed=0.483333 expected=0.142315 blade_target_cm=8.469",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=5 elapsed=0.600000 expected=0.142315 blade_target_cm=63.612",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=6 elapsed=1.483333 expected=0.142315 blade_target_cm=11.921",
+    "KNUCKLE_FINISHER_LIGHT case=7 miss=0 charge_lm=210.371 release_lm=214.827 forward_cm=70.498",
+    "KNUCKLE_FINISHER_RELEASE case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+    "KNUCKLE_FINISHER_GROUND_HAZE case=7 miss=0 peak_sites=5 first_after_sixth=0.083333 remaining=0",
+    "KNUCKLE_FINISHER_LIGHT case=17 miss=1 charge_lm=210.371 release_lm=214.827 forward_cm=70.498",
+    "KNUCKLE_FINISHER_RELEASE case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+    "KNUCKLE_FINISHER_GROUND_HAZE case=17 miss=1 peak_sites=0 first_after_sixth=-1.000000 remaining=0"
+  ],
+  "damage_policy": "Counts, times, and contact positions are compared. Rolled damage values may differ.",
+  "contact": [
+    {
+      "pulse": 1,
+      "elapsed_s": 0.15,
+      "montage_source_s": 0.18972,
+      "right_wrist_s88_s89_cm": [
+        [
+          119.599,
+          -2010.983,
+          2019.649
+        ],
+        [
+          119.599,
+          -2010.983,
+          2019.649
+        ]
+      ],
+      "wrist_position_delta_cm": {
+        "l": 0.0,
+        "r": 0.0
+      }
+    },
+    {
+      "pulse": 2,
+      "elapsed_s": 0.266667,
+      "montage_source_s": 0.33728,
+      "right_wrist_s88_s89_cm": [
+        [
+          182.771,
+          -2005.286,
+          2013.707
+        ],
+        [
+          182.771,
+          -2005.286,
+          2013.707
+        ]
+      ],
+      "wrist_position_delta_cm": {
+        "l": 0.0,
+        "r": 0.0
+      }
+    },
+    {
+      "pulse": 3,
+      "elapsed_s": 0.383333,
+      "montage_source_s": 0.48484,
+      "right_wrist_s88_s89_cm": [
+        [
+          119.532,
+          -2010.732,
+          2018.255
+        ],
+        [
+          119.532,
+          -2010.732,
+          2018.255
+        ]
+      ],
+      "wrist_position_delta_cm": {
+        "l": 0.0,
+        "r": 0.0
+      }
+    },
+    {
+      "pulse": 4,
+      "elapsed_s": 0.483333,
+      "montage_source_s": 0.61132,
+      "right_wrist_s88_s89_cm": [
+        [
+          184.407,
+          -2002.447,
+          2017.998
+        ],
+        [
+          184.407,
+          -2002.447,
+          2017.998
+        ]
+      ],
+      "wrist_position_delta_cm": {
+        "l": 0.0,
+        "r": 0.0
+      }
+    },
+    {
+      "pulse": 5,
+      "elapsed_s": 0.6,
+      "montage_source_s": 0.75888,
+      "right_wrist_s88_s89_cm": [
+        [
+          119.738,
+          -2011.328,
+          2021.128
+        ],
+        [
+          119.738,
+          -2011.328,
+          2021.128
+        ]
+      ],
+      "wrist_position_delta_cm": {
+        "l": 0.0,
+        "r": 0.0
+      }
+    },
+    {
+      "pulse": 6,
+      "elapsed_s": 1.483333,
+      "montage_source_s": 1.876121,
+      "right_wrist_s88_s89_cm": [
+        [
+          189.163,
+          -2007.075,
+          2013.936
+        ],
+        [
+          189.163,
+          -2007.075,
+          2013.936
+        ]
+      ],
+      "wrist_position_delta_cm": {
+        "l": 0.0,
+        "r": 0.0
+      }
+    }
+  ],
+  "maximum_contact_distance_delta_cm": 0.0,
+  "hit_and_outside_fixture": {
+    "observed_outside_attack_frames": 116,
+    "outside_hp_constant": true,
+    "outside_damage_pulses": 0,
+    "outside_confirmed_impact": 0,
+    "outside_ground_wake": 0,
+    "outside_peak_haze_sites": 0,
+    "outside_ground_filament_triangles": 0,
+    "hit_peak_haze_sites": 5,
+    "hit_ground_filament_triangles": 168
+  },
+  "unchanged_light": {
+    "hit": {
+      "charge_lm": 210.371,
+      "release_lm": 214.827,
+      "release_forward_cm": 70.498,
+      "inferred_release_light_age_s": 0.03333358284371831,
+      "expected_release_lm_at_inferred_age": 214.826886248783,
+      "absolute_residual_lm": 0.00011375121698620205
+    },
+    "outside": {
+      "charge_lm": 210.371,
+      "release_lm": 214.827,
+      "release_forward_cm": 70.498,
+      "inferred_release_light_age_s": 0.03333358284371831,
+      "expected_release_lm_at_inferred_age": 214.826886248783,
+      "absolute_residual_lm": 0.00011375121698620205
+    }
+  },
+  "geometry_automation": {
+    "rhi": "NullRHI",
+    "new_unreal_errors": 0,
+    "tests": [
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+        "state": "Success",
+        "errors": 0
+      }
+    ]
+  }
+}

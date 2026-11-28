@@ -1,0 +1,190 @@
+{
+  "s88_base_commit": "df0608d6c5059f06e61639f2a1602245a8d79600",
+  "preserved_package_count": 20,
+  "changed_packages_sha256": {
+    "SM_KnuckleFlurryRollingSurge": "f82bce3457f186ee86648cd55a9d65609f5f4df9e4c7958d07754c24de4b6430",
+    "M_KnuckleFlurryRollingSurge": "c08b8339ac60f98a06dd18f28f34a6361dce86c950450192783a8ceb2551c8c2",
+    "NS_KnuckleEnergy_FlurryFinisherLaunch": "69fe64f54e5007f62c556fe2ecfa9c890cb526ab05e8acebe9963b0b7aa03b1c"
+  },
+  "rolling_mesh_geometry": {
+    "path": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryRollingSurge",
+    "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryRollingSurge.M_KnuckleFlurryRollingSurge",
+    "vertices": 574,
+    "triangles": 1136,
+    "min_cm": [
+      -2.0,
+      -42.779,
+      -64.292
+    ],
+    "max_cm": [
+      368.0,
+      51.095,
+      24.2
+    ]
+  },
+  "stormstroke_renderer_mesh_s88_s89": [
+    "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTerminalSurge.SM_KnuckleFlurryTerminalSurge",
+    "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryRollingSurge.SM_KnuckleFlurryRollingSurge"
+  ],
+  "niagara_change_limited_to_stormstroke_mesh_slot": true,
+  "geometry_pilot": {
+    "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge.M_KnuckleFlurryTerminalSurge",
+    "finding": "Shape and reach passed, but the +101ms nose appeared uniformly white. A dedicated material kept the geometry and added UV-phase variation and an axial fade."
+  },
+  "cold_niagara_compile": {
+    "status": "UpToDate",
+    "errors": 0,
+    "warnings": 0
+  },
+  "authoring_and_review_sessions": {
+    "first_renderer_authoring_attempt": {
+      "editor_closed_utc": "2026-11-28T22:29:26.695Z",
+      "compile_query_dispatched_utc": "2026-11-28T22:27:53.066Z",
+      "client_timeout_seconds": 90,
+      "outcome": "MCP compile query timed out after the in-memory renderer change and before launch system save.",
+      "changed_launch_system_saved": false
+    },
+    "saved_renderer_retry": {
+      "editor_closed_utc": "2026-11-28T22:31:08.429Z"
+    },
+    "cold_niagara_verification": {
+      "editor_closed_utc": "2026-11-28T22:31:34.779Z"
+    },
+    "geometry_pilot_d3d11": {
+      "editor_closed_utc": "2026-11-28T22:32:14.126Z",
+      "result_utc": "2026-11-28T22:32:11.665Z"
+    },
+    "flow_material_save": {
+      "editor_closed_utc": "2026-11-28T22:34:02.450Z",
+      "result_utc": "2026-11-28T22:33:59.614Z"
+    },
+    "d3d11_skillreview": {
+      "editor_closed_utc": "2026-11-28T22:34:44.155Z",
+      "result_utc": "2026-11-28T22:34:40.643Z"
+    }
+  },
+  "review": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "captures": 18,
+    "reactions": 8,
+    "range_pulses": 8,
+    "range_size_cm": [
+      165,
+      88
+    ],
+    "paired_camera_pose_guide_cues_and_release_light": true,
+    "visual_gates": {
+      "guide_outline_preserved": true,
+      "remote_stage_within_two_luma": true,
+      "stormstroke_intensity_reach_and_blue_roof_retained": true,
+      "stormstroke_cleaned_up_by_follow_through": true,
+      "both_distal_contours_changed": true
+    },
+    "observations": {
+      "flurry-contact": {
+        "age_ms": 50.417,
+        "fov_deg": 47.98393249511719,
+        "s88_s89": [
+          {
+            "main_luma_8bit_p95": 252.07421875,
+            "end_band_contiguous_thickness_p50_px": 25.5,
+            "connected_shaft_px": 21313,
+            "rightward_p99_px": 941,
+            "shaft_bbox_ltrb": [
+              528,
+              205,
+              959,
+              413
+            ],
+            "blue_roof_px": 4828
+          },
+          {
+            "main_luma_8bit_p95": 250.2109375,
+            "end_band_contiguous_thickness_p50_px": 47.0,
+            "connected_shaft_px": 35532,
+            "rightward_p99_px": 953,
+            "shaft_bbox_ltrb": [
+              528,
+              205,
+              966,
+              409
+            ],
+            "blue_roof_px": 4540
+          }
+        ],
+        "distal_iou": 0.52102,
+        "added_distal_pixels": 7382,
+        "removed_distal_pixels": 253,
+        "lifted_additions_px": 515,
+        "live_emitter_particle_counts": {
+          "DirectionalBurst": 1,
+          "JadeCurrent": 1,
+          "StormStroke": 1,
+          "TravelingFrontOuter": 1,
+          "PressureWake": 1,
+          "ReleaseCore": 1,
+          "DistalFilaments": 0,
+          "AirborneDust": 0,
+          "UpperFilaments": 0,
+          "RollingVapor": 0,
+          "TrailingVapor": 0
+        },
+        "maximum_deterministic_particle_center_drift_cm": 0.053608357254721344
+      },
+      "flurry-release": {
+        "age_ms": 100.833,
+        "fov_deg": 48.0,
+        "s88_s89": [
+          {
+            "main_luma_8bit_p95": 240.16796875,
+            "end_band_contiguous_thickness_p50_px": 21.0,
+            "connected_shaft_px": 27019,
+            "rightward_p99_px": 1146,
+            "shaft_bbox_ltrb": [
+              528,
+              264,
+              1175,
+              472
+            ],
+            "blue_roof_px": 8784
+          },
+          {
+            "main_luma_8bit_p95": 238.92578125,
+            "end_band_contiguous_thickness_p50_px": 22.5,
+            "connected_shaft_px": 47307,
+            "rightward_p99_px": 1116,
+            "shaft_bbox_ltrb": [
+              528,
+              224,
+              1159,
+              457
+            ],
+            "blue_roof_px": 10866
+          }
+        ],
+        "distal_iou": 0.26967,
+        "added_distal_pixels": 4500,
+        "removed_distal_pixels": 2593,
+        "lifted_additions_px": 3857,
+        "live_emitter_particle_counts": {
+          "DirectionalBurst": 0,
+          "JadeCurrent": 1,
+          "StormStroke": 1,
+          "TravelingFrontOuter": 1,
+          "PressureWake": 1,
+          "ReleaseCore": 0,
+          "DistalFilaments": 1,
+          "AirborneDust": 2,
+          "UpperFilaments": 1,
+          "RollingVapor": 2,
+          "TrailingVapor": 2
+        },
+        "maximum_deterministic_particle_center_drift_cm": 0.11717765892216526
+      }
+    }
+  }
+}

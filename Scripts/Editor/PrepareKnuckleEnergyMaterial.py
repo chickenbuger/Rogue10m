@@ -8,16 +8,30 @@ import unreal
 FOLDER = "/Game/Rogue10m/VFX/Character/Combat/Knuckle"
 NAME = "M_KnuckleEnergyVolume"
 SURGE_NAME = "M_KnuckleFlurryTerminalSurge"
+ROLLING_SURGE_NAME = "M_KnuckleFlurryRollingSurge"
 TAG = "Rogue10m.KnuckleEnergyVolumeVersion"
 VERSION = "1"
 IN_PROGRESS = "authoring"
+SURGE_FLOW_OPACITY = """
+float axial = UV.x;
+float angle = UV.y * 6.2831853;
+float wave = sin(22.0 * axial - 7.8 * Age + 0.9 * sin(angle));
+float filaments = sin(37.0 * axial - 13.0 * Age + 2.0 * angle + 1.25 * wave);
+float brokenBand = saturate(0.55 + 0.28 * wave + 0.30 * filaments);
+float body = lerp(0.47, 1.10, brokenBand);
+float nearRoot = smoothstep(0.08, 0.29, axial);
+float tip = 1.0 - 0.38 * smoothstep(0.82, 1.0, axial);
+return lerp(1.0, body, nearRoot) * tip;
+"""
 
 
 def author(name=NAME):
     assets = unreal.EditorAssetLibrary
     graph = unreal.MaterialEditingLibrary
     usage = unreal.MaterialUsage.MATUSAGE_NIAGARA_MESH_PARTICLES
-    rim_base, emissive_strength = {NAME: (.15, 2.2), SURGE_NAME: (.36, 2.0)}[name]
+    rim_base, emissive_strength = {
+        NAME: (.15, 2.2), SURGE_NAME: (.36, 2.0), ROLLING_SURGE_NAME: (.31, 2.05),
+    }[name]
     path = f"{FOLDER}/{name}"
     package_file = Path(__file__).resolve().parents[2] / "Content" / f"{path.removeprefix('/Game/')}.uasset"
     properties = {
@@ -72,11 +86,26 @@ def author(name=NAME):
 
     # Real mesh normals shape the brighter rim. Keep the front face faint so overlapping
     # lobes still read as separate volumes, and soften intersections with characters.
-    links = (
+    links = [
         (particles, "RGB", emission, "A"), (strength, "", emission, "B"),
         (age, "", remaining, ""), (particles, "A", fade, "A"), (remaining, "", fade, "B"),
-        (rim, "", opacity, "A"), (fade, "", opacity, "B"), (opacity, "", intersection, "Opacity"),
-    )
+        (rim, "", opacity, "A"), (fade, "", opacity, "B"),
+    ]
+    depth_input = opacity
+    if name == ROLLING_SURGE_NAME:
+        coordinates = node(unreal.MaterialExpressionTextureCoordinate, -1080, 430)
+        inputs = []
+        for label in ("UV", "Age"):
+            entry = unreal.CustomInput()
+            entry.set_editor_property("input_name", label)
+            inputs.append(entry)
+        movement = node(unreal.MaterialExpressionCustom, -820, 435, inputs=inputs, code=SURGE_FLOW_OPACITY,
+                        output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+                        description="Rolling bands along the mesh")
+        depth_input = node(unreal.MaterialExpressionMultiply, -280, 205)
+        links.extend(((coordinates, "", movement, "UV"), (age, "", movement, "Age"),
+                      (movement, "", depth_input, "A"), (opacity, "", depth_input, "B")))
+    links.append((depth_input, "", intersection, "Opacity"))
     for source, output, target, slot in links:
         if not graph.connect_material_expressions(source, output, target, slot):
             raise RuntimeError(f"Cannot connect {source.get_name()} to {target.get_name()}.{slot}")

@@ -13,6 +13,7 @@ FOLDER = DISCHARGE["FOLDER"]
 FRONT = "SM_KnuckleFlurryTravelingFront"
 STREAM = "SM_KnuckleFlurryTravelingStream"
 SURGE = "SM_KnuckleFlurryTerminalSurge"
+ROLLING_SURGE = "SM_KnuckleFlurryRollingSurge"
 PRESSURE = "SM_KnuckleFlurryPressureWake"
 
 # X runs down the punch. The end settles close to the floor before the residual wake.
@@ -79,6 +80,38 @@ def surge_strokes():
     return (body, segments, .63), stroke(left, 4.6, .43), stroke(right, 3.8, 1.18)
 
 
+def rolling_surge_strokes():
+    # Each knot stores the axial position, center offsets and section radius.
+    # Keep the first bend at the fist narrow, then vary the radius and close the nose over a short span.
+    sections = (
+        (-2, 0, 0, 0), (13, 0, 0, 4), (39, -1, -2, 7.5), (63, -4, -5, 10),
+        (91, -5, -8, 12), (123, -1, -9, 17), (151, 4, -11, 20), (178, 7, -15, 16),
+        (211, 2, -18, 21), (243, -5, -24, 23), (271, -10, -32, 18), (294, -9, -39, 20),
+        (319, -4, -46, 15), (342, 1, -51, 14), (356, 5, -55, 11), (363, 6, -58, 7),
+        (368, 6, -61, 0),
+    )
+
+    def body(t):
+        x = sections[0][0] + t * (sections[-1][0] - sections[0][0])
+        left, right = next((a, b) for a, b in zip(sections, sections[1:]) if x <= b[0])
+        blend = (x - left[0]) / (right[0] - left[0])
+        y, z, radius = (a + (b - a) * blend for a, b in zip(left[1:], right[1:]))
+        roll = .22 + 1.56 * t
+        return (x, y, z), (0, math.cos(roll), math.sin(roll)), radius
+
+    # The outer flows peel independently. Their endpoints never converge at the main tip.
+    upper = (
+        (59, -3, -2), (91, -15, 2), (125, -29, 13), (161, -36, 17),
+        (197, -34, 13), (226, -28, 14), (255, -37, 4), (283, -37, -3), (313, -30, -14),
+    )
+    lower = (
+        (82, -1, -7), (116, 15, -10), (147, 28, -14), (172, 29, -24),
+        (201, 38, -26), (225, 45, -33), (249, 37, -37), (278, 35, -43),
+    )
+    stroke = DISCHARGE["path_stroke"]
+    return (body, 44, .76), stroke(upper, 9.0, .38, taper=.68), stroke(lower, 7.2, 1.08, taper=.61)
+
+
 def pressure_shell(start, sweep, x_start, length, spread, rise, thickness, phase):
     """A closed, tapered crescent whose turning edge sweeps ahead of its root."""
     start = math.radians(start)
@@ -123,6 +156,9 @@ def build(unreal, name, strokes, material):
     elif name == SURGE:
         expected = (-6 < lower[0] <= 0 and 360 < upper[0] < 370 and -80 < lower[2] < -64
                     and lower[1] < -30 and upper[1] > 28)
+    elif name == ROLLING_SURGE:
+        expected = (-6 < lower[0] <= 0 and 365 < upper[0] < 375 and -78 < lower[2] < -55
+                    and lower[1] < -38 and upper[1] > 43 and upper[2] > 19)
     else:
         expected = 10 < lower[0] < 30 and 155 < upper[0] < 180 and lower[1] < -60 and upper[1] > 50
     if not expected:
@@ -130,6 +166,18 @@ def build(unreal, name, strokes, material):
     GEOMETRY["author"](unreal, name, strokes, material)
     return {"path": f"{FOLDER}/{name}", "material": material.get_path_name(), "vertices": len(vertices),
             "triangles": len(faces), "min_cm": lower, "max_cm": upper}
+
+
+def author_rolling_surge():
+    import unreal
+
+    project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
+    editor = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    if project != HERE.parents[1].resolve() or not editor or editor.is_in_play_in_editor():
+        raise RuntimeError("Author the rolling surge mesh in the isolated project outside PIE")
+    energy_material = runpy.run_path(str(HERE / "PrepareKnuckleEnergyMaterial.py"))
+    material = energy_material["author"](energy_material["ROLLING_SURGE_NAME"])
+    return build(unreal, ROLLING_SURGE, rolling_surge_strokes(), material)
 
 
 def main():
@@ -148,6 +196,8 @@ def main():
     energy_material = runpy.run_path(str(HERE / "PrepareKnuckleEnergyMaterial.py"))
     surge_material = energy_material["author"](energy_material["SURGE_NAME"])
     receipt[SURGE] = build(unreal, SURGE, surge_strokes(), surge_material)
+    rolling_material = energy_material["author"](energy_material["ROLLING_SURGE_NAME"])
+    receipt[ROLLING_SURGE] = build(unreal, ROLLING_SURGE, rolling_surge_strokes(), rolling_material)
     unreal.log(f"KNUCKLE_FLURRY_TRAVELING_MESHES_READY {receipt}")
     return receipt
 

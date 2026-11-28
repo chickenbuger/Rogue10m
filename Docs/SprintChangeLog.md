@@ -4284,3 +4284,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 명중 메시의 흰 중심 단면을 좁힌 파생본을 연결했다. 가까운 거리의 초기 방출 조명과 반경을 낮췄다.
 - **검증** 17ms 몸통 표본의 거의 흰 픽셀 1,762→1,167개, 범위 내부 1,339→0개. SkillReview 18장·403프레임, StartHub 18건·69장과 전투 지오메트리 3건을 확인했다.
 - **상태** Win64 Development Editor 빌드, Niagara 컴파일과 실제 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-flash-contrast.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-flash-contrast.md)
+
+### Sprint#89-1 — 백열난무 마지막 파동의 입체 갈래
+
+- **목표** 청백색 중심에서 서로 다른 높이와 길이의 기운이 갈라져 전진하면서 흩어지게 한다.
+- **변경** `StormStroke` 전용 입체 메시와 수명에 따라 밝기 결이 흐르는 깊이 감쇠 재질을 연결했다.
+- **검증** 101ms 청백색 연결 영역 27,019→47,307px. SkillReview 18장 및 영상 403프레임, StartHub 18건·69장, 전투 지오메트리 3건을 확인했다.
+- **상태** Unreal 저작, 새 세션의 Niagara 재로드·컴파일, D3D11 실제 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-rolling-core.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-rolling-core.md)
