@@ -255,6 +255,10 @@ void ARogue10mSkillReviewStation::ShowAttackRange()
 	const auto Outline = Rogue10m::MeleeVfx::MakeRangeOutline(*GetWorld(), this, RangeAttackData->AttackShape,
 		Query->Center, Query->Rotation, Query->Shape.GetExtent(), Forward, RangeAttackData->ArcAngleDegrees, Feet.Z);
 	RangeVfx->ShowRange(Outline, 0, false, true, FMath::Max(0.0f, Launch->Delay) + 0.75f);
+	if (RangeAttackData->SkillTreeTier > 1)
+	{
+		RangeVfx->ShowHandGather(PreviewMeshComponent, Launch->Delay);
+	}
 }
 
 void ARogue10mSkillReviewStation::PrepareAdditivePlayback()
@@ -313,11 +317,28 @@ void ARogue10mSkillReviewStation::PlayPreviewAnimation()
 
 void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 {
-	PhaseComponents[CueIndex]->Activate(true);
+	UNiagaraComponent* Effect = PhaseComponents[CueIndex];
+	const FRogue10mSkillReviewCue& Cue = PhaseCues[CueIndex];
+	Effect->Activate(true);
+	const bool bShowFlurryAccents = RangeVfx && RangeAttackData
+		&& RangeAttackData->HitMode != ERogue10mAttackHitMode::Single && RangeAttackData->HitCount > 1;
+	if (bShowFlurryAccents
+		&& Cue.System == RangeAttackData->ContactLaunchEffect && CueIndex + 3 == PhaseCues.Num() - 1
+		&& PhaseCues[CueIndex + 2].System == RangeAttackData->ContactLaunchEffect)
+	{
+		RangeVfx->ShowHandGather(PreviewMeshComponent, PhaseCues[CueIndex + 2].Delay - Cue.Delay);
+	}
+	if (bShowFlurryAccents
+		&& CueIndex == PhaseCues.Num() - 1
+		&& Cue.System == RangeAttackData->ImpactEffect)
+	{
+		const FVector Feet = PreviewMeshComponent->GetComponentLocation();
+		RangeVfx->ShowGroundWake(Feet, Effect->GetForwardVector(), Feet.Z, RangeAttackData->AttackRange * 1.30);
+	}
 	++CueActivationCount;
 	++CueActivationCounts[CueIndex];
 	LastCueActivationTimes[CueIndex] = GetWorld()->GetTimeSeconds();
-	if (const float Duration = PhaseCues[CueIndex].Duration; Duration > 0.0f)
+	if (const float Duration = Cue.Duration; Duration > 0.0f)
 	{
 		GetWorldTimerManager().SetTimer(CueEndTimers[CueIndex],
 			FTimerDelegate::CreateUObject(this, &ThisClass::EndCue, CueIndex), Duration, false);

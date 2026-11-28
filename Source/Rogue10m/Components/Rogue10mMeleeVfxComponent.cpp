@@ -3,9 +3,11 @@
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
 #include "Camera/PlayerCameraManager.h"
+#include "CollisionQueryParams.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
+#include "Engine/HitResult.h"
 #include "GameFramework/Actor.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
@@ -24,6 +26,10 @@ constexpr int32 MaxImpacts = 24;
 constexpr int32 TrailSection = 0;
 constexpr int32 RangeSection = 1;
 constexpr int32 ImpactSection = 2;
+constexpr int32 GroundWakeSection = 3;
+constexpr int32 HandGatherSection = 4;
+constexpr double GroundWakeDuration = 0.46;
+constexpr double GroundWakeDelay = 0.018;
 constexpr double EmphasizedRangeDuration = 0.60;
 
 double TrailDuration(int32 Tier) { return 0.15 + 0.03 * Tier; }
@@ -200,6 +206,8 @@ bool URogue10mMeleeVfxComponent::EnsureMesh()
 	CueMesh->SetMaterial(TrailSection, CueMaterial);
 	CueMesh->SetMaterial(RangeSection, CueMaterial);
 	CueMesh->SetMaterial(ImpactSection, CueMaterial);
+	CueMesh->SetMaterial(GroundWakeSection, CueMaterial);
+	CueMesh->SetMaterial(HandGatherSection, CueMaterial);
 	CueMesh->RegisterComponent();
 	return true;
 }
@@ -237,6 +245,7 @@ void URogue10mMeleeVfxComponent::BeginTrail(uint32 ExecutionId, UAnimInstance* A
 
 void URogue10mMeleeVfxComponent::EndTrail(uint32 ExecutionId)
 {
+	EndHandGather(ExecutionId);
 	for (FTrail& Trail : Trails)
 	{
 		if (ExecutionId == 0 || Trail.ExecutionId == ExecutionId)
@@ -247,22 +256,29 @@ void URogue10mMeleeVfxComponent::EndTrail(uint32 ExecutionId)
 }
 
 void URogue10mMeleeVfxComponent::ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword,
-	bool bEmphasized, float DurationOverride)
+	bool bEmphasized, float DurationOverride, uint32 ExecutionId)
 {
 	if (WorldPolyline.Num() < 3 || WorldPolyline.Num() > MaxRangePoints
 		|| WorldPolyline.ContainsByPredicate([](const FVector& Point) { return Point.ContainsNaN(); }) || !EnsureMesh())
 	{
 		return;
 	}
-	if (Ranges.Num() == MaxRanges)
-	{
-		Ranges.RemoveAt(0, EAllowShrinking::No);
-	}
 	const int32 ClampedTier = FMath::Clamp(Tier, 0, 3);
 	const double DefaultDuration = bEmphasized ? EmphasizedRangeDuration : RangeDuration(ClampedTier);
 	const double Duration = FMath::IsFinite(DurationOverride) && DurationOverride > 0.0f
 		? DurationOverride : DefaultDuration;
-	Ranges.Add({WorldPolyline, GetWorld()->GetTimeSeconds(), Duration, ClampedTier, bSword, bEmphasized});
+	FRangeCue Cue{WorldPolyline, GetWorld()->GetTimeSeconds(), Duration, ClampedTier, bSword, bEmphasized, ExecutionId};
+	const int32 Existing = ExecutionId == 0 ? INDEX_NONE : Ranges.IndexOfByPredicate(
+		[ExecutionId](const FRangeCue& Range) { return Range.ExecutionId == ExecutionId; });
+	if (Existing != INDEX_NONE)
+	{
+		Ranges.RemoveAt(Existing, EAllowShrinking::No);
+	}
+	else if (Ranges.Num() == MaxRanges)
+	{
+		Ranges.RemoveAt(0, EAllowShrinking::No);
+	}
+	Ranges.Add(MoveTemp(Cue));
 	SetComponentTickEnabled(true);
 }
 
@@ -571,6 +587,159 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 		}
 	}
 	ImpactGeometry.Submit(*CueMesh, ImpactSection);
+
+	FCueGeometry WakeGeometry(Origin);
+	const FLinearColor Ember(1.0f, 0.36f, 0.045f);
+	const FLinearColor CoreGold(1.0f, 0.84f, 0.30f);
+	for (const FGroundWake& Wake : GroundWakes)
+	{
+		const double Age = Now - Wake.Time - GroundWakeDelay;
+		if (Age <= 0.0)
+		{
+			continue;
+		}
+		const double Drawn = (Wake.Path.Num() - 1) * FMath::SmoothStep(0.0, 0.11, Age);
+		const float Alpha = 1.0f - static_cast<float>(FMath::SmoothStep(0.10, GroundWakeDuration, Age));
+		for (int32 Index = 0; Index + 1 < Wake.Path.Num() && Index < Drawn; ++Index)
+		{
+			const FVector& Start = Wake.Path[Index];
+			const FVector& End = Wake.Path[Index + 1];
+			const double Fraction = FMath::Min(Drawn - Index, 1.0);
+			const FVector Tip = FMath::Lerp(Start, End, Fraction);
+			const FVector Side = FVector::CrossProduct(FVector::UpVector, End - Start).GetSafeNormal();
+			const float TipAlpha = Index + 2 < Wake.Path.Num() && Fraction >= 1.0 ? Alpha : 0.0f;
+			WakeGeometry.Streak(Start, Tip, Side * 7.0, Ember, 0.34f * Alpha, 0.34f * TipAlpha);
+			WakeGeometry.Streak(Start, Tip, Side * 1.35, CoreGold, 0.88f * Alpha, 0.88f * TipAlpha);
+		}
+		if (Wake.ForkTip && Drawn > Wake.ForkIndex)
+		{
+			const FVector& Start = Wake.Path[Wake.ForkIndex];
+			const FVector Tip = FMath::Lerp(Start, *Wake.ForkTip, FMath::Min(Drawn - Wake.ForkIndex, 1.0));
+			const FVector Side = FVector::CrossProduct(FVector::UpVector, Tip - Start).GetSafeNormal();
+			WakeGeometry.Streak(Start, Tip, Side * 2.2, Ember, 0.68f * Alpha, 0.0f);
+		}
+	}
+	WakeGeometry.Submit(*CueMesh, GroundWakeSection);
+
+	FCueGeometry GatherGeometry(Origin);
+	if (const USkeletalMeshComponent* Mesh = GatheringHands.Get(); Mesh && Now >= GatherStart && Now < GatherEnd)
+	{
+		const float Progress = static_cast<float>((Now - GatherStart) / (GatherEnd - GatherStart));
+		const float Alpha = FMath::SmoothStep(0.0f, 0.50f, Progress) * (1.0f - FMath::SmoothStep(0.78f, 1.0f, Progress));
+		const double Radius = FMath::Lerp(24.0, 9.0, static_cast<double>(Progress));
+		const FLinearColor Blue(0.16f, 0.44f, 1.0f);
+		const FName Hands[] = {TEXT("hand_l"), TEXT("hand_r")};
+		for (int32 Hand = 0; Hand < UE_ARRAY_COUNT(Hands); ++Hand)
+		{
+			const FVector Center = Mesh->GetSocketLocation(Hands[Hand]);
+			const double SideSign = Hand == 0 ? 1.0 : -1.0;
+			const double Sweep = SideSign * (Progress * 4.6 + 0.4);
+			const FVector Axis = Mesh->GetForwardVector() * SideSign;
+			const auto OnSpiral = [&](double Angle)
+			{
+				return Center + Radius * (Axis * FMath::Cos(Angle) + FVector::UpVector * FMath::Sin(Angle))
+					+ Mesh->GetRightVector() * (Angle - Sweep) * 1.9;
+			};
+			for (int32 Segment = 0; Segment < 8; ++Segment)
+			{
+				const FVector A = OnSpiral(Sweep + Segment * 0.28);
+				const FVector B = OnSpiral(Sweep + (Segment + 1) * 0.28);
+				const FVector Side = FVector::CrossProduct(B - A, CameraPoint - A).GetSafeNormal();
+				const float Along = (Segment + 1) / 8.0f;
+				GatherGeometry.Streak(A, B, Side * 2.8, Blue, Alpha * Along * 0.62f, Alpha * Along * 0.72f);
+				if (Segment >= 5)
+				{
+					GatherGeometry.Streak(A, B, Side * 0.85, CoreGold, Alpha * 0.58f, Alpha * 0.58f);
+				}
+			}
+		}
+	}
+	GatherGeometry.Submit(*CueMesh, HandGatherSection);
+}
+
+void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId)
+{
+	if (!Mesh || !FMath::IsFinite(SecondsToContact) || SecondsToContact < 0.035
+		|| !Mesh->DoesSocketExist(TEXT("hand_l")) || !Mesh->DoesSocketExist(TEXT("hand_r")) || !EnsureMesh())
+	{
+		return;
+	}
+	GatheringHands = Mesh;
+	GatheringExecutionId = ExecutionId;
+	GatherEnd = GetWorld()->GetTimeSeconds() + SecondsToContact;
+	GatherStart = GatherEnd - FMath::Min(SecondsToContact, 0.18);
+	SetComponentTickEnabled(true);
+}
+
+void URogue10mMeleeVfxComponent::EndHandGather(uint32 ExecutionId)
+{
+	if (ExecutionId == 0 || GatheringExecutionId == ExecutionId)
+	{
+		GatheringHands.Reset();
+		GatheringExecutionId = 0;
+	}
+}
+
+void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double ReachCm)
+{
+	const FVector Direction = Forward.GetSafeNormal2D();
+	const UWorld* World = GetWorld();
+	if (!World || Origin.ContainsNaN() || Direction.ContainsNaN() || Direction.IsNearlyZero()
+		|| !FMath::IsFinite(FeetZ) || !FMath::IsFinite(ReachCm) || ReachCm < 30.0)
+	{
+		return;
+	}
+
+	const FCollisionQueryParams Query(SCENE_QUERY_STAT(Rogue10mKnuckleGroundWake), false, GetOwner());
+	const FCollisionObjectQueryParams StaticObjects(ECC_WorldStatic);
+	const auto Project = [World, &Query, &StaticObjects, FeetZ](const FVector& Point) -> TOptional<FVector>
+	{
+		const FVector Start(Point.X, Point.Y, FeetZ + 48.0);
+		const FVector End(Point.X, Point.Y, FeetZ - 55.0);
+		FHitResult Hit;
+		if (World->LineTraceSingleByObjectType(Hit, Start, End, StaticObjects, Query) && Hit.ImpactNormal.Z >= 0.55)
+		{
+			return Hit.ImpactPoint + FVector(0.0, 0.0, 3.8);
+		}
+		return {};
+	};
+
+	const FVector Side = FVector::CrossProduct(FVector::UpVector, Direction);
+	constexpr double LateralOffsets[] = {0.0, -5.0, 4.0, -8.0, 7.0, -4.0, 5.0, 0.0};
+	constexpr int32 PointCount = UE_ARRAY_COUNT(LateralOffsets);
+	const double Span = FMath::Min(ReachCm, 360.0);
+	FGroundWake Wake;
+	for (int32 Index = 0; Index < PointCount; ++Index)
+	{
+		const double Distance = FMath::Lerp(20.0, Span, static_cast<double>(Index) / (PointCount - 1));
+		const auto Ground = Project(Origin + Direction * Distance + Side * LateralOffsets[Index]);
+		if (!Ground || (!Wake.Path.IsEmpty() && FMath::Abs(Ground->Z - Wake.Path.Last().Z) > 20.0))
+		{
+			break;
+		}
+		Wake.Path.Add(*Ground);
+	}
+	if (Wake.Path.Num() < 2 || !EnsureMesh())
+	{
+		return;
+	}
+	if (Wake.Path.Num() >= 5)
+	{
+		Wake.ForkIndex = Wake.Path.Num() / 2;
+		const FVector& Fork = Wake.Path[Wake.ForkIndex];
+		Wake.ForkTip = Project(Fork + Direction * 30.0 + Side * 21.0);
+		if (Wake.ForkTip && FMath::Abs(Wake.ForkTip->Z - Fork.Z) > 20.0)
+		{
+			Wake.ForkTip.Reset();
+		}
+	}
+	Wake.Time = World->GetTimeSeconds();
+	if (GroundWakes.Num() == MaxRanges)
+	{
+		GroundWakes.RemoveAt(0, EAllowShrinking::No);
+	}
+	GroundWakes.Add(MoveTemp(Wake));
+	SetComponentTickEnabled(true);
 }
 
 void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
@@ -585,8 +754,13 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 	SampleTrails(Now);
 	Ranges.RemoveAll([Now](const FRangeCue& Range) { return Now - Range.Time >= Range.Duration; });
 	Impacts.RemoveAll([Now](const FImpactCue& Impact) { return Now - Impact.Time >= ImpactDuration(Impact.Tier); });
+	GroundWakes.RemoveAll([Now](const FGroundWake& Wake) { return Now - Wake.Time >= GroundWakeDelay + GroundWakeDuration; });
+	if (Now >= GatherEnd)
+	{
+		EndHandGather(0);
+	}
 	DrawCues(Now);
-	if (Trails.IsEmpty() && Ranges.IsEmpty() && Impacts.IsEmpty())
+	if (Trails.IsEmpty() && Ranges.IsEmpty() && Impacts.IsEmpty() && GroundWakes.IsEmpty() && !GatheringHands.IsValid())
 	{
 		SetComponentTickEnabled(false);
 	}

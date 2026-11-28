@@ -1507,6 +1507,7 @@ private:
   VfxExcluded.Reset();VfxObservations.Reset();FirstImpactComponent.Reset();bFirstImpactObserved=false;bVfxTimedOut=false;
   bSawMeleeTrail=bSawMeleeRange=bSawMeleeImpact=bMotionRequested=bMotionCaptured=false;
   bLaunchFlightRequested=bLaunchFlightCaptured=bSawKnuckleVolumeImpact=false;
+  bSawKnuckleGroundWake=bSawKnuckleHandGather=false;
   bCrushingLoadRequested=bCrushingLoadCaptured=false;
   CasePresentationTier=FirstTrailMeshFrame=INDEX_NONE;
   TrailTrianglesThisFrame=0;
@@ -1529,6 +1530,11 @@ private:
    return Section&&Section->bSectionVisible?Section->ProcIndexBuffer.Num()/3:0;
   };
   const int32 TrailTriangles=TriangleCount(0),RangeTriangles=TriangleCount(1),ImpactTriangles=TriangleCount(2);
+  if (IsKnuckleVolumeCase())
+  {
+   bSawKnuckleGroundWake |= TriangleCount(3)>0;
+   bSawKnuckleHandGather |= TriangleCount(4)>0;
+  }
   const int32 RangeCount=Vfx->GetActiveRangeCount(),ImpactCount=Vfx->GetActiveImpactCount();
   const auto* Outline=Vfx->GetLastRangeOutline();
   const auto Impact=Vfx->GetLastImpactPoint();
@@ -1599,6 +1605,9 @@ private:
     Check(Launches==ExpectedKnuckleLaunches,TEXT("knuckle_volume_launch_expected_1_1_6_1"));
     Check(bLaunchFlightCaptured,TEXT("knuckle_volume_launch_in_flight_capture_missing"));
     Check(bSawKnuckleVolumeImpact!=IsMeleeMissCase(),TEXT("knuckle_volume_impact_niagara_missing_on_hit_or_present_on_miss"));
+    Check(bSawKnuckleGroundWake==(Index==7),TEXT("only_the_confirmed_flurry_finisher_should_leave_the_ground_wake"));
+    Check(bSawKnuckleHandGather==(Index!=5),TEXT("heavy_and_flurry_knuckle_cases_should_show_hand_gather"));
+    UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_ACCENTS case=%d hand_gather=%d ground_wake=%d"),Index,bSawKnuckleHandGather,bSawKnuckleGroundWake);
    }
   }
   UE_LOG(LogRogue10m,Display,TEXT("MELEE_VFX CASE index=%d skill=%s miss=%d tier=%d damage_pulses=%d trail=%d range=%d impact=%d launch_spawns=%u launch_checked=%d"),
@@ -2192,6 +2201,7 @@ private:
  bool bCapstoneReleaseRender=false,bBraceReleaseHoldShot=false,bBraceReleaseMotionShot=false,bBraceReleaseRecoveryShot=false;
  bool bMeleeVfxRun=false,bMeleeVfxLogicOnly=false,bSawMeleeTrail=false,bSawMeleeRange=false,bSawMeleeImpact=false,bMotionRequested=false,bMotionCaptured=false;
  bool bKnuckleVolumeAudit=false,bLaunchFlightRequested=false,bLaunchFlightCaptured=false,bSawKnuckleVolumeImpact=false;
+  bool bSawKnuckleGroundWake=false,bSawKnuckleHandGather=false;
  uint32 CaseContactLaunchStart=0;
  int32 CasePresentationTier=INDEX_NONE,FirstTrailMeshFrame=INDEX_NONE,TrailTrianglesThisFrame=0;
  ERogue10mAttackInputSlot CaseSlot=ERogue10mAttackInputSlot::Primary;

@@ -1,0 +1,11 @@
+First rendered gameplay candidate (KnuckleFighterRef42), end of flurry:
+[2026.11.28-06.25.00:155][510]LogRogue10m: Error: WEAPON3P FAIL skill=7 frame=1288 melee_vfx_did_not_expire_by_recovery
+[2026.11.28-06.25.00:155][510]LogRogue10m: Error: WEAPON3P FAIL skill=7 frame=1288 only_the_confirmed_flurry_finisher_should_leave_the_ground_wake
+[2026.11.28-06.25.00:387][511]LogRogue10m: Display: RESULT=MELEE_VFX_FAILED completed=8 failures=2
+
+First SkillReview candidate:
+RuntimeError: Last strike did not leave a visible near-floor wake
+
+Second SkillReview candidate after the runtime rule was fixed:
+RuntimeError: Last strike did not leave a visible near-floor wake
+Cause: review phase names have pulse suffixes (e.g. Impact06), so the final effect is now identified by its bound asset.

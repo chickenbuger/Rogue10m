@@ -26,8 +26,11 @@ public:
 	/** Stop sampling the execution (or all executions when ID is zero), retaining the short fade. */
 	void EndTrail(uint32 ExecutionId);
 	void ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword,
-		bool bEmphasized = false, float DurationOverride = 0.0f);
+		bool bEmphasized = false, float DurationOverride = 0.0f, uint32 ExecutionId = 0);
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
+	void ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double ReachCm);
+	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0);
+	void EndHandGather(uint32 ExecutionId);
 
 #if !UE_BUILD_SHIPPING
 	int32 GetActiveImpactCount() const;
@@ -84,6 +87,7 @@ private:
 		int32 Tier = 0;
 		bool bSword = false;
 		bool bEmphasized = false;
+		uint32 ExecutionId = 0;
 	};
 
 	struct FImpactCue
@@ -94,6 +98,14 @@ private:
 		int32 Tier = 0;
 		bool bSword = false;
 		bool bReducedOverlay = false;
+	};
+
+	struct FGroundWake
+	{
+		TArray<FVector> Path;
+		int32 ForkIndex = INDEX_NONE;
+		TOptional<FVector> ForkTip;
+		double Time = 0.0;
 	};
 
 	bool EnsureMesh();
@@ -110,4 +122,9 @@ private:
 	TArray<FTrail> Trails;
 	TArray<FRangeCue> Ranges;
 	TArray<FImpactCue> Impacts;
+	TArray<FGroundWake> GroundWakes;
+	TWeakObjectPtr<USkeletalMeshComponent> GatheringHands;
+	double GatherStart = 0.0;
+	double GatherEnd = 0.0;
+	uint32 GatheringExecutionId = 0;
 };

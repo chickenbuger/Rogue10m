@@ -1,6 +1,7 @@
 """Author in-place Knuckle montages from the project's established boxing clips."""
 
 import math
+from typing import NamedTuple
 
 import unreal
 
@@ -14,11 +15,25 @@ RATE = 120
 CONTACT_FRAME = 40
 SOURCE_CONTACT = CONTACT_FRAME / RATE
 MOTION_REVISION_TAG = "Rogue10m.KnuckleBoxingMotionRevision"
-MOTION_REVISION = "3"
+MOTION_REVISION = "4"
 FLURRY_RETURN_FRACTION = 0.62
-# Drop (cm), forward drive (cm), hip turn (degrees) and source anticipation.
-WEIGHT = {"Jab": (7.0, 5.0, 5.0, 0.17), "BodyStraight": (10.0, 8.0, 9.0, 0.23),
-          "Flurry": (7.0, 6.0, 6.0, 0.17)}
+FLURRY_FINISH_DRIVE = 1.43
+
+
+class StrikeWeight(NamedTuple):
+    drop_cm: float
+    drive_cm: float
+    hip_turn_degrees: float
+    anticipation: float
+    guard_lift_cm: float
+    follow_through_seconds: float
+
+
+WEIGHT = {
+    "Jab": StrikeWeight(8.8, 6.4, 6.0, 0.17, 4.5, 0.012),
+    "BodyStraight": StrikeWeight(12.0, 11.2, 11.5, 0.25, 9.5, 0.038),
+    "Flurry": StrikeWeight(7.3, 6.5, 7.7, 0.18, 6.0, 0.046),
+}
 
 
 def require_asset(path, kind):
@@ -85,7 +100,7 @@ class BoxingPoses:
         self.bones = tuple(str(bone) for bone in unreal.AnimPoseExtensions.get_bone_names(guard_pose))
         self.guard = self.local(guard_pose)
         self.parents = {}
-        for bone in ("pelvis", "spine_02", "thigh_l", "calf_l", "foot_l", "thigh_r", "calf_r", "foot_r"):
+        for bone in ("pelvis", "spine_02", "thigh_l", "calf_l", "foot_l", "thigh_r", "calf_r", "foot_r", "hand_l", "hand_r"):
             chain = [str(parent) for parent in unreal.AnimationLibrary.find_bone_path_to_root(self.sources["left"], bone)]
             if not chain or chain[0] != bone or chain[-1] != "root":
                 raise RuntimeError(f"Unexpected boxing chain: {bone}")
@@ -151,47 +166,69 @@ class BoxingPoses:
 
     def add_weight(self, sample, load, drive, turn, tuning):
         math_library = unreal.MathLibrary
-        drop, advance, rotation, _ = tuning
         ankles = {side: [self.component(sample, f"{bone}_{side}") for bone in ("thigh", "calf", "foot")]
                   for side in ("l", "r")}
         pelvis = self.component(sample, "pelvis")
-        pelvis.translation += unreal.Vector(2.2 * turn, advance * drive - 3.5 * load,
-                                             -drop * load - 3.2 * drive)
-        yaw, yaw_w = half_angle(rotation * turn)
+        pelvis.translation += unreal.Vector(2.2 * turn, tuning.drive_cm * drive - 3.5 * load,
+                                             -tuning.drop_cm * load - 3.2 * drive)
+        yaw, yaw_w = half_angle(tuning.hip_turn_degrees * turn)
         pelvis.rotation = unreal.Quat(0.0, 0.0, yaw, yaw_w) * pelvis.rotation
         sample["pelvis"] = math_library.make_relative_transform(pelvis, sample["root"])
 
         # The sternum pitches into the strike as the hips turn and the feet stay supported.
         spine = self.component(sample, "spine_02")
         pitch, pitch_w = half_angle(-5.0 * drive - 3.0 * load)
-        spine.rotation = unreal.Quat(pitch, 0.0, 0.0, pitch_w) * spine.rotation
+        shoulder_yaw, shoulder_yaw_w = half_angle(tuning.hip_turn_degrees * turn * 0.34)
+        spine.rotation = (unreal.Quat(0.0, 0.0, shoulder_yaw, shoulder_yaw_w)
+                          * unreal.Quat(pitch, 0.0, 0.0, pitch_w) * spine.rotation)
         sample["spine_02"] = math_library.make_relative_transform(spine, self.component(sample, self.parents["spine_02"]))
         for side, leg in ankles.items():
             self.keep_ankle(sample, side, *leg)
+
+    def lift_guard(self, sample, height_cm):
+        if height_cm <= 1e-6:
+            return
+        math_library = unreal.MathLibrary
+        for side in ("l", "r"):
+            bone = f"upperarm_{side}"
+            upper_arm = self.component(sample, bone)
+            wrist = self.component(sample, f"hand_{side}")
+            reach = wrist.translation - upper_arm.translation
+            lifted = reach + unreal.Vector(0.0, -0.38 * height_cm, height_cm)
+            # Rotate the arm from the shoulder so wrist and elbow chains retain their lengths.
+            upper_arm.rotation = math_library.quat_find_between_vectors(reach, lifted) * upper_arm.rotation
+            sample[bone] = math_library.make_relative_transform(upper_arm, self.component(sample, self.parents[bone]))
 
     def sample(self, time, contacts, hands, duration, tuning):
         def turn_for(hand):
             return 1.0 if hand == "left" else -1.0
 
+        is_flurry = len(contacts) > 1
         if time <= contacts[0]:
             # Hold the gather briefly, then accelerate to the original contact clock.
             progress = time / contacts[0]
             load = math.sin(math.pi * progress) ** 2
-            source_time = SOURCE_CONTACT * (progress - tuning[3] * load)
+            source_time = SOURCE_CONTACT * (progress - tuning.anticipation * load)
             sample = self.source_pose(hands[0], source_time)
             drive = smoothstep((progress - 0.45) / 0.55)
             turn = turn_for(hands[0]) * (drive - 0.55 * load)
         elif time >= contacts[-1]:
             recovery_span = duration - contacts[-1]
-            if len(contacts) > 1:
+            if is_flurry:
                 # Settle before montage blend-out so tiny late hand movements cannot emit a new trail.
                 recovery_span *= FLURRY_RETURN_FRACTION
-            recovery = min(1.0, (time - contacts[-1]) / recovery_span)
-            source_time = SOURCE_CONTACT + (self.sources[hands[-1]].get_play_length() - SOURCE_CONTACT) * recovery
+            elapsed = min(recovery_span, time - contacts[-1])
+            recovery = elapsed / recovery_span
+            follow = tuning.follow_through_seconds
+            # Dampen the first frames out of extension without moving the contact or end pose.
+            delayed_elapsed = elapsed + follow * math.expm1(-elapsed / follow)
+            delayed_span = recovery_span + follow * math.expm1(-recovery_span / follow)
+            follow_progress = delayed_elapsed / delayed_span
+            source_time = SOURCE_CONTACT + (self.sources[hands[-1]].get_play_length() - SOURCE_CONTACT) * follow_progress
             sample = self.source_pose(hands[-1], source_time)
             sample = blend_pose(sample, self.guard, smoothstep((recovery - 0.65) / 0.35))
             load = 0.55 * math.sin(math.pi * recovery) ** 2
-            drive = 1.0 - smoothstep(recovery / 0.5)
+            drive = (FLURRY_FINISH_DRIVE if is_flurry else 1.0) * (1.0 - smoothstep(follow_progress / 0.5))
             turn = turn_for(hands[-1]) * drive
         else:
             index = next(i for i in range(len(contacts) - 1) if time < contacts[i + 1])
@@ -202,15 +239,18 @@ class BoxingPoses:
             gather = math.sin(math.pi * progress) ** 2
             incoming = self.source_pose(hands[index + 1], SOURCE_CONTACT - 0.22 * (1.0 - progress + 0.12 * gather))
             sample = blend_pose(outgoing, incoming, smoothstep(progress))
-            release = smoothstep((progress - 0.42) / 0.58)
+            is_final_transfer = index + 2 == len(contacts)
+            release = smoothstep((progress - 0.42) / 0.58) * (FLURRY_FINISH_DRIVE if is_final_transfer else 1.0)
             recoil = 1.0 - smoothstep(progress / 0.52)
             drive = release + recoil
-            load = 0.55 * gather
+            load = (0.72 if is_final_transfer else 0.49) * gather
             turn = turn_for(hands[index]) * recoil + turn_for(hands[index + 1]) * release
         # Capsule travel belongs to combat. Keep the same root and source foot path.
         sample["root"] = self.guard["root"]
         if load > 1e-6 or drive > 1e-6:
             self.add_weight(sample, load, drive, turn, tuning)
+        guard = min(1.0, load + 0.30 * max(0.0, 1.0 - drive))
+        self.lift_guard(sample, tuning.guard_lift_cm * guard)
         return sample
 
 
@@ -358,7 +398,7 @@ def prepare_motions(skills, *, flurry_interval=None):
             if revision != MOTION_REVISION:
                 source_tag = "; ".join(sources)
                 legacy = "2" if name == "Flurry" else ""
-                if (revision != legacy or previous != montage
+                if (revision not in ("3", legacy) or previous != montage
                         or any(unreal.EditorAssetLibrary.get_metadata_tag(asset, "Rogue10m.Source") != source_tag
                                for asset in (sequence, montage))):
                     raise RuntimeError(f"Cannot rebake {name} without its installed legacy boxing provenance")

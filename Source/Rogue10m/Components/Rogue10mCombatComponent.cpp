@@ -104,6 +104,12 @@ bool HasContactLaunchEffect(const URogue10mAttackSkillData& Skill)
 	return Skill.bEnableAttackEffects && Skill.ContactLaunchEffect && Skill.AttackShape != ERogue10mAttackShape::Projectile;
 }
 
+bool UsesKnuckleContactPresentation(const URogue10mAttackSkillData& Skill, ERogue10mWeaponType Weapon)
+{
+	return Weapon == ERogue10mWeaponType::Knuckle
+		&& Skill.InputSlot == ERogue10mAttackInputSlot::Primary && HasContactLaunchEffect(Skill);
+}
+
 FName GetContactLaunchSocket(const URogue10mAttackSkillData& Skill, int32 PulseIndex)
 {
 	return Skill.bAlternateContactLaunchHands && PulseIndex % 2 == 0
@@ -1651,6 +1657,10 @@ void URogue10mCombatComponent::StartAttackHitSequence(const URogue10mAttackSkill
 			Character->GetMesh(), bSword ? GetMeleeBlade(*Character) : nullptr, SkillData.EffectAttachSocket,
 			SkillData.bSpawnEffectOnOffHand ? SkillData.OffHandEffectAttachSocket : NAME_None,
 			Execution.MeleeVfxTier, bSword, FirstContact, HasContactLaunchEffect(SkillData));
+		if (Execution.MeleeVfxTier > 0 && UsesKnuckleContactPresentation(SkillData, Execution.AcceptedWeaponType))
+		{
+			MeleeVfx->ShowHandGather(Character->GetMesh(), FirstContact, ExecutionId);
+		}
 	}
 	if (!ContactTimes.IsEmpty())
 	{
@@ -1791,6 +1801,8 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 		if (Contact.ContactNumber != Execution->CompletedPulses + 1) { FinishAttackHitSequence(ExecutionId); return; }
 	}
 	const auto HitMode = Execution->bAuthoredContactSequence ? Execution->AcceptedHitMode : SkillData->HitMode;
+	const int32 PulseCount = HitMode == ERogue10mAttackHitMode::Single
+		? 1 : FMath::Clamp(SkillData->HitCount, 1, 64);
 
 	if (Execution->CompletedPulses == 0 && (SkillData->HitStartDelaySeconds > 0.0f || Execution->bAdvanceEndpointContact || Execution->bAuthoredContactSequence))
 	{
@@ -1850,6 +1862,18 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 	if (WasInterrupted()) { FinishAttackHitSequence(ExecutionId); return; }
 	if (Execution->bAuthoredContactSequence && !CanContinueAuthoredContacts(*Execution)) { FinishAttackHitSequence(ExecutionId); return; }
 	SpawnContactLaunchEffect(*SkillData, Forward, Execution->CompletedPulses);
+	if (MeleeVfx && PulseCount > 1 && Execution->MeleeVfxTier != INDEX_NONE
+		&& UsesKnuckleContactPresentation(*SkillData, Execution->AcceptedWeaponType))
+	{
+		if (Execution->CompletedPulses == PulseCount)
+		{
+			MeleeVfx->EndTrail(ExecutionId);
+		}
+		else if (Execution->CompletedPulses + 1 == PulseCount)
+		{
+			MeleeVfx->ShowHandGather(Character->GetMesh(), SkillData->HitInterval / GetAttackSpeedMultiplier(), ExecutionId);
+		}
+	}
 	int32 AppliedTargetCount = 0;
 	for (AActor* Target : Targets)
 	{
@@ -1879,8 +1903,6 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 		return;
 	}
 
-	const int32 PulseCount = SkillData->HitMode == ERogue10mAttackHitMode::Single
-		? 1 : FMath::Clamp(SkillData->HitCount, 1, 64);
 	if (Execution->CompletedPulses >= PulseCount
 		|| (SkillData->HitMode == ERogue10mAttackHitMode::MultiHit && Execution->LockedTargets.IsEmpty()))
 	{
@@ -1942,10 +1964,10 @@ void URogue10mCombatComponent::GatherAttackTargets(
 			- Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 		const auto Outline = Rogue10m::MeleeVfx::MakeRangeOutline(*GetWorld(), Character, SkillData.AttackShape,
 			QueryCenter, QueryRotation, QueryShape.GetExtent(), Forward, SkillData.ArcAngleDegrees, FeetZ);
-		const bool bEmphasized = Execution.AcceptedWeaponType == ERogue10mWeaponType::Knuckle
-			&& SkillData.InputSlot == ERogue10mAttackInputSlot::Primary && HasContactLaunchEffect(SkillData);
+		const bool bEmphasized = UsesKnuckleContactPresentation(SkillData, Execution.AcceptedWeaponType);
 		MeleeVfx->ShowRange(Outline, Execution.MeleeVfxTier,
-			Execution.AcceptedWeaponType == ERogue10mWeaponType::GreatSword, bEmphasized);
+			Execution.AcceptedWeaponType == ERogue10mWeaponType::GreatSword, bEmphasized, 0.f,
+			bEmphasized ? Execution.ExecutionId : 0);
 	}
 
 	TSet<TWeakObjectPtr<AActor>> UniqueActors;
@@ -2078,6 +2100,16 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 	{
 		MeleeVfx->ShowImpact(MeleeImpact->Location, MeleeImpact->Normal, Execution.MeleeVfxTier, bSwordVfx,
 			HasContactLaunchEffect(SkillData) && SkillData.ImpactEffect != nullptr);
+		const int32 FinalPulse = FMath::Clamp(SkillData.HitCount, 1, 64);
+		if (!Execution.bConfirmedKnuckleWakeSent && UsesKnuckleContactPresentation(SkillData, Execution.AcceptedWeaponType)
+			&& SkillData.HitMode != ERogue10mAttackHitMode::Single && FinalPulse > 1 && PulseIndex == FinalPulse)
+		{
+			const UCapsuleComponent* Capsule = Character->GetCapsuleComponent();
+			const FVector Feet = Capsule->GetComponentLocation() - FVector::UpVector * Capsule->GetScaledCapsuleHalfHeight();
+			const float RangeScale = FMath::Clamp(Execution.IdentityEffect.RangeMultiplier, 1.0f, 2.0f);
+			MeleeVfx->ShowGroundWake(Feet, DamageDirection, Feet.Z, SkillData.AttackRange * RangeScale * 1.30);
+			Execution.bConfirmedKnuckleWakeSent = true;
+		}
 	}
 	SpawnImpactEffect(SkillData, TargetActor, bBrawlerPresentation, MeleeImpact.IsSet() ? &MeleeImpact.GetValue() : nullptr);
 	if (bBrawlerPresentation)
@@ -2418,6 +2450,7 @@ void URogue10mCombatComponent::CancelPendingAttackHits(const URogue10mAttackSkil
 
 void URogue10mCombatComponent::FinishAttackHitSequence(uint32 ExecutionId)
 {
+	if (MeleeVfx) { MeleeVfx->EndHandGather(ExecutionId); }
 	if (FRogue10mActiveAttackExecution* Execution = ActiveAttackExecutions.Find(ExecutionId))
 	{
 		if (!Execution->bTraitHitRegistered && ExecutionId != ResolvingAttackExecutionId)

@@ -3955,3 +3955,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 실제 3인칭 판정의 지면 투영을 민트색으로 표시한다. SkillReview의 세 스테이션은 스킬 데이터를 직접 읽어 기본 범위를 보여준다.
 - Editor 빌드와 투영 자동화, SkillReview의 세 범위, 실제 3인칭 전투 15개와 캡처 53장을 통과했다.
 - [설계](../Feature/architect/2026-11-28_knuckle-attack-range.md) · [결과](../Feature/doc/2026-11-28_knuckle-attack-range.md)
+
+### Sprint#42-1 — Fighter 영상 기준 너클 연출 조정
+
+- 기존 권투 3연계에 낮은 준비 자세, 두 주먹의 축기, 마지막 오른손의 체중 이동을 새로 베이크했다.
+- 중심광, 원호, 불티, 연무를 순서대로 방출한다. 백열난무 마지막 명중은 지면을 타고 가는 금빛 잔광을 남긴다.
+- Editor 빌드와 Niagara 검사, SkillReview 타격 8회·효과 16개, 실제 3인칭 전투 15개·캡처 53장을 검증했다.
+- [설계](../Feature/architect/2026-11-28_knuckle-fighter-reference.md) · [결과](../Feature/doc/2026-11-28_knuckle-fighter-reference.md)
