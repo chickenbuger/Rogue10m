@@ -1,0 +1,36 @@
+{
+  "mesh": {
+    "package": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleImpactFlash",
+    "bounds_min_cm": [
+      -35.1,
+      -29.606,
+      -29.975
+    ],
+    "bounds_max_cm": [
+      29.7,
+      36.757,
+      27.128
+    ],
+    "core_size_cm": [
+      32.0,
+      32.146,
+      27.96
+    ],
+    "vertices": 558,
+    "triangles": 1072,
+    "tapered_rays": 10,
+    "sha256": "a8a105cf5d652c0af7e48fd95ae8b8edf69b1a7d149ac765429d9f00dc225870"
+  },
+  "material": {
+    "emissive_strength": 7.1,
+    "rim_exponent": 0.8,
+    "rim_base": 0.012,
+    "intersection_fade_cm": 2.6,
+    "object_path": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleImpactFlash.M_KnuckleImpactFlash",
+    "sha256": "a43bb1b255f3833cafa0c50d1454529d000a089a3789cd256a2f826fc1d230d8",
+    "blend": "additive",
+    "shading": "unlit",
+    "depth_test": true,
+    "opacity": "(1 - Fresnel) * ParticleColor.A * (1 - RelativeTime), then DepthFade"
+  }
+}

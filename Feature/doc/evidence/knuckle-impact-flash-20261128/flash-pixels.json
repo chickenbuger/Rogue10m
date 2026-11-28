@@ -1,0 +1,88 @@
+{
+  "baseline": {
+    "impact_014": {
+      "file": "finisher_contact.png",
+      "anchor_screen_xy": [
+        561.23,
+        351.74
+      ],
+      "central_white_pixels": 350,
+      "central_gold_pixels": 355,
+      "central_cyan_pixels": 1706,
+      "central_luminous_neutral_pixels": 967,
+      "central_white_gold_to_cyan": 0.41324736225087927,
+      "cyan_outside_flash_pixels": 3823,
+      "cyan_forward_95th_percentile_px": 298,
+      "impact_age_seconds": 0.01377684433828108
+    },
+    "impact_060": {
+      "file": "flurry.png",
+      "anchor_screen_xy": [
+        498,
+        395
+      ],
+      "central_white_pixels": 409,
+      "central_gold_pixels": 1041,
+      "central_cyan_pixels": 809,
+      "central_luminous_neutral_pixels": 1037,
+      "central_white_gold_to_cyan": 1.792336217552534,
+      "cyan_outside_flash_pixels": 4561,
+      "cyan_forward_95th_percentile_px": 359,
+      "impact_age_seconds": 0.053139535506488755
+    }
+  },
+  "comparison_note": "The fixed camera compares early captures at the same projected cue anchor and excludes the station card. Sprint 44 flight uses a slightly different camera.",
+  "candidate": {
+    "impact_014": {
+      "file": "impact_014.png",
+      "anchor_screen_xy": [
+        561.2335621387283,
+        351.74086329025056
+      ],
+      "central_white_pixels": 1067,
+      "central_gold_pixels": 0,
+      "central_cyan_pixels": 13,
+      "central_luminous_neutral_pixels": 1155,
+      "central_white_gold_to_cyan": 82.07692307692308,
+      "cyan_outside_flash_pixels": 0,
+      "cyan_forward_95th_percentile_px": 7,
+      "impact_age_seconds": 0.011133891297504306
+    },
+    "impact_060": {
+      "file": "impact_060.png",
+      "anchor_screen_xy": [
+        561.2335621387283,
+        351.74086329025056
+      ],
+      "central_white_pixels": 19,
+      "central_gold_pixels": 420,
+      "central_cyan_pixels": 234,
+      "central_luminous_neutral_pixels": 79,
+      "central_white_gold_to_cyan": 1.876068376068376,
+      "cyan_outside_flash_pixels": 821,
+      "cyan_forward_95th_percentile_px": 173,
+      "impact_age_seconds": 0.06279419339261949
+    },
+    "impact_120": {
+      "file": "impact_120.png",
+      "anchor_screen_xy": [
+        561.2335621387283,
+        351.74086329025056
+      ],
+      "central_white_pixels": 0,
+      "central_gold_pixels": 391,
+      "central_cyan_pixels": 0,
+      "central_luminous_neutral_pixels": 0,
+      "central_white_gold_to_cyan": 391.0,
+      "cyan_outside_flash_pixels": 0,
+      "cyan_forward_95th_percentile_px": 0,
+      "impact_age_seconds": 0.1193405698868446
+    }
+  },
+  "matching_early_camera_comparison": {
+    "white_gold_pixels_ratio": 1.5134751773049646,
+    "cyan_outside_flash_pixels_ratio": 0.0,
+    "cyan_forward_95th_delta_px": -291,
+    "white_gold_outnumbers_cyan_in_center": true
+  }
+}

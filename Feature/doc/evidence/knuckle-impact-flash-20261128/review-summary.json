@@ -1,0 +1,137 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "input": "programmatic Play in Editor and staged camera",
+  "camera": {
+    "eye_relative_cm": [
+      -365,
+      -635,
+      207
+    ],
+    "aim_relative_cm": [
+      -135,
+      0,
+      100
+    ],
+    "fov": 51,
+    "matches_sprint_44_finisher_contact": true
+  },
+  "contacts": 8,
+  "cues": 16,
+  "ground_range": {
+    "Rogue10mSkillReviewStation_0": {
+      "name": "연환권",
+      "width_depth_cm": [
+        165.0,
+        88.0
+      ],
+      "persisted_after_recovery": true
+    },
+    "Rogue10mSkillReviewStation_1": {
+      "name": "붕권",
+      "width_depth_cm": [
+        165.0,
+        88.00000000000001
+      ],
+      "persisted_after_recovery": true
+    },
+    "Rogue10mSkillReviewStation_2": {
+      "name": "백열난무",
+      "width_depth_cm": [
+        165.0,
+        88.0
+      ],
+      "persisted_after_recovery": true
+    }
+  },
+  "expected_flurry_montage_contacts": [
+    0.18,
+    0.3226,
+    0.4652,
+    0.6078,
+    0.7504,
+    1.8602
+  ],
+  "screenshots": {
+    "impact_014": {
+      "pulse": 6,
+      "file": "impact_014.png",
+      "station": "백열난무",
+      "cycle_start_seconds": 10.10558795928955,
+      "request_world_seconds": 11.618539553834125,
+      "impact_age_seconds": 0.011133891297504306,
+      "impact_at_seconds": 11.607405662536621,
+      "launch_at_seconds": 11.607405662536621,
+      "requested_montage_seconds": 1.876059889793396,
+      "impact_anchor_world_cm": [
+        461.26151260514104,
+        462.776590418902,
+        117.89381057668524
+      ],
+      "impact_anchor_screen_xy": [
+        561.2335621387283,
+        351.74086329025056
+      ],
+      "impact_active": true,
+      "launch_active": true,
+      "complete_world_seconds": 11.626539554214105,
+      "retained_as": "DevLog/20261128_KnuckleImpactFlash/knuckle-impact-flash.png",
+      "sha256": "04168a1181b741250747a28ffd1eeebc2c6315bb1585567b142bf41acc06671c"
+    },
+    "impact_060": {
+      "pulse": 6,
+      "file": "impact_060.png",
+      "station": "백열난무",
+      "cycle_start_seconds": 10.10558795928955,
+      "request_world_seconds": 11.67019985592924,
+      "impact_age_seconds": 0.06279419339261949,
+      "impact_at_seconds": 11.607405662536621,
+      "launch_at_seconds": 11.607405662536621,
+      "requested_montage_seconds": 1.940118670463562,
+      "impact_anchor_world_cm": [
+        461.26151260514104,
+        462.776590418902,
+        117.89381057668524
+      ],
+      "impact_anchor_screen_xy": [
+        561.2335621387283,
+        351.74086329025056
+      ],
+      "impact_active": true,
+      "launch_active": true,
+      "complete_world_seconds": 11.670894731942099,
+      "retained_as": "Feature/doc/evidence/knuckle-impact-flash-20261128/review-impact-060.png",
+      "sha256": "9977d69270c4c91062dfa8f5d4b72640ba73e073d3b5774d61825bdabc3755b0"
+    },
+    "impact_120": {
+      "pulse": 6,
+      "file": "impact_120.png",
+      "station": "백열난무",
+      "cycle_start_seconds": 10.10558795928955,
+      "request_world_seconds": 11.726746232423466,
+      "impact_age_seconds": 0.1193405698868446,
+      "impact_at_seconds": 11.607405662536621,
+      "launch_at_seconds": 11.607405662536621,
+      "requested_montage_seconds": 2.0102362632751465,
+      "impact_anchor_world_cm": [
+        461.26151260514104,
+        462.776590418902,
+        117.89381057668524
+      ],
+      "impact_anchor_screen_xy": [
+        561.2335621387283,
+        351.74086329025056
+      ],
+      "impact_active": true,
+      "launch_active": true,
+      "complete_world_seconds": 11.727438376459759,
+      "retained_as": "Feature/doc/evidence/knuckle-impact-flash-20261128/review-impact-120.png",
+      "sha256": "ee24c0485f1351e2204afbe181b0a49b3fc0235747e7d677a0517027f84b6631"
+    }
+  },
+  "log_scan": {
+    "log": "editor-verify.log",
+    "line_count": 2555,
+    "error_count": 0,
+    "result": "KNUCKLE_BOXING_REVIEW_PASSED stations=3 pulses=8 launch_cues=8 impact_cues=8"
+  }
+}
