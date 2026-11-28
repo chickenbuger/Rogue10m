@@ -22,9 +22,12 @@
 #include "Rogue10mGameState.h"
 #include "Rogue10mRunCompletionComponent.h"
 #include "Engine/GameInstance.h"
+#include "Rogue10mHumanoidAnimInstance.h"
 #include "Rogue10mMonsterDataAsset.h"
 #include "Rogue10mMonsterLootComponent.h"
 #include "Rogue10mMonsterAttackPatternComponent.h"
+#include "Rogue10mMonsterAttackPatternProfile.h"
+#include "Rogue10mMonsterRecoilComponent.h"
 #include "AI/Rogue10mMonsterAIController.h"
 #include "Rogue10mVitalRegenerationComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -209,7 +212,79 @@ float ARogue10mBasicMonster::GetEffectiveAttackRange() const
 
 void ARogue10mBasicMonster::ConfigureAttackPatternProfile(URogue10mMonsterAttackPatternProfile* Profile)
 {
-	if (AttackPatternComponent) AttackPatternComponent->ConfigureProfile(Profile);
+	if (AttackPatternComponent)
+	{
+		if (AttackPatternComponent->GetProfile() != Profile)
+		{
+			StopConfirmedKnuckleTargetRecoil();
+		}
+		AttackPatternComponent->ConfigureProfile(Profile);
+	}
+}
+
+void ARogue10mBasicMonster::PlayConfirmedKnuckleTargetRecoil(const FVector& DamageDirection, float PeakDegrees)
+{
+	const URogue10mMonsterAttackPatternProfile* Profile = AttackPatternComponent ? AttackPatternComponent->GetProfile() : nullptr;
+	if (!HasAuthority() || bIsDead || !Profile || !Profile->bUseHumanoidAnimInstance
+		|| DamageDirection.ContainsNaN() || !FMath::IsFinite(PeakDegrees) || PeakDegrees <= 0.0f)
+	{
+		return;
+	}
+	const FVector Direction = DamageDirection.GetSafeNormal2D();
+	if (Direction.IsNearlyZero())
+	{
+		return;
+	}
+
+	const float Strength = FMath::Min(PeakDegrees, URogue10mMonsterRecoilComponent::MaxPeakDegrees);
+	if (GetIsReplicated() && GetNetMode() != NM_Standalone)
+	{
+		bSentRemoteKnuckleTargetRecoil = true;
+		MulticastPlayKnuckleTargetRecoil(Direction, Strength);
+	}
+	else
+	{
+		MulticastPlayKnuckleTargetRecoil_Implementation(Direction, Strength);
+	}
+}
+
+void ARogue10mBasicMonster::MulticastPlayKnuckleTargetRecoil_Implementation(const FVector& DamageDirection, float PeakDegrees)
+{
+	const URogue10mMonsterAttackPatternProfile* Profile = AttackPatternComponent ? AttackPatternComponent->GetProfile() : nullptr;
+	if (GetNetMode() == NM_DedicatedServer || bIsDead || !Profile || !Profile->bUseHumanoidAnimInstance
+		|| !GetMesh() || !Cast<URogue10mHumanoidAnimInstance>(GetMesh()->GetAnimInstance()))
+	{
+		return;
+	}
+
+	if (!IsValid(KnuckleTargetRecoil))
+	{
+		KnuckleTargetRecoil = NewObject<URogue10mMonsterRecoilComponent>(this, NAME_None, RF_Transient);
+		AddInstanceComponent(KnuckleTargetRecoil);
+		KnuckleTargetRecoil->RegisterComponent();
+	}
+	KnuckleTargetRecoil->PlayRecoil(DamageDirection, PeakDegrees);
+}
+
+void ARogue10mBasicMonster::MulticastStopKnuckleTargetRecoil_Implementation()
+{
+	if (IsValid(KnuckleTargetRecoil))
+	{
+		KnuckleTargetRecoil->StopRecoil();
+	}
+}
+
+void ARogue10mBasicMonster::StopConfirmedKnuckleTargetRecoil()
+{
+	if (HasAuthority() && bSentRemoteKnuckleTargetRecoil)
+	{
+		bSentRemoteKnuckleTargetRecoil = false;
+		MulticastStopKnuckleTargetRecoil();
+	}
+	else
+	{
+		MulticastStopKnuckleTargetRecoil_Implementation();
+	}
 }
 
 bool ARogue10mBasicMonster::IsPatternAttackActive() const
@@ -328,6 +403,7 @@ void ARogue10mBasicMonster::Die()
 		return;
 	}
 
+	StopConfirmedKnuckleTargetRecoil();
 	FPoseSnapshot DeathStartPose;
 	if (AttackPatternComponent) { AttackPatternComponent->CaptureDeathStartPose(DeathStartPose); }
 	bIsDead = true;

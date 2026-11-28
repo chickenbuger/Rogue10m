@@ -17,6 +17,7 @@ class URogue10mAttackSkillData;
 class URogue10mMonsterDataAsset;
 class URogue10mMonsterAttackPatternComponent;
 class URogue10mMonsterAttackPatternProfile;
+class URogue10mMonsterRecoilComponent;
 class URogue10mVitalRegenerationComponent;
 class URogue10mMonsterLootComponent;
 class ARogue10mBasicMonster;
@@ -68,6 +69,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category="Rogue10m|Monster|Pattern")
 	void ConfigureAttackPatternProfile(URogue10mMonsterAttackPatternProfile* Profile);
+
+	/** Send a presentation cue for an already confirmed positive Knuckle hit. */
+	void PlayConfirmedKnuckleTargetRecoil(const FVector& DamageDirection, float PeakDegrees);
 
 	bool IsPatternAttackActive() const;
 	float GetPatternBaseDamage() const { return FMath::Max(0.0f, AttackDamage); }
@@ -162,6 +166,16 @@ protected:
 
 private:
 	friend struct FRogue10mMonsterLootTestAccess;
+	UFUNCTION(NetMulticast, Unreliable)
+	void MulticastPlayKnuckleTargetRecoil(const FVector& DamageDirection, float PeakDegrees);
+	UFUNCTION(NetMulticast, Unreliable)
+	void MulticastStopKnuckleTargetRecoil();
+	void StopConfirmedKnuckleTargetRecoil();
+
+	UPROPERTY(Transient)
+	TObjectPtr<URogue10mMonsterRecoilComponent> KnuckleTargetRecoil;
+	bool bSentRemoteKnuckleTargetRecoil = false;
+
 	float DifficultyDamageMultiplier = 1.0f;
 	void TryAttackTarget(float DistanceToTarget);
 	void StartMonsterAttackSequence();

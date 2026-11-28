@@ -2221,6 +2221,15 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 		Execution.bTraitHitRegistered = true;
 		Traits->NotifyAttackHit(Execution.ExecutionId, TargetActor);
 	}
+	if (Execution.AcceptedWeaponType == ERogue10mWeaponType::Knuckle
+		&& SkillData.ConfirmedTargetRecoilDegrees > 0.0f)
+	{
+		if (auto* Monster = Cast<ARogue10mBasicMonster>(&TargetActor); IsValid(Monster) && !Monster->IsDead())
+		{
+			const float PulseScale = PulseIndex == AllowedHits ? 1.0f : 0.32f;
+			Monster->PlayConfirmedKnuckleTargetRecoil(DamageDirection, SkillData.ConfirmedTargetRecoilDegrees * PulseScale);
+		}
+	}
 	const URogue10mBasicBrawlerComponent* Brawler = Character->FindComponentByClass<URogue10mBasicBrawlerComponent>();
 	const bool bBrawlerPresentation = Execution.bBrawlerPresentation && Brawler && Brawler->IsBasicBrawlerActive();
 	if (MeleeImpact.IsSet() && IsValid(MeleeVfx))

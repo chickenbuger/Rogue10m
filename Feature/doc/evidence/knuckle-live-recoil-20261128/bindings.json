@@ -1,0 +1,57 @@
+{
+  "skills": [
+    {
+      "source_path": "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.uasset",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "skill_name": "연환권",
+      "hit_count": 1,
+      "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabImpact.NS_KnuckleEnergy_JabImpact",
+      "attack_montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Jab.AM_KnuckleBoxing_Jab",
+      "before_recoil_degrees": 0.0,
+      "confirmed_target_recoil_degrees": 9.5
+    },
+    {
+      "source_path": "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.uasset",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "skill_name": "붕권",
+      "hit_count": 1,
+      "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.NS_KnuckleEnergy_CrossImpact",
+      "attack_montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_BodyStraight.AM_KnuckleBoxing_BodyStraight",
+      "before_recoil_degrees": 0.0,
+      "confirmed_target_recoil_degrees": 18.0
+    },
+    {
+      "source_path": "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "skill_name": "백열난무",
+      "hit_count": 6,
+      "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+      "attack_montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.AM_KnuckleBoxing_Flurry",
+      "before_recoil_degrees": 0.0,
+      "confirmed_target_recoil_degrees": 28.0
+    }
+  ],
+  "verified_azathor_assets": {
+    "data_asset": "/Game/Rogue10m/World/OpenWorld/Monsters/DA_OW_AbyssOverlordAzathor.DA_OW_AbyssOverlordAzathor",
+    "attack_profile": "/Game/Rogue10m/Characters/Boss/AzathorHuman20261110/DA_HumanBoss_AttackProfile.DA_HumanBoss_AttackProfile",
+    "skeletal_mesh": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/SK_Garret_FullBody.SK_Garret_FullBody",
+    "physics_asset": "/Game/Polyart/ModularStylizedChars/Meshes/SkeletalMeshes/Characters/PHYS_Garret_FullBody_PhysicsAsset.PHYS_Garret_FullBody_PhysicsAsset",
+    "spine_bones": [
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "spine_04",
+      "spine_05"
+    ],
+    "use_humanoid_anim_instance": true,
+    "blend_legacy_locomotion": false
+  },
+  "saved_assets": [
+    "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.uasset",
+    "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.uasset",
+    "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset"
+  ],
+  "idempotent": false,
+  "map_saved": false,
+  "idempotent_rerun": true
+}
