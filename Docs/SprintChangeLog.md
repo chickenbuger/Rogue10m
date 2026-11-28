@@ -3943,3 +3943,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 너클 3연계의 청백색 발사 폭을 넓히고, 명중점에 금백색 섬광과 방사형 금빛 불티를 추가했다.
 - Niagara 두 개의 컴파일, SkillReview 효과 16개, 실제 3인칭 전투 15개와 렌더링 캡처 53장을 검증했다.
 - 구현과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-vfx-impact.md) · [결과](../Feature/doc/2026-11-28_knuckle-vfx-impact.md)
+
+### Sprint#40-1 — 너클 발사·명중 효과 3배 확대
+
+- 너클 기본 3연계가 공유하는 Niagara 두 개의 메시 크기를 세 축 모두 3배 확대하고, 명중 불티와 연무가 퍼지는 범위를 넓혔다.
+- Niagara 컴파일, SkillReview 효과 16개, 실제 3인칭 전투 15개와 렌더링 캡처 53장을 검증했다. 1인칭 추가 검증은 기존 테스트 맵과 대상 조건에서 막혔다.
+- [설계](../Feature/architect/2026-11-28_knuckle-vfx-scale.md) · [결과](../Feature/doc/2026-11-28_knuckle-vfx-scale.md)

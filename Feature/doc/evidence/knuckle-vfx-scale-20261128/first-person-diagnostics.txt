@@ -1,0 +1,13 @@
+Optional D3D11 720p first-person combat diagnostic. Gameplay input was programmatic.
+
+Legacy map launch:
+[2026.11.28-05.52.07:324][  0]LogLoad: Error: Failed to enter /Game/FirstPerson/Lvl_FirstPerson: Failed to load package '/Game/FirstPerson/Lvl_FirstPerson'. Please check the log for errors.
+
+StartHub retry, first errors before the first strike and final result:
+[2026.11.28-05.53.43:845][228]LogRogue10m: Error: FIST_COMBAT FAIL frame=0 damage_target_missing
+[2026.11.28-05.53.44:745][229]LogRogue10m: Error: FIST_COMBAT FAIL frame=1 camera_not_independent_mouse_separated_bounded_head
+[2026.11.28-05.53.44:745][229]LogRogue10m: Error: FIST_COMBAT FAIL frame=1 appearance_head_residual_exceeds_state_limit
+[2026.11.28-05.53.44:745][229]LogRogue10m: Error: FIST_COMBAT FAIL frame=1 camera_exceeds_state_head_rotation_limit
+[2026.11.28-05.53.44:745][229]LogRogue10m: Error: FIST_COMBAT FAIL frame=1 render_cache_not_stabilized_head
+[2026.11.28-05.53.44:745][229]LogRogue10m: Error: FIST_COMBAT FAIL frame=1 shadow_proxy_missing
+[2026.11.28-05.54.01:518][ 68]LogRogue10m: Display: RESULT=FIST_COMBAT_FAILED frames=840 failures=4230 output=../../../../../Project/Rogue10m/tmp/Rogue10mMain20261119/tmp/fist-combat/KnuckleVfxScale40FirstPersonStartHub
