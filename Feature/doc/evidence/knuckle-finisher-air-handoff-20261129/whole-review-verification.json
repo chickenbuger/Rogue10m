@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "renderer": "D3D11 fixed 60Hz, programmatic PIE",
+  "first_attempt_failure": {
+    "phase": "Impact06",
+    "skill": "백열난무",
+    "unreal_log_errors": 1,
+    "diagnostic": "The verifier expected the stored generic cue asset. Native BuildPhaseComponents resolves the last multi-pulse impact from the attack Data Asset."
+  },
+  "rerun_playback": {
+    "station_count": 72,
+    "animated_stations": 72,
+    "cue_count": 190,
+    "observed_active_cues": 190,
+    "min_matched_steady_cycles": 2,
+    "phase_tolerance_seconds": 0.23,
+    "unreal_log_errors": 0,
+    "finisher": {
+      "phase": "Impact06",
+      "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+      "delay_seconds": 1.5001612901687622,
+      "runtime_asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.NS_KnuckleEnergy_FlurryFinisherImpact",
+      "events": [
+        {
+          "count": 1,
+          "time": 2.0833334922790527
+        },
+        {
+          "count": 2,
+          "time": 5.133333683013916
+        },
+        {
+          "count": 3,
+          "time": 8.183333396911621
+        },
+        {
+          "count": 4,
+          "time": 11.233333587646484
+        },
+        {
+          "count": 5,
+          "time": 14.283333778381348
+        },
+        {
+          "count": 6,
+          "time": 17.33333396911621
+        }
+      ],
+      "active_observed": true,
+      "matched_steady_cycles": [
+        {
+          "cycle_start": 3.616666793823242,
+          "actual_time": 5.133333683013916,
+          "error_seconds": 0.01650559902191162
+        },
+        {
+          "cycle_start": 6.6666669845581055,
+          "actual_time": 8.183333396911621,
+          "error_seconds": 0.016505122184753418
+        },
+        {
+          "cycle_start": 9.716667175292969,
+          "actual_time": 11.233333587646484,
+          "error_seconds": 0.016505122184753418
+        },
+        {
+          "cycle_start": 12.766667366027832,
+          "actual_time": 14.283333778381348,
+          "error_seconds": 0.016505122184753418
+        },
+        {
+          "cycle_start": 15.816667556762695,
+          "actual_time": 17.33333396911621,
+          "error_seconds": 0.016505122184753418
+        }
+      ]
+    },
+    "overview": {
+      "file": "skill-review.png",
+      "camera": "Skill Review Overview",
+      "recent_nearby_effects": [
+        "붕권",
+        "연환권"
+      ],
+      "request_world_seconds": 18.933334320783615,
+      "size_px": [
+        1280,
+        720
+      ]
+    }
+  },
+  "rerun_attack_ranges": {
+    "attack_count": 70,
+    "observed_pre_contact_contact_and_expiry": 70,
+    "shape_counts": {
+      "linear-box": 24,
+      "arc": 27,
+      "circle": 5,
+      "projectile": 14
+    },
+    "capture_count": 6,
+    "max_contact_phase_error_seconds": 0.01666666381061077,
+    "unreal_log_errors": 0,
+    "flurry": {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "name": "백열난무",
+      "shape": "linear-box",
+      "data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "center_world_cm": [
+        467.5,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        44.0,
+        0.0
+      ],
+      "feet_world_cm": [
+        550.0,
+        470.0,
+        15.0
+      ],
+      "expected_world_xy_min_max_cm": [
+        [
+          385.0,
+          426.0
+        ],
+        [
+          550.0,
+          514.0
+        ]
+      ],
+      "observed_world_xy_min_max_cm": [
+        [
+          385.0,
+          426.0
+        ],
+        [
+          550.0,
+          514.0
+        ]
+      ],
+      "observed_pre_contact": true,
+      "observed_contact": true,
+      "observed_expiry": true,
+      "max_phase_error_seconds": 0.016505435444453376,
+      "distinct_pulses_observed": 6,
+      "last_observed_count": 6,
+      "cycle_start": 0.5666667222976685,
+      "count_before_cycle": 0,
+      "last_pulse": [
+        2.0833334419876337,
+        6
+      ],
+      "verified_queries_in_cycle": 6
+    }
+  }
+}

@@ -38,6 +38,32 @@ def read_cues(actor):
     ]
 
 
+def expected_runtime_assets(actor, cues):
+    assets = [cue["asset"] for cue in cues]
+    attack = actor.get_editor_property("range_attack_data")
+    if not attack or not attack.get_editor_property("enable_attack_effects"):
+        return assets
+    base_impact = asset_path(attack.get_editor_property("impact_effect"))
+    final_impact = asset_path(attack.get_editor_property("final_impact_effect"))
+    if not base_impact or not final_impact or final_impact == base_impact:
+        return assets
+
+    pulse_count = len(attack.get_editor_property("authored_contact_times"))
+    if not pulse_count:
+        if attack.get_editor_property("hit_mode") == unreal.Rogue10mAttackHitMode.SINGLE:
+            return assets
+        pulse_count = max(1, min(64, int(attack.get_editor_property("hit_count"))))
+    if pulse_count == 1:
+        return assets
+
+    final_phase = f"impact{pulse_count:02d}"
+    for index, cue in enumerate(cues):
+        if cue["phase"].casefold() == final_phase and cue["asset"] == base_impact:
+            assets[index] = final_impact
+            break
+    return assets
+
+
 def check_station(actor, expected):
     name = str(actor.get_editor_property("skill_name"))
     require(name == expected["name"], f"Skill name changed: {name!r} != {expected['name']!r}.")
@@ -62,7 +88,10 @@ def check_station(actor, expected):
         "id": expected["id"], "name": name, "group": expected["group"], "source": expected["source"],
         "animation": asset_path(animation), "mesh": asset_path(mesh), "cycle_interval": interval,
         "cycles": [],
-        "effects": [{**cue, "events": [], "active_observed": False} for cue in cues],
+        "effects": [
+            {**cue, "runtime_asset": runtime_asset, "events": [], "active_observed": False}
+            for cue, runtime_asset in zip(cues, expected_runtime_assets(actor, cues))
+        ],
     }
 
 
@@ -182,8 +211,10 @@ class SkillReviewCheck:
                 effect["active_observed"] |= bool(component and component.is_active())
                 events = effect["events"]
                 if count and (not events or count > events[-1]["count"]):
-                    require(component and asset_path(component.get_asset()) == effect["asset"],
-                            f"{row['name']} started the wrong {effect['phase']} system in PIE.")
+                    observed = asset_path(component.get_asset()) if component else None
+                    require(observed == effect["runtime_asset"],
+                            f"{row['name']} {effect['phase']} in PIE: "
+                            f"expected {effect['runtime_asset']}, observed {observed}.")
                     events.append({"count": count, "time": float(at)})
 
     def capture(self, now):

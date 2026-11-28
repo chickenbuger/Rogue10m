@@ -4305,3 +4305,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 명중 전용 Niagara의 메시 폭·높이·회갈색과 확산 방향을 조정했다.
 - **검증** 352ms의 가까운 연무 연결 타일 6→13개. SkillReview 18장·403프레임, StartHub 18건·69장과 전투 지오메트리 3건을 확인했다.
 - **상태** Unreal 저작, 새 세션의 Niagara 컴파일과 실제 D3D11 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-dust-wake.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-dust-wake.md)
+
+### Sprint#92-1 — 백열난무 공중 파동과 지면 방전의 전환
+
+- **목표** 마지막 권격의 청백색 공중 파동이 금빛 방전과 연무로 이어지는 구간을 읽기 쉽게 한다.
+- **변경** 기존 방출 Niagara의 두 이미터에서 수명과 알파를 보정하고 성장 시간을 초 단위로 고정했다. 통합 리뷰의 재생 검증에서 마지막 명중 전용 Niagara를 Data Asset 기준으로 확인한다.
+- **검증** 50ms의 파동 폭이 일치했고 168ms에는 두 이미터의 입자가 각 1개 보였다. SkillReview 18장·403프레임, StartHub 18건·69장, 전투 지오메트리 3건을 확인했다. 통합 맵 72개 스테이션·190개 VFX 큐와 70개 공격 범위를 통과했다.
+- **상태** Unreal 저작, 새 세션의 Niagara 컴파일과 실제 D3D11 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-air-handoff.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-air-handoff.md)

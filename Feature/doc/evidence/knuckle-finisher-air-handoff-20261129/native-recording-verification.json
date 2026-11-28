@@ -1,0 +1,1127 @@
+{
+  "baseline_capture": "native-s91-dust-wake",
+  "candidate_capture": "native-s92-air-handoff",
+  "runtime_exact": [
+    "map",
+    "input",
+    "keyboard",
+    "beats",
+    "camera_samples",
+    "frame_requests",
+    "saved_shots",
+    "review_focus",
+    "camera_before_k",
+    "finisher_light_before_k",
+    "pair",
+    "camera_side_sign",
+    "finisher_hold",
+    "flurry_camera_curve",
+    "cycle_seconds",
+    "exact_sample_span_seconds",
+    "frame_total",
+    "frame_size_px",
+    "frames_per_beat",
+    "scoped_game_capture_indices",
+    "loop_reset_world_seconds",
+    "spotting_samples",
+    "ground_haze_samples"
+  ],
+  "unchanged_hit_count": 8,
+  "unchanged_range_pulse_count": 8,
+  "immutable_packages": {
+    "base_commit": "849d6758409e4a5875d1da924e5e8630722cf659",
+    "packages_sha256": {
+      "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset": "4d64801cb3a458c2cc9844bb6628b9dedabb98872ab5eef70946adb048152754",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.uasset": "1fc806bbf10cb633026be455ba9c4574f826b93aa0d95e0e544c3b73a3eac4c1",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.uasset": "bdf38a611019eb1501f8a09bab8abeea0a4fb510acedafd225eabf9ff1c2520c",
+      "Content/Rogue10m/Maps/Preview/SkillReview.umap": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.uasset": "3078cd83c04063f37edd34f0ead02d163ae12d25ba452bb6b12d67a90bb12290",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.uasset": "3cd5be3fd506274903d2b5e8cd60413c47575e1643bf8bb35727b1a6cf0f0766",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryRollingSurge.uasset": "c08b8339ac60f98a06dd18f28f34a6361dce86c950450192783a8ceb2551c8c2",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge.uasset": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.uasset": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.uasset": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.uasset": "ffbbcf33d0052f6343898b5470566e5ba74e611674008cdc0c21d2e7bf43e98d",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze.uasset": "ceaa8b4a1ba736cfee86f88143cd472fa4bd6ff6a1c01f8698a02bb351348862",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.uasset": "fe77721265ae0a5675c7c882e6a2d4903b5097a6eb4599e88e860b67f25e738f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.uasset": "411417cb530b2902ed142c40daee95c9d061ae2a55881d5dbe6a1981b6159598",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments.uasset": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFocusedFlash.uasset": "b56baae8c587f9756e14f029a8e5c78762b63d34f4135cca08cdc3adab9c606e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureFront.uasset": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.uasset": "4c6ebec9efb9512ad6c2f23acc90af12b5c240c90be9d10e9dfb503743bdf863",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryRollingSurge.uasset": "f82bce3457f186ee86648cd55a9d65609f5f4df9e4c7958d07754c24de4b6430",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTerminalSurge.uasset": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.uasset": "7cc7c0c3d5e59718a31587f502e98668713c861f762e2757bf79c4b29d4f8f90",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream.uasset": "76c504d497573d57ecb6d7b7a3406d0f64dd55abb8773b665e747e9e5025a0d4"
+    }
+  },
+  "editor_module_sha256": "1fb5fb28d5e1425c4379c7b7a365a5853e903f7a13dd7938915d9cf59dcccb65",
+  "package_sha256": {
+    "flurry_package_sha256": "bdf38a611019eb1501f8a09bab8abeea0a4fb510acedafd225eabf9ff1c2520c",
+    "cross_launch_sha256": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+    "cross_impact_sha256": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+    "finisher_launch_sha256": "0cc715869724af685349eedbd63f0c072b89cf26636bc170da0a36add660ecc7",
+    "distal_filaments_mesh_sha256": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+    "skill_review_package_sha256": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+    "terminal_surge_mesh_sha256": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+    "terminal_surge_material_sha256": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+    "pressure_front_mesh_sha256": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312",
+    "finisher_impact_sha256": "ffbbcf33d0052f6343898b5470566e5ba74e611674008cdc0c21d2e7bf43e98d",
+    "focused_flash_mesh_sha256": "b56baae8c587f9756e14f029a8e5c78762b63d34f4135cca08cdc3adab9c606e",
+    "rolling_surge_mesh_sha256": "f82bce3457f186ee86648cd55a9d65609f5f4df9e4c7958d07754c24de4b6430",
+    "rolling_surge_material_sha256": "c08b8339ac60f98a06dd18f28f34a6361dce86c950450192783a8ceb2551c8c2",
+    "ground_haze_sha256": "ceaa8b4a1ba736cfee86f88143cd472fa4bd6ff6a1c01f8698a02bb351348862"
+  },
+  "original_launch_sha256": "69fe64f54e5007f62c556fe2ecfa9c890cb526ab05e8acebe9963b0b7aa03b1c",
+  "air_handoff_samples": [
+    {
+      "file": "frame_0338.png",
+      "reaction_age_seconds": 0.11666667275130749,
+      "mid_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 768,
+              "component_count_at_least_20px": 6,
+              "largest_component": {
+                "pixels": 283,
+                "bbox_ltrb": [
+                  393,
+                  149,
+                  447,
+                  160
+                ],
+                "x_p95": 443,
+                "x_p99": 445,
+                "height_p05_to_p95_px": 10
+              }
+            },
+            {
+              "pixels": 4115,
+              "component_count_at_least_20px": 6,
+              "largest_component": {
+                "pixels": 3026,
+                "bbox_ltrb": [
+                  373,
+                  121,
+                  538,
+                  160
+                ],
+                "x_p95": 523,
+                "x_p99": 532,
+                "height_p05_to_p95_px": 29
+              }
+            }
+          ],
+          "added_pixels": 3381,
+          "removed_pixels": 34
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 4795,
+              "component_count_at_least_20px": 9,
+              "largest_component": {
+                "pixels": 3792,
+                "bbox_ltrb": [
+                  373,
+                  106,
+                  538,
+                  160
+                ],
+                "x_p95": 529,
+                "x_p99": 536,
+                "height_p05_to_p95_px": 40
+              }
+            },
+            {
+              "pixels": 7022,
+              "component_count_at_least_20px": 7,
+              "largest_component": {
+                "pixels": 6615,
+                "bbox_ltrb": [
+                  373,
+                  91,
+                  538,
+                  160
+                ],
+                "x_p95": 530,
+                "x_p99": 537,
+                "height_p05_to_p95_px": 48
+              }
+            }
+          ],
+          "added_pixels": 2284,
+          "removed_pixels": 57
+        }
+      },
+      "distal_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 4,
+              "component_count_at_least_20px": 0,
+              "largest_component": {
+                "pixels": 1,
+                "bbox_ltrb": [
+                  548,
+                  65,
+                  548,
+                  65
+                ],
+                "x_p95": 548,
+                "x_p99": 548,
+                "height_p05_to_p95_px": 0
+              }
+            },
+            {
+              "pixels": 898,
+              "component_count_at_least_20px": 3,
+              "largest_component": {
+                "pixels": 550,
+                "bbox_ltrb": [
+                  539,
+                  161,
+                  612,
+                  211
+                ],
+                "x_p95": 603,
+                "x_p99": 608,
+                "height_p05_to_p95_px": 43
+              }
+            }
+          ],
+          "added_pixels": 894,
+          "removed_pixels": 0
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 937,
+              "component_count_at_least_20px": 5,
+              "largest_component": {
+                "pixels": 511,
+                "bbox_ltrb": [
+                  539,
+                  164,
+                  566,
+                  197
+                ],
+                "x_p95": 560,
+                "x_p99": 563,
+                "height_p05_to_p95_px": 26
+              }
+            },
+            {
+              "pixels": 4765,
+              "component_count_at_least_20px": 4,
+              "largest_component": {
+                "pixels": 3847,
+                "bbox_ltrb": [
+                  539,
+                  146,
+                  648,
+                  220
+                ],
+                "x_p95": 637,
+                "x_p99": 644,
+                "height_p05_to_p95_px": 54
+              }
+            }
+          ],
+          "added_pixels": 3846,
+          "removed_pixels": 18
+        }
+      },
+      "ground_handoff": {
+        "delta_red_minus_blue_median": 0.0,
+        "absolute_luma_delta_mean": 1.4900114490371066,
+        "warmer_non_gold_pixels": 31,
+        "largest_warmer_cluster": {
+          "pixels": 8,
+          "bbox_ltrb": [
+            461,
+            236,
+            464,
+            238
+          ],
+          "x_p95": 464,
+          "x_p99": 464,
+          "height_p05_to_p95_px": 2
+        },
+        "gold_s91_s92_pixels": [
+          639,
+          633
+        ]
+      },
+      "remote_stage": {
+        "delta_red_minus_blue_median": 0.0,
+        "absolute_luma_delta_mean": 0.2709579521463758,
+        "warmer_non_gold_pixels": 0,
+        "largest_warmer_cluster": {
+          "pixels": 0,
+          "bbox_ltrb": null,
+          "x_p95": null,
+          "x_p99": null,
+          "height_p05_to_p95_px": 0
+        },
+        "gold_s91_s92_pixels": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "file": "frame_0339.png",
+      "reaction_age_seconds": 0.13333334028720856,
+      "mid_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 286,
+              "component_count_at_least_20px": 2,
+              "largest_component": {
+                "pixels": 209,
+                "bbox_ltrb": [
+                  373,
+                  148,
+                  415,
+                  160
+                ],
+                "x_p95": 410,
+                "x_p99": 413,
+                "height_p05_to_p95_px": 10
+              }
+            },
+            {
+              "pixels": 1356,
+              "component_count_at_least_20px": 6,
+              "largest_component": {
+                "pixels": 1098,
+                "bbox_ltrb": [
+                  373,
+                  144,
+                  538,
+                  160
+                ],
+                "x_p95": 527,
+                "x_p99": 535,
+                "height_p05_to_p95_px": 14
+              }
+            }
+          ],
+          "added_pixels": 1076,
+          "removed_pixels": 6
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 2623,
+              "component_count_at_least_20px": 7,
+              "largest_component": {
+                "pixels": 1838,
+                "bbox_ltrb": [
+                  373,
+                  77,
+                  538,
+                  160
+                ],
+                "x_p95": 534,
+                "x_p99": 537,
+                "height_p05_to_p95_px": 70
+              }
+            },
+            {
+              "pixels": 6418,
+              "component_count_at_least_20px": 3,
+              "largest_component": {
+                "pixels": 6331,
+                "bbox_ltrb": [
+                  373,
+                  70,
+                  538,
+                  160
+                ],
+                "x_p95": 531,
+                "x_p99": 537,
+                "height_p05_to_p95_px": 63
+              }
+            }
+          ],
+          "added_pixels": 3829,
+          "removed_pixels": 34
+        }
+      },
+      "distal_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 0,
+              "component_count_at_least_20px": 0,
+              "largest_component": {
+                "pixels": 0,
+                "bbox_ltrb": null,
+                "x_p95": null,
+                "x_p99": null,
+                "height_p05_to_p95_px": 0
+              }
+            },
+            {
+              "pixels": 30,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 23,
+                "bbox_ltrb": [
+                  589,
+                  172,
+                  601,
+                  178
+                ],
+                "x_p95": 600,
+                "x_p99": 601,
+                "height_p05_to_p95_px": 6
+              }
+            }
+          ],
+          "added_pixels": 30,
+          "removed_pixels": 0
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 220,
+              "component_count_at_least_20px": 3,
+              "largest_component": {
+                "pixels": 109,
+                "bbox_ltrb": [
+                  539,
+                  65,
+                  563,
+                  81
+                ],
+                "x_p95": 561,
+                "x_p99": 563,
+                "height_p05_to_p95_px": 13
+              }
+            },
+            {
+              "pixels": 3623,
+              "component_count_at_least_20px": 4,
+              "largest_component": {
+                "pixels": 3308,
+                "bbox_ltrb": [
+                  539,
+                  121,
+                  646,
+                  220
+                ],
+                "x_p95": 621,
+                "x_p99": 635,
+                "height_p05_to_p95_px": 76
+              }
+            }
+          ],
+          "added_pixels": 3412,
+          "removed_pixels": 9
+        }
+      },
+      "ground_handoff": {
+        "delta_red_minus_blue_median": 0,
+        "absolute_luma_delta_mean": 1.3813036941580756,
+        "warmer_non_gold_pixels": 28,
+        "largest_warmer_cluster": {
+          "pixels": 9,
+          "bbox_ltrb": [
+            460,
+            242,
+            464,
+            244
+          ],
+          "x_p95": 464,
+          "x_p99": 464,
+          "height_p05_to_p95_px": 2
+        },
+        "gold_s91_s92_pixels": [
+          530,
+          528
+        ]
+      },
+      "remote_stage": {
+        "delta_red_minus_blue_median": 0.0,
+        "absolute_luma_delta_mean": 0.3116382059289233,
+        "warmer_non_gold_pixels": 0,
+        "largest_warmer_cluster": {
+          "pixels": 0,
+          "bbox_ltrb": null,
+          "x_p95": null,
+          "x_p99": null,
+          "height_p05_to_p95_px": 0
+        },
+        "gold_s91_s92_pixels": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "file": "frame_0340.png",
+      "reaction_age_seconds": 0.15000000782310963,
+      "mid_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 393,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 393,
+                "bbox_ltrb": [
+                  373,
+                  148,
+                  431,
+                  160
+                ],
+                "x_p95": 419,
+                "x_p99": 427,
+                "height_p05_to_p95_px": 10
+              }
+            },
+            {
+              "pixels": 708,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 689,
+                "bbox_ltrb": [
+                  373,
+                  148,
+                  470,
+                  160
+                ],
+                "x_p95": 454,
+                "x_p99": 467,
+                "height_p05_to_p95_px": 10
+              }
+            }
+          ],
+          "added_pixels": 318,
+          "removed_pixels": 3
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 1563,
+              "component_count_at_least_20px": 8,
+              "largest_component": {
+                "pixels": 1115,
+                "bbox_ltrb": [
+                  373,
+                  147,
+                  537,
+                  160
+                ],
+                "x_p95": 522,
+                "x_p99": 533,
+                "height_p05_to_p95_px": 11
+              }
+            },
+            {
+              "pixels": 2451,
+              "component_count_at_least_20px": 13,
+              "largest_component": {
+                "pixels": 1571,
+                "bbox_ltrb": [
+                  373,
+                  138,
+                  538,
+                  160
+                ],
+                "x_p95": 531,
+                "x_p99": 537,
+                "height_p05_to_p95_px": 14
+              }
+            }
+          ],
+          "added_pixels": 909,
+          "removed_pixels": 21
+        }
+      },
+      "distal_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 0,
+              "component_count_at_least_20px": 0,
+              "largest_component": {
+                "pixels": 0,
+                "bbox_ltrb": null,
+                "x_p95": null,
+                "x_p99": null,
+                "height_p05_to_p95_px": 0
+              }
+            },
+            {
+              "pixels": 0,
+              "component_count_at_least_20px": 0,
+              "largest_component": {
+                "pixels": 0,
+                "bbox_ltrb": null,
+                "x_p95": null,
+                "x_p99": null,
+                "height_p05_to_p95_px": 0
+              }
+            }
+          ],
+          "added_pixels": 0,
+          "removed_pixels": 0
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 178,
+              "component_count_at_least_20px": 4,
+              "largest_component": {
+                "pixels": 76,
+                "bbox_ltrb": [
+                  539,
+                  69,
+                  557,
+                  82
+                ],
+                "x_p95": 556,
+                "x_p99": 557,
+                "height_p05_to_p95_px": 9
+              }
+            },
+            {
+              "pixels": 423,
+              "component_count_at_least_20px": 8,
+              "largest_component": {
+                "pixels": 105,
+                "bbox_ltrb": [
+                  539,
+                  147,
+                  547,
+                  172
+                ],
+                "x_p95": 546,
+                "x_p99": 547,
+                "height_p05_to_p95_px": 21
+              }
+            }
+          ],
+          "added_pixels": 250,
+          "removed_pixels": 5
+        }
+      },
+      "ground_handoff": {
+        "delta_red_minus_blue_median": 0.0,
+        "absolute_luma_delta_mean": 1.6463177322247706,
+        "warmer_non_gold_pixels": 39,
+        "largest_warmer_cluster": {
+          "pixels": 8,
+          "bbox_ltrb": [
+            423,
+            245,
+            425,
+            248
+          ],
+          "x_p95": 425,
+          "x_p99": 425,
+          "height_p05_to_p95_px": 3
+        },
+        "gold_s91_s92_pixels": [
+          535,
+          534
+        ]
+      },
+      "remote_stage": {
+        "delta_red_minus_blue_median": 0.0,
+        "absolute_luma_delta_mean": 0.30276461338845884,
+        "warmer_non_gold_pixels": 0,
+        "largest_warmer_cluster": {
+          "pixels": 0,
+          "bbox_ltrb": null,
+          "x_p95": null,
+          "x_p99": null,
+          "height_p05_to_p95_px": 0
+        },
+        "gold_s91_s92_pixels": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "file": "frame_0341.png",
+      "reaction_age_seconds": 0.1666666753590107,
+      "mid_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 513,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 501,
+                "bbox_ltrb": [
+                  373,
+                  149,
+                  438,
+                  160
+                ],
+                "x_p95": 431,
+                "x_p99": 435,
+                "height_p05_to_p95_px": 9
+              }
+            },
+            {
+              "pixels": 557,
+              "component_count_at_least_20px": 2,
+              "largest_component": {
+                "pixels": 529,
+                "bbox_ltrb": [
+                  373,
+                  149,
+                  439,
+                  160
+                ],
+                "x_p95": 431,
+                "x_p99": 436,
+                "height_p05_to_p95_px": 9
+              }
+            }
+          ],
+          "added_pixels": 46,
+          "removed_pixels": 2
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 955,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 954,
+                "bbox_ltrb": [
+                  373,
+                  147,
+                  510,
+                  160
+                ],
+                "x_p95": 483,
+                "x_p99": 500,
+                "height_p05_to_p95_px": 10
+              }
+            },
+            {
+              "pixels": 964,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 964,
+                "bbox_ltrb": [
+                  373,
+                  147,
+                  511,
+                  160
+                ],
+                "x_p95": 483,
+                "x_p99": 501,
+                "height_p05_to_p95_px": 10
+              }
+            }
+          ],
+          "added_pixels": 11,
+          "removed_pixels": 2
+        }
+      },
+      "distal_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 0,
+              "component_count_at_least_20px": 0,
+              "largest_component": {
+                "pixels": 0,
+                "bbox_ltrb": null,
+                "x_p95": null,
+                "x_p99": null,
+                "height_p05_to_p95_px": 0
+              }
+            },
+            {
+              "pixels": 0,
+              "component_count_at_least_20px": 0,
+              "largest_component": {
+                "pixels": 0,
+                "bbox_ltrb": null,
+                "x_p95": null,
+                "x_p99": null,
+                "height_p05_to_p95_px": 0
+              }
+            }
+          ],
+          "added_pixels": 0,
+          "removed_pixels": 0
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 0,
+              "component_count_at_least_20px": 0,
+              "largest_component": {
+                "pixels": 0,
+                "bbox_ltrb": null,
+                "x_p95": null,
+                "x_p99": null,
+                "height_p05_to_p95_px": 0
+              }
+            },
+            {
+              "pixels": 0,
+              "component_count_at_least_20px": 0,
+              "largest_component": {
+                "pixels": 0,
+                "bbox_ltrb": null,
+                "x_p95": null,
+                "x_p99": null,
+                "height_p05_to_p95_px": 0
+              }
+            }
+          ],
+          "added_pixels": 0,
+          "removed_pixels": 0
+        }
+      },
+      "ground_handoff": {
+        "delta_red_minus_blue_median": 0,
+        "absolute_luma_delta_mean": 1.3248816342390053,
+        "warmer_non_gold_pixels": 35,
+        "largest_warmer_cluster": {
+          "pixels": 9,
+          "bbox_ltrb": [
+            426,
+            246,
+            430,
+            249
+          ],
+          "x_p95": 430,
+          "x_p99": 430,
+          "height_p05_to_p95_px": 3
+        },
+        "gold_s91_s92_pixels": [
+          553,
+          554
+        ]
+      },
+      "remote_stage": {
+        "delta_red_minus_blue_median": 0.0,
+        "absolute_luma_delta_mean": 0.23991137403237156,
+        "warmer_non_gold_pixels": 0,
+        "largest_warmer_cluster": {
+          "pixels": 0,
+          "bbox_ltrb": null,
+          "x_p95": null,
+          "x_p99": null,
+          "height_p05_to_p95_px": 0
+        },
+        "gold_s91_s92_pixels": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "file": "frame_0343.png",
+      "reaction_age_seconds": 0.20000001043081284,
+      "mid_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 494,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 476,
+                "bbox_ltrb": [
+                  376,
+                  150,
+                  447,
+                  160
+                ],
+                "x_p95": 440,
+                "x_p99": 445,
+                "height_p05_to_p95_px": 8
+              }
+            },
+            {
+              "pixels": 497,
+              "component_count_at_least_20px": 2,
+              "largest_component": {
+                "pixels": 475,
+                "bbox_ltrb": [
+                  376,
+                  150,
+                  447,
+                  160
+                ],
+                "x_p95": 440,
+                "x_p99": 445,
+                "height_p05_to_p95_px": 8
+              }
+            }
+          ],
+          "added_pixels": 6,
+          "removed_pixels": 3
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 997,
+              "component_count_at_least_20px": 3,
+              "largest_component": {
+                "pixels": 737,
+                "bbox_ltrb": [
+                  373,
+                  147,
+                  480,
+                  160
+                ],
+                "x_p95": 458,
+                "x_p99": 473,
+                "height_p05_to_p95_px": 10
+              }
+            },
+            {
+              "pixels": 994,
+              "component_count_at_least_20px": 3,
+              "largest_component": {
+                "pixels": 735,
+                "bbox_ltrb": [
+                  373,
+                  147,
+                  480,
+                  160
+                ],
+                "x_p95": 458,
+                "x_p99": 473,
+                "height_p05_to_p95_px": 10
+              }
+            }
+          ],
+          "added_pixels": 1,
+          "removed_pixels": 4
+        }
+      },
+      "distal_air": {
+        "high_bright": {
+          "minimum_RGB": 185,
+          "s91_s92": [
+            {
+              "pixels": 53,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 50,
+                "bbox_ltrb": [
+                  539,
+                  168,
+                  543,
+                  182
+                ],
+                "x_p95": 542,
+                "x_p99": 543,
+                "height_p05_to_p95_px": 13
+              }
+            },
+            {
+              "pixels": 52,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 49,
+                "bbox_ltrb": [
+                  539,
+                  168,
+                  543,
+                  182
+                ],
+                "x_p95": 542,
+                "x_p99": 543,
+                "height_p05_to_p95_px": 12
+              }
+            }
+          ],
+          "added_pixels": 1,
+          "removed_pixels": 2
+        },
+        "soft_support": {
+          "minimum_RGB": 125,
+          "s91_s92": [
+            {
+              "pixels": 203,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 203,
+                "bbox_ltrb": [
+                  539,
+                  167,
+                  548,
+                  202
+                ],
+                "x_p95": 546,
+                "x_p99": 547,
+                "height_p05_to_p95_px": 28
+              }
+            },
+            {
+              "pixels": 204,
+              "component_count_at_least_20px": 1,
+              "largest_component": {
+                "pixels": 203,
+                "bbox_ltrb": [
+                  539,
+                  167,
+                  548,
+                  202
+                ],
+                "x_p95": 546,
+                "x_p99": 547,
+                "height_p05_to_p95_px": 28
+              }
+            }
+          ],
+          "added_pixels": 2,
+          "removed_pixels": 1
+        }
+      },
+      "ground_handoff": {
+        "delta_red_minus_blue_median": 0,
+        "absolute_luma_delta_mean": 1.3293907399771632,
+        "warmer_non_gold_pixels": 66,
+        "largest_warmer_cluster": {
+          "pixels": 7,
+          "bbox_ltrb": [
+            434,
+            251,
+            438,
+            254
+          ],
+          "x_p95": 438,
+          "x_p99": 438,
+          "height_p05_to_p95_px": 3
+        },
+        "gold_s91_s92_pixels": [
+          950,
+          951
+        ]
+      },
+      "remote_stage": {
+        "delta_red_minus_blue_median": 0.0,
+        "absolute_luma_delta_mean": 0.17885456984517945,
+        "warmer_non_gold_pixels": 0,
+        "largest_warmer_cluster": {
+          "pixels": 0,
+          "bbox_ltrb": null,
+          "x_p95": null,
+          "x_p99": null,
+          "height_p05_to_p95_px": 0
+        },
+        "gold_s91_s92_pixels": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "capture_patches_xyxy_px": {
+    "mid_air": [
+      373,
+      61,
+      539,
+      161
+    ],
+    "distal_air": [
+      539,
+      65,
+      730,
+      221
+    ],
+    "ground_handoff": [
+      410,
+      220,
+      524,
+      263
+    ],
+    "remote_stage": [
+      650,
+      35,
+      748,
+      64
+    ]
+  },
+  "viewport_crops": [
+    {
+      "crop_ffmpeg_whxy": "16:16:20:20",
+      "min_average_luma": 65.3555,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    },
+    {
+      "crop_ffmpeg_whxy": "572:46:92:13",
+      "min_average_luma": 83.7402,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    }
+  ],
+  "horizon_max_near_black_row_share": 0.028953229398663696,
+  "video": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 774,
+        "height": 338,
+        "r_frame_rate": "60/1",
+        "nb_frames": "403",
+        "nb_read_frames": "403"
+      }
+    ],
+    "format": {
+      "duration": "6.716667",
+      "size": "2587321"
+    },
+    "sha256": "595005c720ecbdec75cc07b2d28004ba1e393cbd745c64124915516d63709651"
+  },
+  "unreal_output_log_errors": 0,
+  "horizon_audit": {
+    "passed": true,
+    "frame_size_px": [
+      773,
+      338
+    ],
+    "sample_box_px": [
+      309,
+      0,
+      449,
+      41
+    ],
+    "near_black_all_rgb_lt": 12,
+    "boundary_row_fraction": 0.55,
+    "frames_checked": 403,
+    "maximum_near_black_row_share": 0.028953229398663696,
+    "worst_frame_flagged_rows": 0,
+    "flagged": {}
+  }
+}

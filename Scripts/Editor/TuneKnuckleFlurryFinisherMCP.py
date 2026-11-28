@@ -83,13 +83,14 @@ def wave_front(old_meshes, scale, position, pitch, yaw, roll, delay, lifetime, t
             + expand(f"float3(1.0, {radial}, {radial})"))
 
 
-# Let the shaft unfold along the punch before the cross-section reaches its full width. A CPU Niagara expression
-# uses pow and saturate rather than the unsupported VectorVM smoothstep intrinsic.
-advance = "pow(saturate(Particles.NormalizedAge / 0.49), 0.86)"
+# Keep the traveling layers' original growth times as their visible tails lengthen.
+# These are the former lifetime times the normalized growth window for each layer.
+advance = "pow(saturate(Particles.Age / 0.07693), 0.86)"
 STREAM_SCALE = f"float3(lerp(0.24, 1.0, {advance}), lerp(0.40, 1.0, {advance}), lerp(0.28, 1.0, {advance}))"
 pressure_open = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)"
-PRESSURE_SCALE = (f"float3(lerp(0.73, 1.12, {pressure_open}), lerp(0.56, 1.0, {pressure_open}), "
-                  f"lerp(0.62, 1.0, {pressure_open}))")
+pressure_wake_open = "1.0 - pow(1.0 - saturate(Particles.Age / 0.0952), 1.65)"
+PRESSURE_SCALE = (f"float3(lerp(0.73, 1.12, {pressure_wake_open}), lerp(0.56, 1.0, {pressure_wake_open}), "
+                  f"lerp(0.62, 1.0, {pressure_wake_open}))")
 front_open = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.62), 1.8)"
 NEAR_SCALE = (f"float3(lerp(0.84, 1.0, {front_open}), lerp(0.59, 1.04, {front_open}), "
               f"lerp(0.62, 1.02, {front_open}))")
@@ -122,7 +123,7 @@ TUNING = {
     STREAM_LAYER: (
         (*STREAM_TEMPLATE_MESHES, object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherStream")),
         mesh_properties((1.15, 1.46, 1.30), asset=ROLLING_SURGE_MESH),
-        burst(.008, .157, (2.65, 3.68, 5.05, .91))
+        burst(.008, .191, (2.65, 3.68, 5.05, .86))
         + drift((.99, 0, .02), 60, 3) + expand(STREAM_SCALE),
     ),
     NEAR: (
@@ -140,7 +141,7 @@ TUNING = {
     PRESSURE: (
         STREAM_TEMPLATE_MESHES,
         mesh_properties((1.57, 1.65, 1.42), asset=PRESSURE_MESH),
-        burst(.019, .140, (.56, 1.38, 3.25, .55))
+        burst(.019, .182, (.56, 1.38, 3.25, .51))
         + local_offset((35, -12, 5)) + [NO_CONE_FALLOFF] + drift((1, 0, 0), 500, 0) + expand(PRESSURE_SCALE),
     ),
     CORE: (

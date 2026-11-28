@@ -1,0 +1,150 @@
+{
+  "scope": "Side-by-side native SkillReview S91 and S92 at the same 60 Hz request ages following the sixth reaction.",
+  "condition_order": [
+    "S91 actual native baseline",
+    "S92 actual native candidate"
+  ],
+  "capture_size_px": [
+    773,
+    338
+  ],
+  "conditions_use_actual_raw_pngs": true,
+  "regions_xyxy_px": {
+    "core": [
+      542,
+      153,
+      672,
+      224
+    ],
+    "crest": [
+      536,
+      84,
+      625,
+      157
+    ],
+    "ground_forks": [
+      399,
+      226,
+      519,
+      267
+    ],
+    "remote": [
+      690,
+      122,
+      745,
+      216
+    ]
+  },
+  "measurement": "Connected 4-neighbor cool pixels with paired luma gain of at least seven after remote correction. Strong wave masks provide early reach and area guards. Sample ages are native screenshot request ages.",
+  "protection_gates": {
+    "matched_render_requests_and_reaction_timing": true,
+    "stable_remote_background": true,
+    "early_core_reach_and_area_retained": true,
+    "late_ground_gold_retained": true
+  },
+  "visual_flags": {
+    "core_persists_at_133_and_150ms": true,
+    "crest_separately_visible_during_handoff": true,
+    "visible_lower_air_at_167ms": false,
+    "air_clears_into_ground_dominance": true
+  },
+  "phase_samples": [
+    {
+      "frame": "frame_0334.png",
+      "requested_age_ms": 50.0,
+      "connected_gain_pixels_core_crest": [
+        72,
+        82
+      ],
+      "strong_core_pixels_s91_s92": [
+        1371,
+        1384
+      ],
+      "strong_core_x_p95_px_s91_s92": [
+        584,
+        584
+      ]
+    },
+    {
+      "frame": "frame_0337.png",
+      "requested_age_ms": 100.0,
+      "connected_gain_pixels_core_crest": [
+        3941,
+        2504
+      ],
+      "strong_core_pixels_s91_s92": [
+        3738,
+        4035
+      ],
+      "strong_core_x_p95_px_s91_s92": [
+        636,
+        636
+      ]
+    },
+    {
+      "frame": "frame_0338.png",
+      "requested_age_ms": 116.67,
+      "connected_gain_pixels_core_crest": [
+        4195,
+        2649
+      ]
+    },
+    {
+      "frame": "frame_0339.png",
+      "requested_age_ms": 133.33,
+      "connected_gain_pixels_core_crest": [
+        4281,
+        2401
+      ]
+    },
+    {
+      "frame": "frame_0340.png",
+      "requested_age_ms": 150.0,
+      "connected_gain_pixels_core_crest": [
+        3527,
+        1412
+      ]
+    },
+    {
+      "frame": "frame_0341.png",
+      "requested_age_ms": 166.67,
+      "connected_gain_pixels_core_crest": [
+        7,
+        18
+      ]
+    },
+    {
+      "frame": "frame_0342.png",
+      "requested_age_ms": 183.33,
+      "connected_gain_pixels_core_crest": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "frame_0343.png",
+      "requested_age_ms": 200.0,
+      "connected_gain_pixels_core_crest": [
+        0,
+        0
+      ],
+      "ground_gold_pixels_s91_s92": [
+        900,
+        902
+      ]
+    },
+    {
+      "frame": "frame_0345.png",
+      "requested_age_ms": 233.33,
+      "connected_gain_pixels_core_crest": [
+        0,
+        0
+      ],
+      "ground_gold_pixels_s91_s92": [
+        907,
+        911
+      ]
+    }
+  ],
+  "observed_caveat": "The native 166.7ms request frame has only a thin lower leading trace (7 connected qualifying pixels versus the original minimum of 16). The protected 167.9ms canonical frame visibly contains both fading air layers. Native requests and delivered frames can differ by a tick. Subsequent native 183.3/200/233.3ms frames show no connected cool gain at this threshold."
+}

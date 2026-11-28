@@ -1,0 +1,282 @@
+{
+  "s91_base_commit": "849d6758409e4a5875d1da924e5e8630722cf659",
+  "changed_launch_package": "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.uasset",
+  "launch_sha256_s91_s92": [
+    "69fe64f54e5007f62c556fe2ecfa9c890cb526ab05e8acebe9963b0b7aa03b1c",
+    "0cc715869724af685349eedbd63f0c072b89cf26636bc170da0a36add660ecc7"
+  ],
+  "unchanged_content_package_count": 22,
+  "unchanged_editor_sha256": "1fb5fb28d5e1425c4379c7b7a365a5853e903f7a13dd7938915d9cf59dcccb65",
+  "niagara_authoring": {
+    "emitters_total": 11,
+    "preserved_renderers": true,
+    "changed_emitters": {
+      "StormStroke": {
+        "changed_properties": [
+          "Color",
+          "Lifetime Max",
+          "Lifetime Min",
+          "Scale Factor"
+        ],
+        "same_renderer_mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryRollingSurge.SM_KnuckleFlurryRollingSurge",
+        "spawn_delay_s": 0.008,
+        "lifetime_s91_s92_s": [
+          0.157,
+          0.191
+        ],
+        "tint_rgba_s91_s92": [
+          [
+            2.65,
+            3.68,
+            5.05,
+            0.91
+          ],
+          [
+            2.65,
+            3.68,
+            5.05,
+            0.86
+          ]
+        ],
+        "seconds_growth_span_s": 0.07693
+      },
+      "PressureWake": {
+        "changed_properties": [
+          "Color",
+          "Lifetime Max",
+          "Lifetime Min",
+          "Scale Factor"
+        ],
+        "same_renderer_mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.SM_KnuckleFlurryPressureWake",
+        "spawn_delay_s": 0.019,
+        "lifetime_s91_s92_s": [
+          0.14,
+          0.182
+        ],
+        "tint_rgba_s91_s92": [
+          [
+            0.56,
+            1.38,
+            3.25,
+            0.55
+          ],
+          [
+            0.56,
+            1.38,
+            3.25,
+            0.51
+          ]
+        ],
+        "seconds_growth_span_s": 0.0952
+      }
+    },
+    "cold_compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "official_cold_readback_matches_author_save": true
+  },
+  "sessions": {
+    "author": {
+      "new_unreal_errors": 0,
+      "editor_closed_utc": "2026-11-28T23:12:08.505Z"
+    },
+    "cold": {
+      "new_unreal_errors": 0,
+      "editor_closed_utc": "2026-11-28T23:12:45.801Z"
+    },
+    "canonical": {
+      "new_unreal_errors": 0,
+      "editor_closed_utc": "2026-11-28T23:13:25.309Z",
+      "result_utc": "2026-11-28T23:13:22.801Z"
+    }
+  },
+  "provisional_comparison": {
+    "status": "Failed strict +101ms early-raster threshold",
+    "measured_101ms_body": {
+      "age_ms": 100.83333862712607,
+      "right_p99_s91_s92": [
+        1113,
+        1168
+      ],
+      "connected_shaft_area_s91_s92": [
+        47254,
+        58079
+      ],
+      "main_luma_8bit_p95_s91_s92": [
+        238.98828125,
+        243.16796875
+      ]
+    },
+    "resolution": "+50ms remains the contact protection frame. The accepted longer decay intentionally carries a brighter body from +101ms, with the same early particle transforms."
+  },
+  "skill_review": {
+    "captures": 18,
+    "same_poses_cues_camera_range_lighting_and_ground": true,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fixed_fps": 60,
+    "flurry_range_cm": [
+      165,
+      88
+    ],
+    "maximum_common_particle_center_drift_cm": 0.08992880201528265,
+    "maximum_common_particle_scale_delta": 0.0,
+    "contact_and_handoff": {
+      "flurry-contact": {
+        "age_ms": 50.416669313563034,
+        "right_p99_s91_s92": [
+          953,
+          953
+        ],
+        "furthest_connected_pale_px_s91_s92": [
+          966,
+          966
+        ],
+        "connected_shaft_area_s91_s92": [
+          35188,
+          35954
+        ],
+        "main_luma_8bit_p95_s91_s92": [
+          250.2109375,
+          250.58984375
+        ]
+      },
+      "flurry-release": {
+        "age_ms": 100.83333862712607,
+        "right_p99_s91_s92": [
+          1113,
+          1168
+        ],
+        "furthest_connected_pale_px_s91_s92": [
+          1164,
+          1193
+        ],
+        "connected_shaft_area_s91_s92": [
+          47254,
+          58079
+        ],
+        "main_luma_8bit_p95_s91_s92": [
+          238.98828125,
+          243.16796875
+        ]
+      }
+    },
+    "visible_air_extent_at_follow_through": {
+      "age_ms": 167.91667547659017,
+      "airborne_rectangle_px": [
+        550,
+        187,
+        1255,
+        501
+      ],
+      "threshold": "candidate blue gain >=6, candidate B-R>=7, luma gain>=3",
+      "largest_connected_air_change": {
+        "pixels": 55506,
+        "bbox_ltrb": [
+          550,
+          212,
+          1206,
+          483
+        ],
+        "x_p95": 1152,
+        "x_p99": 1189,
+        "height_p05_to_p95_px": 205
+      }
+    },
+    "follow_through_s91_s92_particle_counts": {
+      "StormStroke": [
+        0,
+        1
+      ],
+      "PressureWake": [
+        0,
+        1
+      ]
+    },
+    "follow_through_live_particle_ages_s": {
+      "StormStroke": [
+        0.16001667082309723
+      ],
+      "PressureWake": [
+        0.14901666343212128
+      ]
+    },
+    "ground_frame_s91_s92_particle_counts": {
+      "StormStroke": [
+        0,
+        0
+      ],
+      "PressureWake": [
+        0,
+        0
+      ]
+    },
+    "gates": {
+      "contact_50ms_geometry_extent_and_luminance_retained": true,
+      "101ms_handoff_gains_visible_body_without_edge_crop": true,
+      "168ms_visible_air_tail": true,
+      "the_two_streams_remain_beyond_s91_fade": true,
+      "air_cleans_up_by_202ms_ground_frame": true
+    }
+  },
+  "native_scope": {
+    "frame_size_px": [
+      773,
+      338
+    ],
+    "protection_gates": {
+      "matched_render_requests_and_reaction_timing": true,
+      "stable_remote_background": true,
+      "early_core_reach_and_area_retained": true,
+      "late_ground_gold_retained": true
+    },
+    "visibility_observations": {
+      "core_persists_at_133_and_150ms": true,
+      "crest_separately_visible_during_handoff": true,
+      "visible_lower_air_at_167ms": false,
+      "air_clears_into_ground_dominance": true
+    },
+    "fixed_step_requests": {
+      "8": {
+        "requested_age_ms": 133.33,
+        "connected_core_and_crest_gain_px": [
+          4281,
+          2401
+        ]
+      },
+      "9": {
+        "requested_age_ms": 150.0,
+        "connected_core_and_crest_gain_px": [
+          3527,
+          1412
+        ]
+      },
+      "10": {
+        "requested_age_ms": 166.67,
+        "connected_core_and_crest_gain_px": [
+          7,
+          18
+        ]
+      },
+      "12": {
+        "requested_age_ms": 200.0,
+        "connected_core_and_crest_gain_px": [
+          0,
+          0
+        ]
+      },
+      "14": {
+        "requested_age_ms": 233.33,
+        "connected_core_and_crest_gain_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "sampling_note": "Native +166.67ms did not meet the separate lower-stream 16-pixel threshold. The canonical +167.92ms sample has one live particle per stream and a visible soft tail in its fixed 720p framing."
+  }
+}
