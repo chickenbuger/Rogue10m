@@ -99,8 +99,19 @@ UStaticMeshComponent* GetMeleeBlade(const ARogue10mCharacter& Character)
 	return Visual ? Visual->GetRightWeaponMesh() : nullptr;
 }
 
+bool HasContactLaunchEffect(const URogue10mAttackSkillData& Skill)
+{
+	return Skill.bEnableAttackEffects && Skill.ContactLaunchEffect && Skill.AttackShape != ERogue10mAttackShape::Projectile;
+}
+
+FName GetContactLaunchSocket(const URogue10mAttackSkillData& Skill, int32 PulseIndex)
+{
+	return Skill.bAlternateContactLaunchHands && PulseIndex % 2 == 0
+		? Skill.OffHandEffectAttachSocket : Skill.EffectAttachSocket;
+}
+
 Rogue10m::MeleeVfx::FImpactPoint SampleMeleeImpact(const ARogue10mCharacter& Character, const AActor& Target,
-	const URogue10mAttackSkillData& Skill, bool bSword)
+	const URogue10mAttackSkillData& Skill, bool bSword, int32 PulseIndex)
 {
 	using namespace Rogue10m::MeleeVfx;
 	const FVector Origin = Character.GetPawnViewLocation();
@@ -118,6 +129,11 @@ Rogue10m::MeleeVfx::FImpactPoint SampleMeleeImpact(const ARogue10mCharacter& Cha
 	{
 		return Mesh && Mesh->DoesSocketExist(Socket) ? Mesh->GetSocketLocation(Socket) : Origin;
 	};
+	if (HasContactLaunchEffect(Skill))
+	{
+		const FVector Hand = HandPosition(GetContactLaunchSocket(Skill, PulseIndex));
+		return FindImpact(Target, Hand, Hand, Origin);
+	}
 	const FVector Hand = HandPosition(Skill.EffectAttachSocket);
 	const auto MainHit = FindImpact(Target, Hand, Hand, Origin);
 	if (Skill.bSpawnEffectOnOffHand)
@@ -1634,7 +1650,7 @@ void URogue10mCombatComponent::StartAttackHitSequence(const URogue10mAttackSkill
 		MeleeVfx->BeginTrail(ExecutionId, AcceptedAdvanceAnim, SkillData.AttackMontage, AcceptedMontageId,
 			Character->GetMesh(), bSword ? GetMeleeBlade(*Character) : nullptr, SkillData.EffectAttachSocket,
 			SkillData.bSpawnEffectOnOffHand ? SkillData.OffHandEffectAttachSocket : NAME_None,
-			Execution.MeleeVfxTier, bSword, FirstContact);
+			Execution.MeleeVfxTier, bSword, FirstContact, HasContactLaunchEffect(SkillData));
 	}
 	if (!ContactTimes.IsEmpty())
 	{
@@ -1833,6 +1849,7 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 	const int32 MaxTargets = FMath::Clamp(SkillData->MaxTargetsPerHit, 1, 64);
 	if (WasInterrupted()) { FinishAttackHitSequence(ExecutionId); return; }
 	if (Execution->bAuthoredContactSequence && !CanContinueAuthoredContacts(*Execution)) { FinishAttackHitSequence(ExecutionId); return; }
+	SpawnContactLaunchEffect(*SkillData, Forward, Execution->CompletedPulses);
 	int32 AppliedTargetCount = 0;
 	for (AActor* Target : Targets)
 	{
@@ -2036,7 +2053,7 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 	if (MeleeVfx && Execution.MeleeVfxTier != INDEX_NONE)
 	{
 		// Sample before damage callbacks can move the target, replace its collision or trigger ragdoll.
-		MeleeImpact = SampleMeleeImpact(*Character, TargetActor, SkillData, bSwordVfx);
+		MeleeImpact = SampleMeleeImpact(*Character, TargetActor, SkillData, bSwordVfx, PulseIndex);
 	}
 	const float AppliedDamage = UGameplayStatics::ApplyDamage(
 		&TargetActor, RolledDamage, Character->GetController(), Character, UDamageType::StaticClass());
@@ -2065,7 +2082,8 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 	const bool bBrawlerPresentation = Execution.bBrawlerPresentation && Brawler && Brawler->IsBasicBrawlerActive();
 	if (MeleeImpact.IsSet() && IsValid(MeleeVfx))
 	{
-		MeleeVfx->ShowImpact(MeleeImpact->Location, MeleeImpact->Normal, Execution.MeleeVfxTier, bSwordVfx);
+		MeleeVfx->ShowImpact(MeleeImpact->Location, MeleeImpact->Normal, Execution.MeleeVfxTier, bSwordVfx,
+			HasContactLaunchEffect(SkillData) && SkillData.ImpactEffect != nullptr);
 	}
 	SpawnImpactEffect(SkillData, TargetActor, bBrawlerPresentation, MeleeImpact.IsSet() ? &MeleeImpact.GetValue() : nullptr);
 	if (bBrawlerPresentation)
@@ -2241,6 +2259,41 @@ void URogue10mCombatComponent::SpawnCastEffect(const URogue10mAttackSkillData& S
 	{
 		SpawnCastOnSocket(SkillData.OffHandEffectAttachSocket, true);
 	}
+}
+
+void URogue10mCombatComponent::SpawnContactLaunchEffect(const URogue10mAttackSkillData& SkillData,
+	const FVector& Forward, int32 PulseIndex)
+{
+	if (!HasContactLaunchEffect(SkillData) || GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+
+	bool bFirstPerson = false;
+	const USkeletalMeshComponent* Mesh = GetEffectAttachMesh(bFirstPerson);
+	const FName Socket = GetContactLaunchSocket(SkillData, PulseIndex);
+	if (!Mesh || !Mesh->DoesSocketExist(Socket))
+	{
+		return;
+	}
+
+	const FVector Direction = Forward.GetSafeNormal2D(UE_SMALL_NUMBER, Mesh->GetOwner()->GetActorForwardVector());
+	const FVector Location = Mesh->GetSocketLocation(Socket);
+	const bool bUseFirstPersonOverrides = bFirstPerson && SkillData.bUseFirstPersonEffectOverrides;
+	const float Scale = SkillData.ContactLaunchEffectScale
+		* (bUseFirstPersonOverrides ? SkillData.FirstPersonContactLaunchScaleMultiplier : 1.0f);
+	const float Duration = SkillData.ContactLaunchEffectEmissionDuration
+		* (bUseFirstPersonOverrides ? SkillData.FirstPersonEmissionDurationMultiplier : 1.0f);
+	// Detached world-space launch remains at contact when the fighter retracts the hand.
+	UNiagaraComponent* Effect = UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, SkillData.ContactLaunchEffect,
+		Location, Direction.Rotation(), FVector(FMath::Max(0.01f, Scale)), true, true, ENCPoolMethod::None, true);
+	ConfigureTransientEffect(Effect, Scale, Duration, SkillData.AttackEffectTimeDilation);
+#if !UE_BUILD_SHIPPING
+	if (Effect)
+	{
+		++ContactLaunchEffectSpawnCount;
+	}
+#endif
 }
 
 void URogue10mCombatComponent::SpawnImpactEffect(

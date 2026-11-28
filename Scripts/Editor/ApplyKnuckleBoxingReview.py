@@ -53,7 +53,7 @@ def contact_samples(motion, rate):
     return samples
 
 
-def main():
+def load_review_scope():
     review = REVIEW["SkillReviewLevel"]()
     if review.levels.is_in_play_in_editor() or unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
         raise RuntimeError("The boxing authoring requires an idle editor and a saved review map")
@@ -64,7 +64,6 @@ def main():
 
     require = REVIEW["asset"]
     skills = [require(f"{SKILL_ROOT}{index:02d}", unreal.Rogue10mAttackSkillData) for index in (1, 2, 3)]
-    impact = require(IMPACT, unreal.NiagaraSystem)
     catalog_rows = {row["attack"].get_path_name(): row for row in REVIEW["CATALOG"]["collect_skills"]()
                     if row["group"] == "Knuckle"}
     names = [catalog_rows[path(skill)]["name"] for skill in skills]
@@ -78,6 +77,17 @@ def main():
                 actors[name] = actor
     if set(actors) != set(names):
         raise RuntimeError(f"Could not locate precisely the three combo stations: {names}")
+    return review, level, skills, catalog_rows, names, actors
+
+
+def main():
+    review, level, skills, catalog_rows, names, actors = load_review_scope()
+    if any(get(skill, "contact_launch_effect") for skill in skills):
+        # The later volume pass owns its effect tuning and uses the existing boxing mounts.
+        unreal.log("KNUCKLE_BOXING_MOTION_ALREADY_APPLIED: use ApplyKnuckleEnergyReview.py to refresh active volume cues")
+        return
+    require = REVIEW["asset"]
+    impact = require(IMPACT, unreal.NiagaraSystem)
 
     baseline = [summary(skill) for skill in skills]
     invariants = [{field: get(skill, field) for field in PRESERVED_FIELDS} for skill in skills]

@@ -312,6 +312,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara")
 	TObjectPtr<UNiagaraSystem> ImpactEffect;
 
+	/** A one-shot Niagara system emitted from the striking hand on each melee pulse. Local +X faces the attack. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Contact Launch")
+	TObjectPtr<UNiagaraSystem> ContactLaunchEffect;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Contact Launch", meta=(EditCondition="ContactLaunchEffect != nullptr", ClampMin="0.01"))
+	float ContactLaunchEffectScale = 1.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Contact Launch", meta=(EditCondition="ContactLaunchEffect != nullptr", ClampMin="0.01", Units="s"))
+	float ContactLaunchEffectEmissionDuration = 0.22f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Contact Launch", meta=(EditCondition="ContactLaunchEffect != nullptr"))
+	bool bAlternateContactLaunchHands = false;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara")
 	FName EffectAttachSocket = TEXT("hand_r");
 
@@ -319,7 +332,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara")
 	bool bSpawnEffectOnOffHand = false;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara", meta=(EditCondition="bSpawnEffectOnOffHand"))
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara", meta=(EditCondition="bSpawnEffectOnOffHand || bAlternateContactLaunchHands"))
 	FName OffHandEffectAttachSocket = TEXT("hand_l");
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Tuning", meta=(ClampMin="0.01"))
@@ -373,6 +386,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|First Person", meta=(EditCondition="bUseFirstPersonEffectOverrides", ClampMin="0.01", ClampMax="1.0"))
 	float FirstPersonImpactScaleMultiplier = 0.72f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|First Person", meta=(EditCondition="bUseFirstPersonEffectOverrides && ContactLaunchEffect != nullptr", ClampMin="0.01", ClampMax="1.0"))
+	float FirstPersonContactLaunchScaleMultiplier = 0.52f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|First Person", meta=(EditCondition="bUseFirstPersonEffectOverrides", ClampMin="0.1", ClampMax="1.0"))
 	float FirstPersonEmissionDurationMultiplier = 0.70f;

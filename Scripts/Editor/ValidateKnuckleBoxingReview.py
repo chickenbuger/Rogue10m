@@ -1,4 +1,4 @@
-"""Check the applied Knuckle primary assets and capture their rendered SkillReview playback."""
+"""Check both volumetric phases and capture the Knuckle primary skills in SkillReview."""
 
 import json
 import math
@@ -21,7 +21,10 @@ require = REVIEW["require"]
 asset_path = REVIEW["asset_path"]
 SKILL_PREFIX = "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary"
 MONTAGE_PREFIX = "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_"
-IMPACT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleBoxing_Impact"
+VFX_ROOT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle"
+LAUNCH = f"{VFX_ROOT}/NS_KnuckleEnergy_Launch"
+IMPACT = f"{VFX_ROOT}/NS_KnuckleEnergy_Impact"
+PHASES = ("Launch", "Impact")
 HANDS = {1: ("l",), 2: ("r",), 3: ("l", "r", "l", "r", "l", "r")}
 PHASE_SECONDS = 0.09
 ANCHOR_CM = 24.0
@@ -90,6 +93,13 @@ def source_contact(segments, options, time_seconds, side, relative_mesh):
             "palm_station_local_cm": coords(unreal.MathLibrary.transform_location(relative_mesh, palm))}
 
 
+def verified_firings(effect):
+    return {entry["count"]: entry["cue_at_seconds"] for entry in effect["pie_firings"]
+            if entry["count"] > 1 and abs(entry["phase_error_seconds"]) <= PHASE_SECONDS
+            and entry["sample_delay_seconds"] <= 0.12 and entry["anchor_world_error_cm"] <= 0.5
+            and entry["anchor_to_pie_palm_cm"] <= RUNTIME_PALM_CM and entry["active_observed"]}
+
+
 class KnuckleBoxingReview:
     def __init__(self, output, manifest):
         self.output = output
@@ -102,7 +112,7 @@ class KnuckleBoxingReview:
         self.world = None
         self.capture_task = None
         self.last_capture_complete = None
-        self.screenshot_stages = ["ready", "contact", "recovery"]
+        self.screenshot_stages = ["ready", "contact", "airborne", "recovery"]
         self.deadline = time.monotonic() + 115.0
         self.report = {"map": LEVEL, "scope": "saved SkillReview PIE using current attack Data Assets",
                        "input": "programmatic Play in Editor and staged camera", "stations": {}, "screenshots": {}}
@@ -135,10 +145,19 @@ class KnuckleBoxingReview:
             require(int(prop(skill, "hit_count")) == len(hands), f"Unexpected hit count for {skill_name}")
             timing, effective_rate = saved_timing(skill, montage, len(hands))
             cues = prop(actor, "phase_cues")
+            launch = prop(skill, "contact_launch_effect")
             impact = prop(skill, "impact_effect")
+            require(launch and asset_path(launch).split(".")[0] == LAUNCH,
+                    f"{skill_name} is not using the volume launch asset")
             require(impact and asset_path(impact).split(".")[0] == IMPACT,
-                    f"{skill_name} is not using the punch impact asset")
-            require(len(cues) == len(hands), f"{skill_name} contains a non-contact or missing effect")
+                    f"{skill_name} is not using the volume impact asset")
+            require(bool(prop(skill, "alternate_contact_launch_hands")) == (index == 3),
+                    f"Unexpected alternate-hand policy in {skill_name}")
+            tuning = ((float(prop(skill, "contact_launch_effect_scale")),
+                       float(prop(skill, "contact_launch_effect_emission_duration"))),
+                      (float(prop(skill, "impact_effect_scale")),
+                       float(prop(skill, "impact_effect_emission_duration"))))
+            require(len(cues) == len(hands) * len(PHASES), f"{skill_name} has an incomplete effect pair")
             mesh = prop(actor, "preview_mesh_component")
             options = unreal.AnimPoseEvaluationOptions()
             options.set_editor_property("optional_skeletal_mesh", prop(actor, "preview_mesh"))
@@ -147,23 +166,41 @@ class KnuckleBoxingReview:
             options.set_editor_property("extract_root_motion", False)
             segments = montage_segments(montage)
             contacts = []
-            for pulse, (cue, (montage_time, world_delay), hand) in enumerate(zip(cues, timing, hands), 1):
-                require(str(prop(cue, "phase")).startswith("Impact") and prop(cue, "system") == impact,
-                        f"Unexpected cue asset or phase at {skill_name} pulse {pulse}")
-                require(abs(float(prop(cue, "delay")) - world_delay) < 0.004,
-                        f"Impact delay does not match applied timing at {skill_name} pulse {pulse}")
-                require(str(prop(cue, "socket")).lower() in ("none", ""),
-                        f"Impact should stay in place as the fist retracts: {skill_name} pulse {pulse}")
+            for pulse, ((montage_time, world_delay), hand) in enumerate(zip(timing, hands)):
                 source = source_contact(segments, options, montage_time, hand, mesh.get_relative_transform())
-                offset = coords(prop(cue, "offset"))
-                distance = math.dist(offset, source["palm_station_local_cm"])
-                require(source["forward_reach_cm"] > 12 and distance <= ANCHOR_CM,
-                        f"Hand reach or anchor mismatch at {skill_name} pulse {pulse}: {source['forward_reach_cm']:.1f}/{distance:.1f} cm")
-                contacts.append({**source, "hand": f"hand_{hand}", "montage_seconds": montage_time,
-                                 "cue_delay_seconds": world_delay, "anchor_station_local_cm": offset,
+                pair = []
+                require(source["forward_reach_cm"] > 12, f"Hand reach changed at {skill_name} pulse {pulse + 1}")
+                for phase_index, (phase, system) in enumerate(zip(PHASES, (launch, impact))):
+                    cue = cues[pulse * len(PHASES) + phase_index]
+                    expected_name = phase + ("" if pulse == 0 else f"{pulse + 1:02d}")
+                    require(str(prop(cue, "phase")) == expected_name and prop(cue, "system") == system,
+                            f"Unexpected {phase} asset or phase at {skill_name} pulse {pulse + 1}")
+                    require(abs(float(prop(cue, "delay")) - world_delay) < 0.004,
+                            f"{phase} delay differs from applied timing at {skill_name} pulse {pulse + 1}")
+                    scale, duration = tuning[phase_index]
+                    require(all(abs(axis - scale) < 0.001 for axis in coords(prop(cue, "scale")))
+                            and abs(float(prop(cue, "duration")) - duration) < 0.001,
+                            f"{phase} tuning is stale for {skill_name} pulse {pulse + 1}")
+                    require(str(prop(cue, "socket")).lower() in ("none", ""),
+                            f"{phase} cue must keep its origin after the fist retracts: {skill_name}")
+                    orientation = prop(cue, "rotation")
+                    require(abs(orientation.pitch) < 0.01 and abs(abs(orientation.yaw) - 180) < 0.01
+                            and abs(orientation.roll) < 0.01,
+                            f"Volume does not face the strike direction: {skill_name} pulse {pulse + 1}")
+                    offset = coords(prop(cue, "offset"))
+                    distance = math.dist(offset, source["palm_station_local_cm"])
+                    require(distance <= ANCHOR_CM,
+                            f"{phase} anchor mismatch at {skill_name} pulse {pulse + 1}: {distance:.1f} cm")
+                    pair.append({"phase": phase, "asset": asset_path(system), "scale": scale,
+                                 "emission_duration_seconds": duration, "anchor_station_local_cm": offset,
                                  "anchor_to_source_palm_cm": distance, "pie_firings": []})
+                require(pair[0]["anchor_station_local_cm"] == pair[1]["anchor_station_local_cm"],
+                        f"The two systems do not share the authored hand sample: {skill_name} pulse {pulse + 1}")
+                contacts.append({**source, "hand": f"hand_{hand}", "montage_seconds": montage_time,
+                                 "cue_delay_seconds": world_delay, "effects": pair})
             self.report["stations"][actor.get_name()] = {"id": row["id"], "name": row["name"],
-                "skill": asset_path(skill), "montage": asset_path(montage), "impact": asset_path(impact),
+                "skill": asset_path(skill), "montage": asset_path(montage), "launch": asset_path(launch),
+                "impact": asset_path(impact),
                 "index": index, "contacts": contacts, "effective_rate": effective_rate,
                 "montage_length_seconds": montage.get_play_length(), "samples": []}
         self.handle = unreal.register_slate_post_tick_callback(self.tick)
@@ -176,8 +213,8 @@ class KnuckleBoxingReview:
         controller = game.get_player_controller(world, 0)
         if not controller or not game.get_player_pawn(world, 0):
             return
-        actors = {actor.get_name(): actor for actor in game.get_all_actors_of_class(world, self.station_class)}
-        self.stations = {name: actors[name] for name in self.report["stations"]}
+        self.all_stations = {actor.get_name(): actor for actor in game.get_all_actors_of_class(world, self.station_class)}
+        self.stations = {name: self.all_stations[name] for name in self.report["stations"]}
         cameras = [actor for actor in game.get_all_actors_of_class(world, unreal.CameraActor)
                    if actor.get_actor_label() == OVERVIEW]
         require(len(cameras) == 1, "Missing persistent overview camera")
@@ -202,31 +239,34 @@ class KnuckleBoxingReview:
             counts = prop(station, "cue_activation_counts")
             times = prop(station, "last_cue_activation_times")
             components = prop(station, "phase_components")
-            require(len(counts) == len(times) == len(components) == len(row["contacts"]),
+            pairs = [(contact, effect) for contact in row["contacts"] for effect in contact["effects"]]
+            require(len(counts) == len(times) == len(components) == len(pairs),
                     f"Runtime cue shape differs for {row['id']}")
-            for count, at, effect, contact in zip(counts, times, components, row["contacts"]):
-                firings = contact["pie_firings"]
+            for count, at, effect, (contact, planned) in zip(counts, times, components, pairs):
+                firings = planned["pie_firings"]
                 if not count or (firings and firings[-1]["count"] == count):
                     continue
-                require(effect and asset_path(effect.get_asset()) == row["impact"], f"Wrong active cue on {row['id']}")
+                require(effect and asset_path(effect.get_asset()) == planned["asset"],
+                        f"Wrong active {planned['phase']} cue on {row['id']}")
                 phase_error = float(at) - start - contact["cue_delay_seconds"]
                 effect_location = effect.get_world_location()
                 expected_location = unreal.MathLibrary.transform_location(station.get_actor_transform(),
-                    unreal.Vector(*contact["anchor_station_local_cm"]))
+                    unreal.Vector(*planned["anchor_station_local_cm"]))
                 anchor_error = (effect_location - expected_location).length()
                 palm_distance = (effect_location - palms[contact["hand"][-1]]).length()
+                facing_dot = -sum(a * b for a, b in zip(coords(effect.get_forward_vector()),
+                                                        coords(station.get_actor_forward_vector())))
+                require(facing_dot >= 0.999, f"{planned['phase']} faces away from the rendered strike on {row['id']}")
                 firings.append({"count": int(count), "cue_at_seconds": float(at), "phase_error_seconds": phase_error,
                     "sample_delay_seconds": now - at, "montage_seconds": position, "anchor_world_error_cm": anchor_error,
-                    "anchor_to_pie_palm_cm": palm_distance, "active_observed": bool(effect.is_active())})
+                    "anchor_to_pie_palm_cm": palm_distance, "forward_facing_dot": facing_dot,
+                    "active_observed": bool(effect.is_active())})
 
     def verified(self):
         for row in self.report["stations"].values():
             for contact in row["contacts"]:
-                good = [entry for entry in contact["pie_firings"] if entry["count"] > 1
-                        and abs(entry["phase_error_seconds"]) <= PHASE_SECONDS
-                        and entry["sample_delay_seconds"] <= 0.12 and entry["anchor_world_error_cm"] <= 0.5
-                        and entry["anchor_to_pie_palm_cm"] <= RUNTIME_PALM_CM and entry["active_observed"]]
-                if len(good) < 2:
+                launch, impact = map(verified_firings, contact["effects"])
+                if sum(abs(at - impact[count]) <= 0.01 for count, at in launch.items() if count in impact) < 2:
                     return False
         return True
 
@@ -252,28 +292,32 @@ class KnuckleBoxingReview:
 
         position = float(mesh.get_position())
         start = float(prop(self.representative, "last_cycle_start_time"))
-        cue_at = float(prop(self.representative, "last_cue_activation_times")[0])
+        launch_at, impact_at = map(float, prop(self.representative, "last_cue_activation_times"))
+        launch, impact = prop(self.representative, "phase_components")
+        require(launch and impact, "Both volume components must be present")
+        launch_age = now - launch_at
         expected_contact = row["contacts"][0]["montage_seconds"]
         clip_length = row["montage_length_seconds"]
         in_window = {"ready": 0.018 <= position < expected_contact * 0.75,
-                     "contact": -0.001 <= now - cue_at <= 0.025 and abs(position - expected_contact) < 0.085,
+                     "contact": -0.001 <= launch_age <= 0.025 and abs(position - expected_contact) < 0.085
+                     and launch.is_active() and impact.is_active(),
+                     "airborne": 0.06 <= launch_age <= 0.13 and launch.is_active(),
                      "recovery": 0.70 * clip_length < position < 0.86 * clip_length}[stage]
         if not in_window or not start:
             return False
-        effect = prop(self.representative, "phase_components")[0]
-        require(effect, "Punch impact component is missing")
         path = self.output / f"{stage}.png"
         require(self.controller.get_view_target() == self.camera, "Close-up camera lost view target")
         self.capture_task = unreal.AutomationLibrary.take_high_res_screenshot(WIDTH, HEIGHT, str(path), force_game_view=True)
         require(self.capture_task and self.capture_task.is_valid_task(), f"Could not request {stage} screenshot")
         self.report["screenshots"][stage] = {"file": path.name, "station": row["name"], "request_world_seconds": now,
-            "cycle_start_seconds": start, "requested_montage_seconds": position, "impact_fired_seconds": cue_at,
-            "component_active_during_capture": effect.is_active()}
+            "cycle_start_seconds": start, "requested_montage_seconds": position, "launch_fired_seconds": launch_at,
+            "impact_fired_seconds": impact_at, "launch_age_seconds": launch_age,
+            "launch_active_during_capture": launch.is_active(), "impact_active_during_capture": impact.is_active()}
         return False
 
     def tick(self, _delta):
         try:
-            require(time.monotonic() < self.deadline, "Timed out while checking boxing contact or capturing the three phases")
+            require(time.monotonic() < self.deadline, "Timed out while checking boxing volume or capturing the four poses")
             world = self.editor.get_game_world()
             if not self.world:
                 if world:
@@ -288,12 +332,17 @@ class KnuckleBoxingReview:
                 self.sample(now)
                 if self.verified():
                     self.report["numeric_completed_seconds"] = now
+                    for station in self.all_stations.values():
+                        if station != self.representative:
+                            station.set_actor_hidden_in_game(True)
+                            for attached in station.get_attached_actors():
+                                attached.set_actor_hidden_in_game(True)
                     origin = self.representative.get_actor_location()
-                    eye = origin + unreal.Vector(-415, -370, 165)
-                    aim = origin + unreal.Vector(-20, 0, 105)
+                    eye = origin + unreal.Vector(-260, -560, 180)
+                    aim = origin + unreal.Vector(-105, 0, 105)
                     rotation = unreal.MathLibrary.find_look_at_rotation(eye, aim)
                     self.camera.set_actor_location_and_rotation(eye, rotation, False, True)
-                    self.camera.get_component_by_class(unreal.CameraComponent).set_field_of_view(41)
+                    self.camera.get_component_by_class(unreal.CameraComponent).set_field_of_view(42)
         except Exception:
             self.finish(traceback.format_exc())
 
@@ -312,7 +361,7 @@ class KnuckleBoxingReview:
         if error:
             unreal.log_error(f"KNUCKLE_BOXING_REVIEW_FAILED report={receipt}\n{error}")
         else:
-            unreal.log(f"KNUCKLE_BOXING_REVIEW_PASSED stations=3 pulses=8 report={receipt}")
+            unreal.log(f"KNUCKLE_BOXING_REVIEW_PASSED stations=3 pulses=8 launch_cues=8 impact_cues=8 report={receipt}")
 
 
 def main():
@@ -320,7 +369,7 @@ def main():
     output_env = os.environ.get("ROGUE_KNUCKLE_BOXING_QA_DIR")
     require(output_env, "Set a fresh ROGUE_KNUCKLE_BOXING_QA_DIR")
     output = Path(output_env).resolve()
-    evidence_names = ("knuckle-boxing-review.json", "ready.png", "contact.png", "recovery.png")
+    evidence_names = ("knuckle-boxing-review.json", "ready.png", "contact.png", "airborne.png", "recovery.png")
     require(not any((output / filename).exists() for filename in evidence_names),
             f"Preserve previous boxing QA in {output}")
     output.mkdir(parents=True, exist_ok=True)

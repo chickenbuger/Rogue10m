@@ -1,0 +1,141 @@
+{
+  "source": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleBoxing_Impact",
+  "source_sha256": "eced795d4b23c40a44cd22da4288785f6ce67c92051c875f64c2a6633bbf37c1",
+  "material_sha256": "3078cd83c04063f37edd34f0ead02d163ae12d25ba452bb6b12d67a90bb12290",
+  "mesh_sha256": "af24cbe92262c89ae5ea55bb7509ec65ae1a845d2707f615555bdcff4ef46b02",
+  "mesh_triangles": 140,
+  "systems": {
+    "NS_KnuckleEnergy_Launch": {
+      "renderer": "/Script/Niagara.NiagaraMeshRendererProperties",
+      "facing": "Default",
+      "mesh": {
+        "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleEnergyWisp.SM_KnuckleEnergyWisp"
+      },
+      "mesh_scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "material": {
+        "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume"
+      },
+      "inputs": {
+        "Spawn Count": {
+          "value": 7
+        },
+        "Spawn Time": {
+          "value": 0
+        },
+        "Lifetime Min": {
+          "value": 0.18000000715255737
+        },
+        "Lifetime Max": {
+          "value": 0.27000001072883606
+        },
+        "Color": {
+          "r": 2,
+          "g": 0.8199999928474426,
+          "b": 0.23999999463558197,
+          "a": 0.8799999952316284
+        },
+        "Velocity Strength": {
+          "dynamicInputAsset": {
+            "refPath": "/Niagara/DynamicInputs/UniformRange/V2/RandomRangeFloat.RandomRangeFloat"
+          }
+        },
+        "Cone Angle": {
+          "value": 31
+        },
+        "Cone Axis": {
+          "x": 1,
+          "y": 0,
+          "z": 0.03999999910593033
+        },
+        "Cone Axis Coordinate Space": {
+          "enum": {
+            "refPath": "/Script/Niagara.ENiagaraCoordinateSpace"
+          },
+          "enumName": "ENiagaraCoordinateSpace::Local",
+          "displayName": "Local"
+        }
+      },
+      "velocity_random_input": {
+        "asset": "/Niagara/DynamicInputs/UniformRange/V2/RandomRangeFloat.RandomRangeFloat",
+        "cm_per_second": {
+          "Minimum": 235.0,
+          "Maximum": 650.0
+        }
+      },
+      "compile": "UpToDate",
+      "errors": 0,
+      "warnings": 0,
+      "sha256": "34648a212c16e8c4a9720281ef9c3fddee0d7e0c28874fe6cf98d68601bd558e"
+    },
+    "NS_KnuckleEnergy_Impact": {
+      "renderer": "/Script/Niagara.NiagaraMeshRendererProperties",
+      "facing": "Velocity",
+      "mesh": {
+        "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleEnergyWisp.SM_KnuckleEnergyWisp"
+      },
+      "mesh_scale": {
+        "x": 0.61,
+        "y": 0.61,
+        "z": 0.61
+      },
+      "material": {
+        "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.M_KnuckleEnergyVolume"
+      },
+      "inputs": {
+        "Spawn Count": {
+          "value": 10
+        },
+        "Spawn Time": {
+          "value": 0
+        },
+        "Lifetime Min": {
+          "value": 0.12999999523162842
+        },
+        "Lifetime Max": {
+          "value": 0.2199999988079071
+        },
+        "Color": {
+          "r": 2.3499999046325684,
+          "g": 1.1100000143051147,
+          "b": 0.4000000059604645,
+          "a": 0.7400000095367432
+        },
+        "Velocity Strength": {
+          "dynamicInputAsset": {
+            "refPath": "/Niagara/DynamicInputs/UniformRange/V2/RandomRangeFloat.RandomRangeFloat"
+          }
+        },
+        "Cone Angle": {
+          "value": 130
+        },
+        "Cone Axis": {
+          "x": -1,
+          "y": 0,
+          "z": 0.10999999940395355
+        },
+        "Cone Axis Coordinate Space": {
+          "enum": {
+            "refPath": "/Script/Niagara.ENiagaraCoordinateSpace"
+          },
+          "enumName": "ENiagaraCoordinateSpace::Local",
+          "displayName": "Local"
+        }
+      },
+      "velocity_random_input": {
+        "asset": "/Niagara/DynamicInputs/UniformRange/V2/RandomRangeFloat.RandomRangeFloat",
+        "cm_per_second": {
+          "Minimum": 160.0,
+          "Maximum": 405.0
+        }
+      },
+      "compile": "UpToDate",
+      "errors": 0,
+      "warnings": 0,
+      "sha256": "cf65275fecd0d05c3f209a87fc685bc2a7476dd903b189e7faa6f105d045c0f5"
+    }
+  }
+}

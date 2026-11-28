@@ -24,7 +24,7 @@ WEAPONS = {
     "Staff": ("Staff", "/Game/Weapons/Staff20261110/SM_BattleWizardStaff01"),
 }
 GROUP_PRIORITY = ("Knuckle", "Greatsword", "Common", "Unarmed", "Staff", "Bow")
-PHASE_NAMES = {"Cast": "시전", "Charge": "차징", "Impact": "타격", "Motion": "동작"}
+PHASE_NAMES = {"Cast": "시전", "Charge": "차징", "Launch": "방출", "Impact": "타격", "Motion": "동작"}
 REPORT = Path(unreal.Paths.project_saved_dir()) / "SkillReview" / "stations.json"
 BOXING_CONTACT_TAG = "Rogue10m.BoxingReviewContacts"
 
@@ -87,6 +87,7 @@ def attack_cues(row, data, animation_rate):
         montage = get(data, "attack_montage")
         boxing_tag = unreal.EditorAssetLibrary.get_metadata_tag(montage, BOXING_CONTACT_TAG) if montage else ""
         boxing_contacts = json.loads(boxing_tag) if boxing_tag else []
+        launch = get(data, "contact_launch_effect") if boxing_contacts else None
         if boxing_contacts and len(boxing_contacts) != len(times):
             raise RuntimeError(f"Contact sample count differs for {row['name']}")
         for index, delay in enumerate(times):
@@ -97,10 +98,19 @@ def attack_cues(row, data, animation_rate):
                 offset = unreal.Vector(*sample["offset_cm"])
             else:
                 offset = unreal.Vector(-140.0, 0.0, 82.0)
-            result.append(cue(impact, "Impact" if index == 0 else f"Impact{index + 1:02d}", delay,
+            suffix = "" if index == 0 else f"{index + 1:02d}"
+            # The review mannequin faces -X, while the volume Niagara systems face +X locally.
+            facing = unreal.Rotator(yaw=180.0)
+            if launch:
+                result.append(cue(launch, "Launch" + suffix, delay,
+                                  max(0.01, float(get(data, "contact_launch_effect_scale"))),
+                                  float(get(data, "contact_launch_effect_emission_duration")),
+                                  offset=offset, rotation=facing,
+                                  dilation=float(get(data, "attack_effect_time_dilation"))))
+            result.append(cue(impact, "Impact" + suffix, delay,
                               max(0.01, float(get(data, "impact_effect_scale"))),
                               float(get(data, "impact_effect_emission_duration")),
-                              offset=offset, rotation=unreal.Rotator(yaw=180.0),
+                              offset=offset, rotation=facing,
                               dilation=float(get(data, "attack_effect_time_dilation"))))
     return result, None if result else "no_active_niagara_binding"
 

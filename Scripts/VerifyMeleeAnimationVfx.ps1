@@ -5,6 +5,7 @@ param(
     [string]$EngineRoot = 'D:\Program Files\UE_5.8',
     [switch]$RequireAuthoredSword,
     [switch]$LogicOnly,
+    [switch]$KnuckleVolume,
     [switch]$CapstoneBrace,
     [switch]$CapstoneBraceRender,
     [ValidateSet('HumanMale','HumanFemale','DwarfMale','DwarfFemale','OrcMale','OrcFemale')][string]$SwordEquipAppearance,
@@ -27,6 +28,7 @@ if ($ExpectAuthoredKick -and -not $BreakingKick) { throw 'The authored kick gate
 if ($BreakingKick -and ($CapstoneBrace -or $SwordEquipAppearance -or $RequireAuthoredSword)) { throw 'Choose a single fixture mode.' }
 if ($ExpectAuthoredShoulder -and -not $ShoulderBash) { throw 'The authored shoulder gate requires the dedicated shoulder test.' }
 if ($ShoulderBash -and ($BreakingKick -or $CapstoneBrace -or $SwordEquipAppearance -or $RequireAuthoredSword)) { throw 'Choose a single fixture mode.' }
+if ($KnuckleVolume -and ($BreakingKick -or $ShoulderBash -or $CapstoneBrace -or $SwordEquipAppearance)) { throw 'The Knuckle volume audit extends the default melee fixture.' }
 $focusedKnuckle = $BreakingKick -or $ShoulderBash
 $softwareRender = $CapstoneBraceRender -or (($focusedKnuckle -or $SwordEquipAppearance) -and -not $LogicOnly)
 $projectRoot = (Resolve-Path -LiteralPath (Split-Path -Parent $PSScriptRoot)).Path
@@ -64,6 +66,7 @@ $argsList = @(
 if ($LogicOnly) { $argsList += @('-nullrhi', '-RogueMeleeVfxLogicOnly') }
 else { $argsList += '-d3d11' }
 if ($RequireAuthoredSword) { $argsList += '-RogueRequireAuthoredSword' }
+if ($KnuckleVolume) { $argsList += '-RogueKnuckleVolumeQA' }
 if ($CapstoneBrace) { $argsList += '-RogueCapstoneBraceQA' }
 if ($CapstoneBraceRender) { $argsList += '-RogueCapstoneBraceRender' }
 if ($softwareRender) { $argsList += @('-AllowSoftwareRendering', '-graphicsadapter=1') }
@@ -99,7 +102,7 @@ try {
     }
     $result = if ($ShoulderBash) { 'SHOULDER_BASH' } elseif ($BreakingKick) { 'BREAKING_KICK' } elseif ($CapstoneBraceRender) { 'CAPSTONE_BRACE_RENDER' } elseif ($CapstoneBrace) { 'CAPSTONE_BRACE' }
     elseif ($LogicOnly) { 'MELEE_VFX_LOGIC' } else { 'MELEE_VFX' }
-    $expectedCases = if ($focusedKnuckle) { 1 } elseif ($CapstoneBraceRender) { 2 } elseif ($CapstoneBrace) { 4 } else { 14 }
+    $expectedCases = if ($focusedKnuckle) { 1 } elseif ($CapstoneBraceRender) { 2 } elseif ($CapstoneBrace) { 4 } elseif ($KnuckleVolume) { 15 } else { 14 }
     $expected = if ($SwordEquipAppearance) { "RESULT=SWORD_EQUIP_POSE_PASSED appearance=$SwordEquipAppearance frames=88 failures=0" }
     else { "RESULT=${result}_PASSED completed=$expectedCases failures=0" }
     if ($process.ExitCode -ne 0 -or $logCheck -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch $expected -Quiet)) {
@@ -196,7 +199,7 @@ try {
     $captures = @(Import-Csv -LiteralPath (Join-Path $output 'captures.csv'))
     $requests = @($captures | Where-Object event -eq 'request')
     $processed = @($captures | Where-Object event -eq 'processed')
-    $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } else { 46 }
+    $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } elseif ($KnuckleVolume) { 53 } else { 46 }
     if ($requests.Count -ne $expectedCaptures -or $processed.Count -ne $expectedCaptures -or
         ($expectedCaptures -gt 0 -and @($requests.file | Select-Object -Unique).Count -ne $expectedCaptures)) {
         throw "Expected $expectedCaptures unique requested and processed screenshots."
@@ -204,6 +207,14 @@ try {
     foreach ($capture in $processed) {
         if ([long]$capture.bytes -lt 1024 -or (Get-Item -LiteralPath $capture.file).Length -ne [long]$capture.bytes) {
             throw "Invalid rendered capture: $($capture.file)"
+        }
+    }
+    if ($KnuckleVolume -and -not $LogicOnly) {
+        $flightSamples = @($processed | Where-Object phase -eq 'launch_in_flight')
+        foreach ($skill in @('DA_Attack_Knuckle_Primary01','DA_Attack_Knuckle_Primary02','DA_Attack_Knuckle_Primary03','DA_Attack_Knuckle_Primary02_Outside')) {
+            $sample = @($flightSamples | Where-Object skill -eq $skill)
+            if ($sample.Count -ne 1) { throw "Expected one mid-flight launch capture for $skill." }
+            Write-Output $sample[0].file
         }
     }
     if ($focusedKnuckle) {

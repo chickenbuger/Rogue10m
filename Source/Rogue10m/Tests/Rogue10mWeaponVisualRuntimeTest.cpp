@@ -74,6 +74,7 @@ public:
   World=W; FString Label=TEXT("Weapon3P");FParse::Value(FCommandLine::Get(),TEXT("RogueWeaponLabel="),Label);
   bMeleeVfxRun=FParse::Param(FCommandLine::Get(),TEXT("RogueMeleeVfxRun"));
   bMeleeVfxLogicOnly=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueMeleeVfxLogicOnly"));
+  bKnuckleVolumeAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleVolumeQA"));
   bBreakingKickAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueBreakingKickQA"));
   bBreakingKickAuthored=bBreakingKickAudit&&FParse::Param(FCommandLine::Get(),TEXT("RogueBreakingKickAuthored"));
   bShoulderBashAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueShoulderBashQA"));
@@ -195,6 +196,7 @@ public:
 private:
  void Check(bool B,const TCHAR* Reason){if(!B){++Failures;UE_LOG(LogRogue10m,Error,TEXT("WEAPON3P FAIL skill=%d frame=%d %s"),Index,Frame,*FString(Reason));}}
  static constexpr int32 TechniqueCount=4;
+ static constexpr int32 KnuckleVolumeMissIndex=14;
  static constexpr double GuardBreakDistances[]={85.,110.,140.};
  static constexpr double CrushingEdgeDistance=205.;
  static constexpr int32 GuardBreakCaseCount=UE_ARRAY_COUNT(GuardBreakDistances)+1;
@@ -208,9 +210,12 @@ private:
  bool IsMeleeMissCase() const
  {
   if(bSwordGuardBreakAudit){return Index==GuardBreakCaseCount-1;}
-  return bSwordTechniqueAudit?Index>=TechniqueCount:bMeleeVfxRun&&(Index==11||Index==13);
+  return bSwordTechniqueAudit?Index>=TechniqueCount:
+   bMeleeVfxRun&&(Index==11||Index==13||(bKnuckleVolumeAudit&&Index==KnuckleVolumeMissIndex));
  }
  bool IsMeleeMotionCase() const {return !bSwordTechniqueAudit&&bMeleeVfxRun&&(Index==0||Index==5||Index==10||Index==12);}
+ bool IsKnuckleVolumeCase() const {return bKnuckleVolumeAudit&&((Index>=5&&Index<=7)||Index==KnuckleVolumeMissIndex);}
+ bool CanCheckRenderedLaunches() const {return !bMeleeVfxLogicOnly&&FApp::CanEverRender();}
  void SendTechniqueKey(bool bPressed)
  {
   const FKey Key=CaseSlot==ERogue10mAttackInputSlot::ChargedSpecial?EKeys::RightMouseButton:EKeys::Q;
@@ -267,6 +272,7 @@ private:
   else if(Phase==TEXT("after_first_damage")||Phase==TEXT("contact_miss")){bFirstDamageCaptured=bCompleted;}
   else if(Phase==TEXT("overhead_load")){bCrushingLoadCaptured=bCompleted;}
   else if(Phase==TEXT("motion")){bMotionCaptured=bCompleted;}
+  else if(Phase==TEXT("launch_in_flight")){bLaunchFlightCaptured=bCompleted;}
   else if(Phase==TEXT("recovery")){bRecoveryCaptured=bCompleted;}
  }
  // Read-only, per-component evidence. Exact asset pointers distinguish cast from impact.
@@ -279,14 +285,39 @@ private:
  bool IsVfxCase() const {return !bMeleeVfxRun&&(Index==4||Index==7);}
  void BaselineVfx()
  {
-  if(!IsVfxCase()){return;}
+  if(bMeleeVfxRun){CaseContactLaunchStart=Character->GetCombatComponent()->GetContactLaunchEffectSpawnCount();}
+  if(!IsVfxCase()&&!(IsKnuckleVolumeCase()&&CanCheckRenderedLaunches())){return;}
   VfxExcluded.Reset();VfxObservations.Reset();FirstImpactComponent.Reset();bFirstImpactObserved=false;
   const auto* Skill=Skills[Index].Get();
   for(TObjectIterator<UNiagaraComponent> It;It;++It)
   {
-   if(IsValid(*It)&&It->GetWorld()==World.Get()&&(It->GetAsset()==Skill->CastEffect.Get()||It->GetAsset()==Skill->ImpactEffect.Get()))
+   if(IsValid(*It)&&It->GetWorld()==World.Get()&&(It->GetAsset()==Skill->CastEffect.Get()||
+    It->GetAsset()==Skill->ImpactEffect.Get()||It->GetAsset()==Skill->ContactLaunchEffect.Get()))
    {VfxExcluded.Add(TWeakObjectPtr<UNiagaraComponent>(*It));}
   }
+ }
+ TOptional<float> ObserveKnuckleLaunch(const URogue10mAttackSkillData& Skill)
+ {
+  TOptional<float> FlightAge;
+  for(TObjectIterator<UNiagaraComponent> It;It;++It)
+  {
+   auto* Component=*It;
+   if(!IsValid(Component)||Component->GetWorld()!=World.Get()||VfxExcluded.Contains(TWeakObjectPtr<UNiagaraComponent>(Component))){continue;}
+   const auto* Asset=Component->GetAsset();
+   if(Asset&&Asset==Skill.ImpactEffect.Get()){bSawKnuckleVolumeImpact=true;}
+   if(!Asset||Asset!=Skill.ContactLaunchEffect.Get()||!Component->IsRegistered()||!Component->IsActive()||Component->IsComplete()){continue;}
+   const auto Instance=Component->GetSystemInstanceController();
+   if(!Instance.IsValid()||!Instance->IsValid()){continue;}
+   const float Age=Instance->GetAge();
+   if(Age>=.045f&&Age<=.125f)
+   {
+    Check(Component->GetAttachParent()==nullptr,TEXT("knuckle_launch_must_be_detached_from_hand"));
+    Check(Component->GetComponentScale().Equals(FVector(Skill.ContactLaunchEffectScale),1.e-4),
+     TEXT("knuckle_launch_third_person_scale_differs_from_skill"));
+    FlightAge=Age;
+   }
+  }
+  return FlightAge;
  }
  // Returned weak reference is only valid for this frame's gate, never a latched readiness flag.
  TWeakObjectPtr<UNiagaraComponent> ObserveVfx(UNiagaraSystem* Asset,const TCHAR* Kind,const TCHAR* Event)
@@ -370,6 +401,17 @@ private:
    if(!Skill||!Skill->AttackMontage||!Tree.IsSkillGranted(Skill)){return false;}
    Skills.Add(Skill);
    Skills.Add(Skill);
+  }
+  if(bKnuckleVolumeAudit)
+  {
+   for(int32 ComboIndex=5;ComboIndex<=7;++ComboIndex)
+   {
+    const auto* Skill=Skills[ComboIndex].Get();
+    if(!Skill->bEnableAttackEffects||!Skill->ContactLaunchEffect||!Skill->ImpactEffect||
+     Skill->ContactLaunchEffect==Skill->ImpactEffect||Skill->CastEffect){return false;}
+   }
+   const TWeakObjectPtr<URogue10mAttackSkillData> Straight=Skills[6];
+   Skills.Add(Straight);
   }
   return true;
  }
@@ -617,7 +659,8 @@ private:
   }
   if(Failures){Finish();return;}
   TSet<UNiagaraSystem*> Effects;
-  for(const auto& Entry:Skills){const auto* Skill=Entry.Get();for(UNiagaraSystem* FX:{Skill->CastEffect.Get(),Skill->ChargeEffect.Get(),Skill->ImpactEffect.Get()}){if(FX){Effects.Add(FX);}}}
+  for(const auto& Entry:Skills){const auto* Skill=Entry.Get();for(UNiagaraSystem* FX:{Skill->CastEffect.Get(),
+   Skill->ChargeEffect.Get(),Skill->ImpactEffect.Get(),Skill->ContactLaunchEffect.Get()}){if(FX){Effects.Add(FX);}}}
   for(UNiagaraSystem* FX:Effects){FX->RequestCompile(false);FX->WaitForCompilationComplete(true,false);}
   if(bMeleeVfxRun)
   {
@@ -1463,6 +1506,7 @@ private:
   bReadyRequested=bReadyCaptured=bFirstDamageCaptured=bFirstDamageRequested=bAcceptanceRequested=bImpactResidualRequested=bRecoveryRequested=bRecoveryCaptured=false;RenderedHandMaxTravelCm=0;
   VfxExcluded.Reset();VfxObservations.Reset();FirstImpactComponent.Reset();bFirstImpactObserved=false;bVfxTimedOut=false;
   bSawMeleeTrail=bSawMeleeRange=bSawMeleeImpact=bMotionRequested=bMotionCaptured=false;
+  bLaunchFlightRequested=bLaunchFlightCaptured=bSawKnuckleVolumeImpact=false;
   bCrushingLoadRequested=bCrushingLoadCaptured=false;
   CasePresentationTier=FirstTrailMeshFrame=INDEX_NONE;
   TrailTrianglesThisFrame=0;
@@ -1510,7 +1554,7 @@ private:
    }
    CasePresentationTier=Tier;
    if(Index==0||Index==5){Check(Tier==0,TEXT("base_attack_should_use_first_vfx_tier"));}
-   if(Index>=10){Check(Tier==3,TEXT("capstone_should_use_highest_vfx_tier"));}
+   if(Index>=10&&Index<KnuckleVolumeMissIndex){Check(Tier==3,TEXT("capstone_should_use_highest_vfx_tier"));}
    bSawMeleeRange=true;
   }
   if(Impact.IsSet()&&!bSawMeleeImpact)
@@ -1541,8 +1585,25 @@ private:
   if(IsMeleeMotionCase()){Check(bMotionCaptured,TEXT("representative_visible_motion_capture_missing"));}
   Check(Vfx->GetActiveRangeCount()==0&&Vfx->GetActiveImpactCount()==0&&Vfx->GetTrailSampleCount()==0,
    TEXT("melee_vfx_did_not_expire_by_recovery"));
-  UE_LOG(LogRogue10m,Display,TEXT("MELEE_VFX CASE index=%d skill=%s miss=%d tier=%d damage_pulses=%d trail=%d range=%d impact=%d"),
-   Index,*Skills[Index]->GetName(),IsMeleeMissCase(),CasePresentationTier,PulseCount,bSawMeleeTrail,bSawMeleeRange,bSawMeleeImpact);
+  const auto* Skill=Skills[Index].Get();
+  const bool bLaunchChecked=CanCheckRenderedLaunches();
+  const uint32 Launches=Character->GetCombatComponent()->GetContactLaunchEffectSpawnCount()-CaseContactLaunchStart;
+  if(bLaunchChecked)
+  {
+   const int32 ExpectedLaunches=Skill->bEnableAttackEffects&&Skill->ContactLaunchEffect&&Skill->AttackShape!=ERogue10mAttackShape::Projectile
+    ? (Skill->HitMode==ERogue10mAttackHitMode::Single?1:FMath::Clamp(Skill->HitCount,1,64)):0;
+   Check(Launches==static_cast<uint32>(ExpectedLaunches),TEXT("contact_launch_spawn_count_differs_from_accepted_pulses"));
+   if(IsKnuckleVolumeCase())
+   {
+    const uint32 ExpectedKnuckleLaunches=Index==7?6u:1u;
+    Check(Launches==ExpectedKnuckleLaunches,TEXT("knuckle_volume_launch_expected_1_1_6_1"));
+    Check(bLaunchFlightCaptured,TEXT("knuckle_volume_launch_in_flight_capture_missing"));
+    Check(bSawKnuckleVolumeImpact!=IsMeleeMissCase(),TEXT("knuckle_volume_impact_niagara_missing_on_hit_or_present_on_miss"));
+   }
+  }
+  UE_LOG(LogRogue10m,Display,TEXT("MELEE_VFX CASE index=%d skill=%s miss=%d tier=%d damage_pulses=%d trail=%d range=%d impact=%d launch_spawns=%u launch_checked=%d"),
+   Index,*Skill->GetName(),IsMeleeMissCase(),CasePresentationTier,PulseCount,bSawMeleeTrail,bSawMeleeRange,bSawMeleeImpact,
+   Launches,bLaunchChecked);
  }
  void RecordBreakingKickPose(const USkeletalMeshComponent& Source,double Now,float MontageTime,double Damage,
    const UCapsuleComponent& Capsule,const FString& MontageSourcePath)
@@ -1854,10 +1915,18 @@ private:
   }
   PreviousHealth=Health;
   const bool bMeleeVfxReady=!bSwordTechniqueAudit&&bMeleeVfxRun&&Accepted>=0&&ObserveMeleeVfx(*Skill,Now,Drop);
+  const TOptional<float> LaunchFlightAge=IsKnuckleVolumeCase()&&CanCheckRenderedLaunches()&&Accepted>=0
+   ? ObserveKnuckleLaunch(*Skill):TOptional<float>();
   const bool bMeleeContact=bSwordTechniqueAudit||IsFocusedKnuckleCase()?Accepted>=0&&(PulseCount>0||IsMeleeMissCase()):bMeleeVfxReady;
   if((bMeleeVfxRun?bMeleeContact:PulseCount>0)&&!bFirstDamageRequested&&!bCapturePending)
   {
    bFirstDamageRequested=Capture(IsMeleeMissCase()?TEXT("contact_miss"):TEXT("after_first_damage"));
+  }
+  else if(LaunchFlightAge.IsSet()&&bFirstDamageCaptured&&!bLaunchFlightRequested&&!bCapturePending)
+  {
+   UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_VOLUME FLIGHT case=%d skill=%s frame=%d sim_age_s=%.6f"),
+    Index,*Skill->GetName(),Frame,LaunchFlightAge.GetValue());
+   bLaunchFlightRequested=Capture(TEXT("launch_in_flight"));
   }
   else if(bCrushingCapture&&Playing&&bFirstDamageCaptured&&!bCrushingLoadRequested&&!bCapturePending&&MontageTime>=.50)
   {
@@ -2015,9 +2084,9 @@ private:
   }
   for(const FString& Path:CapturePaths){Check(IFileManager::Get().FileSize(*Path)>0,TEXT("final_screenshot_file_missing_or_empty"));}
   const int32 ExpectedCases=bSwordTechniqueRender?1:bSwordGuardBreakAudit?GuardBreakCaseCount:
-   bSwordTechniqueAudit?TechniqueCount*2:bMeleeVfxRun?14:10;
+   bSwordTechniqueAudit?TechniqueCount*2:bMeleeVfxRun?(bKnuckleVolumeAudit?15:14):10;
   const int32 ExpectedCaptures=bMeleeVfxLogicOnly?0:(bSwordTechniqueRender?
-   (bEarthSplitterRender&&bEarthSplitterWall?6:(bCrushingCapture||bEarthSplitterRender)?5:4):bMeleeVfxRun?46:34);
+   (bEarthSplitterRender&&bEarthSplitterWall?6:(bCrushingCapture||bEarthSplitterRender)?5:4):bMeleeVfxRun?(bKnuckleVolumeAudit?53:46):34);
   if(bSwordTechniqueAudit)
   {
    Check(FFileHelper::SaveStringToFile(SwordTechniquePoses,*(Output/TEXT("technique-poses.csv"))),
@@ -2122,6 +2191,8 @@ private:
   BraceFirstReleaseSampled=false,BracePitchStarting=false;
  bool bCapstoneReleaseRender=false,bBraceReleaseHoldShot=false,bBraceReleaseMotionShot=false,bBraceReleaseRecoveryShot=false;
  bool bMeleeVfxRun=false,bMeleeVfxLogicOnly=false,bSawMeleeTrail=false,bSawMeleeRange=false,bSawMeleeImpact=false,bMotionRequested=false,bMotionCaptured=false;
+ bool bKnuckleVolumeAudit=false,bLaunchFlightRequested=false,bLaunchFlightCaptured=false,bSawKnuckleVolumeImpact=false;
+ uint32 CaseContactLaunchStart=0;
  int32 CasePresentationTier=INDEX_NONE,FirstTrailMeshFrame=INDEX_NONE,TrailTrianglesThisFrame=0;
  ERogue10mAttackInputSlot CaseSlot=ERogue10mAttackInputSlot::Primary;
  int32 Index=0,Frame=0,Failures=0,Uses=0,PulseCount=0,MontageSamples=0,CompletedCaptures=0;double CaseStartedAt=0,Pressed=0,Accepted=-1,Expected=0,PreviousHealth=0,OldDelta=1./60.,CaptureRequestedAt=0,RenderedHandMaxTravelCm=0;

@@ -3919,3 +3919,9 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - 연환권·붕권·백열난무를 기존 권투에서 가져온 왼잽, 오른손 스트레이트, 좌우 6연타로 바꿨다. 실제 공격과 SkillReview가 같은 몽타주와 짧은 명중 Niagara를 사용한다.
 - Development Editor 빌드와 저장본 재로드를 완료했다. SkillReview의 손 위치와 타격 8회, 720p 실제 전투 14개 케이스와 검증 이미지 46장을 확인했다.
 - 너클 기본 3연계의 작업과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-boxing.md) · [결과](../Feature/doc/2026-11-28_knuckle-boxing.md)
+
+### Sprint#36-1 — 너클의 입체 기운 방출과 명중 확산
+
+- 연환권·붕권·백열난무가 실제 타격 손에서 기운을 방출한다. 피해가 적용되면 대상의 충돌 표면에서 메시 입자가 퍼진다. SkillReview에서 같은 효과를 손 위치에 맞춰 재생한다.
+- Development Editor 빌드, 두 Niagara 시스템 검사, SkillReview의 타격 8회와 효과 16개, 실제 3인칭 전투 15개 케이스와 이미지 53장을 확인했다.
+- 구현과 검증을 마쳤다. [설계](../Feature/architect/2026-11-28_knuckle-volume.md) · [결과](../Feature/doc/2026-11-28_knuckle-volume.md)

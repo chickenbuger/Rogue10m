@@ -207,6 +207,10 @@ public:
 	TOptional<float> GetGreatSwordCapstoneHoldSeconds() const;
 	TOptional<float> GetGreatSwordEarthSplitterHoldSeconds() const;
 
+#if !UE_BUILD_SHIPPING
+	uint32 GetContactLaunchEffectSpawnCount() const { return ContactLaunchEffectSpawnCount; }
+#endif
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
@@ -278,12 +282,17 @@ private:
 	void StartChargeEffect(const URogue10mAttackSkillData& SkillData);
 	void StopChargeEffect();
 	void SpawnCastEffect(const URogue10mAttackSkillData& SkillData) const;
+	void SpawnContactLaunchEffect(const URogue10mAttackSkillData& SkillData, const FVector& Forward, int32 PulseIndex);
 	void SpawnImpactEffect(const URogue10mAttackSkillData& SkillData, const AActor& TargetActor, bool bBrawlerPresentation,
 		const Rogue10m::MeleeVfx::FImpactPoint* MeleeImpact) const;
 	void ConfigureTransientEffect(
 		UNiagaraComponent* EffectComponent, float UniformScale,
 		float EmissionDuration, float TimeDilation) const;
 	USkeletalMeshComponent* GetEffectAttachMesh(bool& bOutFirstPerson) const;
+
+#if !UE_BUILD_SHIPPING
+	uint32 ContactLaunchEffectSpawnCount = 0;
+#endif
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Rogue10m|Combat|Skill Data", meta=(AllowPrivateAccess="true"))
 	TObjectPtr<URogue10mAttackSkillData> PrimaryAttackSkill;

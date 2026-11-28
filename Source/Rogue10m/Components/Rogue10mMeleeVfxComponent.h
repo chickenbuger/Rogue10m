@@ -22,11 +22,11 @@ public:
 
 	void BeginTrail(uint32 ExecutionId, UAnimInstance* AnimInstance, UAnimMontage* Montage, int32 MontageInstanceId,
 		USkeletalMeshComponent* BodyMesh, UStaticMeshComponent* BladeMesh, FName PrimarySocket, FName SecondarySocket,
-		int32 Tier, bool bSword, float SecondsToFirstContact);
+		int32 Tier, bool bSword, float SecondsToFirstContact, bool bReducedOverlay);
 	/** Stop sampling the execution (or all executions when ID is zero), retaining the short fade. */
 	void EndTrail(uint32 ExecutionId);
 	void ShowRange(const TArray<FVector>& WorldPolyline, int32 Tier, bool bSword);
-	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword);
+	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
 
 #if !UE_BUILD_SHIPPING
 	int32 GetActiveImpactCount() const;
@@ -72,6 +72,7 @@ private:
 		int32 Tier = 0;
 		bool bSword = false;
 		bool bTracking = true;
+		bool bReducedOverlay = false;
 	};
 
 	struct FRangeCue
@@ -89,6 +90,7 @@ private:
 		double Time = 0.0;
 		int32 Tier = 0;
 		bool bSword = false;
+		bool bReducedOverlay = false;
 	};
 
 	bool EnsureMesh();

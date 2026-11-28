@@ -1,0 +1,1018 @@
+{
+  "passed": true,
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "input": "programmatic Play in Editor and staged camera",
+  "contacts": 8,
+  "effects": 16,
+  "max_phase_error_seconds": 0.02873762875735618,
+  "min_forward_facing_dot": 0.9999999999999996,
+  "max_anchor_to_live_palm_cm": 17.020935956636023,
+  "max_anchor_to_source_palm_cm": 4.761611551650622,
+  "screenshots": {
+    "ready": {
+      "file": "ready.png",
+      "station": "붕권",
+      "request_world_seconds": 9.70020380616188,
+      "cycle_start_seconds": 9.676002502441406,
+      "requested_montage_seconds": 0.03388126194477081,
+      "launch_fired_seconds": 6.7778425216674805,
+      "impact_fired_seconds": 6.7778425216674805,
+      "launch_age_seconds": 2.9223612844944,
+      "launch_active_during_capture": false,
+      "impact_active_during_capture": false,
+      "complete_world_seconds": 9.871866703033447
+    },
+    "contact": {
+      "file": "contact.png",
+      "station": "붕권",
+      "request_world_seconds": 12.847495008260012,
+      "cycle_start_seconds": 12.732775688171387,
+      "requested_montage_seconds": 0.16060659289360046,
+      "launch_fired_seconds": 12.847495079040527,
+      "impact_fired_seconds": 12.847495079040527,
+      "launch_age_seconds": -7.078051567077637e-08,
+      "launch_active_during_capture": true,
+      "impact_active_during_capture": true,
+      "complete_world_seconds": 12.892474308609962
+    },
+    "airborne": {
+      "file": "airborne.png",
+      "station": "붕권",
+      "request_world_seconds": 15.98807942122221,
+      "cycle_start_seconds": 15.78703784942627,
+      "requested_montage_seconds": 0.2814582586288452,
+      "launch_fired_seconds": 15.919319152832031,
+      "impact_fired_seconds": 15.919319152832031,
+      "launch_age_seconds": 0.06876026839017868,
+      "launch_active_during_capture": true,
+      "impact_active_during_capture": true,
+      "complete_world_seconds": 16.03801241889596
+    },
+    "recovery": {
+      "file": "recovery.png",
+      "station": "붕권",
+      "request_world_seconds": 19.336061604321003,
+      "cycle_start_seconds": 18.829151153564453,
+      "requested_montage_seconds": 0.7096735835075378,
+      "launch_fired_seconds": 18.945220947265625,
+      "impact_fired_seconds": 18.945220947265625,
+      "launch_age_seconds": 0.39084065705537796,
+      "launch_active_during_capture": false,
+      "impact_active_during_capture": false,
+      "complete_world_seconds": 19.388371005654335
+    }
+  },
+  "stations": [
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "name": "연환권",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Jab.AM_KnuckleBoxing_Jab",
+      "launch": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+      "impact": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+      "index": 1,
+      "contacts": [
+        {
+          "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Jab.A_KnuckleBoxing_Jab",
+          "sequence_seconds": 0.15000000596046448,
+          "forward_reach_cm": 55.75404478212641,
+          "palm_source_component_cm": [
+            32.03969104016704,
+            75.67137393144549,
+            120.00483909271419
+          ],
+          "palm_station_local_cm": [
+            -75.67137393144549,
+            32.03969104016706,
+            120.00483909271419
+          ],
+          "hand": "hand_l",
+          "montage_seconds": 0.15000000596046448,
+          "cue_delay_seconds": 0.11194030016720437,
+          "effects": [
+            {
+              "phase": "Launch",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+              "scale": 0.7799999713897705,
+              "emission_duration_seconds": 0.2800000011920929,
+              "anchor_station_local_cm": [
+                -71.10717938820274,
+                31.88762711237277,
+                121.35314368208009
+              ],
+              "anchor_to_source_palm_cm": 4.76160902767208,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 0.6039376258850098,
+                  "phase_error_seconds": 0.018874132930634988,
+                  "sample_delay_seconds": -1.862645149230957e-08,
+                  "montage_seconds": 0.1752912998199463,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.100492609087935,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 3.6189403533935547,
+                  "phase_error_seconds": 0.02873762875735618,
+                  "sample_delay_seconds": 5.21540641784668e-08,
+                  "montage_seconds": 0.18850867450237274,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 9.967967142834999,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 6.672667026519775,
+                  "phase_error_seconds": 0.020666683017610085,
+                  "sample_delay_seconds": -1.862645149230957e-08,
+                  "montage_seconds": 0.17769326269626617,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.45348205205182,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            },
+            {
+              "phase": "Impact",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+              "scale": 0.6499999761581421,
+              "emission_duration_seconds": 0.23000000417232513,
+              "anchor_station_local_cm": [
+                -71.10717938820274,
+                31.88762711237277,
+                121.35314368208009
+              ],
+              "anchor_to_source_palm_cm": 4.76160902767208,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 0.6039376258850098,
+                  "phase_error_seconds": 0.018874132930634988,
+                  "sample_delay_seconds": -1.862645149230957e-08,
+                  "montage_seconds": 0.1752912998199463,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.100492609087935,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 3.6189403533935547,
+                  "phase_error_seconds": 0.02873762875735618,
+                  "sample_delay_seconds": 5.21540641784668e-08,
+                  "montage_seconds": 0.18850867450237274,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 9.967967142834999,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 6.672667026519775,
+                  "phase_error_seconds": 0.020666683017610085,
+                  "sample_delay_seconds": -1.862645149230957e-08,
+                  "montage_seconds": 0.17769326269626617,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.45348205205182,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effective_rate": 1.340000033378601,
+      "montage_length_seconds": 1.0
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+      "name": "붕권",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_BodyStraight.AM_KnuckleBoxing_BodyStraight",
+      "launch": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+      "impact": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+      "index": 2,
+      "contacts": [
+        {
+          "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_BodyStraight.A_KnuckleBoxing_BodyStraight",
+          "sequence_seconds": 0.1599999964237213,
+          "forward_reach_cm": 58.01902401819183,
+          "palm_source_component_cm": [
+            -22.384393026237852,
+            78.2128158142806,
+            115.9792871916691
+          ],
+          "palm_station_local_cm": [
+            -78.21281581428063,
+            -22.384393026237845,
+            115.9792871916691
+          ],
+          "hand": "hand_r",
+          "montage_seconds": 0.1599999964237213,
+          "cue_delay_seconds": 0.11428571367750362,
+          "effects": [
+            {
+              "phase": "Launch",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+              "scale": 1.0,
+              "emission_duration_seconds": 0.2800000011920929,
+              "anchor_station_local_cm": [
+                -73.71651759847111,
+                -23.344412941347993,
+                117.21807073419825
+              ],
+              "anchor_to_source_palm_cm": 4.761609029324123,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 0.6904398202896118,
+                  "phase_error_seconds": 0.022986823077104535,
+                  "sample_delay_seconds": -1.4901161193847656e-08,
+                  "montage_seconds": 0.19218149781227112,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 10.257238415398527,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 3.704211950302124,
+                  "phase_error_seconds": 0.005943292136095013,
+                  "sample_delay_seconds": -4.470348358154297e-08,
+                  "montage_seconds": 0.1683204472064972,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 6.077027474484378,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 6.7778425216674805,
+                  "phase_error_seconds": 0.017216914648912396,
+                  "sample_delay_seconds": -1.1548399925231934e-07,
+                  "montage_seconds": 0.18410322070121765,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.761859019422207,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            },
+            {
+              "phase": "Impact",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+              "scale": 0.8500000238418579,
+              "emission_duration_seconds": 0.23000000417232513,
+              "anchor_station_local_cm": [
+                -73.71651759847111,
+                -23.344412941347993,
+                117.21807073419825
+              ],
+              "anchor_to_source_palm_cm": 4.761609029324123,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 0.6904398202896118,
+                  "phase_error_seconds": 0.022986823077104535,
+                  "sample_delay_seconds": -1.4901161193847656e-08,
+                  "montage_seconds": 0.19218149781227112,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 10.257238415398527,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 3.704211950302124,
+                  "phase_error_seconds": 0.005943292136095013,
+                  "sample_delay_seconds": -4.470348358154297e-08,
+                  "montage_seconds": 0.1683204472064972,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 6.077027474484378,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 6.7778425216674805,
+                  "phase_error_seconds": 0.017216914648912396,
+                  "sample_delay_seconds": -1.1548399925231934e-07,
+                  "montage_seconds": 0.18410322070121765,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.761859019422207,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effective_rate": 1.399999976158142,
+      "montage_length_seconds": 1.0
+    },
+    {
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "name": "백열난무",
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.AM_KnuckleBoxing_Flurry",
+      "launch": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+      "impact": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+      "index": 3,
+      "contacts": [
+        {
+          "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry",
+          "sequence_seconds": 0.1800000071525574,
+          "forward_reach_cm": 55.76412756036061,
+          "palm_source_component_cm": [
+            31.892315362910765,
+            75.64464322422504,
+            119.98597430722809
+          ],
+          "palm_station_local_cm": [
+            -75.64464322422504,
+            31.89231536291078,
+            119.98597430722809
+          ],
+          "hand": "hand_l",
+          "montage_seconds": 0.1800000071525574,
+          "cue_delay_seconds": 0.1451612949743479,
+          "effects": [
+            {
+              "phase": "Launch",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+              "scale": 0.7200000286102295,
+              "emission_duration_seconds": 0.2800000011920929,
+              "anchor_station_local_cm": [
+                -71.074651410706,
+                31.775178315137428,
+                121.31803155003288
+              ],
+              "anchor_to_source_palm_cm": 4.76160926176233,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 0.8154063820838928,
+                  "phase_error_seconds": 0.026683962307909176,
+                  "sample_delay_seconds": 2.60770320892334e-08,
+                  "montage_seconds": 0.21308818459510803,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 20.6997316078319,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 3.8210525512695312,
+                  "phase_error_seconds": 0.0004490375146657677,
+                  "sample_delay_seconds": -4.470348358154297e-08,
+                  "montage_seconds": 0.1805567741394043,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 4.899347375625649,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 6.87457799911499,
+                  "phase_error_seconds": 0.0040148257837087364,
+                  "sample_delay_seconds": -9.313225746154785e-08,
+                  "montage_seconds": 0.18497850000858307,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 6.152332798840205,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            },
+            {
+              "phase": "Impact",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+              "scale": 0.6000000238418579,
+              "emission_duration_seconds": 0.23000000417232513,
+              "anchor_station_local_cm": [
+                -71.074651410706,
+                31.775178315137428,
+                121.31803155003288
+              ],
+              "anchor_to_source_palm_cm": 4.76160926176233,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 0.8154063820838928,
+                  "phase_error_seconds": 0.026683962307909176,
+                  "sample_delay_seconds": 2.60770320892334e-08,
+                  "montage_seconds": 0.21308818459510803,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 20.6997316078319,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 3.8210525512695312,
+                  "phase_error_seconds": 0.0004490375146657677,
+                  "sample_delay_seconds": -4.470348358154297e-08,
+                  "montage_seconds": 0.1805567741394043,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 4.899347375625649,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 6.87457799911499,
+                  "phase_error_seconds": 0.0040148257837087364,
+                  "sample_delay_seconds": -9.313225746154785e-08,
+                  "montage_seconds": 0.18497850000858307,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 6.152332798840205,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry",
+          "sequence_seconds": 0.3226000108361245,
+          "forward_reach_cm": 58.0394872038749,
+          "palm_source_component_cm": [
+            -22.146222645339193,
+            78.33642434367583,
+            115.63660771159553
+          ],
+          "palm_station_local_cm": [
+            -78.33642434367584,
+            -22.14622264533918,
+            115.63660771159553
+          ],
+          "hand": "hand_r",
+          "montage_seconds": 0.3226000108361245,
+          "cue_delay_seconds": 0.2601612970605105,
+          "effects": [
+            {
+              "phase": "Launch",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+              "scale": 0.7200000286102295,
+              "emission_duration_seconds": 0.2800000011920929,
+              "anchor_station_local_cm": [
+                -73.84777259117519,
+                -23.091508367327112,
+                116.91379413376835
+              ],
+              "anchor_to_source_palm_cm": 4.761592675608035,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 0.9213865995407104,
+                  "phase_error_seconds": 0.017664177678564208,
+                  "sample_delay_seconds": 7.450580596923828e-09,
+                  "montage_seconds": 0.34450364112854004,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 12.335908332527884,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 3.9611213207244873,
+                  "phase_error_seconds": 0.025517804883459227,
+                  "sample_delay_seconds": 8.568167686462402e-08,
+                  "montage_seconds": 0.354242205619812,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 17.020935956636023,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.000480651855469,
+                  "phase_error_seconds": 0.014917476438024657,
+                  "sample_delay_seconds": 5.587935447692871e-08,
+                  "montage_seconds": 0.34109798073768616,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 11.008342210039844,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            },
+            {
+              "phase": "Impact",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+              "scale": 0.6000000238418579,
+              "emission_duration_seconds": 0.23000000417232513,
+              "anchor_station_local_cm": [
+                -73.84777259117519,
+                -23.091508367327112,
+                116.91379413376835
+              ],
+              "anchor_to_source_palm_cm": 4.761592675608035,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 0.9213865995407104,
+                  "phase_error_seconds": 0.017664177678564208,
+                  "sample_delay_seconds": 7.450580596923828e-09,
+                  "montage_seconds": 0.34450364112854004,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 12.335908332527884,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 3.9611213207244873,
+                  "phase_error_seconds": 0.025517804883459227,
+                  "sample_delay_seconds": 8.568167686462402e-08,
+                  "montage_seconds": 0.354242205619812,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 17.020935956636023,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.000480651855469,
+                  "phase_error_seconds": 0.014917476438024657,
+                  "sample_delay_seconds": 5.587935447692871e-08,
+                  "montage_seconds": 0.34109798073768616,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 11.008342210039844,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry",
+          "sequence_seconds": 0.46520001451969156,
+          "forward_reach_cm": 55.765592327982866,
+          "palm_source_component_cm": [
+            31.93728675157916,
+            75.67080042421117,
+            119.89716789336799
+          ],
+          "palm_station_local_cm": [
+            -75.67080042421117,
+            31.93728675157918,
+            119.89716789336799
+          ],
+          "hand": "hand_l",
+          "montage_seconds": 0.46520001451969156,
+          "cue_delay_seconds": 0.37516129914667307,
+          "effects": [
+            {
+              "phase": "Launch",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+              "scale": 0.7200000286102295,
+              "emission_duration_seconds": 0.2800000011920929,
+              "anchor_station_local_cm": [
+                -71.10581708959933,
+                31.80292080426902,
+                121.24468923694914
+              ],
+              "anchor_to_source_palm_cm": 4.761611158472216,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 1.0277901887893677,
+                  "phase_error_seconds": 0.009067764841058867,
+                  "sample_delay_seconds": 1.862645149230957e-08,
+                  "montage_seconds": 0.4764441251754761,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.576646241388689,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 4.063196659088135,
+                  "phase_error_seconds": 0.012593141160944121,
+                  "sample_delay_seconds": -1.5273690223693848e-07,
+                  "montage_seconds": 0.4808153510093689,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 10.679146692009555,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.114149570465088,
+                  "phase_error_seconds": 0.01358639296148123,
+                  "sample_delay_seconds": 2.3469328880310059e-07,
+                  "montage_seconds": 0.4820476472377777,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 11.275163120557442,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            },
+            {
+              "phase": "Impact",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+              "scale": 0.6000000238418579,
+              "emission_duration_seconds": 0.23000000417232513,
+              "anchor_station_local_cm": [
+                -71.10581708959933,
+                31.80292080426902,
+                121.24468923694914
+              ],
+              "anchor_to_source_palm_cm": 4.761611158472216,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 1.0277901887893677,
+                  "phase_error_seconds": 0.009067764841058867,
+                  "sample_delay_seconds": 1.862645149230957e-08,
+                  "montage_seconds": 0.4764441251754761,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.576646241388689,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 4.063196659088135,
+                  "phase_error_seconds": 0.012593141160944121,
+                  "sample_delay_seconds": -1.5273690223693848e-07,
+                  "montage_seconds": 0.4808153510093689,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 10.679146692009555,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.114149570465088,
+                  "phase_error_seconds": 0.01358639296148123,
+                  "sample_delay_seconds": 2.3469328880310059e-07,
+                  "montage_seconds": 0.4820476472377777,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 11.275163120557442,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry",
+          "sequence_seconds": 0.6078000182032586,
+          "forward_reach_cm": 58.05806021979427,
+          "palm_source_component_cm": [
+            -22.232140369321776,
+            78.36847993951564,
+            115.71590713799658
+          ],
+          "palm_station_local_cm": [
+            -78.36847993951565,
+            -22.23214036932177,
+            115.71590713799658
+          ],
+          "hand": "hand_r",
+          "montage_seconds": 0.6078000182032586,
+          "cue_delay_seconds": 0.49016130123283563,
+          "effects": [
+            {
+              "phase": "Launch",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+              "scale": 0.7200000286102295,
+              "emission_duration_seconds": 0.2800000011920929,
+              "anchor_station_local_cm": [
+                -73.87787783978601,
+                -23.162644835230225,
+                116.99708921698046
+              ],
+              "anchor_to_source_palm_cm": 4.761593567145488,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 1.142928123474121,
+                  "phase_error_seconds": 0.009205697439649718,
+                  "sample_delay_seconds": -1.862645149230957e-08,
+                  "montage_seconds": 0.6192150712013245,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.401098294851698,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 4.176888465881348,
+                  "phase_error_seconds": 0.011284945867994445,
+                  "sample_delay_seconds": -5.960464477539063e-08,
+                  "montage_seconds": 0.6217933297157288,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 9.392167811523041,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.222900390625,
+                  "phase_error_seconds": 0.007337211035230773,
+                  "sample_delay_seconds": 1.1548399925231934e-07,
+                  "montage_seconds": 0.6168984770774841,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 7.532851152020268,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            },
+            {
+              "phase": "Impact",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+              "scale": 0.6000000238418579,
+              "emission_duration_seconds": 0.23000000417232513,
+              "anchor_station_local_cm": [
+                -73.87787783978601,
+                -23.162644835230225,
+                116.99708921698046
+              ],
+              "anchor_to_source_palm_cm": 4.761593567145488,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 1.142928123474121,
+                  "phase_error_seconds": 0.009205697439649718,
+                  "sample_delay_seconds": -1.862645149230957e-08,
+                  "montage_seconds": 0.6192150712013245,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 8.401098294851698,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 4.176888465881348,
+                  "phase_error_seconds": 0.011284945867994445,
+                  "sample_delay_seconds": -5.960464477539063e-08,
+                  "montage_seconds": 0.6217933297157288,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 9.392167811523041,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.222900390625,
+                  "phase_error_seconds": 0.007337211035230773,
+                  "sample_delay_seconds": 1.1548399925231934e-07,
+                  "montage_seconds": 0.6168984770774841,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 7.532851152020268,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry",
+          "sequence_seconds": 0.7504000218868256,
+          "forward_reach_cm": 55.76354009072485,
+          "palm_source_component_cm": [
+            31.97068007463122,
+            75.67819642342783,
+            119.96447398234082
+          ],
+          "palm_station_local_cm": [
+            -75.67819642342783,
+            31.970680074631233,
+            119.96447398234082
+          ],
+          "hand": "hand_l",
+          "montage_seconds": 0.7504000218868256,
+          "cue_delay_seconds": 0.6051613033189982,
+          "effects": [
+            {
+              "phase": "Launch",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+              "scale": 0.7200000286102295,
+              "emission_duration_seconds": 0.2800000011920929,
+              "anchor_station_local_cm": [
+                -71.11258589452225,
+                31.830282528900668,
+                121.30925411169729
+              ],
+              "anchor_to_source_palm_cm": 4.761611551650622,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 1.2546848058700562,
+                  "phase_error_seconds": 0.00596237774942221,
+                  "sample_delay_seconds": 0.0,
+                  "montage_seconds": 0.7577933073043823,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 6.968679271416174,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 4.285400867462158,
+                  "phase_error_seconds": 0.0047973453626424245,
+                  "sample_delay_seconds": 1.3783574104309082e-07,
+                  "montage_seconds": 0.7563490271568298,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 6.489981845104942,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.347555637359619,
+                  "phase_error_seconds": 0.016992455683687346,
+                  "sample_delay_seconds": -2.9802322387695312e-08,
+                  "montage_seconds": 0.7714707255363464,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 13.505172300677133,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            },
+            {
+              "phase": "Impact",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+              "scale": 0.6000000238418579,
+              "emission_duration_seconds": 0.23000000417232513,
+              "anchor_station_local_cm": [
+                -71.11258589452225,
+                31.830282528900668,
+                121.30925411169729
+              ],
+              "anchor_to_source_palm_cm": 4.761611551650622,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 1.2546848058700562,
+                  "phase_error_seconds": 0.00596237774942221,
+                  "sample_delay_seconds": 0.0,
+                  "montage_seconds": 0.7577933073043823,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 6.968679271416174,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 4.285400867462158,
+                  "phase_error_seconds": 0.0047973453626424245,
+                  "sample_delay_seconds": 1.3783574104309082e-07,
+                  "montage_seconds": 0.7563490271568298,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 6.489981845104942,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.347555637359619,
+                  "phase_error_seconds": 0.016992455683687346,
+                  "sample_delay_seconds": -2.9802322387695312e-08,
+                  "montage_seconds": 0.7714707255363464,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 13.505172300677133,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.A_KnuckleBoxing_Flurry",
+          "sequence_seconds": 0.8930000255703927,
+          "forward_reach_cm": 58.05171978748431,
+          "palm_source_component_cm": [
+            -22.20677859105095,
+            78.35412209713851,
+            115.76522370261856
+          ],
+          "palm_station_local_cm": [
+            -78.35412209713853,
+            -22.206778591050934,
+            115.76522370261856
+          ],
+          "hand": "hand_r",
+          "montage_seconds": 0.8930000255703927,
+          "cue_delay_seconds": 0.7201613054051608,
+          "effects": [
+            {
+              "phase": "Launch",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+              "scale": 0.7200000286102295,
+              "emission_duration_seconds": 0.2800000011920929,
+              "anchor_station_local_cm": [
+                -73.86209387490666,
+                -23.14777718136107,
+                117.033678783789
+              ],
+              "anchor_to_source_palm_cm": 4.761593660660301,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 1.3818820714950562,
+                  "phase_error_seconds": 0.018159641288259643,
+                  "sample_delay_seconds": 3.3527612686157227e-08,
+                  "montage_seconds": 0.9155179262161255,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 11.247801862153473,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 4.415572643280029,
+                  "phase_error_seconds": 0.01996911909435095,
+                  "sample_delay_seconds": -3.725290298461914e-08,
+                  "montage_seconds": 0.9177618026733398,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 11.944458294808745,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.449489593505859,
+                  "phase_error_seconds": 0.003926409743765014,
+                  "sample_delay_seconds": 1.1175870895385742e-07,
+                  "montage_seconds": 0.8978689908981323,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 5.85355676174616,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            },
+            {
+              "phase": "Impact",
+              "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+              "scale": 0.6000000238418579,
+              "emission_duration_seconds": 0.23000000417232513,
+              "anchor_station_local_cm": [
+                -73.86209387490666,
+                -23.14777718136107,
+                117.033678783789
+              ],
+              "anchor_to_source_palm_cm": 4.761593660660301,
+              "pie_firings": [
+                {
+                  "count": 1,
+                  "cue_at_seconds": 1.3818820714950562,
+                  "phase_error_seconds": 0.018159641288259643,
+                  "sample_delay_seconds": 3.3527612686157227e-08,
+                  "montage_seconds": 0.9155179262161255,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 11.247801862153473,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 2,
+                  "cue_at_seconds": 4.415572643280029,
+                  "phase_error_seconds": 0.01996911909435095,
+                  "sample_delay_seconds": -3.725290298461914e-08,
+                  "montage_seconds": 0.9177618026733398,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 11.944458294808745,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                },
+                {
+                  "count": 3,
+                  "cue_at_seconds": 7.449489593505859,
+                  "phase_error_seconds": 0.003926409743765014,
+                  "sample_delay_seconds": 1.1175870895385742e-07,
+                  "montage_seconds": 0.8978689908981323,
+                  "anchor_world_error_cm": 0.0,
+                  "anchor_to_pie_palm_cm": 5.85355676174616,
+                  "forward_facing_dot": 0.9999999999999996,
+                  "active_observed": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effective_rate": 1.2400000095367432,
+      "montage_length_seconds": 1.6666666269302368
+    }
+  ]
+}

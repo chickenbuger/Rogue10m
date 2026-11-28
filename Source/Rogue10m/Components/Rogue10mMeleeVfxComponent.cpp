@@ -172,7 +172,7 @@ bool URogue10mMeleeVfxComponent::EnsureMesh()
 
 void URogue10mMeleeVfxComponent::BeginTrail(uint32 ExecutionId, UAnimInstance* AnimInstance, UAnimMontage* Montage,
 	int32 MontageInstanceId, USkeletalMeshComponent* BodyMesh, UStaticMeshComponent* BladeMesh,
-	FName PrimarySocket, FName SecondarySocket, int32 Tier, bool bSword, float SecondsToFirstContact)
+	FName PrimarySocket, FName SecondarySocket, int32 Tier, bool bSword, float SecondsToFirstContact, bool bReducedOverlay)
 {
 	if (!AnimInstance || !Montage || MontageInstanceId == INDEX_NONE || !BodyMesh
 		|| (bSword ? !BladeMesh : !BodyMesh->DoesSocketExist(PrimarySocket)) || !EnsureMesh())
@@ -195,6 +195,7 @@ void URogue10mMeleeVfxComponent::BeginTrail(uint32 ExecutionId, UAnimInstance* A
 	Trail.SecondarySocket = SecondarySocket;
 	Trail.Tier = FMath::Clamp(Tier, 0, 3);
 	Trail.bSword = bSword;
+	Trail.bReducedOverlay = bReducedOverlay;
 	const float Windup = FMath::IsFinite(SecondsToFirstContact) ? SecondsToFirstContact : 0.0f;
 	Trail.CaptureAfter = GetWorld()->GetTimeSeconds() + FMath::Max(0.f, Windup - (bSword ? 0.145f : 0.105f));
 	SetComponentTickEnabled(true);
@@ -226,7 +227,8 @@ void URogue10mMeleeVfxComponent::ShowRange(const TArray<FVector>& WorldPolyline,
 	SetComponentTickEnabled(true);
 }
 
-void URogue10mMeleeVfxComponent::ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword)
+void URogue10mMeleeVfxComponent::ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal,
+	int32 Tier, bool bSword, bool bReducedOverlay)
 {
 	if (WorldPoint.ContainsNaN() || SurfaceNormal.ContainsNaN() || !EnsureMesh())
 	{
@@ -236,7 +238,8 @@ void URogue10mMeleeVfxComponent::ShowImpact(const FVector& WorldPoint, const FVe
 	{
 		Impacts.RemoveAt(0, EAllowShrinking::No);
 	}
-	Impacts.Add({WorldPoint, SurfaceNormal.GetSafeNormal(), GetWorld()->GetTimeSeconds(), FMath::Clamp(Tier, 0, 3), bSword});
+	Impacts.Add({WorldPoint, SurfaceNormal.GetSafeNormal(), GetWorld()->GetTimeSeconds(),
+		FMath::Clamp(Tier, 0, 3), bSword, bReducedOverlay});
 	SetComponentTickEnabled(true);
 }
 
@@ -384,20 +387,23 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 
 			const FVector Center = (A.Base + B.Base) * 0.5;
 			const FVector Side = FVector::CrossProduct(B.Base - A.Base, CameraPoint - Center).GetSafeNormal();
-			TrailGeometry.Streak(A.Base, B.Base, Side * (4.5 + 1.5 * Trail.Tier),
-				Color, 0.70f * FadeA, 0.70f * FadeB);
+			const double Width = (4.5 + 1.5 * Trail.Tier) * (Trail.bReducedOverlay ? 0.65 : 1.0);
+			const float OpacityScale = Trail.bReducedOverlay ? 0.35f : 1.0f;
+			TrailGeometry.Streak(A.Base, B.Base, Side * Width,
+				Color, 0.70f * OpacityScale * FadeA, 0.70f * OpacityScale * FadeB);
 			if (Trail.Tier >= 1)
 			{
 				const FLinearColor WarmCore = FMath::Lerp(Color, FLinearColor::White, 0.40f);
-				TrailGeometry.Streak(A.Base, B.Base, Side * 1.7, WarmCore, 0.28f * FadeA, 0.28f * FadeB);
+				TrailGeometry.Streak(A.Base, B.Base, Side * 1.7, WarmCore,
+					0.28f * OpacityScale * FadeA, 0.28f * OpacityScale * FadeB);
 			}
-			if (Trail.Tier >= 2)
+			if (!Trail.bReducedOverlay && Trail.Tier >= 2)
 			{
 				const FVector Accent = Side * (7.0 + Trail.Tier);
 				TrailGeometry.Streak(A.Base + Accent, B.Base + Accent, Side * 1.7, Color,
 					0.37f * FadeA, 0.37f * FadeB);
 			}
-			if (Trail.Tier >= 3)
+			if (!Trail.bReducedOverlay && Trail.Tier >= 3)
 			{
 				const FVector Accent = Side * -8.0;
 				TrailGeometry.Streak(A.Base + Accent, B.Base + Accent, Side * 1.2, Color,
@@ -489,7 +495,7 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 	for (const FImpactCue& Impact : Impacts)
 	{
 		const double Age = Now - Impact.Time;
-		const float Alpha = Fade(Age, ImpactDuration(Impact.Tier));
+		const float Alpha = Fade(Age, ImpactDuration(Impact.Tier)) * (Impact.bReducedOverlay ? 0.35f : 1.0f);
 		const FLinearColor Color = Tint(Impact.bSword);
 		const FVector Point = Impact.Point + Impact.Normal * 1.5;
 		const FVector View = (CameraPoint - Point).GetSafeNormal(UE_SMALL_NUMBER, FVector::ForwardVector);
@@ -504,7 +510,7 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 			ImpactGeometry.Streak(Point, Point + Axis * CoreExtent, Side, FLinearColor::White, Core, 0.0f);
 		}
 
-		const int32 SparkCount = 4 + Impact.Tier * 2;
+		const int32 SparkCount = Impact.bReducedOverlay ? 4 : 4 + Impact.Tier * 2;
 		for (int32 Index = 0; Index < SparkCount; ++Index)
 		{
 			const double Angle = 0.42 + Index * 2.399963;
