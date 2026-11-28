@@ -24,6 +24,7 @@ complete_png = DIRECTION["complete_png"]
 POSE_BONES, VIEW_BONES = DIRECTION["POSE_BONES"], DIRECTION["VIEW_BONES"]
 SKILLS = tuple(f"DA_Attack_Knuckle_Primary{index:02d}" for index in (1, 2, 3))
 EXPECTED_HITS = (1, 1, 6)
+FLURRY_FINISHER_IMPACT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact"
 PHASE_TOLERANCE = .085
 FIXED_FRAME = 1.0 / 60.0
 PULSE_HOLD = .16
@@ -85,6 +86,30 @@ def configured_launches(data, effects, beat, impacts):
         require(str(prop(cue, "phase")) == phase and prop(cue, "system") == system
                 and abs(float(prop(cue, "delay")) - impact_delay) < .002,
                 f"Wrong launch binding or timing in {SKILLS[beat]} pulse {pulse}")
+        rows.append({"cue_index": index, "phase": phase, "asset": asset_path(system)})
+    return rows
+
+
+def configured_impacts(data, effects, beat):
+    _, base_path = ENERGY["target_effect_paths"](beat)
+    base = prop(data, "impact_effect")
+    require(base and asset_path(base).split(".", 1)[0] == base_path,
+            f"Wrong ordinary impact asset in {SKILLS[beat]}")
+    finisher = prop(data, "final_impact_effect")
+    if beat == 2 and (finisher or os.environ.get("ROGUE_KNUCKLE_FINISHER_IMPACT_QA") == "1"):
+        require(finisher and asset_path(finisher).split(".", 1)[0] == FLURRY_FINISHER_IMPACT,
+                "Flurry is missing its dedicated final impact")
+    elif beat != 2:
+        require(not finisher, f"Unexpected finisher impact override in {SKILLS[beat]}")
+
+    impacts = [(index, cue) for index, cue in enumerate(effects) if str(prop(cue, "phase")).startswith("Impact")]
+    require(len(impacts) == EXPECTED_HITS[beat], f"Wrong original impact count in {SKILLS[beat]}")
+    rows = []
+    for pulse, (index, cue) in enumerate(impacts, start=1):
+        phase = "Impact" if pulse == 1 else f"Impact{pulse:02d}"
+        require(str(prop(cue, "phase")) == phase and prop(cue, "system") == base,
+                f"Wrong saved impact binding in {SKILLS[beat]} pulse {pulse}")
+        system = finisher if finisher and pulse == len(impacts) else base
         rows.append({"cue_index": index, "phase": phase, "asset": asset_path(system)})
     return rows
 
@@ -168,6 +193,7 @@ class ComboReview:
             impacts = [float(prop(effect, "delay")) for effect in effects if str(prop(effect, "phase")).startswith("Impact")]
             require(len(impacts) == EXPECTED_HITS[index], f"Wrong original impact schedule in {SKILLS[index]}")
             launches = configured_launches(data, effects, index, impacts)
+            impact_systems = configured_impacts(data, effects, index)
             lead = max(0.0, *(-float(prop(effect, "delay")) for effect in effects if prop(effect, "system")))
             if index == 0:
                 lead += gather_seconds
@@ -184,6 +210,7 @@ class ComboReview:
                          "opening_gather_sampled_keys": gather_keys if index == 0 else None,
                          "impact_delays_seconds": [lead + delay for delay in impacts],
                          "launches": launches,
+                         "impacts": impact_systems,
                          "range_delays_seconds": [lead + delay for delay in range_delays(source, data, montage, EXPECTED_HITS[index])],
                          "range_size_cm": [reach, 2.0 * half_width],
                          "step_cm": float(prop(data, "grounded_combo_step_distance")),
@@ -194,8 +221,8 @@ class ComboReview:
                 "Each authored camera cut must change framing")
         return rows
 
-    def runtime_launch(self, beat, pulse, reaction_time):
-        planned = self.shots[beat]["launches"][pulse - 1]
+    def runtime_cue(self, beat, pulse, reaction_time, cue_type):
+        planned = self.shots[beat][cue_type][pulse - 1]
         index = planned["cue_index"]
         components = prop(self.combo, "phase_components")
         counts = prop(self.combo, "cue_activation_counts")
@@ -553,7 +580,8 @@ class ComboReview:
                     f"{SKILLS[beat]} impact {pulse} moved relative to the original attack: {motion_error:.4f}s")
             row["reactions"].append({"world_seconds": stamp, "asset": clip, "phase_error_seconds": error,
                                      "motion_relative_error_seconds": motion_error,
-                                     "launch": self.runtime_launch(beat, pulse, stamp)})
+                                     "launch": self.runtime_cue(beat, pulse, stamp, "launches"),
+                                     "impact": self.runtime_cue(beat, pulse, stamp, "impacts")})
         if changes[1]:
             stamp = float(prop(self.combo, "last_range_pulse_time"))
             pulse = len(row["range_pulses"])
@@ -701,7 +729,13 @@ class ComboReview:
             self.pending["attacker_pose"] = self.flurry_pose(attacker, size)
         if label in ("flurry-contact", "flurry-release"):
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
-            self.pending["launch"] = self.runtime_launch(beat, EXPECTED_HITS[beat], stamp)
+            self.pending["launch"] = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "launches")
+        if label in ("flurry-release-onset", "flurry-contact", "flurry-release", "flurry-ground"):
+            stamp = float(prop(self.combo, "last_defender_reaction_time"))
+            impact = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "impacts")
+            if label in ("flurry-release-onset", "flurry-contact"):
+                require(impact["active_observed"], f"The final impact was inactive at {label}")
+            self.pending["impact"] = impact
         if label in ("flurry-release", "flurry-ground", "flurry-scorch"):
             self.pending["ground_geometry"] = self.flurry_ground_geometry(label)
         if label == "flurry-held":

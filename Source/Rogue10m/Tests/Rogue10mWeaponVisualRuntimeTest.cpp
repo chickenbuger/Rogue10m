@@ -84,6 +84,7 @@ public:
   bKnuckleJabDischargeAudit=bKnuckleComboStepAudit&&!bMeleeVfxLogicOnly&&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleJabDischargeQA"));
   bKnuckleFinisherReleaseAudit=bKnuckleComboStepAudit&&!bMeleeVfxLogicOnly
    &&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleFinisherReleaseQA"));
+  bKnuckleFinisherImpactAudit=bKnuckleFinisherReleaseAudit&&FParse::Param(FCommandLine::Get(),TEXT("RogueKnuckleFinisherImpactQA"));
   bBreakingKickAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueBreakingKickQA"));
   bBreakingKickAuthored=bBreakingKickAudit&&FParse::Param(FCommandLine::Get(),TEXT("RogueBreakingKickAuthored"));
   bShoulderBashAudit=bMeleeVfxRun&&FParse::Param(FCommandLine::Get(),TEXT("RogueShoulderBashQA"));
@@ -359,7 +360,7 @@ private:
   {
    if(IsValid(*It)&&It->GetWorld()==World.Get()&&(It->GetAsset()==Skill->CastEffect.Get()||
     It->GetAsset()==Skill->ImpactEffect.Get()||It->GetAsset()==Skill->ContactLaunchEffect.Get()
-    ||It->GetAsset()==Skill->FinalContactLaunchEffect.Get()))
+    ||It->GetAsset()==Skill->FinalContactLaunchEffect.Get()||It->GetAsset()==Skill->FinalImpactEffect.Get()))
    {VfxExcluded.Add(TWeakObjectPtr<UNiagaraComponent>(*It));}
   }
  }
@@ -367,13 +368,35 @@ private:
  {
   TOptional<float> FlightAge;
   const auto* Finisher=IsKnuckleFlurryCase()?Skill.FinalContactLaunchEffect.Get():nullptr;
+  const auto* FinalImpact=bKnuckleFinisherImpactAudit&&IsKnuckleFlurryCase()?Skill.FinalImpactEffect.Get():nullptr;
+  FinisherImpactAgeThisFrame=-1.f;
   if(IsKnuckleJabDischargeCase()){JabDischargeFlightComponent.Reset();}
   for(TObjectIterator<UNiagaraComponent> It;It;++It)
   {
    auto* Component=*It;
    if(!IsValid(Component)||Component->GetWorld()!=World.Get()||VfxExcluded.Contains(TWeakObjectPtr<UNiagaraComponent>(Component))){continue;}
    const auto* Asset=Component->GetAsset();
-   if(Asset&&Asset==Skill.ImpactEffect.Get()){bSawKnuckleVolumeImpact=true;}
+   if(Asset&&Asset==Skill.ImpactEffect.Get())
+   {
+    bSawKnuckleVolumeImpact=true;
+    if(FinalImpact){FlurryBaseImpacts.Add(TWeakObjectPtr<UNiagaraComponent>(Component));}
+   }
+   if(FinalImpact&&Asset==FinalImpact)
+   {
+    const TWeakObjectPtr<UNiagaraComponent> Impact(Component);
+    if(!FlurryFinalImpacts.Contains(Impact))
+    {
+     FlurryFinalImpacts.Add(Impact);
+     Check(!IsKnuckleFinisherReleaseMiss()&&PulseCount==Skill.HitCount&&Component->GetAttachParent()==nullptr,
+      TEXT("knuckle_flurry_final_impact_requires_confirmed_terminal_damage"));
+    }
+    const auto Instance=Component->GetSystemInstanceController();
+    if(Component->IsRegistered()&&Component->IsVisible()&&Component->IsActive()&&!Component->IsComplete()
+     &&Instance.IsValid()&&Instance->IsValid())
+    {
+     FinisherImpactAgeThisFrame=Instance->GetAge();
+    }
+   }
    const bool bFinisher=Finisher&&Asset==Finisher;
    if(!Asset||(Asset!=Skill.ContactLaunchEffect.Get()&&!bFinisher)
     ||!Component->IsRegistered()||!Component->IsActive()||Component->IsComplete()){continue;}
@@ -1697,7 +1720,9 @@ private:
   bFinisherFlightRequested=bFinisherFlightCaptured=false;
   bFinisherOrbitPeakRequested=bFinisherOrbitPeakCaptured=bFinisherOrbitClearedInFlight=false;
   FinisherCaptureAge=-1.f;FinisherOrbitCaptureAge=-1.;FinisherOrbitCaptureTriangles=0;
+  FinisherImpactCaptureAge=-1.f;
   FlurryLaunches.Reset();
+  FlurryBaseImpacts.Reset();FlurryFinalImpacts.Reset();
   FlurryBaseLaunches=FlurryFinalLaunches=0;
   bSawKnuckleGroundWake=bSawKnuckleHandGather=false;
   KnuckleCamera=FKnuckleCameraObservation{};
@@ -1705,6 +1730,12 @@ private:
   CasePresentationTier=FirstTrailMeshFrame=INDEX_NONE;
   TrailTrianglesThisFrame=0;
   if(IsVfxCase()){Check(Skill->CastEffect&&Skill->ImpactEffect&&Skill->CastEffect!=Skill->ImpactEffect,TEXT("vfx_distinct_cast_and_impact_assets_required"));}
+  if(bKnuckleFinisherImpactAudit&&IsKnuckleFlurryCase())
+  {
+   constexpr TCHAR FinalImpactPath[]=TEXT("/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.NS_KnuckleEnergy_FlurryFinisherImpact");
+   Check(Skill->FinalImpactEffect&&Skill->FinalImpactEffect!=Skill->ImpactEffect&&GetPathNameSafe(Skill->FinalImpactEffect.Get())==FinalImpactPath,
+    TEXT("knuckle_flurry_dedicated_final_impact_required"));
+  }
   Uses=Character->GetPlayerState<ARogue10mPlayerState>()->GetSkillUseCount(Skills[Index]->GetFName());PreviousHealth=Target->GetRogueAttributeSet()->GetHealth();
  }
  bool KnuckleStepOverlapsTarget(const URogue10mAttackSkillData& Skill,const FTransform& View) const
@@ -2188,6 +2219,16 @@ private:
        TEXT("damage_pulses=%d impact=%d ground_wake=%d age=%.6f asset=%s"),
        Index,IsKnuckleFinisherReleaseMiss(),FlurryBaseLaunches,FlurryFinalLaunches,PulseCount,
        bSawKnuckleVolumeImpact,bSawKnuckleGroundWake,FinisherCaptureAge,*GetPathNameSafe(Skill->FinalContactLaunchEffect.Get()));
+      if(bKnuckleFinisherImpactAudit)
+      {
+       const bool bMiss=IsKnuckleFinisherReleaseMiss();
+       Check(FlurryBaseImpacts.Num()==(bMiss?0:5)&&FlurryFinalImpacts.Num()==(bMiss?0:1),
+        TEXT("knuckle_flurry_expected_five_ordinary_impacts_and_one_confirmed_final_impact"));
+       Check(bMiss?FinisherImpactCaptureAge<0.f:FMath::IsFinite(FinisherImpactCaptureAge)&&FinisherImpactCaptureAge>0.f,
+        TEXT("knuckle_flurry_final_impact_must_be_active_in_hit_capture_and_absent_on_miss"));
+       UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_IMPACT case=%d miss=%d base_impacts=%d final_impacts=%d capture_age=%.6f asset=%s"),
+        Index,bMiss,FlurryBaseImpacts.Num(),FlurryFinalImpacts.Num(),FinisherImpactCaptureAge,*GetPathNameSafe(Skill->FinalImpactEffect.Get()));
+      }
      }
     }
    }
@@ -2573,7 +2614,11 @@ private:
    bFinisherOrbitClearedInFlight=FinisherOrbitTrianglesThisFrame==0;
    bFinisherFlightRequested=Capture(IsKnuckleFinisherReleaseMiss()
     ?TEXT("launch_finisher_miss_in_flight"):TEXT("launch_finisher_in_flight"));
-   if(bFinisherFlightRequested){FinisherCaptureAge=FinisherFlightAge.GetValue();}
+   if(bFinisherFlightRequested)
+   {
+    FinisherCaptureAge=FinisherFlightAge.GetValue();
+    FinisherImpactCaptureAge=FinisherImpactAgeThisFrame;
+   }
   }
   else if(bCrushingCapture&&Playing&&bFirstDamageCaptured&&!bCrushingLoadRequested&&!bCapturePending&&MontageTime>=.50)
   {
@@ -2865,13 +2910,16 @@ private:
  bool bKnuckleComboStepAudit=false,bKnuckleStepMovedBeforeHit=false;
  bool bKnuckleJabDischargeAudit=false;
  bool bKnuckleFinisherReleaseAudit=false,bFinisherFlightRequested=false,bFinisherFlightCaptured=false;
+ bool bKnuckleFinisherImpactAudit=false;
  bool bFinisherOrbitPeakRequested=false,bFinisherOrbitPeakCaptured=false,bFinisherOrbitClearedInFlight=false;
  bool bFinisherOrbitVisibleThisFrame=false,bFinisherOrbitNoncollidingThisFrame=false;
  int32 FinisherOrbitTrianglesThisFrame=0,FinisherOrbitCaptureTriangles=0;
  double FinisherOrbitCaptureAge=-1.;
  TSet<TWeakObjectPtr<UNiagaraComponent>> FlurryLaunches;
+ TSet<TWeakObjectPtr<UNiagaraComponent>> FlurryBaseImpacts,FlurryFinalImpacts;
  int32 FlurryBaseLaunches=0,FlurryFinalLaunches=0;
  float FinisherCaptureAge=-1.f;
+ float FinisherImpactAgeThisFrame=-1.f,FinisherImpactCaptureAge=-1.f;
  TWeakObjectPtr<UNiagaraComponent> JabDischargeFlightComponent;
  float JabDischargeCaptureAges[2]={-1.f,-1.f};
  FString JabDischargeRows;

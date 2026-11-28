@@ -16,6 +16,7 @@ VFX_ROOT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle"
 LAUNCH = f"{VFX_ROOT}/NS_KnuckleEnergy_Launch"
 IMPACT = f"{VFX_ROOT}/NS_KnuckleEnergy_Impact"
 FLURRY_FINISHER_LAUNCH = f"{VFX_ROOT}/NS_KnuckleEnergy_FlurryFinisherLaunch"
+FLURRY_FINISHER_IMPACT = f"{VFX_ROOT}/NS_KnuckleEnergy_FlurryFinisherImpact"
 PRIMARY_EFFECT_PATHS = (
     (f"{VFX_ROOT}/NS_KnuckleEnergy_JabLaunch", f"{VFX_ROOT}/NS_KnuckleEnergy_JabImpact"),
     (f"{VFX_ROOT}/NS_KnuckleEnergy_CrossLaunch", f"{VFX_ROOT}/NS_KnuckleEnergy_CrossImpact"),
@@ -75,6 +76,42 @@ def ensure_flurry_finisher_variant():
     effect = ensure_variant(LAUNCH, FLURRY_FINISHER_LAUNCH)
     unreal.log(f"KNUCKLE_FLURRY_FINISHER_VARIANT_READY asset={path(effect)}")
     return effect
+
+
+def ensure_flurry_finisher_impact():
+    return ensure_variant(PRIMARY_EFFECT_PATHS[1][1], FLURRY_FINISHER_IMPACT)
+
+
+def apply_flurry_finisher_impact():
+    """Bind the final impact on the attack data used by both the game and review."""
+    _, _, skills, _, names, actors = BOXING["load_review_scope"]()
+    skill = skills[2]
+    actor = actors[names[2]]
+    launch, impact = load_skill_effects(2)
+    preflight(skill, 2, launch, impact)
+    final_launch = REVIEW["asset"](FLURRY_FINISHER_LAUNCH, unreal.NiagaraSystem)
+    final_impact = REVIEW["asset"](FLURRY_FINISHER_IMPACT, unreal.NiagaraSystem)
+    if (get(actor, "range_attack_data") != skill or get(skill, "impact_effect") != impact
+            or get(skill, "final_contact_launch_effect") != final_launch
+            or unreal.EditorAssetLibrary.get_metadata_tag(final_impact, CLONE_SOURCE_TAG) != PRIMARY_EFFECT_PATHS[1][1]):
+        raise RuntimeError("Unexpected Flurry or Niagara source binding")
+    impacts = [cue for cue in get(actor, "phase_cues") if str(get(cue, "phase")) == "Impact06"]
+    if len(impacts) != 1 or get(impacts[0], "system") != impact:
+        raise RuntimeError("Expected the saved base Impact06 cue on the Flurry station")
+
+    assets = unreal.EditorAssetLibrary
+    setting = "final_impact_effect"
+    prior = get(skill, setting)
+    if prior not in (None, final_impact):
+        raise RuntimeError(f"Existing final impact belongs to another effect: {path(prior)}")
+    if prior != final_impact:
+        if any(package.get_name() == path(skill).split(".", 1)[0]
+               for package in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()):
+            raise RuntimeError(f"Save or reopen {path(skill)} before binding the final impact")
+        skill.set_editor_property(setting, final_impact)
+        if get(skill, setting) != final_impact or not assets.save_loaded_asset(skill, only_if_is_dirty=False):
+            raise RuntimeError(f"Could not save the final impact on {path(skill)}")
+    unreal.log(f"KNUCKLE_FLURRY_FINISHER_IMPACT_APPLIED skill={path(skill)} system={path(final_impact)}")
 
 
 def equivalent(current, expected):

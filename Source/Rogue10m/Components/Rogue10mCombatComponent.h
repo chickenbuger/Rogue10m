@@ -290,8 +290,8 @@ private:
 	void SpawnCastEffect(const URogue10mAttackSkillData& SkillData) const;
 	void SpawnContactLaunchEffect(const URogue10mAttackSkillData& SkillData, const FVector& Forward, int32 PulseIndex,
 		int32 PulseCount);
-	void SpawnImpactEffect(const URogue10mAttackSkillData& SkillData, const AActor& TargetActor, bool bBrawlerPresentation,
-		const Rogue10m::MeleeVfx::FImpactPoint* MeleeImpact) const;
+	void SpawnImpactEffect(const URogue10mAttackSkillData& SkillData, UNiagaraSystem* ImpactSystem,
+		const AActor& TargetActor, bool bBrawlerPresentation, const Rogue10m::MeleeVfx::FImpactPoint* MeleeImpact) const;
 	void ConfigureTransientEffect(
 		UNiagaraComponent* EffectComponent, float UniformScale,
 		float EmissionDuration, float TimeDilation) const;

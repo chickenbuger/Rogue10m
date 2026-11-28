@@ -4123,3 +4123,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 깊이 테스트 재질을 쓰는 입체 원호를 마지막 태세에 추가했다. 실전과 리뷰에서 같은 축기 효과와 종료 경로를 사용한다.
 - **검증** UE 5.8 Editor 빌드, SkillReview 15장과 중단 후 정리, StartHub 18건·67장 및 지오메트리 3건을 통과했다. 같은 피해 시각과 165×88cm 판정을 확인했다.
 - **상태** 리뷰와 실전 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-charge-orbit.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-charge-orbit.md)
+
+### Sprint#66-1 — 백열난무 마지막 명중의 백금 섬광과 지면 연무
+
+- **목표** 마지막 실제 명중에서 섬광이 먼저 터지고 낮은 먼지가 뒤따르도록 한다.
+- **변경** 기존 붕권 명중에서 파생한 Niagara와 섬광 메시를 백열난무 마지막 명중에 연결했다. 리뷰의 마지막 타격은 같은 공격 데이터에서 효과를 읽는다.
+- **검증** UE 5.8 Editor 빌드, SkillReview 15장, StartHub 18건·67장과 전투 지오메트리 3건을 통과했다. 명중 5+1, 빗나감 0, 기존 여섯 피해 시각과 165×88cm를 확인했다.
+- **상태** 에셋 저장, 신규 편집 세션 재로딩, 리뷰와 3인칭 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-impact-burst.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-impact-burst.md)

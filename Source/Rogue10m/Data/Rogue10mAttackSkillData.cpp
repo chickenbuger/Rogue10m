@@ -23,6 +23,15 @@ UNiagaraSystem* URogue10mAttackSkillData::ResolveContactLaunchEffect(int32 Pulse
 	return ContactLaunchEffect.Get();
 }
 
+UNiagaraSystem* URogue10mAttackSkillData::ResolveImpactEffect(int32 PulseIndex, int32 PulseCount) const
+{
+	if (ImpactEffect && FinalImpactEffect && PulseCount > 1 && PulseIndex == PulseCount)
+	{
+		return FinalImpactEffect.Get();
+	}
+	return ImpactEffect.Get();
+}
+
 float URogue10mAttackSkillData::RollDamage(const URogue10mAttributeSet* SourceAttributes, bool& bOutCritical) const
 {
 	const float CharacterMinRatio = SourceAttributes ? SourceAttributes->GetMinDamageRatio() : 0.9f;

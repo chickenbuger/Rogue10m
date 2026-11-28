@@ -9,6 +9,7 @@ param(
     [switch]$KnuckleComboStep,
     [switch]$KnuckleJabDischarge,
     [switch]$KnuckleFinisherRelease,
+    [switch]$KnuckleFinisherImpact,
     [switch]$CapstoneBrace,
     [switch]$CapstoneBraceRender,
     [ValidateSet('HumanMale','HumanFemale','DwarfMale','DwarfFemale','OrcMale','OrcFemale')][string]$SwordEquipAppearance,
@@ -21,6 +22,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($KnuckleFinisherImpact) { $KnuckleFinisherRelease = $true }
 if ($KnuckleJabDischarge -and $LogicOnly) { throw 'Jab discharge verification requires rendered flight captures.' }
 if ($KnuckleFinisherRelease -and $LogicOnly) { throw 'Finisher release verification requires rendered flight captures.' }
 if ($KnuckleJabDischarge -or $KnuckleFinisherRelease) { $KnuckleComboStep = $true }
@@ -78,6 +80,7 @@ if ($KnuckleVolume) { $argsList += '-RogueKnuckleVolumeQA' }
 if ($KnuckleComboStep) { $argsList += '-RogueKnuckleComboStepQA' }
 if ($KnuckleJabDischarge) { $argsList += '-RogueKnuckleJabDischargeQA' }
 if ($KnuckleFinisherRelease) { $argsList += '-RogueKnuckleFinisherReleaseQA' }
+if ($KnuckleFinisherImpact) { $argsList += '-RogueKnuckleFinisherImpactQA' }
 if ($CapstoneBrace) { $argsList += '-RogueCapstoneBraceQA' }
 if ($CapstoneBraceRender) { $argsList += '-RogueCapstoneBraceRender' }
 if ($softwareRender) { $argsList += @('-AllowSoftwareRendering', '-graphicsadapter=1') }
@@ -288,6 +291,18 @@ try {
             }
             Write-Output $orbitLine[0].Line
             Write-Output $orbitCapture[0].file
+            if ($KnuckleFinisherImpact) {
+                $baseImpactCount = if ($check.Miss) { 0 } else { 5 }
+                $impactMarker = "KNUCKLE_FINISHER_IMPACT case=$($check.Case) miss=$($check.Miss) base_impacts=$baseImpactCount final_impacts=$($check.Impact) "
+                $impactLine = @(Select-String -LiteralPath $log -SimpleMatch $impactMarker)
+                if ($impactLine.Count -ne 1 -or
+                    $impactLine[0].Line -notmatch 'capture_age=(?<impactAge>-?\d+\.\d+) asset=\S*NS_KnuckleEnergy_FlurryFinisherImpact\b' -or
+                    ($check.Miss -and [double]$Matches.impactAge -ge 0) -or
+                    (-not $check.Miss -and [double]$Matches.impactAge -le 0)) {
+                    throw "Missing dedicated Flurry impact evidence for case $($check.Case)."
+                }
+                Write-Output $impactLine[0].Line
+            }
         }
     }
     if ($focusedKnuckle) {

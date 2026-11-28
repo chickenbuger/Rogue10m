@@ -2275,7 +2275,8 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 			}
 		}
 	}
-	SpawnImpactEffect(SkillData, TargetActor, bBrawlerPresentation, MeleeImpact.IsSet() ? &MeleeImpact.GetValue() : nullptr);
+	SpawnImpactEffect(SkillData, SkillData.ResolveImpactEffect(PulseIndex, AllowedHits), TargetActor,
+		bBrawlerPresentation, MeleeImpact.IsSet() ? &MeleeImpact.GetValue() : nullptr);
 	if (bBrawlerPresentation)
 	{
 		const float Strength = SkillData.InputSlot == ERogue10mAttackInputSlot::ChargedSpecial ? 1.0f
@@ -2496,10 +2497,11 @@ void URogue10mCombatComponent::SpawnContactLaunchEffect(const URogue10mAttackSki
 }
 
 void URogue10mCombatComponent::SpawnImpactEffect(
-	const URogue10mAttackSkillData& SkillData, const AActor& TargetActor, bool bBrawlerPresentation,
+	const URogue10mAttackSkillData& SkillData, UNiagaraSystem* ImpactSystem,
+	const AActor& TargetActor, bool bBrawlerPresentation,
 	const Rogue10m::MeleeVfx::FImpactPoint* MeleeImpact) const
 {
-	if (!SkillData.bEnableAttackEffects || !SkillData.ImpactEffect)
+	if (!SkillData.bEnableAttackEffects || !ImpactSystem)
 	{
 		return;
 	}
@@ -2540,7 +2542,7 @@ void URogue10mCombatComponent::SpawnImpactEffect(
 			SkillData.ThirdPersonImpactEffectSurfaceOffset);
 	}
 	UNiagaraComponent* SpawnedEffect = UNiagaraFunctionLibrary::SpawnSystemAtLocation(
-		this, SkillData.ImpactEffect, EffectLocation, EffectRotation,
+		this, ImpactSystem, EffectLocation, EffectRotation,
 		FVector::OneVector,
 		true, true, ENCPoolMethod::None, true);
 	ConfigureTransientEffect(

@@ -417,6 +417,22 @@ void ARogue10mSkillReviewStation::BuildPhaseComponents()
 	{
 		PreviewMeshComponent->SetSkeletalMeshAsset(PreviewMesh);
 	}
+	UNiagaraSystem* FinalImpact = nullptr;
+	int32 FinalImpactCueIndex = INDEX_NONE;
+	if (RangeAttackData && RangeAttackData->bEnableAttackEffects && RangeAttackData->FinalImpactEffect)
+	{
+		const int32 PulseCount = RangeAttackData->AuthoredContactTimes.IsEmpty()
+			? GetAttackPulseCount(*RangeAttackData) : RangeAttackData->AuthoredContactTimes.Num();
+		FinalImpact = RangeAttackData->ResolveImpactEffect(PulseCount, PulseCount);
+		if (FinalImpact && FinalImpact != RangeAttackData->ImpactEffect.Get())
+		{
+			const FName FinalImpactPhase(*FString::Printf(TEXT("Impact%02d"), PulseCount));
+			FinalImpactCueIndex = PhaseCues.IndexOfByPredicate([this, FinalImpactPhase](const FRogue10mSkillReviewCue& Cue)
+			{
+				return Cue.Phase == FinalImpactPhase && Cue.System == RangeAttackData->ImpactEffect;
+			});
+		}
+	}
 	for (int32 Index = 0; Index < PhaseCues.Num(); ++Index)
 	{
 		const FRogue10mSkillReviewCue& Cue = PhaseCues[Index];
@@ -440,7 +456,8 @@ void ARogue10mSkillReviewStation::BuildPhaseComponents()
 			? PreviewStartLocation - StageMeshOrigin : FVector::ZeroVector;
 		PhaseComponent->SetRelativeLocationAndRotation(Cue.Offset + BeatOriginOffset, Cue.Rotation);
 		PhaseComponent->SetRelativeScale3D(Cue.Scale);
-		PhaseComponent->SetAsset(Cue.System);
+		// Keep the authored cue identity for defender reactions and confirmed impact accents.
+		PhaseComponent->SetAsset(Index == FinalImpactCueIndex ? FinalImpact : Cue.System.Get());
 		PhaseComponent->SetCustomTimeDilation(FMath::Max(0.1f, Cue.TimeDilation));
 		PhaseComponent->RegisterComponent();
 		PhaseComponents[Index] = PhaseComponent;

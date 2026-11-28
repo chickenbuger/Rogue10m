@@ -360,6 +360,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara")
 	TObjectPtr<UNiagaraSystem> ImpactEffect;
 
+	/** Optional replacement for the last confirmed impact of a multi-hit attack. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara", meta=(EditCondition="ImpactEffect != nullptr"))
+	TObjectPtr<UNiagaraSystem> FinalImpactEffect;
+
+	UNiagaraSystem* ResolveImpactEffect(int32 PulseIndex, int32 PulseCount) const;
+
 	/** A one-shot Niagara system emitted from the striking hand on each melee pulse. Local +X faces the attack. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Visual|Niagara|Contact Launch")
 	TObjectPtr<UNiagaraSystem> ContactLaunchEffect;

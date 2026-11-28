@@ -1,0 +1,117 @@
+{
+  "baseline_commit": "bba9411efe8ebbc24657304e3c3543bef3003f79",
+  "final_impact_system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.NS_KnuckleEnergy_FlurryFinisherImpact",
+  "niagara": {
+    "compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFinisherFlash.SM_KnuckleFlurryFinisherFlash",
+    "vertices": 558,
+    "triangles": 1072,
+    "dust_spawn_ms": [
+      19,
+      37,
+      52
+    ],
+    "dust_particle_counts": [
+      4,
+      3,
+      4
+    ]
+  },
+  "review": {
+    "captures": 15,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 60,
+    "fov_deg": 48,
+    "range_cm": [
+      165.0,
+      88.0
+    ],
+    "matched_camera_and_age": true,
+    "impact_windows": {
+      "flurry-release-onset": {
+        "age_ms": 16.667,
+        "cue": "Impact06",
+        "active_observed": true
+      },
+      "flurry-contact": {
+        "age_ms": 50.417,
+        "cue": "Impact06",
+        "active_observed": true
+      },
+      "flurry-release": {
+        "age_ms": 100.833,
+        "cue": "Impact06",
+        "active_observed": true
+      },
+      "flurry-ground": {
+        "age_ms": 201.25,
+        "cue": "Impact06",
+        "active_observed": true
+      }
+    },
+    "onset_pixels": {
+      "caption": "Bright pixels in a fixed 720p contact crop at release onset. Counts include the pose, background and all FX.",
+      "bounds_exclusive_upper_px": {
+        "min_x": 516,
+        "min_y": 253,
+        "max_x": 666,
+        "max_y": 377
+      },
+      "threshold_rgb": [
+        220,
+        199,
+        171
+      ],
+      "baseline_bright_px": 2011,
+      "updated_bright_px": 6545,
+      "updated_bright_px_with_rg_increase_23": 4593
+    },
+    "initial_rejected_candidate_bright_px": 9013
+  },
+  "live": {
+    "cases": 18,
+    "captures": 67,
+    "earlier_saves_preserved": 30,
+    "new_engine_errors": 0,
+    "damage_times_seconds": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "impact_receipts": [
+      "case=7 miss=0 base_impacts=5 final_impacts=1 capture_age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.NS_KnuckleEnergy_FlurryFinisherImpact",
+      "case=17 miss=1 base_impacts=0 final_impacts=0 capture_age=-1.000000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.NS_KnuckleEnergy_FlurryFinisherImpact"
+    ],
+    "release_receipts": [
+      "case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch"
+    ]
+  },
+  "automation": [
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+      "state": "Success",
+      "errors": 0
+    }
+  ]
+}
