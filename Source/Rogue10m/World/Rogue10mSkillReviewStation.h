@@ -57,6 +57,12 @@ struct ROGUE10M_API FRogue10mSkillReviewCue
 	FVector Scale = FVector::OneVector;
 };
 
+struct FRogue10mReviewTempoChange
+{
+	double MotionSeconds;
+	float RateMultiplier;
+};
+
 UCLASS(NotBlueprintable)
 class ROGUE10M_API ARogue10mSkillReviewStation : public ARogue10mVFXReviewStation
 {
@@ -72,7 +78,8 @@ protected:
 	virtual void StartCycle() override;
 	virtual void PlayPreviewAnimation() override;
 
-	bool StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence, UAnimSequence* OpeningAnimation);
+	bool StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence, UAnimSequence* OpeningAnimation,
+		TArrayView<const FRogue10mReviewTempoChange> TempoChanges);
 	void StopLinkedBeats();
 	void ToggleReviewRange();
 	double GetLinkedBeatDuration(double ContactHold) const;
@@ -146,6 +153,9 @@ private:
 	void BuildPhaseComponents();
 	void PrepareAdditivePlayback();
 	void BeginMotion();
+	double GetReviewTime(double MotionSeconds) const;
+	void SetReviewTempo(float RateMultiplier);
+	void ClearReviewTempoTimers();
 	void UpdatePreviewStep();
 	const FRogue10mSkillReviewCue* FindRangeLaunch() const;
 	void BuildAttackRange();
@@ -161,6 +171,8 @@ private:
 
 	TArray<FTimerHandle> CueStartTimers;
 	TArray<FTimerHandle> CueEndTimers;
+	TArray<FTimerHandle> ReviewTempoTimers;
+	TArray<FRogue10mReviewTempoChange> ReviewTempoChanges;
 	FTimerHandle MotionStartTimer;
 	FTimerHandle PreviewStepTimer;
 	FTimerHandle RangePulseTimer;

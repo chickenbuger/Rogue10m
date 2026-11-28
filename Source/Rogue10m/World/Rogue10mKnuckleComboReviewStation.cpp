@@ -11,7 +11,12 @@
 
 namespace
 {
-constexpr double ContactHolds[] = { 0.73, 0.83, 1.20 };
+constexpr double ContactHolds[] = { 1.10, 0.73, 1.20 };
+// Times are relative to the authored attack motion, before any review-only change in pace.
+constexpr FRogue10mReviewTempoChange JabTempo[] = { { 0.125, 0.55f } };
+constexpr FRogue10mReviewTempoChange FlurryTempo[] = { { 0.150, 0.35f }, { 0.605, 0.55f }, { 1.350, 1.0f } };
+const TArrayView<const FRogue10mReviewTempoChange> BeatTempos[] = { MakeArrayView(JabTempo), {}, MakeArrayView(FlurryTempo) };
+static_assert(UE_ARRAY_COUNT(BeatTempos) == UE_ARRAY_COUNT(ContactHolds));
 }
 
 ARogue10mKnuckleComboReviewStation::ARogue10mKnuckleComboReviewStation()
@@ -96,7 +101,7 @@ void ARogue10mKnuckleComboReviewStation::BeginBeat(int32 Index)
 	UAnimSequence* OpeningAnimation = Index == 0 ? OpeningGatherAnimation.Get() : nullptr;
 	if (!Controller || !IsValid(ComboSources[Index]) || ComboSources[Index] == this
 		|| Eye.ContainsNaN() || Aim.ContainsNaN() || Eye.Equals(Aim) || !FMath::IsFinite(Shot.FieldOfView)
-		|| !StartLinkedBeat(*ComboSources[Index], Index == 0, OpeningAnimation))
+		|| !StartLinkedBeat(*ComboSources[Index], Index == 0, OpeningAnimation, BeatTempos[Index]))
 	{
 		LeaveReviewCamera();
 		return;

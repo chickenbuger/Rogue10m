@@ -50,7 +50,7 @@ public:
 	void ShowGroundDebris(const FVector& Contact, const FVector& AttackForward, double FallbackFeetZ, ERogue10mGroundDebrisStyle Style);
 	static ERogue10mHandGatherStyle GetFinalHandGatherStyle(const URogue10mAttackSkillData& Skill);
 	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0,
-		ERogue10mHandGatherStyle Style = ERogue10mHandGatherStyle::Standard);
+		ERogue10mHandGatherStyle Style = ERogue10mHandGatherStyle::Standard, double TimeScale = 1.0);
 	void EndHandGather(uint32 ExecutionId);
 
 	UFUNCTION(BlueprintPure, Category="Rogue10m|Visual")
@@ -228,6 +228,7 @@ private:
 	TWeakObjectPtr<USkeletalMeshComponent> GatheringHands;
 	double GatherStart = 0.0;
 	double GatherEnd = 0.0;
+	double GatherTimeScale = 1.0;
 	ERogue10mHandGatherStyle GatherStyle = ERogue10mHandGatherStyle::Standard;
 	uint32 GatheringExecutionId = 0;
 #if !UE_BUILD_SHIPPING

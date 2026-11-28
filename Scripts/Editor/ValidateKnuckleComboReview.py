@@ -27,8 +27,12 @@ SKILLS = tuple(f"DA_Attack_Knuckle_Primary{index:02d}" for index in (1, 2, 3))
 EXPECTED_HITS = (1, 1, 6)
 FLURRY_FINISHER_IMPACT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact"
 FLURRY_GROUND_HAZE = "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze"
-PHASE_TOLERANCE = .085
 FIXED_FRAME = 1.0 / 60.0
+PHASE_TOLERANCE = 2 * FIXED_FRAME + .004
+LINKED_TEMPO = (((.125, .55),), (), ((.150, .35), (.605, .55), (1.350, 1.)))
+LINKED_CONTACT_HOLDS = (1.10, .73, 1.20)
+FINISHER_ORBIT_LEAD_SECONDS = .435
+FINISHER_ORBIT_END_LEAD_SECONDS = .018
 PULSE_HOLD = .16
 OPENING_GATHER_SECONDS = .450
 GATHER_HANDS = ("hand_l", "hand_r")
@@ -55,6 +59,18 @@ def rotation_values(rotation):
 
 def rotation_distance(first, second):
     return max(abs((a - b + 180.0) % 360.0 - 180.0) for a, b in zip(first, second))
+
+
+def linked_seconds(beat, nominal_seconds):
+    if nominal_seconds <= 0:
+        return nominal_seconds
+    previous, elapsed, rate = 0.0, 0.0, 1.0
+    for boundary, next_rate in LINKED_TEMPO[beat]:
+        if nominal_seconds <= boundary:
+            break
+        elapsed += (boundary - previous) / rate
+        previous, rate = boundary, next_rate
+    return elapsed + (nominal_seconds - previous) / rate
 
 
 def range_delays(source, skill, montage, pulse_count):
@@ -203,9 +219,19 @@ class ComboReview:
             require(len(impacts) == EXPECTED_HITS[index], f"Wrong original impact schedule in {SKILLS[index]}")
             launches = configured_launches(data, effects, index, impacts)
             impact_systems = configured_impacts(data, effects, index)
-            lead = max(0.0, *(-float(prop(effect, "delay")) for effect in effects if prop(effect, "system")))
+            cue_delays = [float(prop(effect, "delay")) for effect in effects if prop(effect, "system")]
+            lead = max(0.0, *(-delay for delay in cue_delays))
             if index == 0:
                 lead += gather_seconds
+            ranges = range_delays(source, data, montage, EXPECTED_HITS[index])
+            effective_rate = float(prop(source, "animation_play_rate")) * float(prop(montage, "rate_scale"))
+            length = float(montage.get_play_length())
+            require(math.isfinite(effective_rate) and effective_rate > 0.0 and math.isfinite(length) and length > 0.0,
+                    f"Invalid saved animation duration or rate for {SKILLS[index]}")
+            linked_impacts = [linked_seconds(index, delay) for delay in impacts]
+            motion_duration = linked_seconds(index, length / effective_rate)
+            contact_hold = LINKED_CONTACT_HOLDS[index]
+            last_cue = linked_seconds(index, max(0.0, *cue_delays))
             transform = combo.get_actor_transform()
             eye = unreal.MathLibrary.transform_location(transform, prop(shot, "eye"))
             aim = unreal.MathLibrary.transform_location(transform, prop(shot, "aim"))
@@ -215,16 +241,31 @@ class ComboReview:
                          "eye_cm": coords(eye), "aim_cm": coords(aim), "fov": fov,
                          "rotation": rotation_values(unreal.MathLibrary.find_look_at_rotation(eye, aim)),
                          "motion_lead_seconds": lead,
+                         "authored_effective_animation_rate": effective_rate,
                          "opening_gather_asset": asset_path(gather) if index == 0 else None,
                          "opening_gather_sampled_keys": gather_keys if index == 0 else None,
                          "impact_delays_seconds": [lead + delay for delay in impacts],
                          "launches": launches,
                          "impacts": impact_systems,
-                         "range_delays_seconds": [lead + delay for delay in range_delays(source, data, montage, EXPECTED_HITS[index])],
+                         "range_delays_seconds": [lead + delay for delay in ranges],
+                         "linked_impact_delays_seconds": [lead + delay for delay in linked_impacts],
+                         "linked_range_delays_seconds": [lead + linked_seconds(index, delay) for delay in ranges],
+                         "linked_motion_duration_seconds": motion_duration,
+                         "linked_contact_hold_seconds": contact_hold,
+                         "linked_beat_duration_seconds": lead + max(motion_duration, last_cue + contact_hold),
                          "range_size_cm": [reach, 2.0 * half_width],
                          "step_cm": float(prop(data, "grounded_combo_step_distance")),
                          "hit_asset": asset_path(prop(source, "preview_defender_hit")),
                          "finisher_asset": asset_path(prop(source, "preview_defender_finisher"))})
+            if index == 2:
+                authored_charge = impacts[-1] - impacts[-2]
+                linked_charge = linked_impacts[-1] - linked_impacts[-2]
+                require(authored_charge > 0.0 and linked_charge > authored_charge,
+                        "The linked finisher charge must have a longer, valid presentation gap")
+                rows[-1].update(linked_finisher_charge_seconds=linked_charge,
+                                linked_finisher_orbit_lead_seconds=FINISHER_ORBIT_LEAD_SECONDS * linked_charge / authored_charge,
+                                linked_finisher_weight_window_seconds=[
+                                    lead + linked_seconds(index, impacts[-2] + offset) for offset in (.535, .565)])
         require(all(math.dist(a["eye_cm"], b["eye_cm"]) > 5 or abs(a["fov"] - b["fov"]) > 1
                     or rotation_distance(a["rotation"], b["rotation"]) > 1 for a, b in zip(rows, rows[1:])),
                 "Each authored camera cut must change framing")
@@ -580,6 +621,17 @@ class ComboReview:
         DIRECTION["check_fall_geometry"](metrics, SKILLS[-1])
         return metrics
 
+    def close_beat(self, next_start):
+        row = self.report["beats"][-1]
+        planned = self.shots[row["index"]]["linked_beat_duration_seconds"]
+        observed = next_start - row["start_seconds"]
+        require(abs(observed - planned) <= PHASE_TOLERANCE,
+                f"{row['skill']} cut after {observed:.4f}s, expected {planned:.4f}s")
+        require(len(row["reactions"]) == EXPECTED_HITS[row["index"]],
+                f"{row['skill']} cut before its last reaction")
+        row.update(end_seconds=next_start, planned_duration_seconds=planned, observed_duration_seconds=observed,
+                   observed_after_final_reaction_seconds=next_start - row["reactions"][-1]["world_seconds"])
+
     def numeric(self, now, beat, cycle, attacker, defender):
         if cycle <= self.start_counter:
             return
@@ -588,6 +640,7 @@ class ComboReview:
         if cycle > self.start_counter + 1:
             require(cycle == self.start_counter + 2 and beat == 0, "Loop did not return directly to Jab")
             require(self.beat == 2 and self.hold is not None, "The finisher was not held before looping")
+            self.close_beat(float(prop(self.combo, "beat_start_time")))
             require(tuple(value - base for value, base in zip(counts, self.start_counts)) == (8, 8),
                     f"Expected exactly eight reactions and range pulses: {counts}, baseline {self.start_counts}")
             for index, row in enumerate(self.report["beats"]):
@@ -600,7 +653,8 @@ class ComboReview:
                                 for pulse in layers["pulses"]),
                         f"Not all {SKILLS[index]} contact layers appeared and cleared between contacts: {layers}")
                 for hit, pulse in zip(row["reactions"], row["range_pulses"]):
-                    require(abs(hit["world_seconds"] - pulse) <= .09, f"Reaction is off range contact in beat {index}")
+                    require(abs(hit["world_seconds"] - pulse) <= FIXED_FRAME + .004,
+                            f"Reaction is off range contact in beat {index}")
             require("motion_started_seconds" in self.report["beats"][0]["opening_gather"],
                     "The opening gather did not hand off to the real Jab")
             self.reset_baseline = counts
@@ -612,6 +666,8 @@ class ComboReview:
         start = float(prop(self.combo, "beat_start_time"))
         if beat != self.beat:
             require(beat == self.beat + 1, f"Unexpected shot order {self.beat} to {beat}")
+            if self.beat >= 0:
+                self.close_beat(start)
             self.beat = beat
             data = prop(self.combo, "range_attack_data")
             require(asset_path(data) == self.shots[beat]["skill"] and
@@ -638,6 +694,7 @@ class ComboReview:
                                                  expected_attacker_advance_cm=expected_step)
         self.last_locations = locations
         row = self.report["beats"][beat]
+        shot = self.shots[beat]
         motion_start = float(prop(self.combo, "last_cycle_start_time"))
         if beat == 0:
             self.sample_opening_gather(now, start, motion_start, counts, attacker, row)
@@ -648,28 +705,38 @@ class ComboReview:
             clip = asset_path(prop(self.combo, "last_defender_reaction_asset"))
             pulse = len(row["reactions"]) + 1
             require(pulse <= EXPECTED_HITS[beat], f"Unscheduled reaction in {SKILLS[beat]}")
-            expected = self.shots[beat]["finisher_asset" if beat == 2 and pulse == 6 else "hit_asset"]
+            expected = shot["finisher_asset" if beat == 2 and pulse == 6 else "hit_asset"]
             require(expected and clip == expected, f"Wrong reaction {clip} for {SKILLS[beat]} pulse {pulse}")
-            delay = self.shots[beat]["impact_delays_seconds"][pulse - 1]
+            delay = shot["linked_impact_delays_seconds"][pulse - 1]
             error = stamp - start - delay
-            require(abs(error) <= PHASE_TOLERANCE, f"Impact pulse {pulse} in {SKILLS[beat]} missed its saved cue by {error:.3f}s")
-            motion_error = stamp - motion_start - (delay - self.shots[beat]["motion_lead_seconds"])
-            require(motion_start >= start - .001 and abs(motion_error) <= 2 * FIXED_FRAME + .004,
-                    f"{SKILLS[beat]} impact {pulse} moved relative to the original attack: {motion_error:.4f}s")
+            require(abs(error) <= PHASE_TOLERANCE,
+                    f"Impact pulse {pulse} in {SKILLS[beat]} missed its linked cue by {error:.4f}s")
+            lead = shot["motion_lead_seconds"]
+            motion_error = stamp - motion_start - (delay - lead)
+            require(motion_start >= start - .001 and abs(motion_error) <= PHASE_TOLERANCE,
+                    f"{SKILLS[beat]} impact {pulse} missed the linked motion clock by {motion_error:.4f}s")
+            authored_nominal = shot["range_delays_seconds"][pulse - 1] - lead
+            effective_rate = shot["authored_effective_animation_rate"]
+            expected_position = authored_nominal * effective_rate
+            position = float(attacker.get_position())
+            require(abs(position - expected_position) <= PHASE_TOLERANCE * effective_rate,
+                    f"{SKILLS[beat]} impact {pulse} sampled animation at {position:.4f}s, expected {expected_position:.4f}s")
             row["reactions"].append({"world_seconds": stamp, "asset": clip, "phase_error_seconds": error,
                                      "motion_relative_error_seconds": motion_error,
+                                     "authored_pose_seconds": expected_position, "observed_pose_seconds": position,
                                      "launch": self.runtime_cue(beat, pulse, stamp, "launches"),
                                      "impact": self.runtime_cue(beat, pulse, stamp, "impacts")})
         if changes[1]:
             stamp = float(prop(self.combo, "last_range_pulse_time"))
             pulse = len(row["range_pulses"])
             require(pulse < EXPECTED_HITS[beat], f"Unscheduled range pulse in {SKILLS[beat]}")
-            schedule = self.shots[beat]["range_delays_seconds"]
+            schedule = shot["linked_range_delays_seconds"]
             error = stamp - start - schedule[pulse]
-            require(abs(error) <= PHASE_TOLERANCE, f"Range pulse {pulse + 1} in {SKILLS[beat]} missed its saved contact by {error:.3f}s")
-            motion_error = stamp - motion_start - (schedule[pulse] - self.shots[beat]["motion_lead_seconds"])
-            require(motion_start >= start - .001 and abs(motion_error) <= 2 * FIXED_FRAME + .004,
-                    f"{SKILLS[beat]} range pulse {pulse + 1} moved relative to the original attack: {motion_error:.4f}s")
+            require(abs(error) <= PHASE_TOLERANCE,
+                    f"Range pulse {pulse + 1} in {SKILLS[beat]} missed its linked contact by {error:.4f}s")
+            motion_error = stamp - motion_start - (schedule[pulse] - shot["motion_lead_seconds"])
+            require(motion_start >= start - .001 and abs(motion_error) <= PHASE_TOLERANCE,
+                    f"{SKILLS[beat]} range pulse {pulse + 1} missed the linked motion clock by {motion_error:.4f}s")
             row["range_pulses"].append(stamp)
             row["range_phase_errors_seconds"].append(error)
             row.setdefault("range_motion_relative_errors_seconds", []).append(motion_error)
@@ -710,6 +777,13 @@ class ComboReview:
                 "bones_world_cm": {bone: coords(point) for bone, point in bones.items()},
                 "feet_screen_px": {bone: self.screen_position(bones[bone], bone, size) for bone in FLURRY_FEET}}
 
+    def flurry_orbit_timing(self, time_since_fifth_hit):
+        shot = self.shots[2]
+        orbit_lead = shot["linked_finisher_orbit_lead_seconds"]
+        until_charge_end = shot["linked_finisher_charge_seconds"] - time_since_fifth_hit
+        progress = (orbit_lead - until_charge_end) / (orbit_lead - FINISHER_ORBIT_END_LEAD_SECONDS)
+        return {"seconds_until_charge_end": until_charge_end, "normalized_progress": progress}
+
     def capture(self, now, beat, attacker, defender):
         if self.pending:
             label = CAPTURES[self.capture_index][1]
@@ -732,6 +806,8 @@ class ComboReview:
         count = self.counts()[0] - self.reset_baseline[0]
         age = now - float(prop(self.combo, "last_defender_reaction_time"))
         start = float(prop(self.combo, "beat_start_time"))
+        shot = self.shots[beat]
+        orbit_timing = self.flurry_orbit_timing(age) if beat == 2 and count == 7 else None
         if label == "jab-gather":
             ready = count == 0 and self.counts()[1] == self.reset_baseline[1] and .185 <= now - start <= .315 \
                 and float(prop(self.combo, "last_cycle_start_time")) < start
@@ -744,15 +820,14 @@ class ComboReview:
         elif label == "cross-smoke":
             ready = count == 2 and .225 <= age <= .275
         elif label == "flurry-weight":
-            ready = count == 7 and .515 <= age <= .580
+            first, last = shot["linked_finisher_weight_window_seconds"]
+            ready = orbit_timing is not None and first <= now - start <= last
         elif label == "flurry-ready":
-            last = self.shots[beat]["impact_delays_seconds"][-1]
-            ready = count == 7 and (last - .20) <= now - start <= last - .045
+            ready = orbit_timing is not None and .43 <= orbit_timing["normalized_progress"] <= .55
         elif label == "flurry-orbit-late":
-            last = self.shots[beat]["impact_delays_seconds"][-1]
-            ready = count == 7 and last - .092 <= now - start <= last - .058
+            ready = orbit_timing is not None and .89 <= orbit_timing["normalized_progress"] <= .93
         elif label == "flurry-drive":
-            last = self.shots[beat]["impact_delays_seconds"][-1]
+            last = shot["linked_impact_delays_seconds"][-1]
             ready = count == 7 and last - .042 <= now - start <= last - .025
         elif label == "flurry-release-onset":
             ready = count == 8 and .015 <= age <= .033
@@ -812,6 +887,8 @@ class ComboReview:
             }
         if label.startswith("flurry-"):
             self.pending["attacker_pose"] = self.flurry_pose(attacker, size)
+        if label in ORBIT_CAPTURES:
+            self.pending["flurry_orbit"].update(orbit_timing)
         if label in ("flurry-release-onset", "flurry-contact", "flurry-release"):
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
             launch = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "launches")
@@ -873,7 +950,7 @@ class ComboReview:
             require(self.controller.get_view_target() == self.combo, "Flurry interruption lost its review camera")
             if beat != 2:
                 return
-            planned = float(prop(self.combo, "beat_start_time")) + self.shots[2]["impact_delays_seconds"][-1]
+            planned = float(prop(self.combo, "beat_start_time")) + self.shots[2]["linked_impact_delays_seconds"][-1]
             if not .14 <= planned - now <= .23:
                 return
             orbit = self.flurry_orbit_geometry()

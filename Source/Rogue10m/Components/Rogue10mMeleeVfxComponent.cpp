@@ -355,9 +355,9 @@ void DrawOpeningPalmGlow(FCueGeometry& Geometry, const FVector& Palm, const FVec
 	}
 }
 
-void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Mesh, double SecondsToContact)
+void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Mesh, double SecondsToContact, double Lead)
 {
-	if (SecondsToContact >= FinisherGatherLead || SecondsToContact <= FinisherGatherEndLead)
+	if (SecondsToContact >= Lead || SecondsToContact <= FinisherGatherEndLead)
 	{
 		return;
 	}
@@ -374,7 +374,7 @@ void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Me
 	const FVector Radial = (Palm - Torso).GetSafeNormal2D(SMALL_NUMBER, FVector::ForwardVector);
 	const FVector Across = FVector::CrossProduct(Up, Radial);
 
-	const double Progress = (FinisherGatherLead - SecondsToContact) / (FinisherGatherLead - FinisherGatherEndLead);
+	const double Progress = (Lead - SecondsToContact) / (Lead - FinisherGatherEndLead);
 	const double Converge = FMath::SmoothStep(0.53, 0.98, Progress);
 	const double Expand = FMath::Lerp(0.74, 1.0, FMath::SmoothStep(0.0, 0.31, Progress));
 	const double Scale = Expand * FMath::Lerp(1.0, 0.09, Converge);
@@ -932,13 +932,14 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 		const bool bOpening = GatherStyle == ERogue10mHandGatherStyle::Opening;
 		const bool bFinisher = GatherStyle == ERogue10mHandGatherStyle::Finisher;
 		const double SecondsToContact = GatherEnd - Now;
+		const double OrbitLead = FinisherGatherLead * GatherTimeScale;
 		if (bFinisher)
 		{
-			DrawFinisherGather(FinisherGeometry, *Mesh, SecondsToContact);
+			DrawFinisherGather(FinisherGeometry, *Mesh, SecondsToContact, OrbitLead);
 		}
 		const double SizeScale = bOpening ? 1.35 : 1.0;
 		const float HandEmphasis = bFinisher ? static_cast<float>(FMath::Lerp(0.66, 1.0,
-			FMath::SmoothStep(0.18, FinisherGatherLead, SecondsToContact))) : 1.0f;
+			FMath::SmoothStep(0.18, OrbitLead, SecondsToContact))) : 1.0f;
 		const float Alpha = FMath::SmoothStep(0.0f, bSustained ? 0.21f : 0.50f, Progress)
 			* (1.0f - FMath::SmoothStep(bSustained ? 0.91f : 0.78f, 1.0f, Progress)) * HandEmphasis;
 		const double Radius = SizeScale * FMath::Lerp(bSustained ? 29.0 : 24.0, bSustained ? 13.0 : 9.0,
@@ -1190,9 +1191,10 @@ ERogue10mHandGatherStyle URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(con
 }
 
 void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact,
-	uint32 ExecutionId, ERogue10mHandGatherStyle Style)
+	uint32 ExecutionId, ERogue10mHandGatherStyle Style, double TimeScale)
 {
 	if (!Mesh || !FMath::IsFinite(SecondsToContact) || SecondsToContact < 0.035
+		|| !FMath::IsFinite(TimeScale) || TimeScale < 1.0
 		|| !Mesh->DoesSocketExist(TEXT("hand_l")) || !Mesh->DoesSocketExist(TEXT("hand_r")) || !EnsureMesh())
 	{
 		return;
@@ -1200,8 +1202,9 @@ void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, do
 	GatheringHands = Mesh;
 	GatheringExecutionId = ExecutionId;
 	GatherStyle = Style;
+	GatherTimeScale = TimeScale;
 	GatherEnd = GetWorld()->GetTimeSeconds() + SecondsToContact;
-	const double LeadWindow = SecondsToContact > 0.24 ? 0.94 : 0.18;
+	const double LeadWindow = (SecondsToContact > 0.24 ? 0.94 : 0.18) * TimeScale;
 	GatherStart = GatherEnd - FMath::Min(SecondsToContact, LeadWindow);
 	SetComponentTickEnabled(true);
 }

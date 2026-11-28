@@ -1,0 +1,757 @@
+{
+  "baseline_commit": "ef1b8cdfb620709c27460087e6cf46adf5758b52",
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "renderer": "D3D11 1280x720 fixed 60 Hz PIE",
+  "input": "programmatic K and G press and release through the PIE PlayerController input path",
+  "passed": true,
+  "screenshot_count": 18,
+  "detected_log_errors": 0,
+  "baseline_reaction_elapsed_seconds": [
+    0.5666666962206364,
+    1.416666740551591,
+    2.400000125169754,
+    2.5166667979210615,
+    2.633333470672369,
+    2.7500001434236765,
+    2.866666816174984,
+    3.7666668631136417
+  ],
+  "baseline_loop_elapsed_seconds": 4.966666925698519,
+  "current_loop_elapsed_seconds": 6.733333684504032,
+  "saved_shots": [
+    {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Jab.AM_KnuckleBoxing_Jab",
+      "opening_gather_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_OpeningGather.A_KnuckleBoxing_OpeningGather",
+      "opening_gather_sampled_keys": 55,
+      "motion_lead_seconds": 0.44999998807907104,
+      "authored_effective_animation_rate": 1.340000033378601,
+      "hit_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+      "finisher_asset": null,
+      "impact_delays_seconds": [
+        0.5619402900338173
+      ],
+      "range_delays_seconds": [
+        0.5619402882462754
+      ],
+      "linked_impact_delays_seconds": [
+        0.5619402900338173
+      ],
+      "linked_range_delays_seconds": [
+        0.5619402882462754
+      ],
+      "range_size_cm": [
+        165.0,
+        88.0
+      ]
+    },
+    {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_BodyStraight.AM_KnuckleBoxing_BodyStraight",
+      "opening_gather_asset": null,
+      "opening_gather_sampled_keys": null,
+      "motion_lead_seconds": 0.0,
+      "authored_effective_animation_rate": 1.399999976158142,
+      "hit_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Heavy.A_KnuckleDefender_Heavy",
+      "finisher_asset": null,
+      "impact_delays_seconds": [
+        0.11428571492433548
+      ],
+      "range_delays_seconds": [
+        0.11428571367750362
+      ],
+      "linked_impact_delays_seconds": [
+        0.11428571492433548
+      ],
+      "linked_range_delays_seconds": [
+        0.11428571367750362
+      ],
+      "range_size_cm": [
+        165.0,
+        88.0
+      ]
+    },
+    {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.AM_KnuckleBoxing_Flurry",
+      "opening_gather_asset": null,
+      "opening_gather_sampled_keys": null,
+      "motion_lead_seconds": 0.0,
+      "authored_effective_animation_rate": 1.2400000095367432,
+      "hit_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Light.A_KnuckleDefender_Light",
+      "finisher_asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Fall.A_KnuckleDefender_Fall",
+      "impact_delays_seconds": [
+        0.14516130089759827,
+        0.26016131043434143,
+        0.3751612901687622,
+        0.49016129970550537,
+        0.6051613092422485,
+        1.5001612901687622
+      ],
+      "range_delays_seconds": [
+        0.1451612949743479,
+        0.2601612970605105,
+        0.37516129914667307,
+        0.49016130123283563,
+        0.6051613033189982,
+        1.5001612842455119
+      ],
+      "linked_impact_delays_seconds": [
+        0.14516130089759827,
+        0.46474660124097555,
+        0.7933179719107493,
+        1.1218894277300153,
+        1.450293289531361,
+        2.954706744714217
+      ],
+      "linked_range_delays_seconds": [
+        0.1451612949743479,
+        0.46474656303003004,
+        0.7933179975619231,
+        1.121889432093816,
+        1.4502932787618148,
+        2.9547067387909665
+      ],
+      "range_size_cm": [
+        165.0,
+        88.0
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "cut_begin_elapsed_seconds": 0.0,
+      "cut_end_elapsed_seconds": 1.7166667561978102,
+      "planned_duration_seconds": 1.7045793301287273,
+      "reaction_elapsed_seconds": [
+        0.5666666962206364
+      ],
+      "range_elapsed_seconds": [
+        0.5666666962206364
+      ],
+      "reaction_poses": [
+        {
+          "authored_pose_seconds": 0.15000000596046445,
+          "observed_pose_seconds": 0.15633335709571838,
+          "phase_error_seconds": 0.0047264061868190765,
+          "motion_relative_error_seconds": 0.00472639687359333
+        }
+      ]
+    },
+    {
+      "cut_begin_elapsed_seconds": 1.7166667561978102,
+      "cut_end_elapsed_seconds": 2.5666668005287647,
+      "planned_duration_seconds": 0.8442857149243355,
+      "reaction_elapsed_seconds": [
+        1.8333334289491177
+      ],
+      "range_elapsed_seconds": [
+        1.8333334289491177
+      ],
+      "reaction_poses": [
+        {
+          "authored_pose_seconds": 0.1599999964237213,
+          "observed_pose_seconds": 0.16333332657814026,
+          "phase_error_seconds": 0.0023809578269720078,
+          "motion_relative_error_seconds": 0.0023809466511011124
+        }
+      ]
+    },
+    {
+      "cut_begin_elapsed_seconds": 2.5666668005287647,
+      "cut_end_elapsed_seconds": 6.733333684504032,
+      "planned_duration_seconds": 4.1547067447142165,
+      "reaction_elapsed_seconds": [
+        2.7166668083518744,
+        3.0333334915339947,
+        3.366666842252016,
+        3.7000001929700375,
+        4.033333543688059,
+        5.533333621919155
+      ],
+      "range_elapsed_seconds": [
+        2.7166668083518744,
+        3.0333334915339947,
+        3.366666842252016,
+        3.7000001929700375,
+        4.033333543688059,
+        5.533333621919155
+      ],
+      "reaction_poses": [
+        {
+          "authored_pose_seconds": 0.1800000071525574,
+          "observed_pose_seconds": 0.1860000193119049,
+          "phase_error_seconds": 0.00483870692551136,
+          "motion_relative_error_seconds": 0.004838716238737106
+        },
+        {
+          "authored_pose_seconds": 0.3226000108361245,
+          "observed_pose_seconds": 0.3234332501888275,
+          "phase_error_seconds": 0.0019200897642543957,
+          "motion_relative_error_seconds": 0.0019200990774801419
+        },
+        {
+          "authored_pose_seconds": 0.46520001451969156,
+          "observed_pose_seconds": 0.4680996835231781,
+          "phase_error_seconds": 0.006682069812502078,
+          "motion_relative_error_seconds": 0.0066820791257278245
+        },
+        {
+          "authored_pose_seconds": 0.6078000182032586,
+          "observed_pose_seconds": 0.6127661466598511,
+          "phase_error_seconds": 0.011443964711257415,
+          "motion_relative_error_seconds": 0.011443974024483161
+        },
+        {
+          "authored_pose_seconds": 0.7504000218868256,
+          "observed_pose_seconds": 0.7615659236907959,
+          "phase_error_seconds": 0.016373453627933188,
+          "motion_relative_error_seconds": 0.016373462941158934
+        },
+        {
+          "authored_pose_seconds": 1.8602000067710875,
+          "observed_pose_seconds": 1.868269920349121,
+          "phase_error_seconds": 0.011960076676173603,
+          "motion_relative_error_seconds": 0.01196008598939935
+        }
+      ]
+    }
+  ],
+  "capture_samples": {
+    "jab-gather": {
+      "request_world_seconds": 6.983333697542548,
+      "completed_world_seconds": 6.983750364248408,
+      "beat_elapsed_seconds": 0.20000001043081284,
+      "reaction_age_seconds": 1.4000000730156898,
+      "attacker_pose": null,
+      "flurry_orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 0
+      }
+    },
+    "flurry-weight": {
+      "request_world_seconds": 11.785833948117215,
+      "completed_world_seconds": 11.786250614823075,
+      "beat_elapsed_seconds": 2.433333460241556,
+      "reaction_age_seconds": 0.966666717082262,
+      "attacker_pose": {
+        "animation_position_seconds": 1.4208347797393799,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -275.24254694920756,
+            1119.6303132294279,
+            90.34777175084966
+          ],
+          "spine_05": [
+            -279.8609657986049,
+            1120.5321258066801,
+            135.4470011644161
+          ],
+          "hand_l": [
+            -315.2839708905966,
+            1149.4205377283095,
+            134.43674793242195
+          ],
+          "hand_r": [
+            -280.91701918928095,
+            1079.8021113991308,
+            146.9120198142557
+          ],
+          "foot_l": [
+            -308.9446431628982,
+            1154.097180462055,
+            36.26471995530671
+          ],
+          "foot_r": [
+            -235.66255252662947,
+            1080.0762094901243,
+            30.174795221418904
+          ],
+          "ball_l": [
+            -320.95484856961934,
+            1148.9891195567984,
+            25.716288979381584
+          ],
+          "ball_r": [
+            -242.58217974175452,
+            1068.073928728036,
+            20.70531957746657
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            566.4326285575679,
+            410.1517752923909
+          ],
+          "foot_r": [
+            445.4370654107374,
+            446.46601027990937
+          ],
+          "ball_l": [
+            577.0176564521346,
+            430.88040865384613
+          ],
+          "ball_r": [
+            445.80671895213453,
+            469.94691386025335
+          ]
+        }
+      },
+      "flurry_orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 496,
+        "bounds_world_cm": [
+          [
+            -338.0624024540023,
+            1033.1410373440824,
+            72.242370239894
+          ],
+          [
+            -212.28140000439026,
+            1209.3270621548852,
+            174.56934329946026
+          ]
+        ],
+        "size_cm": [
+          125.78100244961206,
+          176.1860248108028,
+          102.32697305956626
+        ],
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+        "center_world_cm": [
+          -275.1719012291963,
+          1121.2340497494838,
+          123.40585676967713
+        ],
+        "torso_world_cm": [
+          -277.7826773163761,
+          1120.1263101469167,
+          115.1523479283112
+        ],
+        "right_hand_world_cm": [
+          -280.91701918928095,
+          1079.8021113991308,
+          146.9120198142557
+        ],
+        "torso_horizontal_distance_cm": 2.836060437382383,
+        "right_hand_distance_cm": 47.98074193800102,
+        "seconds_until_charge_end": 0.5377467381005938,
+        "normalized_progress": 0.2712421432210921
+      }
+    },
+    "flurry-ready": {
+      "request_world_seconds": 11.902917287574382,
+      "completed_world_seconds": 11.903333954280242,
+      "beat_elapsed_seconds": 2.5504167996987235,
+      "reaction_age_seconds": 1.0837500565394294,
+      "attacker_pose": {
+        "animation_position_seconds": 1.5006860494613647,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -275.4388573518619,
+            1119.5213756906428,
+            90.76894898793947
+          ],
+          "spine_05": [
+            -279.94745683574666,
+            1120.4552317049229,
+            135.8843830567057
+          ],
+          "hand_l": [
+            -315.1454976315106,
+            1149.5691583843509,
+            135.00198926835523
+          ],
+          "hand_r": [
+            -280.20658728232235,
+            1078.4773940287682,
+            144.11630030082517
+          ],
+          "foot_l": [
+            -309.1895130497477,
+            1154.2033787330122,
+            36.08222499189975
+          ],
+          "foot_r": [
+            -235.6559898406642,
+            1080.0778007053602,
+            30.1769728801957
+          ],
+          "ball_l": [
+            -321.2063247357303,
+            1149.039718081265,
+            25.568445378719296
+          ],
+          "ball_r": [
+            -242.57536972715909,
+            1068.075337036165,
+            20.707548340356094
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            566.7551847509702,
+            410.4002028245192
+          ],
+          "foot_r": [
+            445.4309003072445,
+            446.46009456476514
+          ],
+          "ball_l": [
+            577.3187358505821,
+            431.11713477140347
+          ],
+          "ball_r": [
+            445.8001495795601,
+            469.9408356254623
+          ]
+        }
+      },
+      "flurry_orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 496,
+        "bounds_world_cm": [
+          [
+            -345.99539870665956,
+            1036.8816582429138,
+            66.86577672011173
+          ],
+          [
+            -216.06838664938545,
+            1210.3448048580772,
+            169.18616925469763
+          ]
+        ],
+        "size_cm": [
+          129.9270120572741,
+          173.4631466151634,
+          102.3203925345859
+        ],
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+        "center_world_cm": [
+          -281.0318926780225,
+          1123.6132315504956,
+          118.02597298740469
+        ],
+        "torso_world_cm": [
+          -277.9185870679985,
+          1120.0349964984969,
+          115.5824377257609
+        ],
+        "right_hand_world_cm": [
+          -280.20658728232235,
+          1078.4773940287682,
+          144.11630030082517
+        ],
+        "torso_horizontal_distance_cm": 4.743040998005298,
+        "right_hand_distance_cm": 52.14048462668292,
+        "seconds_until_charge_end": 0.4206633986434265,
+        "normalized_progress": 0.4354094140713969
+      }
+    },
+    "flurry-orbit-late": {
+      "request_world_seconds": 12.236667304998264,
+      "completed_world_seconds": 12.237083971704124,
+      "beat_elapsed_seconds": 2.8841668171226047,
+      "reaction_age_seconds": 1.4175000739633106,
+      "attacker_pose": {
+        "animation_position_seconds": 1.7655047178268433,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -279.0210634814221,
+            1119.6506511022508,
+            89.56828853195532
+          ],
+          "spine_05": [
+            -283.1160952444994,
+            1119.2235711283615,
+            134.69031978006896
+          ],
+          "hand_l": [
+            -309.079831851084,
+            1143.9162947891818,
+            135.04112818249212
+          ],
+          "hand_r": [
+            -302.2714293206228,
+            1079.973839779258,
+            135.11837726038516
+          ],
+          "foot_l": [
+            -323.7159038676912,
+            1159.9413718967107,
+            25.412347788589123
+          ],
+          "foot_r": [
+            -235.68967413939566,
+            1079.9049095212297,
+            30.298848123581443
+          ],
+          "ball_l": [
+            -335.77441096071686,
+            1151.8238011335109,
+            17.02758972593816
+          ],
+          "ball_r": [
+            -242.67398154061803,
+            1068.173948782836,
+            20.54123757902702
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.5147356080207,
+            425.1979417067308
+          ],
+          "foot_r": [
+            445.34393192108666,
+            446.41104613535504
+          ],
+          "ball_l": [
+            594.6719861739974,
+            444.87907093657543
+          ],
+          "ball_r": [
+            445.98515321798186,
+            470.1369643352441
+          ]
+        }
+      },
+      "flurry_orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 496,
+        "bounds_world_cm": [
+          [
+            -317.5881259478413,
+            1065.4062140949425,
+            122.03396162173645
+          ],
+          [
+            -288.1744299508228,
+            1101.0464561958022,
+            145.38813773367403
+          ]
+        ],
+        "size_cm": [
+          29.41369599701852,
+          35.64024210085972,
+          23.354176111937576
+        ],
+        "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+        "center_world_cm": [
+          -302.88127794933206,
+          1083.2263351453723,
+          133.71104967770523
+        ],
+        "torso_world_cm": [
+          -281.2733309511146,
+          1119.4157571166118,
+          114.38540571841783
+        ],
+        "right_hand_world_cm": [
+          -302.2714293206228,
+          1079.973839779258,
+          135.11837726038516
+        ],
+        "torso_horizontal_distance_cm": 42.14946780316689,
+        "right_hand_distance_cm": 3.595999496872236,
+        "seconds_until_charge_end": 0.08691338121954528,
+        "normalized_progress": 0.9033737697239311
+      }
+    },
+    "flurry-release": {
+      "request_world_seconds": 12.421667314716615,
+      "completed_world_seconds": 12.422083981422475,
+      "beat_elapsed_seconds": 3.0691668268409558,
+      "reaction_age_seconds": 0.10083333862712607,
+      "attacker_pose": {
+        "animation_position_seconds": 1.9949052333831787,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -287.0379036413179,
+            1115.4869693818125,
+            92.47063802799843
+          ],
+          "spine_05": [
+            -295.97582530071656,
+            1114.4468739643958,
+            136.512258280127
+          ],
+          "hand_l": [
+            -301.9989765204481,
+            1131.1498957434248,
+            128.9986737054668
+          ],
+          "hand_r": [
+            -359.44719723303086,
+            1122.106645114804,
+            112.22333253515434
+          ],
+          "foot_l": [
+            -323.643483190216,
+            1160.605191960733,
+            24.59544250859767
+          ],
+          "foot_r": [
+            -238.98884451465756,
+            1076.583281831831,
+            30.372490818679992
+          ],
+          "ball_l": [
+            -335.7760072959584,
+            1151.822430101721,
+            17.027637732523992
+          ],
+          "ball_r": [
+            -245.47233010398492,
+            1063.6697913791136,
+            21.839429691495845
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.7860001617076,
+            425.88725253675113
+          ],
+          "foot_r": [
+            446.69550452781374,
+            449.418439695821
+          ],
+          "ball_l": [
+            594.6730473803364,
+            444.8803385898206
+          ],
+          "ball_r": [
+            445.92668580206987,
+            472.2132503351516
+          ]
+        }
+      },
+      "flurry_orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 0
+      }
+    },
+    "flurry-aftermath": {
+      "request_world_seconds": 12.67291732787271,
+      "completed_world_seconds": 12.67333399457857,
+      "beat_elapsed_seconds": 3.3204168399970513,
+      "reaction_age_seconds": 0.3520833517832216,
+      "attacker_pose": {
+        "animation_position_seconds": 2.3064541816711426,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -278.2338420843407,
+            1118.5106292420655,
+            96.73916059456162
+          ],
+          "spine_05": [
+            -276.7876202320668,
+            1117.973785360916,
+            142.24873947077
+          ],
+          "hand_l": [
+            -306.40629137852363,
+            1121.6675327298565,
+            135.66142579727227
+          ],
+          "hand_r": [
+            -293.8494891549132,
+            1102.3744762641604,
+            135.69106227909003
+          ],
+          "foot_l": [
+            -311.84723573212807,
+            1147.7305036420023,
+            28.315178197986597
+          ],
+          "foot_r": [
+            -242.14673367974157,
+            1112.9951398178762,
+            23.86312719945802
+          ],
+          "ball_l": [
+            -323.6421713296296,
+            1138.3230207793044,
+            20.967697227195835
+          ],
+          "ball_r": [
+            -247.0800083010781,
+            1098.7031624325098,
+            16.582389792687387
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            566.4917529107374,
+            425.74953338803624
+          ],
+          "foot_r": [
+            473.418903622251,
+            435.70558446398854
+          ],
+          "ball_l": [
+            574.5820363033636,
+            444.9192457932692
+          ],
+          "ball_r": [
+            470.390625,
+            456.31034535063793
+          ]
+        }
+      },
+      "flurry_orbit": {
+        "component": "MeleeVfxMesh",
+        "section": 5,
+        "triangles": 0
+      }
+    }
+  },
+  "range_toggle": {
+    "off_beat": 2,
+    "off_counts": [
+      16,
+      16
+    ],
+    "still_hidden_after_cut": 0,
+    "on_beat": 0,
+    "on_counts": [
+      16,
+      16
+    ]
+  },
+  "flurry_orbit_cancel": {
+    "requested_world_seconds": 18.807500981201883,
+    "planned_final_world_seconds": 19.028874250028323,
+    "triangles_before": 496,
+    "pulse_counts_before": [
+      23,
+      23
+    ],
+    "cleared_world_seconds": 18.840834316273686,
+    "verified_until_world_seconds": 19.157500999455806,
+    "triangles_after": 0,
+    "pulse_counts_after": [
+      23,
+      23
+    ]
+  },
+  "finisher_hold": {
+    "world_seconds": 6.766667019575834,
+    "age_seconds": 1.183333395048976,
+    "head_drop_cm": 134.97673927212884,
+    "head_displaced_away_cm": 134.10545043627874,
+    "head_behind_pelvis_cm": 63.80450766725534,
+    "head_pelvis_vertical_split_cm": 1.3613200922091409
+  }
+}

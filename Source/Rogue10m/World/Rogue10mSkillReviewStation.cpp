@@ -193,13 +193,23 @@ void ARogue10mSkillReviewStation::PrepareReviewBeat()
 }
 
 bool ARogue10mSkillReviewStation::StartLinkedBeat(const ARogue10mSkillReviewStation& Source, bool bStartOfSequence,
-	UAnimSequence* OpeningAnimation)
+	UAnimSequence* OpeningAnimation, TArrayView<const FRogue10mReviewTempoChange> TempoChanges)
 {
 	if (!Source.PreviewAnimation || !Source.RangeAttackData || !Source.PreviewDefenderMesh
 		|| !PreviewMesh || Source.PreviewMesh != PreviewMesh || Source.PreviewAnimation->GetSkeleton() != PreviewMesh->GetSkeleton()
 		|| (DefenderMeshComponent && Source.PreviewDefenderMesh != PreviewDefenderMesh))
 	{
 		return false;
+	}
+	double PreviousChange = 0.0;
+	for (const FRogue10mReviewTempoChange& Change : TempoChanges)
+	{
+		if (!FMath::IsFinite(Change.MotionSeconds) || Change.MotionSeconds <= PreviousChange
+			|| !FMath::IsFinite(Change.RateMultiplier) || Change.RateMultiplier <= 0.0f)
+		{
+			return false;
+		}
+		PreviousChange = Change.MotionSeconds;
 	}
 	const FRogue10mSkillReviewCue* OpeningLaunch = nullptr;
 	float OpeningSeconds = 0.0f;
@@ -234,6 +244,7 @@ bool ARogue10mSkillReviewStation::StartLinkedBeat(const ARogue10mSkillReviewStat
 	PreviewDefenderFinisher = Source.PreviewDefenderFinisher;
 	SkillName = Source.SkillName;
 	PrepareReviewBeat();
+	ReviewTempoChanges = TempoChanges;
 	if (OpeningAnimation)
 	{
 		// Keep the authored attack's motion clock and contact offsets together after the introduction.
@@ -242,7 +253,7 @@ bool ARogue10mSkillReviewStation::StartLinkedBeat(const ARogue10mSkillReviewStat
 		ChargeLeadIn += OpeningSeconds;
 		if (RangeVfx)
 		{
-			RangeVfx->ShowHandGather(PreviewMeshComponent, ChargeLeadIn + OpeningLaunch->Delay, 0,
+			RangeVfx->ShowHandGather(PreviewMeshComponent, ChargeLeadIn + GetReviewTime(OpeningLaunch->Delay), 0,
 				ERogue10mHandGatherStyle::Opening);
 		}
 	}
@@ -264,7 +275,43 @@ double ARogue10mSkillReviewStation::GetLinkedBeatDuration(double ContactHold) co
 			LastCue = FMath::Max(LastCue, static_cast<double>(Cue.Delay));
 		}
 	}
-	return ChargeLeadIn + FMath::Max(MotionDuration, LastCue + ContactHold);
+	return ChargeLeadIn + FMath::Max(GetReviewTime(MotionDuration), GetReviewTime(LastCue) + ContactHold);
+}
+
+double ARogue10mSkillReviewStation::GetReviewTime(double MotionSeconds) const
+{
+	// Integrate each section at its playback rate. Use the result for both animation and contact events.
+	double SectionStart = 0.0;
+	double ReviewSeconds = 0.0;
+	float RateMultiplier = 1.0f;
+	for (const FRogue10mReviewTempoChange& Change : ReviewTempoChanges)
+	{
+		if (MotionSeconds <= Change.MotionSeconds)
+		{
+			break;
+		}
+		ReviewSeconds += (Change.MotionSeconds - SectionStart) / RateMultiplier;
+		SectionStart = Change.MotionSeconds;
+		RateMultiplier = Change.RateMultiplier;
+	}
+	return ReviewSeconds + (MotionSeconds - SectionStart) / RateMultiplier;
+}
+
+void ARogue10mSkillReviewStation::SetReviewTempo(float RateMultiplier)
+{
+	if (UAnimSingleNodeInstance* Instance = PreviewMeshComponent->GetSingleNodeInstance())
+	{
+		Instance->SetPlayRate(FMath::Max(0.01f, AnimationPlayRate) * RateMultiplier);
+	}
+}
+
+void ARogue10mSkillReviewStation::ClearReviewTempoTimers()
+{
+	for (FTimerHandle& Timer : ReviewTempoTimers)
+	{
+		GetWorldTimerManager().ClearTimer(Timer);
+	}
+	ReviewTempoTimers.Reset();
 }
 
 void ARogue10mSkillReviewStation::ClearLinkedBeat(bool bPreserveParticles)
@@ -274,6 +321,8 @@ void ARogue10mSkillReviewStation::ClearLinkedBeat(bool bPreserveParticles)
 	Timers.ClearTimer(PreviewStepTimer);
 	Timers.ClearTimer(RangePulseTimer);
 	Timers.ClearTimer(RangePulseEndTimer);
+	ClearReviewTempoTimers();
+	ReviewTempoChanges.Reset();
 	EndRangePulse();
 	if (RangeVfx)
 	{
@@ -344,6 +393,7 @@ void ARogue10mSkillReviewStation::EndPlay(const EEndPlayReason::Type EndPlayReas
 	Timers.ClearTimer(PreviewStepTimer);
 	Timers.ClearTimer(RangePulseTimer);
 	Timers.ClearTimer(RangePulseEndTimer);
+	ClearReviewTempoTimers();
 	for (FTimerHandle& Timer : CueStartTimers)
 	{
 		Timers.ClearTimer(Timer);
@@ -498,7 +548,7 @@ void ARogue10mSkillReviewStation::StartReviewBeat(bool bResetDefenderPose, float
 		}
 		Timers.ClearTimer(CueStartTimers[Index]);
 		Timers.ClearTimer(CueEndTimers[Index]);
-		const float CueTime = ChargeLeadIn + PhaseCues[Index].Delay;
+		const float CueTime = ChargeLeadIn + GetReviewTime(PhaseCues[Index].Delay);
 		if (CueTime > 0.0f)
 		{
 			Timers.SetTimer(CueStartTimers[Index],
@@ -517,10 +567,18 @@ void ARogue10mSkillReviewStation::BeginMotion()
 	{
 		if (const FRogue10mSkillReviewCue* Launch = FindRangeLaunch())
 		{
-			RangeVfx->ShowHandGather(PreviewMeshComponent, Launch->Delay);
+			RangeVfx->ShowHandGather(PreviewMeshComponent, GetReviewTime(Launch->Delay));
 		}
 	}
 	Super::StartCycle();
+	ReviewTempoTimers.SetNum(ReviewTempoChanges.Num());
+	for (int32 Index = 0; Index < ReviewTempoChanges.Num(); ++Index)
+	{
+		const FRogue10mReviewTempoChange& Change = ReviewTempoChanges[Index];
+		GetWorldTimerManager().SetTimer(ReviewTempoTimers[Index],
+			FTimerDelegate::CreateUObject(this, &ThisClass::SetReviewTempo, Change.RateMultiplier),
+			static_cast<float>(GetReviewTime(Change.MotionSeconds)), false);
+	}
 	ScheduleRangePulse(0);
 	if (PreviewStepDuration > 0.0)
 	{
@@ -626,7 +684,7 @@ void ARogue10mSkillReviewStation::ScheduleRangePulse(int32 PulseIndex)
 	{
 		return;
 	}
-	const double Remaining = LastCycleStartTime + RangePulseDelays[PulseIndex] - GetWorld()->GetTimeSeconds();
+	const double Remaining = LastCycleStartTime + GetReviewTime(RangePulseDelays[PulseIndex]) - GetWorld()->GetTimeSeconds();
 	if (PulseIndex == 0 && Remaining <= 0.0)
 	{
 		ShowRangePulse(PulseIndex);
@@ -653,7 +711,7 @@ void ARogue10mSkillReviewStation::ShowRangePulse(int32 PulseIndex)
 	if (RangePulseDelays.IsValidIndex(NextPulse))
 	{
 		// Leave visible space between consecutive queries, even on the fast flurry hits.
-		const double Gap = RangePulseDelays[NextPulse] - RangePulseDelays[PulseIndex];
+		const double Gap = GetReviewTime(RangePulseDelays[NextPulse]) - GetReviewTime(RangePulseDelays[PulseIndex]);
 		Hold = FMath::Clamp(static_cast<float>(Gap * 0.55), 0.001f, ReviewRangePulseHold);
 	}
 	GetWorldTimerManager().SetTimer(RangePulseEndTimer, this, &ThisClass::EndRangePulse, Hold, false);
@@ -749,10 +807,13 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 		const int32 PulseCount = RangeAttackData->AuthoredContactTimes.IsEmpty()
 			? GetAttackPulseCount(*RangeAttackData) : RangeAttackData->AuthoredContactTimes.Num();
 		const FRogue10mSkillReviewCue& FinalLaunch = PhaseCues[CueIndex + 2];
-		if (FinalLaunch.System == RangeAttackData->ResolveContactLaunchEffect(PulseCount, PulseCount))
+		const double AuthoredCharge = FinalLaunch.Delay - Cue.Delay;
+		if (AuthoredCharge > 0.0 && FinalLaunch.System == RangeAttackData->ResolveContactLaunchEffect(PulseCount, PulseCount))
 		{
-			RangeVfx->ShowHandGather(PreviewMeshComponent, FinalLaunch.Delay - Cue.Delay, 0,
-				URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(*RangeAttackData));
+			const double ReviewCharge = GetReviewTime(FinalLaunch.Delay) - GetReviewTime(Cue.Delay);
+			RangeVfx->ShowHandGather(PreviewMeshComponent, ReviewCharge, 0,
+				URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(*RangeAttackData),
+				FMath::Max(1.0, ReviewCharge / AuthoredCharge));
 		}
 	}
 	if (bShowFlurryAccents

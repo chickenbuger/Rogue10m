@@ -4186,3 +4186,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 방전 재질의 파생 메시와 세 명중 연무 레이어를 조정했다.
 - **검증** SkillReview 18장, StartHub 18건·69장, 지오메트리 자동화 3건. 165×88cm, 34cm와 첫 피해 시점을 검증했다.
 - **상태** 두 Niagara가 에디터에 저장됐고 새 세션에서 렌더를 확인했다. [설계](../Feature/architect/2026-11-29_knuckle-cross-branching-storm.md) · [결과](../Feature/doc/2026-11-29_knuckle-cross-branching-storm.md)
+
+### Sprint#75-1 — 너클 연계의 타격과 축기 호흡
+
+- **목표** 연환권 회수, 백열난무의 2~5타, 마지막 축기와 방출이 서로 구분되도록 한다.
+- **변경** K 연계에 구간별 박싱 재생률을 적용하고 피격, 발사·명중 VFX, 공격 범위 강조, 입체 축기의 시간을 함께 조정했다.
+- **검증** 실제 SkillReview 60Hz에서 피격·범위 각 8회, 165×88cm, K 중단·복귀와 G 토글, 렌더 18장과 연속 403프레임. StartHub 18건·렌더 69장, 전투 기하 자동화 3건을 통과했다.
+- **상태** 에디터 빌드와 격리된 실제 렌더 검증을 완료했다. [설계](../Feature/architect/2026-11-29_knuckle-review-cadence.md) · [결과](../Feature/doc/2026-11-29_knuckle-review-cadence.md)

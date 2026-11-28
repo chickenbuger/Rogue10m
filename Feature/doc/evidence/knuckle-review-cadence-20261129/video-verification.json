@@ -1,0 +1,223 @@
+{
+  "clip_filename": "skill-review-knuckle-s75-cadence.mp4",
+  "mp4_sha256": "f7e8654ce9a97323b53da560efba4c65979a3924d14ced54261ef16a4c7c0518",
+  "video_probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 774,
+        "height": 338,
+        "r_frame_rate": "60/1",
+        "nb_frames": "403",
+        "nb_read_frames": "403"
+      }
+    ],
+    "format": {
+      "duration": "6.716667",
+      "size": "2162818"
+    }
+  },
+  "audio": false,
+  "viewport_audit": [
+    {
+      "crop_ffmpeg_whxy": "16:16:20:20",
+      "min_average_luma": 115.254,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    },
+    {
+      "crop_ffmpeg_whxy": "572:46:92:13",
+      "min_average_luma": 134.649,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    }
+  ],
+  "scope_capture_frames": 62,
+  "source_run": "native-s75-cadence",
+  "engine_log_errors": 0,
+  "decoded_frames": 403,
+  "actual_game_viewport_px": [
+    773,
+    338
+  ],
+  "encoded_one_column_padding": true,
+  "frame_counts_per_beat": [
+    102,
+    51,
+    250
+  ],
+  "saved_asset_sha256_unchanged_from_verified_s74": {
+    "flurry_package_sha256": "221600563e7e4919dfa5621c088a05bcfe19634127a8a60de79206e483675ef4",
+    "cross_launch_sha256": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+    "cross_impact_sha256": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+    "finisher_launch_sha256": "a7a8c1ab895d6f4b463d6fa51e7d7673dda5afb65fcfad9d448a30099aea1d6b"
+  },
+  "observed_relative_play_rates": {
+    "jab_recovery": {
+      "samples": 38,
+      "median_relative_rate": 0.549999593226132,
+      "raw_nominal_sample_window_seconds": [
+        0.145,
+        0.5
+      ]
+    },
+    "cross": {
+      "samples": 15,
+      "median_relative_rate": 1.000000288443897,
+      "raw_nominal_sample_window_seconds": [
+        0.06,
+        0.32
+      ]
+    },
+    "flurry_first": {
+      "samples": 6,
+      "median_relative_rate": 0.999999923811809,
+      "raw_nominal_sample_window_seconds": [
+        0.022,
+        0.136
+      ]
+    },
+    "flurry_repeated_hits": {
+      "samples": 68,
+      "median_relative_rate": 0.3499994145406219,
+      "raw_nominal_sample_window_seconds": [
+        0.175,
+        0.58
+      ]
+    },
+    "flurry_charge": {
+      "samples": 73,
+      "median_relative_rate": 0.5500027881152452,
+      "raw_nominal_sample_window_seconds": [
+        0.635,
+        1.32
+      ]
+    },
+    "flurry_release": {
+      "samples": 4,
+      "median_relative_rate": 1.0000024473954119,
+      "raw_nominal_sample_window_seconds": [
+        1.375,
+        1.47
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "beat": 0,
+      "clip_start_seconds": 0.0,
+      "beat_duration_seconds": 1.7166667561978102,
+      "hold_from_last_impact_seconds": 1.1500000599771738,
+      "planned_beat_duration_seconds": 1.7045793301287273,
+      "impact_clip_seconds": [
+        0.5500000286847353
+      ],
+      "range_clip_seconds": [
+        0.5500000286847353
+      ],
+      "impact_beat_seconds": [
+        0.5666666962206364
+      ],
+      "range_beat_seconds": [
+        0.5666666962206364
+      ],
+      "impact_pose_seconds": [
+        0.15633335709571838
+      ],
+      "authored_impact_pose_seconds": [
+        0.15000000596046445
+      ]
+    },
+    {
+      "beat": 1,
+      "clip_start_seconds": 1.700000088661909,
+      "beat_duration_seconds": 0.8500000443309546,
+      "hold_from_last_impact_seconds": 0.7333333715796471,
+      "planned_beat_duration_seconds": 0.8442857149243355,
+      "impact_clip_seconds": [
+        1.8166667614132166
+      ],
+      "range_clip_seconds": [
+        1.8166667614132166
+      ],
+      "impact_beat_seconds": [
+        0.11666667275130749
+      ],
+      "range_beat_seconds": [
+        0.11666667275130749
+      ],
+      "impact_pose_seconds": [
+        0.16333332657814026
+      ],
+      "authored_impact_pose_seconds": [
+        0.1599999964237213
+      ]
+    },
+    {
+      "beat": 2,
+      "clip_start_seconds": 2.5500001329928637,
+      "beat_duration_seconds": 4.166666883975267,
+      "hold_from_last_impact_seconds": 1.200000062584877,
+      "planned_beat_duration_seconds": 4.1547067447142165,
+      "impact_clip_seconds": [
+        2.7000001408159733,
+        3.0166668239980936,
+        3.350000174716115,
+        3.6833335254341364,
+        4.016666876152158,
+        5.516666954383254
+      ],
+      "range_clip_seconds": [
+        2.7000001408159733,
+        3.0166668239980936,
+        3.350000174716115,
+        3.6833335254341364,
+        4.016666876152158,
+        5.516666954383254
+      ],
+      "impact_beat_seconds": [
+        0.15000000782310963,
+        0.46666669100522995,
+        0.8000000417232513,
+        1.1333333924412727,
+        1.4666667431592941,
+        2.9666668213903904
+      ],
+      "range_beat_seconds": [
+        0.15000000782310963,
+        0.46666669100522995,
+        0.8000000417232513,
+        1.1333333924412727,
+        1.4666667431592941,
+        2.9666668213903904
+      ],
+      "impact_pose_seconds": [
+        0.1860000193119049,
+        0.3234332501888275,
+        0.4680996835231781,
+        0.6127661466598511,
+        0.7615659236907959,
+        1.868269920349121
+      ],
+      "authored_impact_pose_seconds": [
+        0.1800000071525574,
+        0.3226000108361245,
+        0.46520001451969156,
+        0.6078000182032586,
+        0.7504000218868256,
+        1.8602000067710875
+      ]
+    }
+  ],
+  "loop_seconds": 6.733333684504032,
+  "last_visible_after_final_impact_seconds": 1.183333395048976,
+  "first_to_fifth_flurry_seconds": {
+    "before": 0.46666669100522995,
+    "after": 1.3166667353361845
+  },
+  "fifth_to_final_flurry_seconds": {
+    "before": 0.9000000469386578,
+    "after": 1.5000000782310963
+  }
+}
