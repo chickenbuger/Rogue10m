@@ -1,0 +1,1119 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "input": "programmatic K and G press and release through the PIE PlayerController input path",
+  "baseline": "5e1054e16f616652950d4f7da3a7c82e069aa942",
+  "screenshots": 18,
+  "hits_per_skill": [
+    1,
+    1,
+    6
+  ],
+  "range_pulses_per_skill": [
+    1,
+    1,
+    6
+  ],
+  "range_cm": [
+    165,
+    88
+  ],
+  "range_toggle": {
+    "off_beat": 2,
+    "off_counts": [
+      16,
+      16
+    ],
+    "still_hidden_after_cut": 0,
+    "on_beat": 0,
+    "on_counts": [
+      16,
+      16
+    ]
+  },
+  "canceled_light": {
+    "active": false,
+    "component_count": 0
+  },
+  "cancel_seconds_to_clear": 0.03333,
+  "attack_asset": "DA_Attack_Knuckle_Primary03",
+  "final_montage_observation": {
+    "world_seconds": 5.583333624526858,
+    "asset": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleDefender_Fall.A_KnuckleDefender_Fall",
+    "phase_error_seconds": 0.011960076676173603,
+    "motion_relative_error_seconds": 0.01196008598939935,
+    "authored_pose_seconds": 1.8602000067710875,
+    "observed_pose_seconds": 1.868269920349121,
+    "launch": {
+      "cue_index": 10,
+      "phase": "Launch06",
+      "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "activated_seconds": 5.583333492279053,
+      "active_observed": true
+    },
+    "impact": {
+      "cue_index": 11,
+      "phase": "Impact06",
+      "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.NS_KnuckleEnergy_FlurryFinisherImpact",
+      "activated_seconds": 5.583333492279053,
+      "active_observed": true
+    }
+  },
+  "paired_luma_method": "Project fixed cm points through actual HighResShot 16:9 lens and subtract untouched matching pixels.",
+  "luma_units": "display-referred 8-bit weighted RGB",
+  "floor_z_cm": 15.5,
+  "chosen_floor_patches_xy_half_extent_cm": {
+    "near_right_fist": [
+      -260.0,
+      1092.0,
+      8.0
+    ],
+    "between_fists": [
+      -272.0,
+      1120.0,
+      8.0
+    ],
+    "near_left_fist_side": [
+      -282.0,
+      1175.0,
+      8.0
+    ],
+    "forward_25_left": [
+      -390.0,
+      1205.0,
+      9.0
+    ],
+    "forward_100_left": [
+      -465.0,
+      1205.0,
+      9.0
+    ],
+    "forward_175_left": [
+      -540.0,
+      1205.0,
+      9.0
+    ],
+    "forward_25_right": [
+      -390.0,
+      1048.0,
+      9.0
+    ],
+    "forward_100_right": [
+      -465.0,
+      1048.0,
+      9.0
+    ],
+    "forward_175_right": [
+      -540.0,
+      1048.0,
+      9.0
+    ]
+  },
+  "observations": {
+    "jab-contact": {
+      "stage_elapsed_seconds": 0.63375,
+      "time_since_last_reaction_seconds": 0.06667,
+      "animation": null,
+      "paired_floor_delta_median": {},
+      "far_control_delta_median": {
+        "far_gray_upper_right": 0.0,
+        "far_gray_upper_left": 0.0
+      }
+    },
+    "cross-contact": {
+      "stage_elapsed_seconds": 0.18375,
+      "time_since_last_reaction_seconds": 0.06708,
+      "animation": null,
+      "paired_floor_delta_median": {},
+      "far_control_delta_median": {
+        "far_gray_upper_right": 0.0,
+        "far_gray_upper_left": 0.0
+      }
+    },
+    "flurry-weight": {
+      "stage_elapsed_seconds": 2.43333,
+      "time_since_last_reaction_seconds": 0.96667,
+      "animation": {
+        "animation_position_seconds": 1.4208347797393799,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -275.24254694920756,
+            1119.6303132294279,
+            90.34777175084966
+          ],
+          "spine_05": [
+            -279.8609657986049,
+            1120.5321258066801,
+            135.4470011644161
+          ],
+          "hand_l": [
+            -315.2839708905966,
+            1149.4205377283095,
+            134.43674793242195
+          ],
+          "hand_r": [
+            -280.91701918928095,
+            1079.8021113991308,
+            146.9120198142557
+          ],
+          "foot_l": [
+            -308.9446431628982,
+            1154.097180462055,
+            36.26471995530671
+          ],
+          "foot_r": [
+            -235.66255252662947,
+            1080.0762094901243,
+            30.174795221418904
+          ],
+          "ball_l": [
+            -320.95484856961934,
+            1148.9891195567984,
+            25.716288979381584
+          ],
+          "ball_r": [
+            -242.58217974175452,
+            1068.073928728036,
+            20.70531957746657
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            556.848318240621,
+            416.68552014954696
+          ],
+          "foot_r": [
+            420.08957086837,
+            457.7306695520525
+          ],
+          "ball_l": [
+            568.8123585058215,
+            440.11461246648486
+          ],
+          "ball_r": [
+            420.5074334977361,
+            484.2706804444804
+          ]
+        }
+      },
+      "paired_floor_delta_median": {
+        "near_right_fist": 25.99,
+        "between_fists": 23.18,
+        "near_left_fist_side": 17.78,
+        "forward_25_left": 4.83,
+        "forward_100_left": -0.33,
+        "forward_175_left": -0.26,
+        "forward_25_right": 7.76,
+        "forward_100_right": -0.28,
+        "forward_175_right": -0.2
+      },
+      "far_control_delta_median": {
+        "far_gray_upper_right": 0.0,
+        "far_gray_upper_left": 0.0
+      },
+      "light": {
+        "active": true,
+        "component_count": 1,
+        "center_world_cm": [
+          -298.1004950399388,
+          1114.6113245637202,
+          140.67438387333883
+        ],
+        "intensity_lm": 157.78,
+        "radius_cm": 222.0,
+        "forward_cm": null,
+        "offset_from_axis_cm": null
+      }
+    },
+    "flurry-ready": {
+      "stage_elapsed_seconds": 2.53375,
+      "time_since_last_reaction_seconds": 1.06708,
+      "animation": {
+        "animation_position_seconds": 1.4893193244934082,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -275.40670753860746,
+            1119.5410768071142,
+            90.69953911371677
+          ],
+          "spine_05": [
+            -279.9331129956637,
+            1120.4698687638324,
+            135.81235822718747
+          ],
+          "hand_l": [
+            -315.1684929413334,
+            1149.5469377226184,
+            134.90908312977734
+          ],
+          "hand_r": [
+            -280.6028285788573,
+            1078.8349528736378,
+            144.96944370410586
+          ],
+          "foot_l": [
+            -308.99979658517265,
+            1154.1257558100192,
+            36.223171993501055
+          ],
+          "foot_r": [
+            -235.65698036259528,
+            1080.0803745582564,
+            30.17677828038308
+          ],
+          "ball_l": [
+            -321.0114885148415,
+            1149.0048653121348,
+            25.68265712596704
+          ],
+          "ball_r": [
+            -242.57618407722777,
+            1068.078121672838,
+            20.706957854969247
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            556.9331642141009,
+            416.74626999352813
+          ],
+          "foot_r": [
+            420.08575557891334,
+            457.7227060893584
+          ],
+          "ball_l": [
+            568.8915447121605,
+            440.1723069411058
+          ],
+          "ball_r": [
+            420.50308760510995,
+            484.2628469975037
+          ]
+        }
+      },
+      "paired_floor_delta_median": {
+        "near_right_fist": 29.51,
+        "between_fists": 26.09,
+        "near_left_fist_side": 20.8,
+        "forward_25_left": 6.17,
+        "forward_100_left": -0.33,
+        "forward_175_left": -0.51,
+        "forward_25_right": 9.7,
+        "forward_100_right": -0.4,
+        "forward_175_right": -0.46
+      },
+      "far_control_delta_median": {
+        "far_gray_upper_right": -0.14,
+        "far_gray_upper_left": 0.0
+      },
+      "light": {
+        "active": true,
+        "component_count": 1,
+        "center_world_cm": [
+          -297.88566076009533,
+          1114.190945298128,
+          139.9392634169416
+        ],
+        "intensity_lm": 200.74,
+        "radius_cm": 222.0,
+        "forward_cm": null,
+        "offset_from_axis_cm": null
+      },
+      "guide": {
+        "rendered_corners_px": [
+          [
+            491.4002734036018,
+            432.56445903197755
+          ],
+          [
+            753.7781355190186,
+            481.4381753872549
+          ],
+          [
+            699.0511725628769,
+            554.8818754468323
+          ],
+          [
+            418.2953253162683,
+            497.20627910356944
+          ]
+        ],
+        "mint_outline_samples": [
+          {
+            "min_corner_to_screen_edge_px": 165.11812455316772,
+            "mint_detections_out_of_20_by_edge": [
+              19,
+              20,
+              20,
+              20
+            ]
+          },
+          {
+            "min_corner_to_screen_edge_px": 165.11812455316772,
+            "mint_detections_out_of_20_by_edge": [
+              7,
+              20,
+              7,
+              0
+            ]
+          }
+        ],
+        "outline_luma_contrast_by_edge": [
+          [
+            {
+              "median_outline_contrast": 31.21892753076422,
+              "samples_of_20_at_gt8": 17
+            },
+            {
+              "median_outline_contrast": 30.409403544869136,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 33.086425877485695,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 41.28923663933297,
+              "samples_of_20_at_gt8": 20
+            }
+          ],
+          [
+            {
+              "median_outline_contrast": 22.536994677038166,
+              "samples_of_20_at_gt8": 17
+            },
+            {
+              "median_outline_contrast": 28.627472766193847,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 23.768879752738712,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 22.776919171464357,
+              "samples_of_20_at_gt8": 20
+            }
+          ]
+        ]
+      }
+    },
+    "flurry-orbit-late": {
+      "stage_elapsed_seconds": 2.88417,
+      "time_since_last_reaction_seconds": 1.4175,
+      "animation": {
+        "animation_position_seconds": 1.7655047178268433,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -279.0210634814221,
+            1119.6506511022508,
+            89.56828853195532
+          ],
+          "spine_05": [
+            -283.1160952444994,
+            1119.2235711283615,
+            134.69031978006896
+          ],
+          "hand_l": [
+            -309.079831851084,
+            1143.9162947891818,
+            135.04112818249212
+          ],
+          "hand_r": [
+            -302.2714293206228,
+            1079.973839779258,
+            135.11837726038516
+          ],
+          "foot_l": [
+            -323.7159038676912,
+            1159.9413718967107,
+            25.412347788589123
+          ],
+          "foot_r": [
+            -235.68967413939566,
+            1079.9049095212297,
+            30.298848123581443
+          ],
+          "ball_l": [
+            -335.77441096071686,
+            1151.8238011335109,
+            17.02758972593816
+          ],
+          "ball_r": [
+            -242.67398154061803,
+            1068.173948782836,
+            20.54123757902702
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            579.3734839909444,
+            432.54665758482804
+          ],
+          "foot_r": [
+            423.4033897962484,
+            456.15078356139054
+          ],
+          "ball_l": [
+            589.5628840556275,
+            454.44621249768863
+          ],
+          "ball_r": [
+            424.1168741914618,
+            482.55093004576554
+          ]
+        }
+      },
+      "paired_floor_delta_median": {
+        "near_right_fist": 34.26,
+        "between_fists": 26.87,
+        "near_left_fist_side": 14.64,
+        "forward_25_left": 2.73,
+        "forward_100_left": -0.68,
+        "forward_175_left": -0.72,
+        "forward_25_right": 16.38,
+        "forward_100_right": 0.04,
+        "forward_175_right": -0.68
+      },
+      "far_control_delta_median": {
+        "far_gray_upper_right": -0.79,
+        "far_gray_upper_left": -0.71
+      },
+      "light": {
+        "active": true,
+        "component_count": 1,
+        "center_world_cm": [
+          -302.3410786928837,
+          1080.6279655939895,
+          135.11758700896291
+        ],
+        "intensity_lm": 235.0,
+        "radius_cm": 222.0,
+        "forward_cm": null,
+        "offset_from_axis_cm": null
+      }
+    },
+    "flurry-release-onset": {
+      "stage_elapsed_seconds": 2.985,
+      "time_since_last_reaction_seconds": 0.01667,
+      "animation": {
+        "animation_position_seconds": 1.8905383348464966,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -287.7535717295182,
+            1115.3225388379851,
+            92.76865435435394
+          ],
+          "spine_05": [
+            -295.2959496160322,
+            1113.0074343793633,
+            137.11503808070051
+          ],
+          "hand_l": [
+            -300.42357178441705,
+            1129.5791608389438,
+            131.80719190941295
+          ],
+          "hand_r": [
+            -364.93610905919587,
+            1114.8700525895674,
+            116.2672198231439
+          ],
+          "foot_l": [
+            -323.45616120868704,
+            1160.9978191514388,
+            23.789009226068593
+          ],
+          "foot_r": [
+            -243.7431963864743,
+            1072.308053216517,
+            31.456707624747885
+          ],
+          "ball_l": [
+            -335.77413302087854,
+            1151.8236492542596,
+            17.02817397374577
+          ],
+          "ball_r": [
+            -250.23658286106723,
+            1059.7796260579858,
+            22.37478061091164
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            584.9964626455369,
+            427.6862150113258
+          ],
+          "foot_r": [
+            446.0879891655886,
+            453.41804820404957
+          ],
+          "ball_l": [
+            594.0006468305304,
+            446.13473023183246
+          ],
+          "ball_r": [
+            445.64501131953426,
+            477.2561049602441
+          ]
+        }
+      },
+      "paired_floor_delta_median": {
+        "near_right_fist": 28.41,
+        "between_fists": 28.71,
+        "near_left_fist_side": 25.9,
+        "forward_25_left": 42.96,
+        "forward_100_left": 39.31,
+        "forward_175_left": 15.12,
+        "forward_25_right": 45.7,
+        "forward_100_right": 37.48,
+        "forward_175_right": 19.4
+      },
+      "far_control_delta_median": {
+        "far_gray_upper_right": -0.21,
+        "far_gray_upper_left": -0.36
+      },
+      "light": {
+        "active": true,
+        "component_count": 1,
+        "center_world_cm": [
+          -401.7322397404892,
+          1112.776590418902,
+          117.89381057668524
+        ],
+        "intensity_lm": 678.91,
+        "radius_cm": 222.0,
+        "forward_cm": 36.99375234563023,
+        "offset_from_axis_cm": 2.878052023801166E-14
+      }
+    },
+    "flurry-contact": {
+      "stage_elapsed_seconds": 3.01875,
+      "time_since_last_reaction_seconds": 0.05042,
+      "animation": {
+        "animation_position_seconds": 1.932388424873352,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -287.50683987504806,
+            1115.3518225025778,
+            92.62617951092346
+          ],
+          "spine_05": [
+            -295.98062975227685,
+            1113.7786849651868,
+            136.77674780086414
+          ],
+          "hand_l": [
+            -301.21317594125196,
+            1130.573522693839,
+            130.29356121770167
+          ],
+          "hand_r": [
+            -364.34546302122726,
+            1118.3193014476835,
+            114.49437414920905
+          ],
+          "foot_l": [
+            -323.49606643819703,
+            1160.8991303902947,
+            23.995543204932495
+          ],
+          "foot_r": [
+            -243.17423149426938,
+            1074.3746051509502,
+            29.10772978885578
+          ],
+          "ball_l": [
+            -335.7729407513139,
+            1151.8251572380432,
+            17.027897655003194
+          ],
+          "ball_r": [
+            -248.2283980634627,
+            1059.3524825505274,
+            23.59427478056745
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.7673027166883,
+            426.513018184865
+          ],
+          "foot_r": [
+            449.77916801423027,
+            453.8919554941753
+          ],
+          "ball_l": [
+            594.6539456662355,
+            444.9094621105307
+          ],
+          "ball_r": [
+            445.832693240621,
+            473.55806790865387
+          ]
+        }
+      },
+      "paired_floor_delta_median": {
+        "near_right_fist": -1.84,
+        "between_fists": -0.18,
+        "near_left_fist_side": -2.81,
+        "forward_25_left": 27.84,
+        "forward_100_left": 5.76,
+        "forward_175_left": 34.09,
+        "forward_25_right": 31.61,
+        "forward_100_right": 37.6,
+        "forward_175_right": 33.94
+      },
+      "far_control_delta_median": {
+        "far_gray_upper_right": -0.71,
+        "far_gray_upper_left": -0.64
+      },
+      "light": {
+        "active": true,
+        "component_count": 1,
+        "center_world_cm": [
+          -465.95544361952534,
+          1112.776590418902,
+          117.89381057668524
+        ],
+        "intensity_lm": 433.96,
+        "radius_cm": 222.0,
+        "forward_cm": 101.21695622466633,
+        "offset_from_axis_cm": 8.616142162225664E-14
+      },
+      "guide": {
+        "rendered_corners_px": [
+          [
+            508.47863478812917,
+            424.22472595570633
+          ],
+          [
+            740.7017715137928,
+            467.48145357730084
+          ],
+          [
+            692.2645028407446,
+            532.4843706034006
+          ],
+          [
+            443.77553743786734,
+            481.4373509068073
+          ]
+        ],
+        "mint_outline_samples": [
+          {
+            "min_corner_to_screen_edge_px": 187.51562939659937,
+            "mint_detections_out_of_20_by_edge": [
+              18,
+              16,
+              20,
+              20
+            ]
+          },
+          {
+            "min_corner_to_screen_edge_px": 187.51562939659937,
+            "mint_detections_out_of_20_by_edge": [
+              7,
+              3,
+              4,
+              20
+            ]
+          }
+        ],
+        "outline_luma_contrast_by_edge": [
+          [
+            {
+              "median_outline_contrast": 31.329367542367976,
+              "samples_of_20_at_gt8": 18
+            },
+            {
+              "median_outline_contrast": 33.29472665005605,
+              "samples_of_20_at_gt8": 15
+            },
+            {
+              "median_outline_contrast": 31.5931079024607,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 38.79244929152162,
+              "samples_of_20_at_gt8": 20
+            }
+          ],
+          [
+            {
+              "median_outline_contrast": 14.146104896091003,
+              "samples_of_20_at_gt8": 17
+            },
+            {
+              "median_outline_contrast": 8.817323255901144,
+              "samples_of_20_at_gt8": 10
+            },
+            {
+              "median_outline_contrast": 17.201161451139654,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 39.90195388940353,
+              "samples_of_20_at_gt8": 20
+            }
+          ]
+        ]
+      }
+    },
+    "flurry-release": {
+      "stage_elapsed_seconds": 3.06917,
+      "time_since_last_reaction_seconds": 0.10083,
+      "animation": {
+        "animation_position_seconds": 1.9949052333831787,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -287.0379036413179,
+            1115.4869693818125,
+            92.47063802799843
+          ],
+          "spine_05": [
+            -295.97582530071656,
+            1114.4468739643958,
+            136.512258280127
+          ],
+          "hand_l": [
+            -301.9989765204481,
+            1131.1498957434248,
+            128.9986737054668
+          ],
+          "hand_r": [
+            -359.44719723303086,
+            1122.106645114804,
+            112.22333253515434
+          ],
+          "foot_l": [
+            -323.643483190216,
+            1160.605191960733,
+            24.59544250859767
+          ],
+          "foot_r": [
+            -238.98884451465756,
+            1076.583281831831,
+            30.372490818679992
+          ],
+          "ball_l": [
+            -335.7760072959584,
+            1151.822430101721,
+            17.027637732523992
+          ],
+          "ball_r": [
+            -245.47233010398492,
+            1063.6697913791136,
+            21.839429691495845
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.7860001617076,
+            425.88725253675113
+          ],
+          "foot_r": [
+            446.69550452781374,
+            449.418439695821
+          ],
+          "ball_l": [
+            594.6730473803364,
+            444.8803385898206
+          ],
+          "ball_r": [
+            445.92668580206987,
+            472.2132503351516
+          ]
+        }
+      },
+      "paired_floor_delta_median": {
+        "near_right_fist": -0.83,
+        "between_fists": -0.07,
+        "near_left_fist_side": -0.38,
+        "forward_25_left": 4.91,
+        "forward_100_left": 10.39,
+        "forward_175_left": 23.3,
+        "forward_25_right": 2.39,
+        "forward_100_right": 19.43,
+        "forward_175_right": 26.53
+      },
+      "far_control_delta_median": {
+        "far_gray_upper_right": -0.93,
+        "far_gray_upper_left": -0.93
+      },
+      "light": {
+        "active": true,
+        "component_count": 1,
+        "center_world_cm": [
+          -535.236930619664,
+          1112.776590418902,
+          117.89381057668524
+        ],
+        "intensity_lm": 169.73,
+        "radius_cm": 222.0,
+        "forward_cm": 170.49844322480496,
+        "offset_from_axis_cm": 1.7180379613586273E-13
+      },
+      "guide": {
+        "rendered_corners_px": [
+          [
+            508.52826219120664,
+            424.200491821903
+          ],
+          [
+            740.6637733725975,
+            467.4408972356643
+          ],
+          [
+            692.2447816985185,
+            532.4192864904832
+          ],
+          [
+            443.84957948025,
+            481.39152853906955
+          ]
+        ],
+        "mint_outline_samples": [
+          {
+            "min_corner_to_screen_edge_px": 187.58071350951684,
+            "mint_detections_out_of_20_by_edge": [
+              14,
+              16,
+              20,
+              20
+            ]
+          },
+          {
+            "min_corner_to_screen_edge_px": 187.58071350951684,
+            "mint_detections_out_of_20_by_edge": [
+              13,
+              13,
+              20,
+              20
+            ]
+          }
+        ],
+        "outline_luma_contrast_by_edge": [
+          [
+            {
+              "median_outline_contrast": 35.27600160386916,
+              "samples_of_20_at_gt8": 15
+            },
+            {
+              "median_outline_contrast": 33.53354886999087,
+              "samples_of_20_at_gt8": 18
+            },
+            {
+              "median_outline_contrast": 44.14298184478389,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 38.00939974548983,
+              "samples_of_20_at_gt8": 20
+            }
+          ],
+          [
+            {
+              "median_outline_contrast": 35.45275161764698,
+              "samples_of_20_at_gt8": 14
+            },
+            {
+              "median_outline_contrast": 36.84262682967331,
+              "samples_of_20_at_gt8": 16
+            },
+            {
+              "median_outline_contrast": 43.844321344707396,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 38.48143460218205,
+              "samples_of_20_at_gt8": 20
+            }
+          ]
+        ]
+      }
+    },
+    "flurry-ground": {
+      "stage_elapsed_seconds": 3.17,
+      "time_since_last_reaction_seconds": 0.20167,
+      "animation": {
+        "animation_position_seconds": 2.1199381351470947,
+        "upper_spine_bone": "spine_05",
+        "bones_world_cm": {
+          "pelvis": [
+            -282.6349342901628,
+            1117.4677212238885,
+            89.47710102165951
+          ],
+          "spine_05": [
+            -289.45465927968087,
+            1119.2247189819207,
+            134.0344262252916
+          ],
+          "hand_l": [
+            -308.1022189920662,
+            1125.5322485306622,
+            127.69933547764083
+          ],
+          "hand_r": [
+            -313.6777030341885,
+            1102.3998657034288,
+            120.46206348737434
+          ],
+          "foot_l": [
+            -323.77759226243495,
+            1160.6256609448337,
+            24.79200574328571
+          ],
+          "foot_r": [
+            -240.44738709257982,
+            1100.8782405976137,
+            32.20128267692516
+          ],
+          "ball_l": [
+            -335.77307618305053,
+            1151.8265930713576,
+            17.027246491028528
+          ],
+          "ball_r": [
+            -245.92677623495712,
+            1087.0387946467781,
+            24.451896658665397
+          ]
+        },
+        "feet_screen_px": {
+          "foot_l": [
+            585.9353775873221,
+            425.64006015393863
+          ],
+          "foot_r": [
+            463.5849571474774,
+            431.37144551474665
+          ],
+          "ball_l": [
+            594.6719356403622,
+            444.87744574010725
+          ],
+          "ball_r": [
+            461.29987669793013,
+            452.72607205182135
+          ]
+        }
+      },
+      "paired_floor_delta_median": {
+        "near_right_fist": -0.53,
+        "between_fists": -0.29,
+        "near_left_fist_side": -0.41,
+        "forward_25_left": -1.74,
+        "forward_100_left": 0.86,
+        "forward_175_left": -0.5,
+        "forward_25_right": -0.87,
+        "forward_100_right": -0.88,
+        "forward_175_right": -0.11
+      },
+      "far_control_delta_median": {
+        "far_gray_upper_right": -0.93,
+        "far_gray_upper_left": -0.93
+      },
+      "light": {
+        "active": false,
+        "component_count": 1,
+        "center_world_cm": [
+          -577.9935010163763,
+          1112.776590418902,
+          117.89381057668524
+        ],
+        "intensity_lm": 0.0,
+        "radius_cm": 222.0,
+        "forward_cm": null,
+        "offset_from_axis_cm": null
+      },
+      "guide": {
+        "rendered_corners_px": [
+          [
+            508.52826219120664,
+            424.200491821903
+          ],
+          [
+            740.6637733725975,
+            467.4408972356643
+          ],
+          [
+            692.2447816985185,
+            532.4192864904832
+          ],
+          [
+            443.84957948025,
+            481.39152853906955
+          ]
+        ],
+        "mint_outline_samples": [
+          {
+            "min_corner_to_screen_edge_px": 187.58071350951684,
+            "mint_detections_out_of_20_by_edge": [
+              16,
+              20,
+              20,
+              18
+            ]
+          },
+          {
+            "min_corner_to_screen_edge_px": 187.58071350951684,
+            "mint_detections_out_of_20_by_edge": [
+              16,
+              20,
+              20,
+              18
+            ]
+          }
+        ],
+        "outline_luma_contrast_by_edge": [
+          [
+            {
+              "median_outline_contrast": 32.68548798092772,
+              "samples_of_20_at_gt8": 17
+            },
+            {
+              "median_outline_contrast": 58.73017500588975,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 47.39585233616722,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 38.26588291219848,
+              "samples_of_20_at_gt8": 17
+            }
+          ],
+          [
+            {
+              "median_outline_contrast": 32.97615349201763,
+              "samples_of_20_at_gt8": 17
+            },
+            {
+              "median_outline_contrast": 60.13380445597642,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 47.69659880836062,
+              "samples_of_20_at_gt8": 20
+            },
+            {
+              "median_outline_contrast": 38.65015373228427,
+              "samples_of_20_at_gt8": 17
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "existing_log_errors": 0,
+  "new_log_errors": 0
+}

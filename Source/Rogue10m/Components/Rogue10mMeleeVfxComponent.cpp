@@ -5,10 +5,12 @@
 #include "Camera/PlayerCameraManager.h"
 #include "CollisionQueryParams.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "Engine/HitResult.h"
+#include "Engine/Scene.h"
 #include "Engine/StaticMesh.h"
 #include "GameFramework/Actor.h"
 #include "Kismet/GameplayStatics.h"
@@ -43,6 +45,10 @@ constexpr int32 GroundWakeFilamentSection = 6;
 constexpr double FinisherGatherLead = 0.590;
 constexpr double FinisherGatherCollapseLead = 0.215;
 constexpr double FinisherGatherEndLead = 0.018;
+constexpr double FinisherChargeLightLead = 0.55;
+constexpr double FinisherReleaseLightDuration = 0.185;
+constexpr double FinisherReleaseLightDistance = 215.0;
+constexpr float FinisherLightRadius = 222.0f;
 constexpr int32 GroundScorchSection = 0;
 constexpr double GroundWakeLiftCm = 3.8;
 constexpr double GroundScorchLiftCm = 1.8;
@@ -1208,6 +1214,7 @@ void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, do
 	GatheringHands = Mesh;
 	GatheringExecutionId = ExecutionId;
 	GatherStyle = Style;
+	bFinisherChargeLightArmed = Style == ERogue10mHandGatherStyle::Finisher;
 	GatherTimeScale = TimeScale;
 	GatherEnd = GetWorld()->GetTimeSeconds() + SecondsToContact;
 	const double LeadWindow = (SecondsToContact > 0.24 ? 0.94 : 0.18) * TimeScale;
@@ -1223,10 +1230,137 @@ void URogue10mMeleeVfxComponent::EndHandGather(uint32 ExecutionId)
 		{
 			CueMesh->ClearMeshSection(FinisherGatherSection);
 		}
+		if (bFinisherChargeLightArmed)
+		{
+			bFinisherChargeLightArmed = false;
+			if (!FinisherReleaseLight.IsSet())
+			{
+				HideFinisherLight();
+			}
+		}
 		GatheringHands.Reset();
 		GatheringExecutionId = 0;
 		GatherStyle = ERogue10mHandGatherStyle::Standard;
 	}
+}
+
+bool URogue10mMeleeVfxComponent::EnsureFinisherLight()
+{
+	if (IsValid(FinisherLight))
+	{
+		return true;
+	}
+	AActor* Owner = GetOwner();
+	const UWorld* World = GetWorld();
+	if (!Owner || !World || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return false;
+	}
+
+	// An unattached point follows the sampled hands, then stays on the detached launch path.
+	FinisherLight = NewObject<UPointLightComponent>(Owner, NAME_None, RF_Transient);
+	FinisherLight->ComponentTags.Add(TEXT("Rogue10m.FinisherLight"));
+	FinisherLight->SetMobility(EComponentMobility::Movable);
+	FinisherLight->SetUseInverseSquaredFalloff(true);
+	FinisherLight->SetIntensityUnits(ELightUnits::Lumens);
+	FinisherLight->SetAttenuationRadius(FinisherLightRadius);
+	FinisherLight->SetCastShadows(false);
+	FinisherLight->SetSpecularScale(0.22f);
+	FinisherLight->bAffectTranslucentLighting = false;
+	FinisherLight->bAffectReflection = false;
+	FinisherLight->bAffectGlobalIllumination = false;
+	FinisherLight->bCastVolumetricShadow = false;
+	FinisherLight->SetIndirectLightingIntensity(0.0f);
+	FinisherLight->SetVolumetricScatteringIntensity(0.0f);
+	FinisherLight->SetIntensity(0.0f);
+	FinisherLight->SetVisibility(false);
+	FinisherLight->RegisterComponent();
+	return true;
+}
+
+void URogue10mMeleeVfxComponent::SetFinisherLight(const FVector& Location, const FLinearColor& Color, float Intensity)
+{
+	if (EnsureFinisherLight())
+	{
+		FinisherLight->SetWorldLocation(Location);
+		FinisherLight->SetLightColor(Color);
+		FinisherLight->SetIntensity(Intensity);
+		FinisherLight->SetVisibility(true);
+	}
+}
+
+void URogue10mMeleeVfxComponent::HideFinisherLight()
+{
+	if (IsValid(FinisherLight) && FinisherLight->IsVisible())
+	{
+		FinisherLight->SetIntensity(0.0f);
+		FinisherLight->SetVisibility(false);
+	}
+}
+
+void URogue10mMeleeVfxComponent::ShowFinisherReleaseLight(const FVector& Origin, const FVector& Forward)
+{
+	const UWorld* World = GetWorld();
+	if (!World || World->GetNetMode() == NM_DedicatedServer || Origin.ContainsNaN() || Forward.ContainsNaN())
+	{
+		return;
+	}
+	const FVector Direction = Forward.GetSafeNormal();
+	if (Direction.IsNearlyZero())
+	{
+		return;
+	}
+	const double Now = World->GetTimeSeconds();
+	bFinisherChargeLightArmed = false;
+	FinisherReleaseLight.Emplace(FFinisherReleaseLight{Origin, Direction, Now});
+	UpdateFinisherLight(Now);
+	SetComponentTickEnabled(true);
+}
+
+void URogue10mMeleeVfxComponent::ClearFinisherLight()
+{
+	bFinisherChargeLightArmed = false;
+	FinisherReleaseLight.Reset();
+	HideFinisherLight();
+}
+
+void URogue10mMeleeVfxComponent::UpdateFinisherLight(double Now)
+{
+	if (FinisherReleaseLight.IsSet())
+	{
+		const FFinisherReleaseLight& Release = FinisherReleaseLight.GetValue();
+		const double Progress = FMath::Clamp((Now - Release.StartTime) / FinisherReleaseLightDuration, 0.0, 1.0);
+		if (Progress < 1.0)
+		{
+			const double Fade = FMath::Square(1.0 - Progress);
+			const FVector Center = Release.Origin + Release.Direction * (FinisherReleaseLightDistance * (1.0 - Fade));
+			const FLinearColor Color = FMath::Lerp(FLinearColor(1.0f, 0.72f, 0.44f),
+				FLinearColor(1.0f, 0.44f, 0.17f), static_cast<float>(Progress));
+			SetFinisherLight(Center, Color, 820.0f * static_cast<float>(Fade));
+			return;
+		}
+		FinisherReleaseLight.Reset();
+	}
+
+	if (const USkeletalMeshComponent* Mesh = GatheringHands.Get(); bFinisherChargeLightArmed && Mesh && Now >= GatherStart)
+	{
+		const double Lead = FinisherChargeLightLead * GatherTimeScale;
+		const double Progress = 1.0 - (GatherEnd - Now) / Lead;
+		if (Progress > 0.0 && Progress < 1.0)
+		{
+			const FVector Left = Mesh->GetSocketLocation(TEXT("hand_l"));
+			const FVector Right = Mesh->GetSocketLocation(TEXT("hand_r"));
+			if (!Left.ContainsNaN() && !Right.ContainsNaN())
+			{
+				const FVector Center = FMath::Lerp((Left + Right) * 0.5, Right, FMath::SmoothStep(0.54, 0.94, Progress));
+				const float Brightness = FMath::Lerp(65.0f, 235.0f, static_cast<float>(FMath::SmoothStep(0.10, 0.70, Progress)))
+					* static_cast<float>(FMath::SmoothStep(0.0, 0.14, Progress));
+				SetFinisherLight(Center, FLinearColor(1.0f, 0.45f, 0.18f), Brightness);
+				return;
+			}
+		}
+	}
+	HideFinisherLight();
 }
 
 void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double AttackReachCm)
@@ -1736,7 +1870,7 @@ void URogue10mMeleeVfxComponent::DrawGroundDebris(double Now)
 void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-	if ((!CueMesh && !GroundDebrisInstances) || !GetOwner() || !GetWorld())
+	if ((!CueMesh && !GroundDebrisInstances && !FinisherReleaseLight.IsSet()) || !GetOwner() || !GetWorld())
 	{
 		SetComponentTickEnabled(false);
 		return;
@@ -1769,13 +1903,17 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 	{
 		EndHandGather(0);
 	}
+	if (bFinisherChargeLightArmed || FinisherReleaseLight.IsSet() || (IsValid(FinisherLight) && FinisherLight->IsVisible()))
+	{
+		UpdateFinisherLight(Now);
+	}
 	if (CueMesh)
 	{
 		DrawCues(Now);
 	}
 	DrawGroundDebris(Now);
 	if (Trails.IsEmpty() && Ranges.IsEmpty() && Impacts.IsEmpty() && GroundWakes.IsEmpty()
-		&& GroundFragments.IsEmpty() && !GatheringHands.IsValid())
+		&& GroundFragments.IsEmpty() && !GatheringHands.IsValid() && !FinisherReleaseLight.IsSet())
 	{
 		SetComponentTickEnabled(false);
 	}
@@ -1784,6 +1922,12 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 void URogue10mMeleeVfxComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	SetComponentTickEnabled(false);
+	ClearFinisherLight();
+	if (IsValid(FinisherLight))
+	{
+		FinisherLight->DestroyComponent();
+		FinisherLight = nullptr;
+	}
 	for (const FGroundWake& Wake : GroundWakes)
 	{
 		StopGroundHaze(Wake);

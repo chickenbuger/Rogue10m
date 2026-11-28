@@ -27,6 +27,9 @@ SKILLS = tuple(f"DA_Attack_Knuckle_Primary{index:02d}" for index in (1, 2, 3))
 EXPECTED_HITS = (1, 1, 6)
 FLURRY_FINISHER_IMPACT = "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact"
 FLURRY_GROUND_HAZE = "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze"
+FINISHER_LIGHT_TAG = "Rogue10m.FinisherLight"
+FINISHER_LIGHT_TRAVEL_CM = 215.0
+FINISHER_LIGHT_FLIGHT_SECONDS = .185
 FIXED_FRAME = 1.0 / 60.0
 PHASE_TOLERANCE = 2 * FIXED_FRAME + .004
 LINKED_TEMPO = (((.125, .55),), (), ((.150, .35), (.605, .55), (1.350, 1.)))
@@ -392,6 +395,7 @@ class ComboReview:
                 "K charge lighting was not inactive at the original view")
         self.report["camera_before_k"] = {"view_target": self.previous_view.get_name(),
                                           "fov_deg": self.initial_camera_fov, "weights": initial_weights}
+        self.report["finisher_light_before_k"] = self.finisher_light("before K", active=False)
         self.start_counts = self.counts()
         self.previous_counts = self.start_counts
         self.start_counter = int(prop(self.combo, "combo_start_count"))
@@ -563,6 +567,66 @@ class ComboReview:
         elif label in ("flurry-follow-through", "flurry-ground", "flurry-aftermath"):
             require(active > 0, f"Ground haze is missing from the aftermath at {label}")
         return {"asset": FLURRY_GROUND_HAZE, "active_components": active}
+
+    def finisher_light(self, label, *, active):
+        components = [component for component in self.combo.get_components_by_class(unreal.PointLightComponent)
+                      if component.component_has_tag(FINISHER_LIGHT_TAG)]
+        require(len(components) <= 1, f"Duplicate finisher point lights at {label}")
+        if not components:
+            require(not active, f"Missing finisher point light at {label}")
+            return {"active": False, "component_count": 0}
+        light = components[0]
+        require(light.get_owner() == self.combo, f"Finisher light escaped the K station at {label}")
+        require(prop(light, "mobility") == unreal.ComponentMobility.MOVABLE
+                and prop(light, "intensity_units") == unreal.LightUnits.LUMENS,
+                f"Expected a movable finisher point light measured in lumens at {label}")
+        intensity = float(prop(light, "intensity"))
+        radius = float(prop(light, "attenuation_radius"))
+        position = coords(light.get_world_location())
+        visible = bool(light.is_visible()) and not bool(prop(light, "hidden_in_game"))
+        require(all(math.isfinite(value) for value in (*position, intensity, radius))
+                and intensity >= 0.0 and 0.0 < radius <= 320.0, f"Invalid finisher light at {label}")
+        is_active = visible and intensity > .01
+        require(is_active == active, f"Expected finisher light active={active} at {label}, got {is_active} ({intensity:.2f} lm)")
+        return {"active": is_active, "component_count": 1, "component": light.get_path_name(),
+                "position_world_cm": position, "intensity_lm": intensity, "attenuation_radius_cm": radius,
+                "visible": visible, "attached": light.get_attach_parent() is not None}
+
+    def charged_light(self, label, attacker):
+        sample = self.finisher_light(label, active=True)
+        left, right = (attacker.get_socket_location(hand) for hand in GATHER_HANDS)
+        midpoint = (left + right) * .5
+        segment = right - midpoint
+        relative = unreal.Vector(*sample["position_world_cm"]) - midpoint
+        segment_length_sq = sum(value * value for value in coords(segment))
+        fraction = sum(a * b for a, b in zip(coords(relative), coords(segment))) / max(segment_length_sq, .01)
+        nearest = midpoint + segment * min(1.0, max(0.0, fraction))
+        distance = math.dist(sample["position_world_cm"], coords(nearest))
+        require(distance <= 25.0, f"Finisher charge light left its hand anchors at {label}: {distance:.2f} cm")
+        return {**sample, "distance_to_hand_anchor_cm": distance}
+
+    def released_light(self, label, now, launch):
+        sample = self.finisher_light(label, active=True)
+        component = prop(self.combo, "phase_components")[launch["cue_index"]]
+        origin = coords(component.get_world_location())
+        forward = coords(component.get_forward_vector())
+        offset = [value - base for value, base in zip(sample["position_world_cm"], origin)]
+        travel = sum(a * b for a, b in zip(offset, forward))
+        off_axis = math.hypot(*(value - travel * axis for value, axis in zip(offset, forward)))
+        age = now - launch["activated_seconds"]
+        predicted = []
+        for candidate_age in (age - FIXED_FRAME, age + FIXED_FRAME):
+            progress = min(1.0, max(0.0, candidate_age / FINISHER_LIGHT_FLIGHT_SECONDS))
+            predicted.append(FINISHER_LIGHT_TRAVEL_CM * (1.0 - (1.0 - progress) ** 2.0))
+        require(not sample["attached"] and off_axis <= 12.0 and predicted[0] - 8.0 <= travel <= predicted[1] + 8.0,
+                f"Finisher light missed the detached launch at {label}: age={age:.3f}s travel={travel:.2f}cm lateral={off_axis:.2f}cm")
+        if label != "flurry-release-onset":
+            previous_label = "flurry-release-onset" if label == "flurry-contact" else "flurry-contact"
+            previous = self.report["screenshots"][previous_label]["finisher_light"]
+            require(travel > previous["forward_travel_cm"] + 5.0 and sample["intensity_lm"] < previous["intensity_lm"],
+                    f"Finisher light did not advance and fade since {previous_label}")
+        return {**sample, "launch_age_seconds": age, "launch_origin_world_cm": origin, "launch_forward_world": forward,
+                "forward_travel_cm": travel, "distance_off_launch_axis_cm": off_axis}
 
     def guide_geometry(self, beat, start_location):
         shot = self.shots[beat]
@@ -817,6 +881,10 @@ class ComboReview:
             hold = min(PULSE_HOLD, .55 * (schedule[pulse + 1] - schedule[pulse])) if pulse + 1 < len(schedule) else PULSE_HOLD
             row["range_layers"]["pulses"].append({"index": pulse + 1, "world_seconds": stamp, "hold_seconds": hold})
         self.sample_guide(beat, now, row)
+        if beat != 2 or len(row["reactions"]) < 5:
+            self.finisher_light(f"before Flurry charge in beat {beat}", active=False)
+        elif len(row["reactions"]) == 5 and now - row["reactions"][-1]["world_seconds"] <= .40:
+            self.finisher_light("early fifth-hit recovery before the charge light", active=False)
         self.previous_counts = counts
         if now - start >= .033:
             camera = self.camera(beat, attacker, defender, now)
@@ -833,9 +901,11 @@ class ComboReview:
                 orbit = self.check_flurry_orbit_capture("flurry-orbit-early", attacker)
                 row["early_finisher_orbit"] = {"world_seconds": now, "age_since_fifth_hit_seconds": age,
                                               **self.flurry_orbit_timing(age), **orbit}
+                row["early_finisher_light"] = self.charged_light("early Flurry orbit", attacker)
         if beat == 2 and len(row["reactions"]) == 6 and now - row["reactions"][-1]["world_seconds"] >= .85:
             self.hold = self.hold_geometry(attacker, defender)
             self.report["finisher_hold"] = {"world_seconds": now, "age_seconds": now - row["reactions"][-1]["world_seconds"],
+                                            "finisher_light": self.finisher_light("settled Flurry recovery", active=False),
                                             **self.hold}
 
     def check_reset(self, defender):
@@ -992,9 +1062,11 @@ class ComboReview:
             self.pending["attacker_pose"] = self.flurry_pose(attacker, size)
         if label in ORBIT_CAPTURES:
             self.pending["flurry_orbit"].update(orbit_timing)
+            self.pending["finisher_light"] = self.charged_light(label, attacker)
         if label in ("flurry-release-onset", "flurry-contact", "flurry-release"):
             stamp = float(prop(self.combo, "last_defender_reaction_time"))
             launch = self.runtime_cue(beat, EXPECTED_HITS[beat], stamp, "launches")
+            self.pending["finisher_light"] = self.released_light(label, now, launch)
             if self.capture_finisher_sim_cache:
                 component = prop(self.combo, "phase_components")[launch["cue_index"]]
                 launch["sim_cache"] = self.finisher_sim_cache(component)
@@ -1013,6 +1085,8 @@ class ComboReview:
             self.pending["ground_geometry"] = self.flurry_ground_geometry(label)
         if label in HAZE_CAPTURES:
             self.pending["ground_haze"] = self.ground_haze(label)
+        if label in ("flurry-ground", "flurry-aftermath", "flurry-scorch", "flurry-held"):
+            self.pending["finisher_light"] = self.finisher_light(label, active=False)
         if label == "flurry-held":
             self.pending["fall_geometry"] = self.hold_geometry(attacker, defender)
         self.command_clock = time.monotonic() + 22.0
@@ -1062,9 +1136,11 @@ class ComboReview:
             fov = float(self.manager.get_fov_angle())
             require(min(weights) >= .995 and abs(fov - (self.shots[2]["fov"] - FLURRY_CAMERA_ZOOM_DEGREES)) < .1,
                     "Attempted to interrupt without active charge grading and zoom")
+            light = self.finisher_light("K interruption request", active=True)
             self.report["flurry_orbit_cancel"] = {"requested_world_seconds": now, "planned_final_world_seconds": planned,
                                                  "triangles_before": orbit["triangles"], "pulse_counts_before": self.counts(),
-                                                 "camera_weights_before": weights, "fov_before_deg": fov}
+                                                 "camera_weights_before": weights, "fov_before_deg": fov,
+                                                 "finisher_light_before": light}
             self.mode = "orbit_cancel_restore"
             self.command_clock = time.monotonic() + 5.0
             self.set_review_key(True)
@@ -1083,13 +1159,14 @@ class ComboReview:
                 "Flurry orbit or a deferred pulse persisted after K cancellation")
         weights = self.camera_weights()
         require(max(weights) <= .001, f"Flurry charge camera weights persisted after pressing K: {weights}")
+        light = self.finisher_light("K interruption cleanup", active=False)
         cancel.setdefault("cleared_world_seconds", now)
         fov = float(self.manager.get_fov_angle())
         if now >= cancel["cleared_world_seconds"] + 2 * FIXED_FRAME:
             require(abs(fov - self.initial_camera_fov) < .15, f"K did not restore the original camera FOV: {fov:.3f}°")
         if now >= cancel["planned_final_world_seconds"] + .12:
             cancel.update(verified_until_world_seconds=now, triangles_after=triangles, pulse_counts_after=self.counts(),
-                          camera_weights_after=weights, fov_after_deg=fov)
+                          camera_weights_after=weights, fov_after_deg=fov, finisher_light_after=light)
             self.finish()
 
     def tick(self, _delta):

@@ -2488,6 +2488,11 @@ void URogue10mCombatComponent::SpawnContactLaunchEffect(const URogue10mAttackSki
 	UNiagaraComponent* Effect = UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, System,
 		Location, Direction.Rotation(), FVector(FMath::Max(0.01f, Scale)), true, true, ENCPoolMethod::None, true);
 	ConfigureTransientEffect(Effect, Scale, Duration, SkillData.AttackEffectTimeDilation);
+	if (Effect && MeleeVfx && !bFirstPerson && PulseIndex == PulseCount && System == SkillData.FinalContactLaunchEffect
+		&& URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(SkillData) == ERogue10mHandGatherStyle::Finisher)
+	{
+		MeleeVfx->ShowFinisherReleaseLight(Location, Direction);
+	}
 #if !UE_BUILD_SHIPPING
 	if (Effect)
 	{

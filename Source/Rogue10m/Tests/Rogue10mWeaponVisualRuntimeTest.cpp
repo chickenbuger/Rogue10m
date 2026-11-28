@@ -13,6 +13,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Containers/Ticker.h"
@@ -423,6 +424,7 @@ private:
      {
       ++FlurryFinalLaunches;
       FinisherLaunchObservedAt=Now;
+      FinisherLaunchTransform=Component->GetComponentTransform();
      }
      else{++FlurryBaseLaunches;}
     }
@@ -1732,6 +1734,9 @@ private:
   bFinisherAftermathRequested=bFinisherAftermathCaptured=false;
   bFinisherOrbitPeakRequested=bFinisherOrbitPeakCaptured=bFinisherOrbitClearedInFlight=false;
   FinisherCaptureAge=-1.f;FinisherOrbitCaptureAge=-1.;FinisherOrbitCaptureTriangles=0;
+  FinisherChargeLightLumens=FinisherReleaseLightLumens=0.f;
+  FinisherReleaseLightForwardCm=0.;
+  FinisherLaunchTransform=FTransform::Identity;
   FinisherImpactCaptureAge=-1.f;
   FinisherLaunchObservedAt=FinisherSixthDamageAt=FirstFinisherGroundHazeAt=-1.;PeakFinisherGroundHazeSites=0;
   FlurryLaunches.Reset();
@@ -2119,6 +2124,18 @@ private:
   }
   return nullptr;
  }
+ const UPointLightComponent* FindActiveFinisherLight() const
+ {
+  TInlineComponentArray<UPointLightComponent*> Lights(Character.Get());
+  for(const auto* Light:Lights)
+  {
+   if(Light->ComponentHasTag(TEXT("Rogue10m.FinisherLight"))&&Light->IsRegistered()&&Light->IsVisible())
+   {
+    return Light;
+   }
+  }
+  return nullptr;
+ }
  int32 CountGroundFilamentTriangles(const FProcMeshSection& Section)
  {
   const auto& Indices=Section.ProcIndexBuffer;
@@ -2263,6 +2280,10 @@ private:
       Check(bFinisherFlightCaptured&&FinisherCaptureAge>=.045f,TEXT("knuckle_finisher_release_in_flight_capture_missing"));
       Check(bFinisherOrbitPeakCaptured&&FinisherOrbitCaptureTriangles>0,TEXT("knuckle_finisher_orbit_peak_capture_missing"));
       Check(bFinisherOrbitClearedInFlight,TEXT("knuckle_finisher_orbit_not_cleared_in_flight"));
+      Check(FinisherChargeLightLumens>0.f&&FinisherReleaseLightLumens>0.f&&FinisherReleaseLightForwardCm>10.
+       &&!FindActiveFinisherLight(),TEXT("knuckle_finisher_light_requires_charge_forward_release_and_cleanup"));
+      UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_LIGHT case=%d miss=%d charge_lm=%.3f release_lm=%.3f forward_cm=%.3f"),
+       Index,IsKnuckleFinisherReleaseMiss(),FinisherChargeLightLumens,FinisherReleaseLightLumens,FinisherReleaseLightForwardCm);
       UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_ORBIT case=%d miss=%d peak_elapsed=%.6f ")
        TEXT("peak_triangles=%d flight_empty=%d"),
        Index,IsKnuckleFinisherReleaseMiss(),FinisherOrbitCaptureAge,FinisherOrbitCaptureTriangles,bFinisherOrbitClearedInFlight);
@@ -2675,6 +2696,10 @@ private:
    {
     FinisherOrbitCaptureAge=Now-Accepted;
     FinisherOrbitCaptureTriangles=FinisherOrbitTrianglesThisFrame;
+    if(const auto* Light=FindActiveFinisherLight())
+    {
+     FinisherChargeLightLumens=Light->Intensity;
+    }
    }
   }
   else if(bKnuckleFinisherReleaseAudit&&FinisherFlightAge.IsSet()&&bLaunchFlightCaptured
@@ -2687,6 +2712,12 @@ private:
    {
     FinisherCaptureAge=FinisherFlightAge.GetValue();
     FinisherImpactCaptureAge=FinisherImpactAgeThisFrame;
+    if(const auto* Light=FindActiveFinisherLight())
+    {
+     FinisherReleaseLightLumens=Light->Intensity;
+     const FVector Delta=Light->GetComponentLocation()-FinisherLaunchTransform.GetLocation();
+     FinisherReleaseLightForwardCm=FVector::DotProduct(Delta,FinisherLaunchTransform.GetRotation().GetForwardVector());
+    }
    }
   }
   else if(bKnuckleFinisherImpactAudit&&IsKnuckleFlurryCase()&&FinisherAftermathAge>=FinisherAftermathDelay
@@ -3012,6 +3043,9 @@ private:
  TSet<TWeakObjectPtr<UNiagaraComponent>> FlurryBaseImpacts,FlurryFinalImpacts;
  int32 FlurryBaseLaunches=0,FlurryFinalLaunches=0;
  float FinisherCaptureAge=-1.f;
+ float FinisherChargeLightLumens=0.f,FinisherReleaseLightLumens=0.f;
+ double FinisherReleaseLightForwardCm=0.;
+ FTransform FinisherLaunchTransform=FTransform::Identity;
  float FinisherImpactAgeThisFrame=-1.f,FinisherImpactCaptureAge=-1.f;
  int32 PeakFinisherGroundHazeSites=0;
  double FinisherLaunchObservedAt=-1.,FinisherSixthDamageAt=-1.,FirstFinisherGroundHazeAt=-1.;

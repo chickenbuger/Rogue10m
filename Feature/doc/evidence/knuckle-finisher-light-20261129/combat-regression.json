@@ -1,0 +1,66 @@
+{
+  "editor_target": "Rogue10mEditor Win64 Development",
+  "editor_build": "Succeeded",
+  "map": "/Game/Rogue10m/Maps/StartHub",
+  "renderer": "D3D11 1280x720 fixed 60 Hz",
+  "input": "programmatic production primary combo",
+  "completed_cases": 18,
+  "completed_captures": 69,
+  "failed_cases": 0,
+  "existing_saves_preserved": 70,
+  "flurry_damage_seconds": [
+    0.15,
+    0.266667,
+    0.383333,
+    0.483333,
+    0.6,
+    1.483333
+  ],
+  "flurry_release": [
+    {
+      "case": 7,
+      "miss": false,
+      "charge_sample_lm": 210.371,
+      "release_sample_lm": 551.126,
+      "light_forward_cm": 70.498,
+      "still_lit_in_recovery": false,
+      "base_launches": 5,
+      "final_launches": 1,
+      "damage_pulses": 6,
+      "confirmed_impact": true,
+      "ground_wake": true
+    },
+    {
+      "case": 17,
+      "miss": true,
+      "charge_sample_lm": 210.371,
+      "release_sample_lm": 551.126,
+      "light_forward_cm": 70.498,
+      "still_lit_in_recovery": false,
+      "base_launches": 5,
+      "final_launches": 1,
+      "damage_pulses": 0,
+      "confirmed_impact": false,
+      "ground_wake": false
+    }
+  ],
+  "log_errors": 0,
+  "automation_log_errors": 0,
+  "automation": [
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+      "state": "Success",
+      "errors": 0
+    }
+  ]
+}

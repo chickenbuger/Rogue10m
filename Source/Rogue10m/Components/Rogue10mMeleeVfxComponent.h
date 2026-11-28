@@ -10,6 +10,7 @@ class UInstancedStaticMeshComponent;
 class UMaterialInterface;
 class UNiagaraComponent;
 class UNiagaraSystem;
+class UPointLightComponent;
 class UProceduralMeshComponent;
 class URogue10mAttackSkillData;
 class USkeletalMeshComponent;
@@ -52,6 +53,8 @@ public:
 	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0,
 		ERogue10mHandGatherStyle Style = ERogue10mHandGatherStyle::Standard, double TimeScale = 1.0);
 	void EndHandGather(uint32 ExecutionId);
+	void ShowFinisherReleaseLight(const FVector& Origin, const FVector& Forward);
+	void ClearFinisherLight();
 
 	UFUNCTION(BlueprintPure, Category="Rogue10m|Visual")
 	int32 GetActiveGroundHazeCount() const;
@@ -184,8 +187,19 @@ private:
 		double Scale = 1.0;
 	};
 
+	struct FFinisherReleaseLight
+	{
+		FVector Origin;
+		FVector Direction;
+		double StartTime;
+	};
+
 	bool EnsureMesh();
 	bool EnsureGroundDebrisMesh();
+	bool EnsureFinisherLight();
+	void SetFinisherLight(const FVector& Location, const FLinearColor& Color, float Intensity);
+	void HideFinisherLight();
+	void UpdateFinisherLight(double Now);
 	void SampleTrails(double Now);
 	static void AddTrailSample(FTrailTrack& Track, FTrailSample Sample, double MinimumSpeed);
 	void DrawCues(double Now);
@@ -219,6 +233,9 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UInstancedStaticMeshComponent> GroundDebrisInstances;
 
+	UPROPERTY(Transient)
+	TObjectPtr<UPointLightComponent> FinisherLight;
+
 	TArray<FTrail> Trails;
 	TArray<FRangeCue> Ranges;
 	TArray<FImpactCue> Impacts;
@@ -231,6 +248,8 @@ private:
 	double GatherTimeScale = 1.0;
 	ERogue10mHandGatherStyle GatherStyle = ERogue10mHandGatherStyle::Standard;
 	uint32 GatheringExecutionId = 0;
+	TOptional<FFinisherReleaseLight> FinisherReleaseLight;
+	bool bFinisherChargeLightArmed = false;
 #if !UE_BUILD_SHIPPING
 	int32 GroundDebrisSpawnCount = 0;
 	double LastGroundDebrisSpawnTime = -1.0;

@@ -327,6 +327,7 @@ void ARogue10mSkillReviewStation::ClearLinkedBeat(bool bPreserveParticles)
 	if (RangeVfx)
 	{
 		RangeVfx->EndHandGather(0);
+		RangeVfx->ClearFinisherLight();
 	}
 	for (FTimerHandle& Timer : CueStartTimers)
 	{
@@ -801,6 +802,12 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 	}
 	const bool bShowFlurryAccents = bHasContactPresentation
 		&& RangeAttackData->HitMode != ERogue10mAttackHitMode::Single && RangeAttackData->HitCount > 1;
+	const ERogue10mHandGatherStyle GatherStyle = bShowFlurryAccents
+		? URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(*RangeAttackData) : ERogue10mHandGatherStyle::Standard;
+	if (GatherStyle == ERogue10mHandGatherStyle::Finisher && Cue.System == RangeAttackData->FinalContactLaunchEffect)
+	{
+		RangeVfx->ShowFinisherReleaseLight(Effect->GetComponentLocation(), Effect->GetForwardVector());
+	}
 	if (bShowFlurryAccents
 		&& Cue.System == RangeAttackData->ContactLaunchEffect && CueIndex + 3 == PhaseCues.Num() - 1)
 	{
@@ -811,8 +818,7 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 		if (AuthoredCharge > 0.0 && FinalLaunch.System == RangeAttackData->ResolveContactLaunchEffect(PulseCount, PulseCount))
 		{
 			const double ReviewCharge = GetReviewTime(FinalLaunch.Delay) - GetReviewTime(Cue.Delay);
-			RangeVfx->ShowHandGather(PreviewMeshComponent, ReviewCharge, 0,
-				URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(*RangeAttackData),
+			RangeVfx->ShowHandGather(PreviewMeshComponent, ReviewCharge, 0, GatherStyle,
 				FMath::Max(1.0, ReviewCharge / AuthoredCharge));
 		}
 	}
