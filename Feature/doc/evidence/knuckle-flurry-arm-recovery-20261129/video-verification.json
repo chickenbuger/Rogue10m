@@ -1,0 +1,42 @@
+{
+  "native_viewport_px": [
+    773,
+    338
+  ],
+  "encoded_video_stream": {
+    "codec_name": "h264",
+    "width": 774,
+    "height": 338,
+    "r_frame_rate": "60/1",
+    "nb_frames": "403",
+    "nb_read_frames": "403"
+  },
+  "video_duration_seconds": 6.716667,
+  "mp4_sha256": "5fb1c669102921ae3aa0f44d996fc1ded45a688f2e9103b1d57cbcafe8ebe639",
+  "world_cycle_seconds": 6.733333684504032,
+  "matched_camera_samples": 398,
+  "sequence_sha256": "9b28ae56f9053eebe90ed08384837c0ca0093ab158c4a50c1c8e6dd529d6f7bf",
+  "finisher_launch_sha256": "cd69c8394dfa4d43276ebcae5e376aa61687182e929273aeccb54b8a3fd86f0b",
+  "skill_review_sha256": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+  "unchanged_s84_packages": 2,
+  "broad_top_band_check": {
+    "passed": true,
+    "frame_size_px": [
+      773,
+      338
+    ],
+    "sample_box_px": [
+      309,
+      0,
+      449,
+      41
+    ],
+    "near_black_all_rgb_lt": 12,
+    "boundary_row_fraction": 0.55,
+    "frames_checked": 403,
+    "maximum_near_black_row_share": 0.028953229398663696,
+    "worst_frame_flagged_rows": 0,
+    "flagged": {}
+  },
+  "log_errors": 0
+}

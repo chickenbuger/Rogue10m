@@ -153,8 +153,10 @@ def main(*, apply=False, report_path=None):
     prior = assets.get_metadata_tag(sequence, TAG)
     weighted_release = assets.get_metadata_tag(sequence, WEIGHT["WEIGHTED_RELEASE_TAG"])
     recovery_footwork = assets.get_metadata_tag(sequence, WEIGHT["RECOVERY_FOOTWORK_TAG"])
+    arm_recovery = assets.get_metadata_tag(sequence, WEIGHT["ARM_RECOVERY_TAG"])
     require(not weighted_release or prior, "Weighted release is missing its source chamber receipt")
     require(not recovery_footwork or weighted_release, "Recovery footwork is missing its weighted release receipt")
+    require(not arm_recovery or recovery_footwork, "Arm recovery is missing its recovery footwork receipt")
     effect_bindings = binding_paths(skill)
     receipt = {"sequence": WEIGHT["SEQUENCE"], "montage": WEIGHT["MONTAGE"], "skill": WEIGHT["SKILL"],
                "edited_bone": BONE, "runtime_seconds_before_final_contact": [
@@ -166,14 +168,12 @@ def main(*, apply=False, report_path=None):
         require(version == VERSION and weight_receipt == f"{weight_version}:{baseline}",
                 "Saved chamber fingerprint or its source foot support receipt changed")
         if weighted_release:
-            weighted_fingerprint = WEIGHT["installed_weighted_release_fingerprint"](
-                weighted_release, recovery_footwork, fingerprint)
+            stages = WEIGHT["installed_recovery_fingerprints"](weighted_release, recovery_footwork, arm_recovery, fingerprint)
+            weighted_fingerprint = stages["weighted_release_fingerprint"]
             require(WEIGHT["is_pose_fingerprint"](baseline) and baseline != saved
                     and WEIGHT["weighted_release_matches"](weighted_release, saved, weighted_fingerprint),
                     "Weighted release does not match the saved chamber and current Flurry pose")
-            receipt["weighted_release_fingerprint"] = weighted_fingerprint
-            if recovery_footwork:
-                receipt["recovery_footwork_fingerprint"] = fingerprint
+            receipt.update(stages)
         else:
             require(saved == fingerprint, "Saved chamber fingerprint changed")
         receipt.update(status="verified", baseline_fingerprint=baseline, key_fingerprint=saved)

@@ -1,0 +1,553 @@
+{
+  "pins": {
+    "base_commit": "19b3fd9d824f1aaae95e3d2eb59c4a3caf3f03b1",
+    "unchanged_sha256": {
+      "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset": "4d64801cb3a458c2cc9844bb6628b9dedabb98872ab5eef70946adb048152754",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.uasset": "1fc806bbf10cb633026be455ba9c4574f826b93aa0d95e0e544c3b73a3eac4c1",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.uasset": "411417cb530b2902ed142c40daee95c9d061ae2a55881d5dbe6a1981b6159598",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.uasset": "fe77721265ae0a5675c7c882e6a2d4903b5097a6eb4599e88e860b67f25e738f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.uasset": "a0fadb7f79d670a424d4e3149dfa85a37476bfc16b167c6c27e7ae1830e0d21b",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze.uasset": "f0a8f7a3c7999dafd157675ec64f03c39a622636606bace5443df107ddff0a56",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.uasset": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.uasset": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.uasset": "7cc7c0c3d5e59718a31587f502e98668713c861f762e2757bf79c4b29d4f8f90",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream.uasset": "76c504d497573d57ecb6d7b7a3406d0f64dd55abb8773b665e747e9e5025a0d4",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.uasset": "4c6ebec9efb9512ad6c2f23acc90af12b5c240c90be9d10e9dfb503743bdf863",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.uasset": "3078cd83c04063f37edd34f0ead02d163ae12d25ba452bb6b12d67a90bb12290",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.uasset": "3cd5be3fd506274903d2b5e8cd60413c47575e1643bf8bb35727b1a6cf0f0766",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments.uasset": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+      "Content/Rogue10m/Maps/Preview/SkillReview.umap": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.uasset": "cd69c8394dfa4d43276ebcae5e376aa61687182e929273aeccb54b8a3fd86f0b",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTerminalSurge.uasset": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge.uasset": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623"
+    },
+    "flurry_sequence_s84_s85_sha256": [
+      "221600563e7e4919dfa5621c088a05bcfe19634127a8a60de79206e483675ef4",
+      "9b28ae56f9053eebe90ed08384837c0ca0093ab158c4a50c1c8e6dd529d6f7bf"
+    ],
+    "changed": [
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.uasset"
+    ]
+  },
+  "runs": [
+    {
+      "label": "KnuckleTerminalSurge84",
+      "counts": {
+        "completed_skills": 18,
+        "requested_captures": 69,
+        "completed_captures": 69,
+        "failures": 0
+      },
+      "errors": 0
+    },
+    {
+      "label": "KnuckleArmRecovery85",
+      "counts": {
+        "completed_skills": 18,
+        "requested_captures": 69,
+        "completed_captures": 69,
+        "failures": 0
+      },
+      "errors": 0
+    }
+  ],
+  "rolled_damage_note": "Each impact uses FRandRange and a critical hit roll in URogue10mAttackSkillData::RollDamage.",
+  "protected_release_light_damage_and_ground_rows_s85": [
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=1 elapsed=0.150000 expected=0.142315 blade_target_cm=62.736",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=2 elapsed=0.266667 expected=0.142315 blade_target_cm=6.366",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=3 elapsed=0.383333 expected=0.142315 blade_target_cm=62.543",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=4 elapsed=0.483333 expected=0.142315 blade_target_cm=8.471",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=5 elapsed=0.600000 expected=0.142315 blade_target_cm=63.612",
+    "WEAPON3P DAMAGE skill=DA_Attack_Knuckle_Primary03 pulse=6 elapsed=1.483333 expected=0.142315 blade_target_cm=11.921",
+    "KNUCKLE_FINISHER_LIGHT case=7 miss=0 charge_lm=210.371 release_lm=551.126 forward_cm=70.498",
+    "KNUCKLE_FINISHER_RELEASE case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+    "KNUCKLE_FINISHER_GROUND_HAZE case=7 miss=0 peak_sites=5 first_after_sixth=0.083333 remaining=0",
+    "KNUCKLE_FINISHER_LIGHT case=17 miss=1 charge_lm=210.371 release_lm=551.126 forward_cm=70.498",
+    "KNUCKLE_FINISHER_RELEASE case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+    "KNUCKLE_FINISHER_GROUND_HAZE case=17 miss=1 peak_sites=0 first_after_sixth=-1.000000 remaining=0"
+  ],
+  "contact_distance_by_pulse_s84_s85_delta_cm": [
+    [
+      62.735,
+      62.736,
+      0.0009999999999976694
+    ],
+    [
+      6.367,
+      6.366,
+      0.001000000000000334
+    ],
+    [
+      62.544,
+      62.543,
+      0.0009999999999976694
+    ],
+    [
+      8.47,
+      8.471,
+      0.0009999999999994458
+    ],
+    [
+      63.612,
+      63.612,
+      0.0
+    ],
+    [
+      11.922,
+      11.921,
+      0.0010000000000012221
+    ]
+  ],
+  "contact": [
+    {
+      "pulse": 1,
+      "damage_elapsed_s": 0.15,
+      "source_pose_s": 0.18972,
+      "rolled_damage_s84_s85": [
+        28.156,
+        28.805
+      ],
+      "world_wrist_deltas_cm": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          119.599,
+          -2010.981,
+          2019.648
+        ],
+        [
+          119.599,
+          -2010.981,
+          2019.648
+        ]
+      ]
+    },
+    {
+      "pulse": 2,
+      "damage_elapsed_s": 0.266667,
+      "source_pose_s": 0.33728,
+      "rolled_damage_s84_s85": [
+        30.336,
+        26.461
+      ],
+      "world_wrist_deltas_cm": {
+        "l": 0.0,
+        "r": 0.0014142135623396532
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          182.77,
+          -2005.286,
+          2013.706
+        ],
+        [
+          182.77,
+          -2005.285,
+          2013.705
+        ]
+      ]
+    },
+    {
+      "pulse": 3,
+      "damage_elapsed_s": 0.383333,
+      "source_pose_s": 0.48484,
+      "rolled_damage_s84_s85": [
+        40.344,
+        28.359
+      ],
+      "world_wrist_deltas_cm": {
+        "l": 0.0,
+        "r": 0.0009999999999763531
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          119.533,
+          -2010.732,
+          2018.256
+        ],
+        [
+          119.533,
+          -2010.731,
+          2018.256
+        ]
+      ]
+    },
+    {
+      "pulse": 4,
+      "damage_elapsed_s": 0.483333,
+      "source_pose_s": 0.61132,
+      "rolled_damage_s84_s85": [
+        28.812,
+        30.484
+      ],
+      "world_wrist_deltas_cm": {
+        "l": 0.001414213562198973,
+        "r": 0.0022360679774469138
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          184.407,
+          -2002.445,
+          2017.998
+        ],
+        [
+          184.407,
+          -2002.447,
+          2017.999
+        ]
+      ]
+    },
+    {
+      "pulse": 5,
+      "damage_elapsed_s": 0.6,
+      "source_pose_s": 0.75888,
+      "rolled_damage_s84_s85": [
+        28.547,
+        28.188
+      ],
+      "world_wrist_deltas_cm": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          119.738,
+          -2011.328,
+          2021.129
+        ],
+        [
+          119.738,
+          -2011.328,
+          2021.129
+        ]
+      ]
+    },
+    {
+      "pulse": 6,
+      "damage_elapsed_s": 1.483333,
+      "source_pose_s": 1.876121,
+      "rolled_damage_s84_s85": [
+        30.211,
+        30.789
+      ],
+      "world_wrist_deltas_cm": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "right_wrist_world_s84_s85_cm": [
+        [
+          189.163,
+          -2007.076,
+          2013.937
+        ],
+        [
+          189.163,
+          -2007.076,
+          2013.937
+        ]
+      ]
+    }
+  ],
+  "recoil": {
+    "sample_count": 14,
+    "largest_rendered_right_wrist_delta_cm": 21.182264987484196,
+    "path_s84_s85": [
+      {
+        "peak_world_wrist_step_cm": 12.844009732167061,
+        "minimum_world_wrist_z_cm": 1991.103
+      },
+      {
+        "peak_world_wrist_step_cm": 8.806511738480902,
+        "minimum_world_wrist_z_cm": 1996.767
+      }
+    ],
+    "samples": [
+      {
+        "elapsed_s": 1.583333,
+        "source_pose_s": 2.002601,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            365.48,
+            -2004.118,
+            2003.434
+          ],
+          [
+            366.01,
+            -2004.088,
+            2003.672
+          ]
+        ],
+        "right_wrist_delta_cm": 0.5817594004397318,
+        "left_wrist_delta_cm": 0.0014142135623396532,
+        "min_foot_height_delta_cm": 0.00200000000018008
+      },
+      {
+        "elapsed_s": 1.6,
+        "source_pose_s": 2.023681,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            353.954,
+            -2004.364,
+            1998.624
+          ],
+          [
+            360.406,
+            -2006.114,
+            2000.181
+          ]
+        ],
+        "right_wrist_delta_cm": 6.864040573889407,
+        "left_wrist_delta_cm": 0.0014142135623798477,
+        "min_foot_height_delta_cm": 0.0009999999999763531
+      },
+      {
+        "elapsed_s": 1.616667,
+        "source_pose_s": 2.044761,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            343.661,
+            -2002.531,
+            1993.572
+          ],
+          [
+            354.119,
+            -2008.864,
+            1997.552
+          ]
+        ],
+        "right_wrist_delta_cm": 12.857567927100435,
+        "left_wrist_delta_cm": 0.0009999999999763531,
+        "min_foot_height_delta_cm": 0.0009999999999763531
+      },
+      {
+        "elapsed_s": 1.633333,
+        "source_pose_s": 2.065841,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            334.647,
+            -1998.66,
+            1991.103
+          ],
+          [
+            347.559,
+            -2009.972,
+            1996.767
+          ]
+        ],
+        "right_wrist_delta_cm": 18.076558964581682,
+        "left_wrist_delta_cm": 0.0017320508075279197,
+        "min_foot_height_delta_cm": 0.0009999999999763531
+      },
+      {
+        "elapsed_s": 1.65,
+        "source_pose_s": 2.086921,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            327.084,
+            -1991.574,
+            1994.908
+          ],
+          [
+            340.182,
+            -2007.749,
+            1997.522
+          ]
+        ],
+        "right_wrist_delta_cm": 20.97668288838822,
+        "left_wrist_delta_cm": 0.0009999999999763531,
+        "min_foot_height_delta_cm": 0.0009999999999763531
+      },
+      {
+        "elapsed_s": 1.666667,
+        "source_pose_s": 2.108001,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            319.828,
+            -1987.773,
+            2004.801
+          ],
+          [
+            332.575,
+            -2003.927,
+            1999.776
+          ]
+        ],
+        "right_wrist_delta_cm": 21.182264987484196,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      },
+      {
+        "elapsed_s": 1.683333,
+        "source_pose_s": 2.129081,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            317.81,
+            -1992.434,
+            2007.63
+          ],
+          [
+            325.877,
+            -2002.195,
+            2001.604
+          ]
+        ],
+        "right_wrist_delta_cm": 14.023775739792772,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      },
+      {
+        "elapsed_s": 1.7,
+        "source_pose_s": 2.150161,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            318.525,
+            -1993.968,
+            2006.055
+          ],
+          [
+            321.474,
+            -2001.203,
+            2004.016
+          ]
+        ],
+        "right_wrist_delta_cm": 8.074611259992556,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      },
+      {
+        "elapsed_s": 1.716667,
+        "source_pose_s": 2.171241,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            315.953,
+            -1984.665,
+            2006.373
+          ],
+          [
+            317.006,
+            -1998.251,
+            2008.578
+          ]
+        ],
+        "right_wrist_delta_cm": 13.803993262820727,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      },
+      {
+        "elapsed_s": 1.733333,
+        "source_pose_s": 2.192321,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            306.037,
+            -1979.649,
+            2009.953
+          ],
+          [
+            310.553,
+            -1994.682,
+            2011.863
+          ]
+        ],
+        "right_wrist_delta_cm": 15.812445889235617,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      },
+      {
+        "elapsed_s": 1.75,
+        "source_pose_s": 2.213401,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            298.424,
+            -1983.655,
+            2012.633
+          ],
+          [
+            304.484,
+            -1991.909,
+            2014.386
+          ]
+        ],
+        "right_wrist_delta_cm": 10.388701795701039,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      },
+      {
+        "elapsed_s": 1.766667,
+        "source_pose_s": 2.234481,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            295.288,
+            -1986.456,
+            2014.825
+          ],
+          [
+            300.493,
+            -1989.843,
+            2017.499
+          ]
+        ],
+        "right_wrist_delta_cm": 6.76121808552282,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      },
+      {
+        "elapsed_s": 1.783333,
+        "source_pose_s": 2.255561,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            296.163,
+            -1987.514,
+            2018.149
+          ],
+          [
+            298.545,
+            -1989.03,
+            2020.255
+          ]
+        ],
+        "right_wrist_delta_cm": 3.5224162161790575,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      },
+      {
+        "elapsed_s": 1.8,
+        "source_pose_s": 2.276641,
+        "right_wrist_world_s84_s85_cm": [
+          [
+            297.858,
+            -1989.261,
+            2021.746
+          ],
+          [
+            298.129,
+            -1989.544,
+            2022.189
+          ]
+        ],
+        "right_wrist_delta_cm": 0.5914211697259971,
+        "left_wrist_delta_cm": 0.0,
+        "min_foot_height_delta_cm": 0.0
+      }
+    ]
+  },
+  "automation": [
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+      "state": "Success",
+      "errors": 0
+    }
+  ],
+  "automation_log_errors": 0
+}

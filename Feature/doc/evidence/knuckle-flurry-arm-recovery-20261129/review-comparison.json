@@ -1,0 +1,175 @@
+{
+  "skill_review_720p_captures": 18,
+  "all_18_camera_framing_and_guide_samples_matched": true,
+  "g_toggle_and_all_reaction_rows_matched": true,
+  "flurry_guide_cm": [
+    165,
+    88
+  ],
+  "protected_canonical_bone_position_delta_max_cm": {
+    "flurry-ready": 0.00015371681181251828,
+    "flurry-drive": 0.0007703435778558752,
+    "flurry-release-onset": 0.0002748302807198399,
+    "flurry-contact": 0.0007396802335537989,
+    "flurry-release": 0.0010176779997237366
+  },
+  "low_side_recovery": {
+    "axes": "world -X is punch-forward, +Z is up",
+    "before": {
+      "wrist_retract_plus_x_cm_100_to_167": 34.259381078663296,
+      "wrist_vertical_change_cm_100_to_167": -7.706100109599049,
+      "wrist_vertical_change_cm_167_to_200": 15.052163473178751,
+      "max_velocity_cm_s_100_to_300": 668.7418588899401,
+      "max_backwards_x_velocity_cm_s_100_to_300": 614.267663171221,
+      "fastest_rise_cm_s_100_to_300": 493.59649687886474,
+      "fastest_drop_cm_s_100_to_300": -175.32045566461508,
+      "deepest_drop_from_100_cm": 7.8340870126091176,
+      "age_of_deepest_wrist_s": 0.15000000782310963
+    },
+    "after": {
+      "wrist_retract_plus_x_cm_100_to_167": 23.62070583314977,
+      "wrist_vertical_change_cm_100_to_167": -0.7325201471690406,
+      "wrist_vertical_change_cm_167_to_200": 3.467621635061107,
+      "max_velocity_cm_s_100_to_300": 414.5994548901224,
+      "max_backwards_x_velocity_cm_s_100_to_300": 369.6149762184428,
+      "fastest_rise_cm_s_100_to_300": 159.5181571782517,
+      "fastest_drop_cm_s_100_to_300": -91.643330884349,
+      "deepest_drop_from_100_cm": 1.9901357663729016,
+      "age_of_deepest_wrist_s": 0.13333334028720856
+    },
+    "unchanged_controls": {
+      "maximum_control_bone_displacement_cm": {
+        "root": 0.0,
+        "pelvis": 0.0013020605934021818,
+        "spine_02": 0.0013020605933648944,
+        "spine_05": 0.0013001688200202596,
+        "head": 0.001300590677600126,
+        "clavicle_r": 0.0012996095586909966,
+        "clavicle_l": 0.0012995655884521851,
+        "upperarm_l": 0.001299779721931866,
+        "lowerarm_l": 0.0013051175627973768,
+        "hand_l": 0.0013057735723464817,
+        "thigh_l": 0.0013020605934021818,
+        "calf_l": 0.0013020605934021818,
+        "foot_l": 0.00312833843550302,
+        "ball_l": 0.002908836377358259,
+        "thigh_r": 0.0013020605933648944,
+        "calf_r": 0.0013020605932683945,
+        "foot_r": 0.0013020605933835381,
+        "ball_r": 0.0013020605932497508,
+        "heel_proxy_l": 0.0034541745095396695,
+        "heel_proxy_r": 0.0013020605933835381
+      },
+      "maximum_endpoint_delta_cm": 0.0012884836456597056,
+      "maximum_right_chain_edit_delta_cm": 19.07306457510791,
+      "same_camera_clock_and_range": true
+    }
+  },
+  "low_side_capture_timing": [
+    {
+      "side-100": {
+        "world_seconds": 12.416667314246297,
+        "completed_world_seconds": 12.417083980952157,
+        "reaction_age_seconds": 0.10000000521540642,
+        "raw_frame": 239.0724277496338
+      },
+      "side-133": {
+        "world_seconds": 12.450417316023959,
+        "completed_world_seconds": 12.450833982729819,
+        "reaction_age_seconds": 0.13375000699306838,
+        "raw_frame": 244.09440994262695
+      },
+      "side-167": {
+        "world_seconds": 12.48416731780162,
+        "completed_world_seconds": 12.48458398450748,
+        "reaction_age_seconds": 0.16750000877073035,
+        "raw_frame": 249.11639213562012
+      },
+      "side-200": {
+        "world_seconds": 12.517917319579283,
+        "completed_world_seconds": 12.518333986285143,
+        "reaction_age_seconds": 0.2012500105483923,
+        "raw_frame": 254.13837432861328
+      },
+      "side-233": {
+        "world_seconds": 12.551667321356945,
+        "completed_world_seconds": 12.552083988062805,
+        "reaction_age_seconds": 0.23500001232605428,
+        "raw_frame": 259.16035652160645
+      },
+      "side-267": {
+        "world_seconds": 12.585417323134607,
+        "completed_world_seconds": 12.585833989840467,
+        "reaction_age_seconds": 0.26875001410371624,
+        "raw_frame": 264.1823387145996
+      },
+      "side-300": {
+        "world_seconds": 12.619167324912269,
+        "completed_world_seconds": 12.619583991618128,
+        "reaction_age_seconds": 0.3025000158813782,
+        "raw_frame": 269.2043209075928
+      },
+      "side-350": {
+        "world_seconds": 12.669583994225832,
+        "completed_world_seconds": 12.670000660931692,
+        "reaction_age_seconds": 0.35291668519494124,
+        "raw_frame": 276.70629501342773
+      }
+    },
+    {
+      "side-100": {
+        "world_seconds": 12.416667314246297,
+        "completed_world_seconds": 12.417083980952157,
+        "reaction_age_seconds": 0.10000000521540642,
+        "raw_frame": 239.0724277496338
+      },
+      "side-133": {
+        "world_seconds": 12.450417316023959,
+        "completed_world_seconds": 12.450833982729819,
+        "reaction_age_seconds": 0.13375000699306838,
+        "raw_frame": 244.09440994262695
+      },
+      "side-167": {
+        "world_seconds": 12.48416731780162,
+        "completed_world_seconds": 12.48458398450748,
+        "reaction_age_seconds": 0.16750000877073035,
+        "raw_frame": 249.11639213562012
+      },
+      "side-200": {
+        "world_seconds": 12.517917319579283,
+        "completed_world_seconds": 12.518333986285143,
+        "reaction_age_seconds": 0.2012500105483923,
+        "raw_frame": 254.13837432861328
+      },
+      "side-233": {
+        "world_seconds": 12.551667321356945,
+        "completed_world_seconds": 12.552083988062805,
+        "reaction_age_seconds": 0.23500001232605428,
+        "raw_frame": 259.16035652160645
+      },
+      "side-267": {
+        "world_seconds": 12.585417323134607,
+        "completed_world_seconds": 12.585833989840467,
+        "reaction_age_seconds": 0.26875001410371624,
+        "raw_frame": 264.1823387145996
+      },
+      "side-300": {
+        "world_seconds": 12.619167324912269,
+        "completed_world_seconds": 12.619583991618128,
+        "reaction_age_seconds": 0.3025000158813782,
+        "raw_frame": 269.2043209075928
+      },
+      "side-350": {
+        "world_seconds": 12.669583994225832,
+        "completed_world_seconds": 12.670000660931692,
+        "reaction_age_seconds": 0.35291668519494124,
+        "raw_frame": 276.70629501342773
+      }
+    }
+  ],
+  "final_log_errors": {
+    "arm-recovery-60hz": 0,
+    "baseline-s84-low-side": 0,
+    "candidate-s85-low-side": 0
+  }
+}
