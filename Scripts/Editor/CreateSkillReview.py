@@ -169,6 +169,13 @@ def format_card(row):
     return " · ".join(phrases)
 
 
+def range_data_for(row):
+    data = row.get("attack")
+    if row["group"] == "Knuckle" and data and get(data, "attack_shape") != unreal.Rogue10mAttackShape.PROJECTILE:
+        return data
+    return None
+
+
 class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
     outliner_root = "Skill Review"
 
@@ -194,10 +201,9 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
         delay = max((float(get(entry, "delay")) for entry in row["cues"]), default=0.0)
         lead = max((max(0.0, -float(get(entry, "delay"))) for entry in row["cues"]), default=0.0)
         motion_time = clip.get_play_length() / max(0.01, row["effective_rate"]) if clip else 0.0
-        has_range = row["group"] == "Knuckle" and any(str(get(entry, "phase")) == "Launch" for entry in row["cues"])
         for name, value in {
             "skill_name": row["name"], "skill_subtitle": format_card(row), "phase_cues": row["cues"],
-            "range_attack_data": row.get("attack") if has_range else None,
+            "range_attack_data": range_data_for(row),
             "preview_mesh": preview_mesh, "preview_animation": clip, "animation_play_rate": row["speed"],
             "cycle_interval": max(3.05, lead + max(delay + 0.35, motion_time) + 0.70),
         }.items():
@@ -250,7 +256,7 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
         if not self.levels.save_current_level():
             raise RuntimeError(f"Could not save {LEVEL}")
 
-    def validate(self, groups):
+    def validate(self, groups, *, sync_ranges=False):
         world = self.editor.get_editor_world()
         if world.get_path_name().split(".")[0] != LEVEL and not self.levels.load_level(LEVEL):
             raise RuntimeError(f"Could not load {LEVEL}")
@@ -261,6 +267,7 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
                        object_path(get(actor, "preview_animation")))
                 actors.setdefault(key, []).append(actor)
         output = []
+        range_updates = []
         for group, rows in groups:
             for row in rows:
                 key = group, row["name"], object_path(row["clip"])
@@ -274,17 +281,31 @@ class SkillReviewLevel(VFX_REVIEW["ReviewLevel"]):
                             for entry in row["cues"]]
                 if [(entry["phase"], entry["asset"], entry["delay_seconds"]) for entry in effects] != expected:
                     raise RuntimeError(f"Saved effects differ for {group} / {row['name']}")
+                range_data = range_data_for(row)
+                if get(actor, "range_attack_data") != range_data:
+                    if not sync_ranges:
+                        raise RuntimeError(f"Saved range source differs for {group} / {row['name']}")
+                    range_updates.append((actor, range_data))
                 output.append({"id": f"{group}/{row['id']}", "name": row["name"], "actor": actor.get_name(),
                                "group": group, "source": row["source"], "availability": row["availability"],
                                "binding": row["binding"], "attack_data": object_path(row.get("attack")),
+                               "range_attack_data": object_path(range_data),
                                "animation": key[2], "animation_rate": row["speed"], "effects": effects,
                                "absence": row["absence"], "procedural_in_combat": row["procedural"]})
         if any(actors.values()) or len({row["id"] for row in output}) != len(output):
             raise RuntimeError("Unexpected or duplicate saved stations")
+        for actor, data in range_updates:
+            actor.set_editor_property("range_attack_data", data)
+        if range_updates and not self.levels.save_current_level():
+            raise RuntimeError(f"Could not save range bindings in {LEVEL}")
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(json.dumps({"map": LEVEL, "stations": output}, indent=2, ensure_ascii=False) + "\n",
                           encoding="utf-8")
         unreal.log(f"SKILL_REVIEW_SAVED stations={len(output)} cues={sum(len(row['effects']) for row in output)}")
+
+
+def sync_saved_ranges():
+    SkillReviewLevel().validate(list(collect_previews()), sync_ranges=True)
 
 
 def main():

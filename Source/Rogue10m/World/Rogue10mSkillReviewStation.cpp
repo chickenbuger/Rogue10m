@@ -21,9 +21,36 @@
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/Text/STextBlock.h"
 
-#if WITH_EDITOR
 namespace
 {
+// The preview mesh origin sits just above its platform, so a common plane keeps long outlines continuous.
+constexpr double ReviewRangeLift = 0.5;
+
+FText MakeReviewRangeLabel(const URogue10mAttackSkillData* Attack)
+{
+	if (!Attack || Attack->AttackRange <= 0.0f)
+	{
+		return FText::GetEmpty();
+	}
+
+	const FText Range = FText::AsNumber(Attack->AttackRange);
+	switch (Attack->AttackShape)
+	{
+	case ERogue10mAttackShape::LinearBox:
+		return FText::Format(NSLOCTEXT("SkillReview", "BaseBoxRange", "기본 판정 {0} × {1} cm"),
+			Range, FText::AsNumber(2.0f * Attack->BoxHalfWidth));
+	case ERogue10mAttackShape::Arc:
+		return FText::Format(NSLOCTEXT("SkillReview", "BaseArcRange", "기본 판정 반경 {0} cm · {1}°"),
+			Range, FText::AsNumber(FMath::Clamp(Attack->ArcAngleDegrees, 1.0f, 180.0f)));
+	case ERogue10mAttackShape::Circle:
+		return FText::Format(NSLOCTEXT("SkillReview", "BaseCircleRange", "기본 판정 반경 {0} cm · 중심 {1} cm"),
+			Range, FText::AsNumber(Attack->CircleForwardOffset));
+	default:
+		return FText::GetEmpty();
+	}
+}
+
+#if WITH_EDITOR
 class FSkillReviewSingleNodeProxy final : public FAnimSingleNodeInstanceProxy
 {
 public:
@@ -50,8 +77,8 @@ UAnimSequence* LoadReviewBasePose(const UAnimMontage& Montage)
 	}
 	return nullptr;
 }
-}
 #endif
+}
 
 FAnimInstanceProxy* URogue10mSkillReviewAnimInstance::CreateAnimInstanceProxy()
 {
@@ -121,14 +148,12 @@ void ARogue10mSkillReviewStation::RefreshNameplate()
 		return;
 	}
 
-	const bool bShowBoxRange = FindRangeLaunch() && RangeAttackData->AttackShape == ERogue10mAttackShape::LinearBox;
-	const FText RangeText = bShowBoxRange ? FText::Format(
-		NSLOCTEXT("SkillReview", "BoxRange", "판정 범위 {0} × {1} cm"),
-		FText::AsNumber(RangeAttackData->AttackRange), FText::AsNumber(2.0f * RangeAttackData->BoxHalfWidth)) : FText();
+	const FText RangeText = MakeReviewRangeLabel(RangeAttackData);
+	const bool bShowRange = !RangeText.IsEmpty();
 	// Keep the card beside the footprint so the entire edge remains visible from the aisle.
-	Nameplate->SetRelativeLocation(FVector(-184.0, bShowBoxRange ? 154.0 : 0.0, 56.0));
-	Nameplate->SetRelativeScale3D(FVector(bShowBoxRange ? 0.45 : 0.5));
-	Nameplate->SetDrawSize(FVector2D(480.0, bShowBoxRange ? 140.0 : 116.0));
+	Nameplate->SetRelativeLocation(FVector(-184.0, bShowRange ? 154.0 : 0.0, 56.0));
+	Nameplate->SetRelativeScale3D(FVector(bShowRange ? 0.45 : 0.5));
+	Nameplate->SetDrawSize(FVector2D(480.0, bShowRange ? 140.0 : 116.0));
 
 	Nameplate->SetSlateWidget(
 		SNew(SBorder)
@@ -161,7 +186,7 @@ void ARogue10mSkillReviewStation::RefreshNameplate()
 				.Text(RangeText)
 				.Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), 20))
 				.ColorAndOpacity(FLinearColor(0.33f, 0.99f, 0.70f))
-				.Visibility(bShowBoxRange ? EVisibility::Visible : EVisibility::Collapsed)
+				.Visibility(bShowRange ? EVisibility::Visible : EVisibility::Collapsed)
 			]
 		]);
 	Nameplate->RequestRedraw();
@@ -266,24 +291,22 @@ const FRogue10mSkillReviewCue* ARogue10mSkillReviewStation::FindRangeLaunch() co
 
 void ARogue10mSkillReviewStation::ShowAttackRange()
 {
-	const FRogue10mSkillReviewCue* Launch = FindRangeLaunch();
-	if (!RangeVfx || !Launch)
+	if (!RangeVfx || !RangeAttackData)
 	{
 		return;
 	}
 
-	// This station previews the neutral, level footprint from the mannequin's planted origin.
-	const FVector Feet = PreviewMeshComponent->GetComponentLocation();
-	const FVector Forward = GetActorTransform().TransformRotation(Launch->Rotation.Quaternion())
-		.GetForwardVector().GetSafeNormal2D();
+	// The review mannequin faces station-local -X independently of any Niagara cue.
+	const FVector Feet = PreviewMeshComponent->GetComponentLocation() + FVector(0.0, 0.0, ReviewRangeLift);
+	const FVector Forward = -GetActorForwardVector().GetSafeNormal2D();
 	const auto Query = Rogue10m::MeleeVfx::ResolveMeleeQuery(*RangeAttackData, Feet, Forward,
 		Forward.ToOrientationQuat(), 1.0f);
 	if (!Query.IsSet())
 	{
 		return;
 	}
-	const auto Outline = Rogue10m::MeleeVfx::MakeRangeOutline(*GetWorld(), this, RangeAttackData->AttackShape,
-		Query->Center, Query->Rotation, Query->Shape.GetExtent(), Forward, RangeAttackData->ArcAngleDegrees, Feet.Z);
+	const auto Outline = Rogue10m::MeleeVfx::MakeRangeFootprint(RangeAttackData->AttackShape,
+		Query->Center, Query->Rotation, Query->Shape.GetExtent(), Forward, RangeAttackData->ArcAngleDegrees);
 	RangeVfx->SetReviewRange(Outline);
 }
 
@@ -346,7 +369,7 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 	UNiagaraComponent* Effect = PhaseComponents[CueIndex];
 	const FRogue10mSkillReviewCue& Cue = PhaseCues[CueIndex];
 	Effect->Activate(true);
-	const bool bShowFlurryAccents = RangeVfx && RangeAttackData
+	const bool bShowFlurryAccents = RangeVfx && FindRangeLaunch()
 		&& RangeAttackData->HitMode != ERogue10mAttackHitMode::Single && RangeAttackData->HitCount > 1;
 	if (bShowFlurryAccents
 		&& Cue.System == RangeAttackData->ContactLaunchEffect && CueIndex + 3 == PhaseCues.Num() - 1

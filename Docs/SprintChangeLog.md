@@ -3990,3 +3990,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 연환권의 왼발 디딤과 붕권의 앞꿈치 지지, 기술별 발사·명중 Niagara, 리뷰 맵 연결을 적용했다.
 - **검증** Niagara 4개 컴파일, 두 시퀀스의 발끝·손 접촉 위치 비교, SkillReview 타격 8회와 범위 3개, 3인칭 전투 15건을 통과했다. 이전 피해 시각과 일치했다.
 - **상태** 에셋과 맵 저장, 리뷰 맵 및 3인칭 렌더링 확인 완료. [설계](../Feature/architect/2026-11-28_knuckle-opening-strikes.md) · [결과](../Feature/doc/2026-11-28_knuckle-opening-strikes.md)
+
+### Sprint#47-1 — SkillReview의 너클 공격 범위
+
+- **목표** 너클 기술 13종의 평지 기본 판정을 재생하면서 비교할 수 있게 한다.
+- **변경** 기존 3개에서 13개로 범위 표시를 늘리고, 바닥의 직선·부채꼴·원형과 이름표 치수를 Data Asset에 연결했다.
+- **검증** UE 5.8 Editor 빌드와 범위 투영 자동화를 통과했다. 저장한 맵을 새로 열고 13개 범위의 크기, 중심, 반복 재생 중 표시를 검사했다. 대표 화면 4장을 확인했다.
+- **상태** SkillReview 맵 저장 및 검증 완료. [설계](../Feature/architect/2026-11-28_knuckle-review-footprints.md) · [결과](../Feature/doc/2026-11-28_knuckle-review-footprints.md)

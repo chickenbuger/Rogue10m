@@ -1,0 +1,1089 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "mode": "D3D rendered Play In Editor",
+  "stations": {
+    "Rogue10mSkillReviewStation_0": {
+      "name": "연환권",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary01",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Jab.AM_KnuckleBoxing_Jab",
+      "effects": [
+        {
+          "phase": "Launch",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabLaunch.NS_KnuckleEnergy_JabLaunch",
+          "delay_seconds": 0.11194030195474625
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabImpact.NS_KnuckleEnergy_JabImpact",
+          "delay_seconds": 0.11194030195474625
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 165.0,
+      "full_box_width_cm": 88.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        550.0,
+        -470.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        385.0,
+        -514.0
+      ],
+      "expected_xy_max_cm": [
+        550.0,
+        -426.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_0.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        467.5,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        44.0,
+        0.0
+      ],
+      "first_cycle_start_seconds": 0.817135214805603,
+      "observed_xy_min_cm": [
+        385.0,
+        -514.0
+      ],
+      "observed_xy_max_cm": [
+        550.0,
+        -426.0
+      ],
+      "observed_center_forward_cm": 82.5,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        165.0,
+        88.0
+      ],
+      "max_bound_error_cm": 0.0,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 3.877807930111885
+    },
+    "Rogue10mSkillReviewStation_1": {
+      "name": "붕권",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary02",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_BodyStraight.AM_KnuckleBoxing_BodyStraight",
+      "effects": [
+        {
+          "phase": "Launch",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.NS_KnuckleEnergy_CrossLaunch",
+          "delay_seconds": 0.11428571492433548
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.NS_KnuckleEnergy_CrossImpact",
+          "delay_seconds": 0.11428571492433548
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 165.0,
+      "full_box_width_cm": 88.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        550.0,
+        0.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        385.0,
+        -44.0
+      ],
+      "expected_xy_max_cm": [
+        550.0,
+        44.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_1.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        467.5,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        44.00000000000001,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.0926969051361084,
+      "observed_xy_min_cm": [
+        385.0,
+        -44.00000000000001
+      ],
+      "observed_xy_max_cm": [
+        550.0,
+        44.00000000000001
+      ],
+      "observed_center_forward_cm": 82.5,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        165.0,
+        88.00000000000001
+      ],
+      "max_bound_error_cm": 7.105427357601002e-15,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 3.998237829655409
+    },
+    "Rogue10mSkillReviewStation_2": {
+      "name": "백열난무",
+      "id": "Knuckle/DA_Attack_Knuckle_Primary03",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.AM_KnuckleBoxing_Flurry",
+      "effects": [
+        {
+          "phase": "Launch",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+          "delay_seconds": 0.14516130089759827
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+          "delay_seconds": 0.14516130089759827
+        },
+        {
+          "phase": "Launch02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+          "delay_seconds": 0.26016131043434143
+        },
+        {
+          "phase": "Impact02",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+          "delay_seconds": 0.26016131043434143
+        },
+        {
+          "phase": "Launch03",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+          "delay_seconds": 0.3751612901687622
+        },
+        {
+          "phase": "Impact03",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+          "delay_seconds": 0.3751612901687622
+        },
+        {
+          "phase": "Launch04",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+          "delay_seconds": 0.49016129970550537
+        },
+        {
+          "phase": "Impact04",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+          "delay_seconds": 0.49016129970550537
+        },
+        {
+          "phase": "Launch05",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+          "delay_seconds": 0.6051613092422485
+        },
+        {
+          "phase": "Impact05",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+          "delay_seconds": 0.6051613092422485
+        },
+        {
+          "phase": "Launch06",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+          "delay_seconds": 1.5001612901687622
+        },
+        {
+          "phase": "Impact06",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+          "delay_seconds": 1.5001612901687622
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 165.0,
+      "full_box_width_cm": 88.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        550.0,
+        470.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        385.0,
+        426.0
+      ],
+      "expected_xy_max_cm": [
+        550.0,
+        514.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_2.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        467.5,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        44.0,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.0926969051361084,
+      "observed_xy_min_cm": [
+        385.0,
+        426.0
+      ],
+      "observed_xy_max_cm": [
+        550.0,
+        514.0
+      ],
+      "observed_center_forward_cm": 82.5,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        165.0,
+        88.0
+      ],
+      "max_bound_error_cm": 0.0,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.121679030358791
+    },
+    "Rogue10mSkillReviewStation_3": {
+      "name": "파진각",
+      "id": "Knuckle/DA_Attack_Knuckle_Special",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Special.DA_Attack_Knuckle_Special",
+      "shape": "arc",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_BreakingKick.AM_Fighter_BreakingKick",
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.18421052396297455
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 165.0,
+      "full_box_width_cm": null,
+      "arc_angle_degrees": 88.0,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        1210.0,
+        -470.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        1045.0,
+        -584.6186311257345
+      ],
+      "expected_xy_max_cm": [
+        1210.0,
+        -355.38136887426543
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_3.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        1127.5,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        114.6186311257346,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.0926969051361084,
+      "observed_xy_min_cm": [
+        1045.0,
+        -584.6186311257346
+      ],
+      "observed_xy_max_cm": [
+        1210.0,
+        -355.3813688742654
+      ],
+      "observed_center_forward_cm": 82.5,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        165.0,
+        229.23726225146925
+      ],
+      "max_bound_error_cm": 1.1368683772161603e-13,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.121679030358791
+    },
+    "Rogue10mSkillReviewStation_4": {
+      "name": "철산고",
+      "id": "Knuckle/DA_Attack_Knuckle_Charged",
+      "attack_data": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Charged.DA_Attack_Knuckle_Charged",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_ShoulderBash.AM_Fighter_ShoulderBash",
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Charge.NS_Knuckle_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "ChargeOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Charge.NS_Knuckle_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.24444444477558136
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 184.8000030517578,
+      "full_box_width_cm": 88.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        1210.0,
+        0.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        1025.1999969482422,
+        -44.0
+      ],
+      "expected_xy_max_cm": [
+        1210.0,
+        44.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_4.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        1117.599998474121,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        92.4000015258789,
+        44.000000000000014,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.9530367851257324,
+      "observed_xy_min_cm": [
+        1025.1999969482422,
+        -44.000000000000014
+      ],
+      "observed_xy_max_cm": [
+        1210.0,
+        44.000000000000014
+      ],
+      "observed_center_forward_cm": 92.4000015258789,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        184.8000030517578,
+        88.00000000000003
+      ],
+      "max_bound_error_cm": 1.4210854715202004e-14,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 5.289620727300644
+    },
+    "Rogue10mSkillReviewStation_5": {
+      "name": "유운수",
+      "id": "Knuckle/DA_Attack_StoneFist_Jab",
+      "attack_data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_Jab.DA_Attack_StoneFist_Jab",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_FlowingCloud_LeftCounter.AM_Fighter_FlowingCloud_LeftCounter",
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.05000000074505806
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 140.0,
+      "full_box_width_cm": 76.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        1210.0,
+        470.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        1070.0,
+        432.0
+      ],
+      "expected_xy_max_cm": [
+        1210.0,
+        508.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_5.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        1140.0,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        70.0,
+        38.0,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.267346978187561,
+      "observed_xy_min_cm": [
+        1070.0,
+        432.0
+      ],
+      "observed_xy_max_cm": [
+        1210.0,
+        508.0
+      ],
+      "observed_center_forward_cm": 70.0,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        140.0,
+        76.0
+      ],
+      "max_bound_error_cm": 0.0,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.39363032951951
+    },
+    "Rogue10mSkillReviewStation_6": {
+      "name": "금강쇄",
+      "id": "Knuckle/DA_Attack_StoneFist_Straight",
+      "attack_data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_Straight.DA_Attack_StoneFist_Straight",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_IronChain_TwoPunch.AM_Fighter_IronChain_TwoPunch",
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.27300000190734863
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 165.0,
+      "full_box_width_cm": 84.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        1870.0,
+        -470.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        1705.0,
+        -512.0
+      ],
+      "expected_xy_max_cm": [
+        1870.0,
+        -428.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_6.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        1787.5,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        82.5,
+        42.0,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.3680659532546997,
+      "observed_xy_min_cm": [
+        1705.0,
+        -512.0
+      ],
+      "observed_xy_max_cm": [
+        1870.0,
+        -428.0
+      ],
+      "observed_center_forward_cm": 82.5,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        165.0,
+        84.0
+      ],
+      "max_bound_error_cm": 0.0,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.526122130453587
+    },
+    "Rogue10mSkillReviewStation_7": {
+      "name": "태산압정",
+      "id": "Knuckle/DA_Attack_StoneFist_JumpSlam",
+      "attack_data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_JumpSlam.DA_Attack_StoneFist_JumpSlam",
+      "shape": "circle",
+      "animation": "/Game/Rogue10m/Animation/Combat/FighterSkills/AM_Fighter_MountainSlam.AM_Fighter_MountainSlam",
+      "effects": [
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.0
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 220.0,
+      "full_box_width_cm": null,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": 30.0,
+      "feet_world_cm": [
+        1870.0,
+        0.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        1620.0,
+        -220.0
+      ],
+      "expected_xy_max_cm": [
+        2060.0,
+        220.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_7.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        1840.0,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        220.0,
+        220.0,
+        0.0
+      ],
+      "first_cycle_start_seconds": 0.817135214805603,
+      "observed_xy_min_cm": [
+        1620.0,
+        -220.0
+      ],
+      "observed_xy_max_cm": [
+        2060.0,
+        220.0
+      ],
+      "observed_center_forward_cm": 30.0,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        440.0,
+        440.0
+      ],
+      "max_bound_error_cm": 0.0,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 3.877807930111885
+    },
+    "Rogue10mSkillReviewStation_8": {
+      "name": "무극패왕권",
+      "id": "Knuckle/DA_Attack_StoneFist_ChargedShockwave",
+      "attack_data": "/Game/DataAsset/AttackSkill/StoneFist/DA_Attack_StoneFist_ChargedShockwave.DA_Attack_StoneFist_ChargedShockwave",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/HeadSafe/AM_Safe_Fighter_Overlord_PowerPunch.AM_Safe_Fighter_Overlord_PowerPunch",
+      "effects": [
+        {
+          "phase": "Charge",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Charge.NS_Knuckle_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "ChargeOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Charge.NS_Knuckle_Charge",
+          "delay_seconds": -0.6800000071525574
+        },
+        {
+          "phase": "Cast",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "CastOffHand",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Cast.NS_Knuckle_Cast",
+          "delay_seconds": 0.0
+        },
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_Knuckle_Impact.NS_Knuckle_Impact",
+          "delay_seconds": 0.28333333134651184
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 600.0,
+      "full_box_width_cm": 200.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        1870.0,
+        470.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        1270.0,
+        370.0
+      ],
+      "expected_xy_max_cm": [
+        1870.0,
+        570.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_8.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        1570.0,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        300.0,
+        100.00000000000003,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.7765586376190186,
+      "observed_xy_min_cm": [
+        1270.0,
+        370.0
+      ],
+      "observed_xy_max_cm": [
+        1870.0,
+        570.0
+      ],
+      "observed_center_forward_cm": 300.0,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        600.0,
+        200.0
+      ],
+      "max_bound_error_cm": 0.0,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.661081928759813
+    },
+    "Rogue10mSkillReviewStation_9": {
+      "name": "왼손 잽",
+      "id": "Knuckle/DA_BasicBrawler_LeftJab",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_LeftJab.DA_BasicBrawler_LeftJab",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_LeftJab.AM_Unarmed_LeftJab",
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.2266666740179062
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 180.0,
+      "full_box_width_cm": 80.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        2530.0,
+        -470.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        2350.0,
+        -510.0
+      ],
+      "expected_xy_max_cm": [
+        2530.0,
+        -430.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_9.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        2440.0,
+        -470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.0,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.0926969051361084,
+      "observed_xy_min_cm": [
+        2350.0,
+        -510.0
+      ],
+      "observed_xy_max_cm": [
+        2530.0,
+        -430.0
+      ],
+      "observed_center_forward_cm": 90.0,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        180.0,
+        80.0
+      ],
+      "max_bound_error_cm": 0.0,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.121679030358791
+    },
+    "Rogue10mSkillReviewStation_10": {
+      "name": "오른손 잽",
+      "id": "Knuckle/DA_BasicBrawler_RightJab",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightJab.DA_BasicBrawler_RightJab",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_RightJab.AM_Unarmed_RightJab",
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.2266666740179062
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 180.0,
+      "full_box_width_cm": 80.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        2530.0,
+        0.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        2350.0,
+        -40.0
+      ],
+      "expected_xy_max_cm": [
+        2530.0,
+        40.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_10.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        2440.0,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.000000000000014,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.0926969051361084,
+      "observed_xy_min_cm": [
+        2350.0,
+        -40.000000000000014
+      ],
+      "observed_xy_max_cm": [
+        2530.0,
+        40.000000000000014
+      ],
+      "observed_center_forward_cm": 90.0,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        180.0,
+        80.00000000000003
+      ],
+      "max_bound_error_cm": 1.4210854715202004e-14,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.121679030358791
+    },
+    "Rogue10mSkillReviewStation_11": {
+      "name": "오른손 스트레이트",
+      "id": "Knuckle/DA_BasicBrawler_RightStraight",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightStraight.DA_BasicBrawler_RightStraight",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_Straight.AM_Unarmed_Straight",
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.3400000035762787
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 180.0,
+      "full_box_width_cm": 80.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        2530.0,
+        470.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        2350.0,
+        430.0
+      ],
+      "expected_xy_max_cm": [
+        2530.0,
+        510.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_11.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        2440.0,
+        470.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.0,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.267346978187561,
+      "observed_xy_min_cm": [
+        2350.0,
+        430.0
+      ],
+      "observed_xy_max_cm": [
+        2530.0,
+        510.0
+      ],
+      "observed_center_forward_cm": 90.0,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        180.0,
+        80.0
+      ],
+      "max_bound_error_cm": 0.0,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.260647129267454
+    },
+    "Rogue10mSkillReviewStation_12": {
+      "name": "차지 오른손 훅",
+      "id": "Knuckle/DA_BasicBrawler_RightHook",
+      "attack_data": "/Game/DataAsset/AttackSkill/BasicBrawler/DA_BasicBrawler_RightHook.DA_BasicBrawler_RightHook",
+      "shape": "linear-box",
+      "animation": "/Game/Rogue10m/Animation/Combat/FistAuthored/AM_Unarmed_Hook.AM_Unarmed_Hook",
+      "effects": [
+        {
+          "phase": "Impact",
+          "asset": "/Game/Rogue10m/VFX/Character/Combat/Unarmed/NS_Punch_Impact.NS_Punch_Impact",
+          "delay_seconds": 0.42222222685813904
+        }
+      ],
+      "persistent_after_repeat": true,
+      "reach_or_radius_cm": 180.0,
+      "full_box_width_cm": 80.0,
+      "arc_angle_degrees": null,
+      "circle_forward_offset_cm": null,
+      "feet_world_cm": [
+        3190.0,
+        0.0,
+        15.0
+      ],
+      "forward_world": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_xy_min_cm": [
+        3010.0,
+        -40.0
+      ],
+      "expected_xy_max_cm": [
+        3190.0,
+        40.0
+      ],
+      "mesh_path": "/Game/Rogue10m/Maps/Preview/UEDPIE_0_SkillReview.SkillReview:PersistentLevel.Rogue10mSkillReviewStation_12.SkillReviewAttackRange",
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Melee20261121/M_MeleeReadability.M_MeleeReadability",
+      "first_sample_seconds": 0.4000000059604645,
+      "center_world_cm": [
+        3100.0,
+        0.0,
+        15.5
+      ],
+      "extent_world_cm": [
+        90.0,
+        40.000000000000014,
+        0.0
+      ],
+      "first_cycle_start_seconds": 1.267346978187561,
+      "observed_xy_min_cm": [
+        3010.0,
+        -40.000000000000014
+      ],
+      "observed_xy_max_cm": [
+        3190.0,
+        40.000000000000014
+      ],
+      "observed_center_forward_cm": 90.0,
+      "observed_center_lateral_cm": 0.0,
+      "size_xy_cm": [
+        180.0,
+        80.00000000000003
+      ],
+      "max_bound_error_cm": 1.4210854715202004e-14,
+      "height_error_cm": 0.0,
+      "repeat_sample_seconds": 4.39363032951951
+    }
+  },
+  "screenshots": {
+    "jab-range": {
+      "file": "jab-range.png",
+      "shape": "linear-box",
+      "name": "연환권",
+      "screen_size_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 5.563801929354668,
+      "complete_world_seconds": 5.571801929734647,
+      "path_from_project": "Feature/doc/evidence/knuckle-review-footprints-20261128/jab-range.png",
+      "capture_session": "render-final",
+      "sha256": "590d1d75a3f8f25b1608687548e016a47d3baba1987052d0b48c1045914dee2e"
+    },
+    "breaking-kick-range": {
+      "file": "breaking-kick-range.png",
+      "shape": "arc",
+      "name": "파진각",
+      "screen_size_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 5.553891312330961,
+      "complete_world_seconds": 5.561891312710941,
+      "path_from_project": "DevLog/20261128_KnuckleReviewFootprints/breaking-kick-range.png",
+      "capture_session": "render-arc",
+      "sha256": "69edfbdc16b56668bcd30cad8dc9966568b1aa47bc421746a2aa7af019e69692"
+    },
+    "mountain-slam-range": {
+      "file": "mountain-slam-range.png",
+      "shape": "circle",
+      "name": "태산압정",
+      "screen_size_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 5.644822992384434,
+      "complete_world_seconds": 5.652822992764413,
+      "path_from_project": "Feature/doc/evidence/knuckle-review-footprints-20261128/mountain-slam-range.png",
+      "capture_session": "render-circle",
+      "sha256": "c4cf7427332b74c4d3d37b3dc952f78f8a6417dcd78cc73b89d2ba2411481882"
+    },
+    "ultimate-range": {
+      "file": "ultimate-range.png",
+      "shape": "linear-box",
+      "name": "무극패왕권",
+      "screen_size_px": [
+        1280,
+        720
+      ],
+      "request_world_seconds": 5.631852603517473,
+      "complete_world_seconds": 5.639852603897452,
+      "path_from_project": "Feature/doc/evidence/knuckle-review-footprints-20261128/ultimate-range.png",
+      "capture_session": "render",
+      "sha256": "df0d36679ad173ba4f89f34119bdaceef8d6c00222fbd1aff9637ce57f74620e"
+    }
+  },
+  "shape_counts": {
+    "linear-box": 11,
+    "arc": 1,
+    "circle": 1
+  },
+  "passed": true
+}
