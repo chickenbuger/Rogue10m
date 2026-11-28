@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "mode": "production",
+  "runs": [
+    {
+      "label": "KnucklePressureFront87",
+      "completed_skills": 18,
+      "requested_captures": 69,
+      "completed_captures": 69,
+      "failures": 0,
+      "new_unreal_errors": 0,
+      "fixture": {
+        "observed_outside_attack_frames": 116,
+        "outside_hp_constant": true,
+        "outside_damage_pulses": 0,
+        "outside_confirmed_impact": 0,
+        "outside_ground_wake": 0,
+        "outside_peak_haze_sites": 0,
+        "outside_ground_filament_triangles": 0,
+        "hit_peak_haze_sites": 5,
+        "hit_ground_filament_triangles": 168
+      },
+      "light": {
+        "hit": {
+          "charge_lm": 210.371,
+          "release_lm": 551.126,
+          "release_forward_cm": 70.498,
+          "inferred_release_light_age_s": 0.03333358284371831,
+          "expected_release_lm_at_inferred_age": 551.1239069767443,
+          "absolute_residual_lm": 0.002093023255724802
+        },
+        "outside": {
+          "charge_lm": 210.371,
+          "release_lm": 551.126,
+          "release_forward_cm": 70.498,
+          "inferred_release_light_age_s": 0.03333358284371831,
+          "expected_release_lm_at_inferred_age": 551.1239069767443,
+          "absolute_residual_lm": 0.002093023255724802
+        }
+      }
+    },
+    {
+      "label": "KnuckleFlashContrast88",
+      "completed_skills": 18,
+      "requested_captures": 69,
+      "completed_captures": 69,
+      "failures": 0,
+      "new_unreal_errors": 0,
+      "fixture": {
+        "observed_outside_attack_frames": 116,
+        "outside_hp_constant": true,
+        "outside_damage_pulses": 0,
+        "outside_confirmed_impact": 0,
+        "outside_ground_wake": 0,
+        "outside_peak_haze_sites": 0,
+        "outside_ground_filament_triangles": 0,
+        "hit_peak_haze_sites": 5,
+        "hit_ground_filament_triangles": 168
+      },
+      "light": {
+        "hit": {
+          "charge_lm": 210.371,
+          "release_lm": 214.827,
+          "release_forward_cm": 70.498,
+          "inferred_release_light_age_s": 0.03333358284371831,
+          "expected_release_lm_at_inferred_age": 214.826886248783,
+          "absolute_residual_lm": 0.00011375121698620205
+        },
+        "outside": {
+          "charge_lm": 210.371,
+          "release_lm": 214.827,
+          "release_forward_cm": 70.498,
+          "inferred_release_light_age_s": 0.03333358284371831,
+          "expected_release_lm_at_inferred_age": 214.826886248783,
+          "absolute_residual_lm": 0.00011375121698620205
+        }
+      }
+    }
+  ],
+  "six_contact_elapsed_seconds": [
+    0.15,
+    0.266667,
+    0.383333,
+    0.483333,
+    0.6,
+    1.483333
+  ],
+  "six_montage_source_seconds": [
+    0.18972,
+    0.33728,
+    0.48484,
+    0.61132,
+    0.75888,
+    1.876121
+  ],
+  "maximum_wrist_delta_cm_at_contact": 0.0,
+  "maximum_contact_distance_delta_cm": 0.0,
+  "damage_policy": "Damage pulse counts and elapsed times are compared. RNG rolls are allowed.",
+  "direct_radius_and_envelope_readback_from_shared_skill_review_point": [
+    {
+      "label": "flurry-release-onset",
+      "age_s": 0.016666483774315566,
+      "measured_lm": 235.33761596679688,
+      "measured_radius_cm": 168.0
+    },
+    {
+      "label": "flurry-contact",
+      "age_s": 0.05041648555197753,
+      "measured_lm": 201.32333374023438,
+      "measured_radius_cm": 168.0
+    },
+    {
+      "label": "flurry-release",
+      "age_s": 0.10083315486554056,
+      "measured_lm": 114.29084014892578,
+      "measured_radius_cm": 168.0
+    }
+  ],
+  "starthub_logger_scope": "StartHub emits charge lumen, release lumen, and shared path travel. It does not emit attenuation radius.",
+  "geometry_automation": {
+    "rhi": "NullRHI",
+    "new_unreal_errors": 0,
+    "tests": [
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+        "state": "Success",
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+        "state": "Success",
+        "errors": 0
+      }
+    ]
+  }
+}

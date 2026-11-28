@@ -1,0 +1,376 @@
+{
+  "baseline_commit": "9e8adf0aa5855ef5a0b0cc0051ba8f3248ed3808",
+  "condition_order": [
+    "S87 reference",
+    "S88 focused flash"
+  ],
+  "build": {
+    "target": "Rogue10mEditor Win64 Development",
+    "result": "Succeeded",
+    "duration_s": 11.04,
+    "editor_module": "Binaries/Win64/UnrealEditor-Rogue10m.dll",
+    "editor_module_sha256": "1fb5fb28d5e1425c4379c7b7a365a5853e903f7a13dd7938915d9cf59dcccb65"
+  },
+  "changed_asset_sha256": {
+    "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact.uasset": "ffbbcf33d0052f6343898b5470566e5ba74e611674008cdc0c21d2e7bf43e98d",
+    "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFocusedFlash.uasset": "b56baae8c587f9756e14f029a8e5c78762b63d34f4135cca08cdc3adab9c606e"
+  },
+  "protected_s87_packages_matching_sha256": 19,
+  "asset_authoring": {
+    "tool": "Unreal GeometryScript and Niagara MCP",
+    "system": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherImpact",
+    "changed_renderer_emitter": "ImpactCore",
+    "renderer_mesh_before": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFinisherFlash.SM_KnuckleFlurryFinisherFlash",
+    "renderer_mesh_after": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFocusedFlash.SM_KnuckleFlurryFocusedFlash",
+    "renderer_scale": [
+      2.72,
+      3.08,
+      2.72
+    ],
+    "inputs_matched": [
+      "Spawn Time",
+      "Lifetime Min",
+      "Lifetime Max",
+      "Color",
+      "Initial Mesh Scale",
+      "Scale Factor"
+    ],
+    "focused_mesh": {
+      "package": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryFocusedFlash",
+      "bounds_min_cm": [
+        -42.822,
+        -31.974,
+        -26.378
+      ],
+      "bounds_max_cm": [
+        36.234,
+        39.697,
+        23.873
+      ],
+      "core_size_cm": [
+        40.96,
+        12.858,
+        11.185
+      ],
+      "vertices": 558,
+      "triangles": 1072,
+      "tapered_rays": 10,
+      "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleImpactFlash",
+      "center_width_factor": 0.4
+    },
+    "compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "release_light": {
+    "travel_nominal_lumens": 560,
+    "near_scale": {
+      "initial_multiplier": 0.5,
+      "smoothstep_normalized_age": [
+        0.05,
+        0.6
+      ],
+      "target_multiplier": 1.0
+    },
+    "release_radius_cm": 168,
+    "charge_radius_cm": 222,
+    "travel_lifetime_s": 0.185,
+    "travel_distance_cm": 215
+  },
+  "review": {
+    "input": "Programmatic K and G in rendered SkillReview",
+    "tick_hz": 60,
+    "capture_size_px": [
+      1280,
+      720
+    ],
+    "capture_count": 18,
+    "passed": true,
+    "matched_all_capture_camera_pose_guide_and_cue_timings": true,
+    "reactions_by_beat": [
+      1,
+      1,
+      6
+    ],
+    "range_pulses_by_beat": [
+      1,
+      1,
+      6
+    ],
+    "footprint_cm": [
+      165.0,
+      88.0
+    ],
+    "impact_readback_scope": "Impact cue path, activation and active status are paired. The canonical receipt only records per-emitter SimCache for the detached launch."
+  },
+  "first_rejected_condition": {
+    "capture": {
+      "path_relative_to_project_tmp": "knuckle-finisher-flash-contrast88/flash-contrast-60hz/flurry-release-onset.png",
+      "sha256": "b089d4cf9fe8248951568f8c329b7b16bc15d6efb8b32441d93f8f01ef0ad87f"
+    },
+    "defender_torso_clipped_pixels": [
+      1762,
+      1567
+    ],
+    "guide_interior_clipped_pixels": [
+      1339,
+      30
+    ],
+    "contact_hero_p99_luma": [
+      255.0,
+      255.0
+    ],
+    "failed_gate": "onset_torso_gains_visible_headroom",
+    "requirement_max_baseline_fraction_of_clipped_torso": 0.8
+  },
+  "prior_passing_condition": {
+    "capture": {
+      "path_relative_to_project_tmp": "knuckle-finisher-flash-contrast88/flash-contrast-final-60hz/flurry-release-onset.png",
+      "sha256": "c99f242e629345cef00902d709d8d9d0b98c2274a68b3b949329d002a3ebba33"
+    },
+    "defender_torso_clipped_pixels": [
+      1762,
+      1359
+    ],
+    "guide_interior_clipped_pixels": [
+      1339,
+      8
+    ],
+    "contact_hero_p99_luma": [
+      255.0,
+      255.0
+    ]
+  },
+  "focused_onset": {
+    "age_ms": 16.667,
+    "near_white_mask": "All RGB channels >= 245",
+    "guide_mask": "Actual projected physical polygon with a five-pixel inset, intersected with the interior ROI.",
+    "rois_xyxy": {
+      "defender_torso": [
+        500,
+        182,
+        550,
+        254
+      ],
+      "guide_interior": [
+        375,
+        438,
+        619,
+        474
+      ],
+      "contact_hero": [
+        436,
+        254,
+        559,
+        300
+      ],
+      "defender_head": [
+        470,
+        123,
+        531,
+        180
+      ],
+      "attacker_head": [
+        348,
+        151,
+        413,
+        214
+      ]
+    },
+    "clipped_pixels": {
+      "defender_torso": [
+        1762,
+        1167
+      ],
+      "guide_interior": [
+        1339,
+        0
+      ],
+      "contact_hero": [
+        3309,
+        2598
+      ],
+      "defender_head": [
+        103,
+        0
+      ],
+      "attacker_head": [
+        377,
+        1
+      ]
+    },
+    "contact_hero_p99_luma": [
+      255.0,
+      255.0
+    ],
+    "contact_hero_connected_clipped_pixels": [
+      3269,
+      1894
+    ],
+    "guide_interior_paired_median_luma_delta": -14.746,
+    "remote_floor_paired_median_luma_delta": 0.0,
+    "mint_samples_out_of_20_by_edge": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        7,
+        20
+      ]
+    ]
+  },
+  "paired_light_and_wave": {
+    "flurry-release-onset": {
+      "age_ms": 16.667,
+      "release_light_active": [
+        true,
+        true
+      ],
+      "release_light_lumens": [
+        678.908,
+        235.338
+      ],
+      "release_light_radius_cm": [
+        222.0,
+        168.0
+      ],
+      "gold_largest_connected_pixels": [
+        3059,
+        3087
+      ],
+      "blue_tip_p95_x_px": [
+        null,
+        null
+      ]
+    },
+    "flurry-contact": {
+      "age_ms": 50.417,
+      "release_light_active": [
+        true,
+        true
+      ],
+      "release_light_lumens": [
+        433.963,
+        201.323
+      ],
+      "release_light_radius_cm": [
+        222.0,
+        168.0
+      ],
+      "gold_largest_connected_pixels": [
+        7736,
+        7734
+      ],
+      "blue_tip_p95_x_px": [
+        947,
+        946
+      ]
+    },
+    "flurry-release": {
+      "age_ms": 100.833,
+      "release_light_active": [
+        true,
+        true
+      ],
+      "release_light_lumens": [
+        169.727,
+        114.291
+      ],
+      "release_light_radius_cm": [
+        222.0,
+        168.0
+      ],
+      "gold_largest_connected_pixels": [
+        1021,
+        1004
+      ],
+      "blue_tip_p95_x_px": [
+        1102,
+        1102
+      ]
+    },
+    "flurry-follow-through": {
+      "age_ms": 167.917,
+      "release_light_active": [
+        null,
+        null
+      ],
+      "release_light_lumens": [
+        null,
+        null
+      ],
+      "release_light_radius_cm": [
+        null,
+        null
+      ],
+      "gold_largest_connected_pixels": [
+        0,
+        0
+      ],
+      "blue_tip_p95_x_px": [
+        850,
+        849
+      ]
+    },
+    "flurry-ground": {
+      "age_ms": 201.667,
+      "release_light_active": [
+        false,
+        false
+      ],
+      "release_light_lumens": [
+        0.0,
+        0.0
+      ],
+      "release_light_radius_cm": [
+        222.0,
+        168.0
+      ],
+      "gold_largest_connected_pixels": [
+        0,
+        0
+      ],
+      "blue_tip_p95_x_px": [
+        871,
+        870
+      ]
+    }
+  },
+  "gates": {
+    "remote_floor_is_stable": true,
+    "guide_outline_preserved": true,
+    "late_fade_is_stable": true,
+    "onset_preserves_hot_contact": true,
+    "onset_torso_gains_visible_headroom": true,
+    "onset_guide_interior_reduces_wash": true,
+    "gold_crest_retained": true,
+    "blue_tip_retained": true,
+    "candidate_release_radius_matches_tuning": true,
+    "candidate_release_lumens_match_tuning": true
+  },
+  "representative_captures": {
+    "s87_onset": {
+      "path_relative_to_project_tmp": "knuckle-finisher-pressure-front87/pressure-front-60hz/flurry-release-onset.png",
+      "sha256": "333c950f6477a84b8529a0913741ea3b915704b810b3edc5849e0adc010ad14a"
+    },
+    "s88_focused_onset": {
+      "path_relative_to_project_tmp": "knuckle-finisher-flash-contrast88/flash-contrast-focused-60hz/flurry-release-onset.png",
+      "sha256": "d67784c8b00ce5cbf600e54b048f70fc4c6bd14f18352ebdb8c7a1410f9df466"
+    },
+    "s88_contact": {
+      "path_relative_to_project_tmp": "knuckle-finisher-flash-contrast88/flash-contrast-focused-60hz/flurry-contact.png",
+      "sha256": "96b3a6e1ca9b5cb3f4ece003b562f8501f2ba6ef673702ed6e16c7065e4d188f"
+    },
+    "s88_full_release": {
+      "path_relative_to_project_tmp": "knuckle-finisher-flash-contrast88/flash-contrast-focused-60hz/flurry-release.png",
+      "sha256": "fbc6c59c03d0d068edcbe05e8d50b6e98f4c61bb74c1bc887354c06166e6ef9b"
+    }
+  }
+}

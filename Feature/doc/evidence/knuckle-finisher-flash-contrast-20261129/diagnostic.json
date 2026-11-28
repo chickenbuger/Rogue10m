@@ -1,0 +1,157 @@
+{
+  "baseline_commit": "9e8adf0aa5855ef5a0b0cc0051ba8f3248ed3808",
+  "method": "Independent render-only isolations in S87 SkillReview with the same 1280×720, fixed-60Hz K input. The detached release light or whole confirmed-impact Niagara component was hidden for the screenshot after its active readback, with camera, pose and contact timing paired.",
+  "matched_readbacks": [
+    "camera",
+    "beat_elapsed_seconds",
+    "last_reaction_age_seconds",
+    "completed_world_seconds",
+    "range",
+    "attacker_pose",
+    "attacker_screen_px",
+    "defender_screen_px",
+    "finisher_light",
+    "impact"
+  ],
+  "onset_after_reaction_ms": 16.667,
+  "fixed_roi_mask": "Exclusive physical pixel rectangles shared with the S88 comparison. The guide interior is also intersected with a five-pixel inset of its projected polygon. Clipped means all RGB channels >= 245.",
+  "fixed_rois_xyxy": {
+    "defender_torso": [
+      500,
+      182,
+      550,
+      254
+    ],
+    "guide_interior": [
+      375,
+      438,
+      619,
+      474
+    ],
+    "contact_hero": [
+      436,
+      254,
+      559,
+      300
+    ]
+  },
+  "alternate_diagnostic_rois_xyxy": {
+    "floor_below_release": [
+      590,
+      509,
+      795,
+      588
+    ],
+    "airborne_wave": [
+      570,
+      160,
+      755,
+      327
+    ],
+    "remote_stage": [
+      1050,
+      105,
+      1170,
+      220
+    ]
+  },
+  "pair_order": [
+    "S87 control",
+    "S87 selected component hidden"
+  ],
+  "baseline_onset_capture": {
+    "path_relative_to_project_tmp": "knuckle-finisher-pressure-front87/pressure-front-60hz/flurry-release-onset.png",
+    "sha256": "333c950f6477a84b8529a0913741ea3b915704b810b3edc5849e0adc010ad14a"
+  },
+  "isolations": {
+    "light-hidden": {
+      "confirmed_active_before_hiding": true,
+      "hidden_through_screenshot": true,
+      "reference_light_lumens": 678.908,
+      "reference_light_radius_cm": 222,
+      "max_detached_launch_particle_drift_cm": 0.00641,
+      "fixed_roi_clipped_pixels": {
+        "defender_torso": [
+          1762,
+          0
+        ],
+        "guide_interior": [
+          1339,
+          0
+        ],
+        "contact_hero": [
+          3309,
+          1967
+        ]
+      },
+      "mint_samples_out_of_20_by_edge": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          19,
+          20,
+          20,
+          20
+        ]
+      ],
+      "alternate_roi_control_minus_hidden_median_luma": {
+        "floor_below_release": 35.949,
+        "airborne_wave": 0.062,
+        "remote_stage": 0.0
+      },
+      "capture": {
+        "path_relative_to_project_tmp": "knuckle-finisher-flash-contrast88/diagnostic/s87-light-hidden/flurry-release-onset.png",
+        "sha256": "3f98a7602e3bf0bf73bfd5e379d5dedd059fbf3920c9edc0086769ad57ba40f1"
+      }
+    },
+    "impact-hidden": {
+      "confirmed_active_before_hiding": true,
+      "hidden_through_screenshot": true,
+      "reference_light_lumens": 678.908,
+      "reference_light_radius_cm": 222,
+      "max_detached_launch_particle_drift_cm": 0.00304,
+      "fixed_roi_clipped_pixels": {
+        "defender_torso": [
+          1762,
+          1769
+        ],
+        "guide_interior": [
+          1339,
+          1320
+        ],
+        "contact_hero": [
+          3309,
+          2326
+        ]
+      },
+      "mint_samples_out_of_20_by_edge": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "alternate_roi_control_minus_hidden_median_luma": {
+        "floor_below_release": 0.0,
+        "airborne_wave": 0.0,
+        "remote_stage": 0.0
+      },
+      "capture": {
+        "path_relative_to_project_tmp": "knuckle-finisher-flash-contrast88/diagnostic/s87-impact-hidden/flurry-release-onset.png",
+        "sha256": "a745929f16d57cbb620337a153254786250b287437bbb8490a6c72fc81884fa5"
+      }
+    }
+  },
+  "finding": "The light accounts for the torso and guide wash and lights the adjacent floor. The confirmed-impact Niagara contributes to the white contact shape with negligible effects on adjacent opaque surfaces."
+}

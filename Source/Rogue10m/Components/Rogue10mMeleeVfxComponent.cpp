@@ -48,7 +48,9 @@ constexpr double FinisherGatherEndLead = 0.018;
 constexpr double FinisherChargeLightLead = 0.55;
 constexpr double FinisherReleaseLightDuration = 0.185;
 constexpr double FinisherReleaseLightDistance = 215.0;
-constexpr float FinisherLightRadius = 222.0f;
+constexpr float FinisherChargeLightRadius = 222.0f;
+constexpr float FinisherReleaseLightRadius = 168.0f;
+constexpr float FinisherReleaseTravelLumens = 560.0f;
 constexpr int32 GroundScorchSection = 0;
 constexpr double GroundWakeLiftCm = 3.8;
 constexpr double GroundScorchLiftCm = 1.8;
@@ -1263,7 +1265,7 @@ bool URogue10mMeleeVfxComponent::EnsureFinisherLight()
 	FinisherLight->SetMobility(EComponentMobility::Movable);
 	FinisherLight->SetUseInverseSquaredFalloff(true);
 	FinisherLight->SetIntensityUnits(ELightUnits::Lumens);
-	FinisherLight->SetAttenuationRadius(FinisherLightRadius);
+	FinisherLight->SetAttenuationRadius(FinisherChargeLightRadius);
 	FinisherLight->SetCastShadows(false);
 	FinisherLight->SetSpecularScale(0.22f);
 	FinisherLight->bAffectTranslucentLighting = false;
@@ -1278,13 +1280,14 @@ bool URogue10mMeleeVfxComponent::EnsureFinisherLight()
 	return true;
 }
 
-void URogue10mMeleeVfxComponent::SetFinisherLight(const FVector& Location, const FLinearColor& Color, float Intensity)
+void URogue10mMeleeVfxComponent::SetFinisherLight(const FVector& Location, const FLinearColor& Color, float Intensity, float Radius)
 {
 	if (EnsureFinisherLight())
 	{
 		FinisherLight->SetWorldLocation(Location);
 		FinisherLight->SetLightColor(Color);
 		FinisherLight->SetIntensity(Intensity);
+		FinisherLight->SetAttenuationRadius(Radius);
 		FinisherLight->SetVisibility(true);
 	}
 }
@@ -1336,7 +1339,10 @@ void URogue10mMeleeVfxComponent::UpdateFinisherLight(double Now)
 			const FVector Center = Release.Origin + Release.Direction * (FinisherReleaseLightDistance * (1.0 - Fade));
 			const FLinearColor Color = FMath::Lerp(FLinearColor(1.0f, 0.72f, 0.44f),
 				FLinearColor(1.0f, 0.44f, 0.17f), static_cast<float>(Progress));
-			SetFinisherLight(Center, Color, 820.0f * static_cast<float>(Fade));
+			// Contain the initial spill while the light passes through the target near the punch.
+			const double NearScale = FMath::Lerp(0.50, 1.0, FMath::SmoothStep(0.05, 0.60, Progress));
+			const float Intensity = FinisherReleaseTravelLumens * static_cast<float>(Fade * NearScale);
+			SetFinisherLight(Center, Color, Intensity, FinisherReleaseLightRadius);
 			return;
 		}
 		FinisherReleaseLight.Reset();
@@ -1355,7 +1361,7 @@ void URogue10mMeleeVfxComponent::UpdateFinisherLight(double Now)
 				const FVector Center = FMath::Lerp((Left + Right) * 0.5, Right, FMath::SmoothStep(0.54, 0.94, Progress));
 				const float Brightness = FMath::Lerp(65.0f, 235.0f, static_cast<float>(FMath::SmoothStep(0.10, 0.70, Progress)))
 					* static_cast<float>(FMath::SmoothStep(0.0, 0.14, Progress));
-				SetFinisherLight(Center, FLinearColor(1.0f, 0.45f, 0.18f), Brightness);
+				SetFinisherLight(Center, FLinearColor(1.0f, 0.45f, 0.18f), Brightness, FinisherChargeLightRadius);
 				return;
 			}
 		}

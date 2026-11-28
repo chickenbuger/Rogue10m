@@ -1,0 +1,158 @@
+{
+  "baseline_capture": "native-s87-pressure-front",
+  "candidate_capture": "native-s88-flash-contrast",
+  "runtime_exact": [
+    "beats",
+    "camera_samples",
+    "review_focus",
+    "saved_shots",
+    "cycle_seconds",
+    "exact_sample_span_seconds",
+    "frame_total",
+    "frame_size_px",
+    "frames_per_beat",
+    "scoped_game_capture_indices",
+    "loop_reset_world_seconds",
+    "all per-frame timing/pose/camera/range rows",
+    "release light world path"
+  ],
+  "charge_exact": true,
+  "release_light_radius_s87_s88_cm": [
+    222.0,
+    168.0
+  ],
+  "release_light_travel_s87_s88_lm": [
+    820.0,
+    560.0
+  ],
+  "light_sample_counts": {
+    "charge": 55,
+    "release": 12,
+    "inactive": 336
+  },
+  "release_light_native_samples": {
+    "frame_0331.png": {
+      "release_age_seconds": 0.0,
+      "lumens_s87_s88": [
+        820.0,
+        280.0
+      ],
+      "release_forward_travel_cm": 0.0
+    },
+    "frame_0332.png": {
+      "release_age_seconds": 0.01666666753590107,
+      "lumens_s87_s88": [
+        678.9075927734375,
+        235.33761596679688
+      ],
+      "release_forward_travel_cm": 36.99375234563023
+    },
+    "frame_0334.png": {
+      "release_age_seconds": 0.05000000260770321,
+      "lumens_s87_s88": [
+        436.65447998046875,
+        201.6907958984375
+      ],
+      "release_forward_travel_cm": 100.51132655594354
+    },
+    "frame_0337.png": {
+      "release_age_seconds": 0.10000000521540642,
+      "lumens_s87_s88": [
+        173.10443115234375,
+        116.29454803466797
+      ],
+      "release_forward_travel_cm": 169.61286166904594
+    }
+  },
+  "package_sha256": {
+    "flurry_package_sha256": "dcfba1db3b7d7b2530692a42d888703030da227351f4fe1bf2c8847de8188f51",
+    "cross_launch_sha256": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+    "cross_impact_sha256": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+    "finisher_launch_sha256": "cb8677282f61f905b2e5f56101d46b63b2928d827d27b89df0a25d1a939e7c72",
+    "distal_filaments_mesh_sha256": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+    "skill_review_package_sha256": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+    "terminal_surge_mesh_sha256": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+    "terminal_surge_material_sha256": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+    "pressure_front_mesh_sha256": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312",
+    "finisher_impact_sha256": "ffbbcf33d0052f6343898b5470566e5ba74e611674008cdc0c21d2e7bf43e98d",
+    "focused_flash_mesh_sha256": "b56baae8c587f9756e14f029a8e5c78762b63d34f4135cca08cdc3adab9c606e"
+  },
+  "protected_s87_packages": {
+    "base_commit": "9e8adf0aa5855ef5a0b0cc0051ba8f3248ed3808",
+    "packages_sha256": {
+      "Content/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.uasset": "4d64801cb3a458c2cc9844bb6628b9dedabb98872ab5eef70946adb048152754",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.uasset": "1fc806bbf10cb633026be455ba9c4574f826b93aa0d95e0e544c3b73a3eac4c1",
+      "Content/Rogue10m/Animation/Combat/Boxing/KnuckleReview/A_KnuckleBoxing_Flurry.uasset": "dcfba1db3b7d7b2530692a42d888703030da227351f4fe1bf2c8847de8188f51",
+      "Content/Rogue10m/Maps/Preview/SkillReview.umap": "050729050db5d824f2ea26fb47027cd740326c23d3b200f66af4528aee9ec60e",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleEnergyVolume.uasset": "3078cd83c04063f37edd34f0ead02d163ae12d25ba452bb6b12d67a90bb12290",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryDriftingDust.uasset": "3cd5be3fd506274903d2b5e8cd60413c47575e1643bf8bb35727b1a6cf0f0766",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge.uasset": "84996531e99ba73acf39e0c6bed7c2f7af12c9550cb1b73a5fcbf755d0867623",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.uasset": "6136cdbb14af8b69a3078d6f517f4cd7f42fc0fc7f918d0418e17630d510c6a8",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.uasset": "97959821ac9fbd92d1c97ff5144fa9edd9343831b897ad525ff65d3ba11a4844",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.uasset": "cb8677282f61f905b2e5f56101d46b63b2928d827d27b89df0a25d1a939e7c72",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryGroundHaze.uasset": "f0a8f7a3c7999dafd157675ec64f03c39a622636606bace5443df107ddff0a56",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.uasset": "fe77721265ae0a5675c7c882e6a2d4903b5097a6eb4599e88e860b67f25e738f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.uasset": "411417cb530b2902ed142c40daee95c9d061ae2a55881d5dbe6a1981b6159598",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryDistalFilaments.uasset": "a9996d43c0d3322bd84bfed46060c34b60c6d19058f2348dd5e81dfd2cf0b40f",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureFront.uasset": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.uasset": "4c6ebec9efb9512ad6c2f23acc90af12b5c240c90be9d10e9dfb503743bdf863",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTerminalSurge.uasset": "b800dd6e07614f6a017188f4828386233451123f387493971203621d0511d745",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingFront.uasset": "7cc7c0c3d5e59718a31587f502e98668713c861f762e2757bf79c4b29d4f8f90",
+      "Content/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryTravelingStream.uasset": "76c504d497573d57ecb6d7b7a3406d0f64dd55abb8773b665e747e9e5025a0d4"
+    }
+  },
+  "editor_module_sha256": "1fb5fb28d5e1425c4379c7b7a365a5853e903f7a13dd7938915d9cf59dcccb65",
+  "viewport_crops": [
+    {
+      "crop_ffmpeg_whxy": "16:16:20:20",
+      "min_average_luma": 65.3672,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    },
+    {
+      "crop_ffmpeg_whxy": "572:46:92:13",
+      "min_average_luma": 83.7376,
+      "minimum_allowed_luma": 40.0,
+      "wrong_view_indices": []
+    }
+  ],
+  "horizon_max_near_black_row_share": 0.028953229398663696,
+  "video": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 774,
+        "height": 338,
+        "r_frame_rate": "60/1",
+        "nb_frames": "403",
+        "nb_read_frames": "403"
+      }
+    ],
+    "format": {
+      "duration": "6.716667",
+      "size": "2587258"
+    },
+    "sha256": "65b5ce5ccb41fde57d3b98617ec6ae02b6f9fbb00cdc837805561569856e9fe9"
+  },
+  "log_errors": 0,
+  "broad_top_band_check": {
+    "passed": true,
+    "frame_size_px": [
+      773,
+      338
+    ],
+    "sample_box_px": [
+      309,
+      0,
+      449,
+      41
+    ],
+    "near_black_all_rgb_lt": 12,
+    "boundary_row_fraction": 0.55,
+    "frames_checked": 403,
+    "maximum_near_black_row_share": 0.028953229398663696,
+    "worst_frame_flagged_rows": 0,
+    "flagged": {}
+  }
+}

@@ -10,6 +10,7 @@ SOURCE = runpy.run_path(str(HERE / "PrepareKnuckleImpactFlash.py"))
 BRUSH = SOURCE["BRUSH"]
 MATERIAL = f"{SOURCE['FOLDER']}/{SOURCE['MATERIAL_NAME']}"
 NAME = "SM_KnuckleFlurryFinisherFlash"
+FOCUSED_FLASH = "SM_KnuckleFlurryFocusedFlash"
 
 
 def scaled_stroke(stroke, axes, width_factor, *, bias_forward=0.0):
@@ -24,7 +25,13 @@ def scaled_stroke(stroke, axes, width_factor, *, bias_forward=0.0):
     return scaled, segments, depth_ratio
 
 
-def main():
+def flash_strokes(center_width):
+    center = scaled_stroke(SOURCE["core"](), (1.28, 1.0, 1.0), center_width, bias_forward=2.5)
+    rays = tuple(scaled_stroke(ray, (1.22, 1.08, .88), .85) for ray in SOURCE["impact_rays"]())
+    return (center, *rays)
+
+
+def main(name=NAME):
     import unreal
 
     actual_root = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
@@ -34,12 +41,13 @@ def main():
     if not isinstance(material, unreal.Material):
         raise RuntimeError(f"Cannot load existing flash material {MATERIAL}")
 
-    center = scaled_stroke(SOURCE["core"](), (1.28, 1.0, 1.0), .57, bias_forward=2.5)
-    rays = tuple(scaled_stroke(ray, (1.22, 1.08, .88), .85) for ray in SOURCE["impact_rays"]())
-    strokes = (center, *rays)
-    vertices, faces, _, _ = BRUSH["geometry"](strokes)
-    BRUSH["author"](unreal, NAME, strokes, material)
-    unreal.log(f"KNUCKLE_FINISHER_FLASH_MESH_READY vertices={len(vertices)} triangles={len(faces)} material={MATERIAL}")
+    width = {NAME: .57, FOCUSED_FLASH: .40}[name]
+    strokes = flash_strokes(width)
+    report = SOURCE["describe_mesh"](strokes)
+    report.update(package=f"{SOURCE['FOLDER']}/{name}", material=MATERIAL, center_width_factor=width)
+    BRUSH["author"](unreal, name, strokes, material)
+    unreal.log(f"KNUCKLE_FINISHER_FLASH_MESH_READY {report}")
+    return report
 
 
 if __name__ == "__main__":

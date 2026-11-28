@@ -4277,3 +4277,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 깊이 감쇠 재질을 쓰는 금빛 곡면 두 겹을 만들고 첫 원호와 내부 압력층 타이밍을 맞췄다.
 - **검증** 50ms의 상대 앞 금빛 연결 영역 374→7,736px, 일반 SkillReview 18장·403프레임, StartHub 18건·69장 및 전투 지오메트리 3건을 확인했다.
 - **상태** Unreal 에디터 저작, Niagara 컴파일과 새 세션의 실제 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-pressure-front.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-pressure-front.md)
+
+### Sprint#88-1 — 백열난무 첫 섬광과 공격 범위 대비
+
+- **목표** 마지막 권격의 밝은 접촉점, 피격 자세와 실제 공격 범위를 한 화면에서 확인할 수 있게 한다.
+- **변경** 기존 명중 메시의 흰 중심 단면을 좁힌 파생본을 연결했다. 가까운 거리의 초기 방출 조명과 반경을 낮췄다.
+- **검증** 17ms 몸통 표본의 거의 흰 픽셀 1,762→1,167개, 범위 내부 1,339→0개. SkillReview 18장·403프레임, StartHub 18건·69장과 전투 지오메트리 3건을 확인했다.
+- **상태** Win64 Development Editor 빌드, Niagara 컴파일과 실제 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-flash-contrast.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-flash-contrast.md)

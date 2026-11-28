@@ -197,7 +197,7 @@ private:
 	bool EnsureMesh();
 	bool EnsureGroundDebrisMesh();
 	bool EnsureFinisherLight();
-	void SetFinisherLight(const FVector& Location, const FLinearColor& Color, float Intensity);
+	void SetFinisherLight(const FVector& Location, const FLinearColor& Color, float Intensity, float Radius);
 	void HideFinisherLight();
 	void UpdateFinisherLight(double Now);
 	void SampleTrails(double Now);

@@ -9,6 +9,7 @@ from TuneKnuckleJabDischargeMCP import (
 SYSTEM = f"{FOLDER}/NS_KnuckleEnergy_FlurryFinisherImpact"
 SOURCE_FLASH = f"{FOLDER}/SM_KnuckleImpactFlash"
 FLASH = f"{FOLDER}/SM_KnuckleFlurryFinisherFlash"
+FOCUSED_FLASH = f"{FOLDER}/SM_KnuckleFlurryFocusedFlash"
 COIL = object_path(f"{FOLDER}/SM_KnuckleStrikeCoil")
 SPHERE = "/Engine/BasicShapes/Sphere.Sphere"
 
@@ -35,7 +36,8 @@ def dust(scale, pivot, count, delay, lifetime, tint, axis, speed, angle):
 TUNING = {
     SYSTEM: {
         "ImpactCore": (
-            object_path(SOURCE_FLASH), mesh_properties((2.72, 3.08, 2.72), asset=FLASH),
+            (object_path(SOURCE_FLASH), object_path(FLASH)),
+            mesh_properties((2.72, 3.08, 2.72), asset=FOCUSED_FLASH),
             planned_inputs(0, (.064, .074), (1.80, 1.58, 1.27, .78))
             + expand(f"float3({flash_size}, {flash_size}, {flash_size})"),
         ),
@@ -55,7 +57,7 @@ TUNING = {
 
 def main():
     args = recipe_arguments(__doc__)
-    report = tune_systems(args.port, args.report, FLASH, TUNING, verify_only=args.verify_only)
+    report = tune_systems(args.port, args.report, FOCUSED_FLASH, TUNING, verify_only=args.verify_only)
     print(f"KNUCKLE_FLURRY_FINISHER_IMPACT_READY systems={len(report)} report={args.report}")
 
 
