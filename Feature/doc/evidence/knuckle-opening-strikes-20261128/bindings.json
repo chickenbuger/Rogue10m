@@ -1,0 +1,181 @@
+{
+  "map": "/Game/Rogue10m/Maps/Preview/SkillReview",
+  "skills": [
+    {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+      "name": "연환권",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Jab.AM_KnuckleBoxing_Jab",
+      "contacts": [
+        {
+          "hand": "hand_l",
+          "delay_seconds": 0.11194030016720437,
+          "offset_cm": [
+            -83.67901926953672,
+            24.07532290609792,
+            111.74733500403994
+          ]
+        }
+      ],
+      "before": {
+        "contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "contact_launch_effect_scale": 0.9200000166893005,
+        "contact_launch_effect_emission_duration": 0.2800000011920929,
+        "first_person_contact_launch_scale_multiplier": 0.23999999463558197,
+        "alternate_contact_launch_hands": false,
+        "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+        "impact_effect_scale": 0.7200000286102295,
+        "impact_effect_emission_duration": 0.23000000417232513,
+        "first_person_impact_scale_multiplier": 0.1944444477558136,
+        "first_person_emission_duration_multiplier": 0.30434781312942505
+      },
+      "after": {
+        "contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabLaunch.NS_KnuckleEnergy_JabLaunch",
+        "contact_launch_effect_scale": 0.9200000166893005,
+        "contact_launch_effect_emission_duration": 0.2800000011920929,
+        "first_person_contact_launch_scale_multiplier": 0.23999999463558197,
+        "alternate_contact_launch_hands": false,
+        "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_JabImpact.NS_KnuckleEnergy_JabImpact",
+        "impact_effect_scale": 0.7200000286102295,
+        "impact_effect_emission_duration": 0.23000000417232513,
+        "first_person_impact_scale_multiplier": 0.1944444477558136,
+        "first_person_emission_duration_multiplier": 0.30434781312942505
+      },
+      "skill_sha256": "a0164a683086ff544e76203812e4f47c131824c2fd8c586602f066dc004b0669"
+    },
+    {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02",
+      "name": "붕권",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_BodyStraight.AM_KnuckleBoxing_BodyStraight",
+      "contacts": [
+        {
+          "hand": "hand_r",
+          "delay_seconds": 0.11428571367750362,
+          "offset_cm": [
+            -89.88430673432347,
+            -5.838515664225543,
+            107.50223246476858
+          ]
+        }
+      ],
+      "before": {
+        "contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "contact_launch_effect_scale": 1.1799999475479126,
+        "contact_launch_effect_emission_duration": 0.2800000011920929,
+        "first_person_contact_launch_scale_multiplier": 0.23999999463558197,
+        "alternate_contact_launch_hands": false,
+        "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+        "impact_effect_scale": 1.0,
+        "impact_effect_emission_duration": 0.23000000417232513,
+        "first_person_impact_scale_multiplier": 0.14000000059604645,
+        "first_person_emission_duration_multiplier": 0.30434781312942505
+      },
+      "after": {
+        "contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossLaunch.NS_KnuckleEnergy_CrossLaunch",
+        "contact_launch_effect_scale": 1.1799999475479126,
+        "contact_launch_effect_emission_duration": 0.2800000011920929,
+        "first_person_contact_launch_scale_multiplier": 0.23999999463558197,
+        "alternate_contact_launch_hands": false,
+        "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_CrossImpact.NS_KnuckleEnergy_CrossImpact",
+        "impact_effect_scale": 1.0,
+        "impact_effect_emission_duration": 0.23000000417232513,
+        "first_person_impact_scale_multiplier": 0.14000000059604645,
+        "first_person_emission_duration_multiplier": 0.30434781312942505
+      },
+      "skill_sha256": "c0dcbaea1cb1aa77bf0aa2490df8a58e0365a1519d034b8d79374eefe032268a"
+    },
+    {
+      "skill": "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary03.DA_Attack_Knuckle_Primary03",
+      "name": "백열난무",
+      "montage": "/Game/Rogue10m/Animation/Combat/Boxing/KnuckleReview/AM_KnuckleBoxing_Flurry.AM_KnuckleBoxing_Flurry",
+      "contacts": [
+        {
+          "hand": "hand_l",
+          "delay_seconds": 0.1451612949743479,
+          "offset_cm": [
+            -84.48267856959686,
+            21.14675256244465,
+            111.72781928925346
+          ]
+        },
+        {
+          "hand": "hand_r",
+          "delay_seconds": 0.26016129706051044,
+          "offset_cm": [
+            -84.77723592825616,
+            -12.132577461573904,
+            107.18692148097709
+          ]
+        },
+        {
+          "hand": "hand_l",
+          "delay_seconds": 0.375161299146673,
+          "offset_cm": [
+            -84.55225482366569,
+            21.121592159624832,
+            111.62995329252499
+          ]
+        },
+        {
+          "hand": "hand_r",
+          "delay_seconds": 0.4901613012328356,
+          "offset_cm": [
+            -84.87786308901477,
+            -12.135200564829981,
+            107.21801145655697
+          ]
+        },
+        {
+          "hand": "hand_l",
+          "delay_seconds": 0.6051613033189982,
+          "offset_cm": [
+            -84.59487749539997,
+            21.17401656853155,
+            111.76160264550533
+          ]
+        },
+        {
+          "hand": "hand_r",
+          "delay_seconds": 1.5001613054051608,
+          "offset_cm": [
+            -88.73848739485896,
+            -7.223409581097988,
+            102.89381057668524
+          ]
+        }
+      ],
+      "before": {
+        "contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "contact_launch_effect_scale": 0.8199999928474426,
+        "contact_launch_effect_emission_duration": 0.2800000011920929,
+        "first_person_contact_launch_scale_multiplier": 0.23999999463558197,
+        "alternate_contact_launch_hands": true,
+        "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+        "impact_effect_scale": 0.6899999976158142,
+        "impact_effect_emission_duration": 0.23000000417232513,
+        "first_person_impact_scale_multiplier": 0.2028985470533371,
+        "first_person_emission_duration_multiplier": 0.30434781312942505
+      },
+      "after": {
+        "contact_launch_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Launch.NS_KnuckleEnergy_Launch",
+        "contact_launch_effect_scale": 0.8199999928474426,
+        "contact_launch_effect_emission_duration": 0.2800000011920929,
+        "first_person_contact_launch_scale_multiplier": 0.23999999463558197,
+        "alternate_contact_launch_hands": true,
+        "impact_effect": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_Impact.NS_KnuckleEnergy_Impact",
+        "impact_effect_scale": 0.6899999976158142,
+        "impact_effect_emission_duration": 0.23000000417232513,
+        "first_person_impact_scale_multiplier": 0.2028985470533371,
+        "first_person_emission_duration_multiplier": 0.30434781312942505
+      },
+      "skill_sha256": "02fcda06bb542635f5cea36d3a1ab71bc71b440176fe94eae32da73ac5b8e96e"
+    }
+  ],
+  "changed_skills": [
+    "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary01.DA_Attack_Knuckle_Primary01",
+    "/Game/DataAsset/AttackSkill/ClassCombat/Knuckle/DA_Attack_Knuckle_Primary02.DA_Attack_Knuckle_Primary02"
+  ],
+  "changed_stations": [
+    "연환권",
+    "붕권"
+  ]
+}

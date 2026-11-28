@@ -16,6 +16,7 @@ CONTACT_FRAME = 40
 SOURCE_CONTACT = CONTACT_FRAME / RATE
 MOTION_REVISION_TAG = "Rogue10m.KnuckleBoxingMotionRevision"
 MOTION_REVISION = "4"
+GROUNDED_OPENING_MOTION_REVISION = "7"
 FLURRY_MOTION_REVISION = "5"
 CHARGED_FLURRY_MOTION_REVISION = "6"
 FLURRY_UNCHARGED_FRAMES = 200
@@ -33,10 +34,21 @@ class StrikeWeight(NamedTuple):
     follow_through_seconds: float
 
 
+class GroundedOpening(NamedTuple):
+    lead_side_cm: float
+    lead_travel_cm: float
+    lead_lift_cm: float
+    rear_heel_pitch_degrees: float
+
+
 WEIGHT = {
     "Jab": StrikeWeight(8.8, 6.4, 6.0, 0.17, 4.5, 0.012),
     "BodyStraight": StrikeWeight(12.0, 11.2, 11.5, 0.25, 9.5, 0.038),
     "Flurry": StrikeWeight(7.3, 6.5, 7.7, 0.18, 6.0, 0.046),
+}
+GROUNDED_OPENINGS = {
+    "Jab": GroundedOpening(4.0, 12.0, 4.0, 9.0),
+    "BodyStraight": GroundedOpening(0.0, 0.0, 0.0, 14.0),
 }
 
 
@@ -85,6 +97,16 @@ def finisher_charge_phase(elapsed, span, uncharged_gap):
     return 0.5 + 0.5 * smoothstep((elapsed - hold_end) / release), 0.0
 
 
+def opening_footwork_phase(time, contact, duration):
+    if time <= contact:
+        progress = time / contact
+        step = max(0.0, min(1.0, (progress - 0.12) / 0.68))
+        return smoothstep(step), math.sin(math.pi * step) ** 2, smoothstep((progress - 0.48) / 0.52)
+    recovery = (time - contact) / (duration - contact)
+    step = max(0.0, min(1.0, (recovery - 0.16) / 0.62))
+    return 1.0 - smoothstep(step), 0.75 * math.sin(math.pi * step) ** 2, 1.0 - smoothstep(recovery / 0.35)
+
+
 def dot(a, b):
     return a.x * b.x + a.y * b.y + a.z * b.z
 
@@ -129,7 +151,7 @@ class BoxingPoses:
         self.bones = tuple(str(bone) for bone in unreal.AnimPoseExtensions.get_bone_names(guard_pose))
         self.guard = self.local(guard_pose)
         self.parents = {}
-        for bone in ("pelvis", "spine_02", "thigh_l", "calf_l", "foot_l", "thigh_r", "calf_r", "foot_r", "hand_l", "hand_r"):
+        for bone in ("pelvis", "spine_02", "ball_l", "ball_r", "ik_foot_l", "ik_foot_r", "hand_l", "hand_r"):
             chain = [str(parent) for parent in unreal.AnimationLibrary.find_bone_path_to_root(self.sources["left"], bone)]
             if not chain or chain[0] != bone or chain[-1] != "root":
                 raise RuntimeError(f"Unexpected boxing chain: {bone}")
@@ -137,9 +159,12 @@ class BoxingPoses:
         if self.parents["pelvis"] != "root":
             raise RuntimeError("Unexpected Manny pelvis hierarchy")
         for side in ("l", "r"):
-            if (self.parents[f"thigh_{side}"], self.parents[f"calf_{side}"], self.parents[f"foot_{side}"]) != (
-                    "pelvis", f"thigh_{side}", f"calf_{side}"):
+            if (self.parents[f"thigh_{side}"], self.parents[f"calf_{side}"], self.parents[f"foot_{side}"],
+                    self.parents[f"ball_{side}"]) != ("pelvis", f"thigh_{side}", f"calf_{side}", f"foot_{side}"):
                 raise RuntimeError(f"Unexpected Manny leg hierarchy: {side}")
+        self.ready_legs = {side: tuple(self.component(self.guard, f"{bone}_{side}")
+                                       for bone in ("thigh", "calf", "foot", "ball"))
+                           for side in ("l", "r")}
 
     def evaluate(self, clip, time):
         return unreal.AnimPoseExtensions.get_anim_pose_at_time(clip, min(time, clip.get_play_length()), self.options)
@@ -157,22 +182,23 @@ class BoxingPoses:
         parent = self.component(sample, self.parents[bone])
         return unreal.MathLibrary.compose_transforms(sample[bone], parent)
 
-    def keep_ankle(self, sample, side, hip, knee, foot):
+    def keep_ankle(self, sample, side, hip, knee, foot, target=None, knee_direction=None):
         math_library = unreal.MathLibrary
         thigh_bone, calf_bone, foot_bone = (f"{bone}_{side}" for bone in ("thigh", "calf", "foot"))
         pelvis = self.component(sample, "pelvis")
         thigh = math_library.compose_transforms(sample[thigh_bone], pelvis)
         calf = math_library.compose_transforms(sample[calf_bone], thigh)
 
-        # Preserve both segment lengths, and keep the source knee's side of the bend.
+        # Preserve both segment lengths. Use the ready stance pole for a planted foot.
         upper = length(knee.translation - hip.translation)
         lower = length(foot.translation - knee.translation)
-        reach = foot.translation - thigh.translation
+        target = foot if target is None else target
+        reach = target.translation - thigh.translation
         distance = length(reach)
         if distance <= abs(upper - lower) or distance > upper + lower + 0.01:
             raise RuntimeError(f"Weight transfer exceeds the {side} leg's reach: {distance:.3f} cm")
         axis = reach / distance
-        knee_direction = knee.translation - thigh.translation
+        knee_direction = knee.translation - thigh.translation if knee_direction is None else knee_direction
         bend = knee_direction - axis * dot(knee_direction, axis)
         along = (upper * upper + distance * distance - lower * lower) / (2.0 * distance)
         height = math.sqrt(max(0.0, upper * upper - along * along))
@@ -184,19 +210,62 @@ class BoxingPoses:
         calf = math_library.compose_transforms(sample[calf_bone], thigh)
         initial_foot = math_library.compose_transforms(sample[foot_bone], calf)
         calf.rotation = math_library.quat_find_between_vectors(
-            initial_foot.translation - calf.translation, foot.translation - calf.translation) * calf.rotation
+            initial_foot.translation - calf.translation, target.translation - calf.translation) * calf.rotation
         sample[calf_bone] = math_library.make_relative_transform(calf, thigh)
-        aligned_foot = math_library.make_relative_transform(foot, calf)
+        aligned_foot = math_library.make_relative_transform(target, calf)
         aligned_foot.translation = sample[foot_bone].translation
         sample[foot_bone] = aligned_foot
         actual = math_library.compose_transforms(aligned_foot, calf)
-        if length(actual.translation - foot.translation) > 0.08:
+        if length(actual.translation - target.translation) > 0.08:
             raise RuntimeError(f"Boxing weight transfer displaced the {side} ankle")
 
-    def add_weight(self, sample, load, drive, turn, tuning):
+    def plant_opening_feet(self, sample, time, contact, duration, footwork):
         math_library = unreal.MathLibrary
-        ankles = {side: [self.component(sample, f"{bone}_{side}") for bone in ("thigh", "calf", "foot")]
-                  for side in ("l", "r")}
+        travel, lift, pivot = opening_footwork_phase(time, contact, duration)
+        for side in ("l", "r"):
+            hip_at_ready, knee_at_ready, ankle_at_ready, ball_at_ready = self.ready_legs[side]
+            thigh, calf, foot, ball = (f"{bone}_{side}" for bone in ("thigh", "calf", "foot", "ball"))
+            ball_position = ball_at_ready.translation
+            if side == "l":
+                ball_position = ball_position + unreal.Vector(footwork.lead_side_cm * travel,
+                                                              footwork.lead_travel_cm * travel, footwork.lead_lift_cm * lift)
+            pitch, pitch_w = half_angle(-footwork.rear_heel_pitch_degrees * pivot if side == "r" else 0.0)
+            foot_forward = ball_at_ready.translation - ankle_at_ready.translation
+            foot_axis_length = math.hypot(foot_forward.x, foot_forward.y)
+            if foot_axis_length < 0.01:
+                raise RuntimeError(f"Cannot determine the {side} foot's heel pivot axis")
+            heel_pitch = unreal.Quat(pitch * foot_forward.y / foot_axis_length,
+                                     -pitch * foot_forward.x / foot_axis_length, 0.0, pitch_w)
+            ankle = unreal.Transform()
+            ankle.translation = ankle_at_ready.translation
+            ankle.rotation = heel_pitch * ankle_at_ready.rotation
+            ankle.scale3d = ankle_at_ready.scale3d
+            # Hold the toe base as the rear heel pivots. Solve the legs from the resultant ankle targets.
+            toe_from_ankle = math_library.compose_transforms(sample[ball], ankle)
+            ankle.translation = ankle.translation + ball_position - toe_from_ankle.translation
+            source_leg = [self.component(sample, bone) for bone in (thigh, calf, foot)]
+            knee_direction = knee_at_ready.translation - hip_at_ready.translation
+            self.keep_ankle(sample, side, *source_leg, target=ankle, knee_direction=knee_direction)
+
+            solved_ankle = self.component(sample, foot)
+            toe = unreal.Transform()
+            toe.translation = ball_position
+            toe.rotation = ball_at_ready.rotation
+            toe.scale3d = ball_at_ready.scale3d
+            local_toe = math_library.make_relative_transform(toe, solved_ankle)
+            local_toe.translation = sample[ball].translation
+            sample[ball] = local_toe
+            if length(self.component(sample, ball).translation - ball_position) > 0.09:
+                raise RuntimeError(f"Opening step missed the {side} toe anchor at {time:.4f}s")
+
+            ik_foot = f"ik_foot_{side}"
+            sample[ik_foot] = math_library.make_relative_transform(
+                solved_ankle, self.component(sample, self.parents[ik_foot]))
+
+    def add_weight(self, sample, load, drive, turn, tuning, keep_source_feet=True):
+        math_library = unreal.MathLibrary
+        ankles = ({side: [self.component(sample, f"{bone}_{side}") for bone in ("thigh", "calf", "foot")]
+                   for side in ("l", "r")} if keep_source_feet else {})
         pelvis = self.component(sample, "pelvis")
         pelvis.translation += unreal.Vector(2.2 * turn, tuning.drive_cm * drive - 3.5 * load,
                                              -tuning.drop_cm * load - 3.2 * drive)
@@ -232,7 +301,7 @@ class BoxingPoses:
             upper_arm.rotation = math_library.quat_find_between_vectors(reach, lifted) * upper_arm.rotation
             sample[bone] = math_library.make_relative_transform(upper_arm, self.component(sample, self.parents[bone]))
 
-    def sample(self, time, contacts, hands, duration, tuning, uncharged_finisher_gap=0.0):
+    def sample(self, time, contacts, hands, duration, tuning, uncharged_finisher_gap=0.0, footwork=None):
         def turn_for(hand):
             return 1.0 if hand == "left" else -1.0
 
@@ -287,10 +356,12 @@ class BoxingPoses:
             load = (0.72 if is_final_transfer else 0.49) * gather + 0.24 * held_charge
             turn = (turn_for(hands[index]) * (recoil + 0.48 * final_open + 0.21 * held_charge)
                     + turn_for(hands[index + 1]) * release)
-        # Capsule travel belongs to combat. Keep the same root and source foot path.
+        # Capsule travel belongs to combat. Keep the same root while posing the feet.
         sample["root"] = self.guard["root"]
         if load > 1e-6 or drive > 1e-6:
-            self.add_weight(sample, load, drive, turn, tuning)
+            self.add_weight(sample, load, drive, turn, tuning, keep_source_feet=footwork is None)
+        if footwork:
+            self.plant_opening_feet(sample, time, contacts[0], duration, footwork)
         guard = min(1.0, load + 0.30 * max(0.0, 1.0 - drive))
         self.lift_guard(sample, tuning.guard_lift_cm * guard, final_open, held_charge)
         return sample
@@ -302,8 +373,9 @@ def build_sequence(name, poses, contacts, hands, frames, existing=None, *, uncha
     if not isinstance(asset, unreal.AnimSequence):
         raise RuntimeError(f"Could not duplicate source into {output}")
     keys = {bone: ([], [], []) for bone in poses.bones}
+    footwork = GROUNDED_OPENINGS.get(name)
     for frame in range(frames + 1):
-        sample = poses.sample(frame / RATE, contacts, hands, frames / RATE, WEIGHT[name], uncharged_finisher_gap)
+        sample = poses.sample(frame / RATE, contacts, hands, frames / RATE, WEIGHT[name], uncharged_finisher_gap, footwork)
         for bone, (positions, rotations, scales) in keys.items():
             transform = sample[bone]
             positions.append(transform.translation)
@@ -467,7 +539,7 @@ def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
         if final_interval:
             target_revision = CHARGED_FLURRY_MOTION_REVISION
         else:
-            target_revision = FLURRY_MOTION_REVISION if name == "Flurry" else MOTION_REVISION
+            target_revision = FLURRY_MOTION_REVISION if name == "Flurry" else GROUNDED_OPENING_MOTION_REVISION
         sequence_path = f"{OUTPUT}/A_KnuckleBoxing_{name}"
         montage_path = f"{OUTPUT}/AM_KnuckleBoxing_{name}"
         sequence_exists = unreal.EditorAssetLibrary.does_asset_exist(sequence_path)
@@ -487,7 +559,7 @@ def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
                 if final_interval:
                     accepted_revisions = (FLURRY_MOTION_REVISION,)
                 else:
-                    accepted_revisions = ("2", "3", MOTION_REVISION) if name == "Flurry" else ("", "3")
+                    accepted_revisions = ("2", "3", MOTION_REVISION) if name == "Flurry" else ("", "3", MOTION_REVISION)
                 if (revision not in accepted_revisions or previous != montage
                         or any(unreal.EditorAssetLibrary.get_metadata_tag(asset, "Rogue10m.Source") != source_tag
                                for asset in (sequence, montage))):
@@ -506,10 +578,10 @@ def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
             sequence = build_sequence(name, poses, contacts, hands, frames)
             montage = build_montage(name, sequence, blend_in, blend_out)
         metrics = montage_metrics(montage, sequence, poses, contacts, hands, frames / RATE)
-        if rebake and final_interval:
+        if rebake and (final_interval or name in GROUNDED_OPENINGS):
             for old, new in zip(old_metrics, metrics, strict=True):
                 if math.dist(old["component_hand_cm"], new["component_hand_cm"]) > 0.5:
-                    raise RuntimeError(f"Finisher retiming moved {new['hand']} contact at {new['montage_seconds']:.4f}s")
+                    raise RuntimeError(f"{name} rebake moved {new['hand']} contact at {new['montage_seconds']:.4f}s")
         if not sequence_exists or rebake:
             # The installed montages retain their sequences and blend settings during a rebake.
             for asset in ((sequence,) if rebake else (sequence, montage)):

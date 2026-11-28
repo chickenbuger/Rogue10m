@@ -13,6 +13,7 @@ import unreal
 
 
 REVIEW = runpy.run_path(str(Path(__file__).with_name("ValidateSkillReview.py")))
+ENERGY = runpy.run_path(str(Path(__file__).with_name("ApplyKnuckleEnergyReview.py")))
 LEVEL = REVIEW["LEVEL"]
 STATION_CLASS = REVIEW["STATION_CLASS"]
 OVERVIEW = REVIEW["OVERVIEW"]
@@ -156,9 +157,10 @@ class KnuckleBoxingReview:
             cues = prop(actor, "phase_cues")
             launch = prop(skill, "contact_launch_effect")
             impact = prop(skill, "impact_effect")
-            require(launch and asset_path(launch).split(".")[0] == LAUNCH,
+            expected_launch, expected_impact = ENERGY["target_effect_paths"](index - 1)
+            require(launch and asset_path(launch).split(".")[0] == expected_launch,
                     f"{skill_name} is not using the volume launch asset")
-            require(impact and asset_path(impact).split(".")[0] == IMPACT,
+            require(impact and asset_path(impact).split(".")[0] == expected_impact,
                     f"{skill_name} is not using the volume impact asset")
             require(bool(prop(skill, "alternate_contact_launch_hands")) == (index == 3),
                     f"Unexpected alternate-hand policy in {skill_name}")

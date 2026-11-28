@@ -14,18 +14,50 @@ BOXING = ENERGY["BOXING"]
 AUTHOR = BOXING["AUTHOR"]
 REPORT = Path(unreal.Paths.project_saved_dir()) / "KnuckleStrikePresentation" / "motion.json"
 BONES = ("root", "pelvis", "foot_l", "foot_r", "hand_l", "hand_r")
+HEEL_PROXY_BACK_CM = 8.0
 
 
-def pose_samples(evaluator, sequence, times):
+def component_bone(pose, bone):
+    return unreal.AnimPoseExtensions.get_bone_pose(pose, bone, unreal.AnimPoseSpaces.WORLD)
+
+
+def heel_proxy_offsets(evaluator, sequence):
+    pose = evaluator.evaluate(sequence, 0.0)
+    offsets = {}
+    for side in ("l", "r"):
+        ankle = component_bone(pose, f"foot_{side}")
+        toe = component_bone(pose, f"ball_{side}").translation
+        dx, dy = toe.x - ankle.translation.x, toe.y - ankle.translation.y
+        length = math.hypot(dx, dy)
+        if length < 0.001:
+            raise RuntimeError(f"Cannot define the heel proxy from the ready pose: {sequence.get_path_name()} {side}")
+        heel = unreal.Vector(ankle.translation.x - HEEL_PROXY_BACK_CM * dx / length,
+                             ankle.translation.y - HEEL_PROXY_BACK_CM * dy / length, toe.z)
+        offsets[side] = unreal.MathLibrary.inverse_transform_location(ankle, heel)
+    return offsets
+
+
+def pose_samples(evaluator, sequence, timing, heel_offsets):
+    times = pose_sample_times(timing)
+    foot_times = dict(times)
+    if len(timing["montage_seconds"]) == 1:
+        foot_times.update(opening_040=0.040, opening_080=0.080, follow_through=times["first_contact"] + 0.060)
     rows = {}
-    for stage, time in times.items():
+    foot_rows = {}
+    for stage, time in foot_times.items():
         pose = evaluator.evaluate(sequence, time)
-        positions = {}
-        for bone in BONES:
-            transform = unreal.AnimPoseExtensions.get_bone_pose(pose, bone, unreal.AnimPoseSpaces.WORLD)
-            positions[bone] = AUTHOR["vector"](transform.translation)
-        rows[stage] = {"montage_seconds": time, "position_cm": positions}
-    return rows
+        ankles = {side: component_bone(pose, f"foot_{side}") for side in ("l", "r")}
+        if stage in times:
+            positions = {bone: AUTHOR["vector"](component_bone(pose, bone).translation) for bone in BONES}
+            rows[stage] = {"montage_seconds": time, "position_cm": positions}
+        feet = {}
+        for side, ankle in ankles.items():
+            feet[f"foot_{side}"] = AUTHOR["vector"](ankle.translation)
+            feet[f"ball_{side}"] = AUTHOR["vector"](component_bone(pose, f"ball_{side}").translation)
+            heel = unreal.MathLibrary.transform_location(ankle, heel_offsets[side])
+            feet[f"heel_proxy_{side}"] = AUTHOR["vector"](heel)
+        foot_rows[stage] = {"montage_seconds": time, "position_cm": feet}
+    return rows, foot_rows
 
 
 def contact_timing(skill, montage):
@@ -65,18 +97,18 @@ def main():
     path = BOXING["path"]
     assets = unreal.EditorAssetLibrary
     read_poses = AUTHOR["BoxingPoses"]()
-    launch = ENERGY["REVIEW"]["asset"](ENERGY["LAUNCH"], unreal.NiagaraSystem)
-    impact = ENERGY["REVIEW"]["asset"](ENERGY["IMPACT"], unreal.NiagaraSystem)
     contact_tag = ENERGY["REVIEW"]["BOXING_CONTACT_TAG"]
     previous = []
     for index, skill in enumerate(skills):
-        ENERGY["preflight"](skill, index, launch, impact)
+        ENERGY["preflight"](skill, index, *ENERGY["load_skill_effects"](index))
         montage = get(skill, "attack_montage")
         sequence_path = f"{AUTHOR['OUTPUT']}/A_KnuckleBoxing_{AUTHOR['NAMES'][index]}"
         sequence = AUTHOR["require_asset"](sequence_path, unreal.AnimSequence)
         timing = contact_timing(skill, montage)
+        heel_offsets = heel_proxy_offsets(read_poses, sequence)
+        poses, foot_poses = pose_samples(read_poses, sequence, timing, heel_offsets)
         previous.append({"montage": montage, "sequence": sequence, "timing": timing,
-                         "poses": pose_samples(read_poses, sequence, pose_sample_times(timing)),
+                         "poses": poses, "foot_poses": foot_poses, "heel_offsets": heel_offsets,
                          "anchors": json.loads(assets.get_metadata_tag(montage, contact_tag))})
 
     motions = AUTHOR["prepare_motions"](skills, charge_finisher=True)
@@ -105,16 +137,20 @@ def main():
             assets.set_metadata_tag(montage, contact_tag, json.dumps(anchors))
             if not assets.save_loaded_asset(montage, only_if_is_dirty=False):
                 raise RuntimeError(f"Could not save updated contact anchors on {path(montage)}")
-        poses = pose_samples(read_poses, motion["sequence"], pose_sample_times(timing))
+        poses, foot_poses = pose_samples(read_poses, motion["sequence"], timing, before["heel_offsets"])
         rows.append({"name": name, "skill": path(skill), "montage": path(montage), "sequence": path(motion["sequence"]),
                      "source": motion["sources"], "duration_seconds": motion["duration"], "animation_play_rate": get(skill, "animation_play_rate"),
                      "contact_timing_before": before["timing"], "contact_timing_after": timing,
                      "poses_before": before["poses"], "poses_after": poses,
+                     "foot_poses_before": before["foot_poses"], "foot_poses_after": foot_poses,
+                     "heel_proxy_local_cm": {side: AUTHOR["vector"](offset) for side, offset in before["heel_offsets"].items()},
                      "anchors_before": before["anchors"], "anchors_after": anchors, "contact_poses": motion["metrics"]})
 
     ENERGY["main"]()
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps({"skills": rows}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    REPORT.write_text(json.dumps({"foot_pose_space": "Skeletal mesh component space, centimeters",
+                                  "heel_proxy_basis": f"Foot-bone point {HEEL_PROXY_BACK_CM:g} cm behind the baseline ready ankle at ready toe height",
+                                  "skills": rows}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     unreal.log(f"KNUCKLE_STRIKE_PRESENTATION_APPLIED skills={len(rows)} report={REPORT}")
 
 

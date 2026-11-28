@@ -1,0 +1,69 @@
+{
+  "mask": "Fixed-camera stance background subtraction, RGB band counts. Floor change includes lighting and is not classified as dust alone.",
+  "stages": {
+    "jab_contact": {
+      "impact_age_seconds": 0.014225100865587592,
+      "impact_anchor_screen_xy": [
+        578.981349349711,
+        305.6699494392641
+      ],
+      "center_white_px": 1072,
+      "center_warm_px": 56,
+      "center_cool_px": 0,
+      "warm_forward_px": 0,
+      "cyan_forward_px": 36,
+      "violet_forward_px": 0,
+      "warm_near_floor_px": 0,
+      "neutral_light_changed_near_floor_px": 0,
+      "forward_warm_to_cool_ratio": 0.0
+    },
+    "jab_airborne": {
+      "impact_age_seconds": 0.07428915138007142,
+      "impact_anchor_screen_xy": [
+        578.981349349711,
+        305.6699494392641
+      ],
+      "center_white_px": 16,
+      "center_warm_px": 1362,
+      "center_cool_px": 0,
+      "warm_forward_px": 2275,
+      "cyan_forward_px": 49,
+      "violet_forward_px": 0,
+      "warm_near_floor_px": 6024,
+      "neutral_light_changed_near_floor_px": 210,
+      "forward_warm_to_cool_ratio": 46.42857142857143
+    },
+    "cross_contact": {
+      "impact_age_seconds": 0.014328783028759062,
+      "impact_anchor_screen_xy": [
+        566.6026011560693,
+        323.7211194016417
+      ],
+      "center_white_px": 2164,
+      "center_warm_px": 0,
+      "center_cool_px": 72,
+      "warm_forward_px": 0,
+      "cyan_forward_px": 22,
+      "violet_forward_px": 0,
+      "warm_near_floor_px": 0,
+      "neutral_light_changed_near_floor_px": 0,
+      "forward_warm_to_cool_ratio": 0.0
+    },
+    "cross_airborne": {
+      "impact_age_seconds": 0.06180389798828401,
+      "impact_anchor_screen_xy": [
+        566.6026011560693,
+        323.7211194016417
+      ],
+      "center_white_px": 945,
+      "center_warm_px": 18,
+      "center_cool_px": 2222,
+      "warm_forward_px": 0,
+      "cyan_forward_px": 3941,
+      "violet_forward_px": 0,
+      "warm_near_floor_px": 0,
+      "neutral_light_changed_near_floor_px": 13111,
+      "forward_warm_to_cool_ratio": 0.0
+    }
+  }
+}
