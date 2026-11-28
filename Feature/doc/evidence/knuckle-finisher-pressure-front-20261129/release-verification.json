@@ -1,0 +1,988 @@
+{
+  "baseline_commit": "ebda3aef7505737d2f4b08697a4d5ea626c13237",
+  "package_sha256": {
+    "NS_KnuckleEnergy_FlurryFinisherLaunch": "cb8677282f61f905b2e5f56101d46b63b2928d827d27b89df0a25d1a939e7c72",
+    "SM_KnuckleFlurryPressureFront": "3c06048ed8fedb85d17c1a55dc19869a2c3725606a172659e81d020130099312"
+  },
+  "new_mesh": {
+    "mesh": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureFront",
+    "material": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/M_KnuckleFlurryTerminalSurge",
+    "arcs": 2,
+    "vertices": 388,
+    "triangles": 768,
+    "min_cm": [
+      9.031,
+      -65.086,
+      -37.143
+    ],
+    "max_cm": [
+      85.277,
+      92.75,
+      70.78
+    ],
+    "simple_collision_shapes": 0
+  },
+  "simulated_emitters": 11,
+  "edited_emitters": {
+    "DirectionalBurst": {
+      "mesh": {
+        "meshParameterBinding": {
+          "resolvedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 105
+            }
+          },
+          "aliasedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 105
+            }
+          }
+        },
+        "lODMode": "LODLevel",
+        "lODLevelBinding": {
+          "defaultValue": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "resolvedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 110
+            }
+          },
+          "aliasedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 110
+            }
+          }
+        },
+        "lODBiasBinding": {
+          "defaultValue": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "resolvedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 110
+            }
+          },
+          "aliasedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 110
+            }
+          }
+        },
+        "lODLevel": 0,
+        "lODBias": 0,
+        "lODDistanceFactor": 1,
+        "bUseLODRange": false,
+        "lODRange": {
+          "x": 0,
+          "y": 8
+        },
+        "mesh": {
+          "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureFront.SM_KnuckleFlurryPressureFront"
+        },
+        "scale": {
+          "x": 1,
+          "y": 1.22,
+          "z": 1.2
+        },
+        "rotation": {
+          "pitch": -4,
+          "yaw": 0,
+          "roll": 0
+        },
+        "pivotOffset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "pivotOffsetSpace": "Local"
+      },
+      "inputs": {
+        "Spawn Time": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.004000000189989805
+          }
+        },
+        "Lifetime Min": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.09200000017881393
+          }
+        },
+        "Lifetime Max": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.09200000017881393
+          }
+        },
+        "Color": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.LinearColor"
+          },
+          "value": {
+            "r": 4.849999904632568,
+            "g": 1.7200000286102295,
+            "b": 0.3100000023841858,
+            "a": 0.7099999785423279
+          }
+        },
+        "Scale Factor": {
+          "struct": {
+            "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_HlslExpression"
+          },
+          "value": {
+            "hlslExpression": "float3(lerp(0.84, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.62), 1.8)), lerp(0.59, 1.04, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.62), 1.8)), lerp(0.62, 1.02, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.62), 1.8)))"
+          }
+        }
+      }
+    },
+    "ReleaseCore": {
+      "mesh": {
+        "meshParameterBinding": {
+          "resolvedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 105
+            }
+          },
+          "aliasedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 105
+            }
+          }
+        },
+        "lODMode": "LODLevel",
+        "lODLevelBinding": {
+          "defaultValue": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "resolvedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 110
+            }
+          },
+          "aliasedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 110
+            }
+          }
+        },
+        "lODBiasBinding": {
+          "defaultValue": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "resolvedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 110
+            }
+          },
+          "aliasedParameter": {
+            "name": "None",
+            "typeDefHandle": {
+              "registeredTypeIndex": 110
+            }
+          }
+        },
+        "lODLevel": 0,
+        "lODBias": 0,
+        "lODDistanceFactor": 1,
+        "bUseLODRange": false,
+        "lODRange": {
+          "x": 0,
+          "y": 8
+        },
+        "mesh": {
+          "refPath": "/Game/Rogue10m/VFX/Character/Combat/Knuckle/SM_KnuckleFlurryPressureWake.SM_KnuckleFlurryPressureWake"
+        },
+        "scale": {
+          "x": 0.9,
+          "y": 1.82,
+          "z": 1.55
+        },
+        "rotation": {
+          "pitch": 2,
+          "yaw": 0,
+          "roll": 0
+        },
+        "pivotOffset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "pivotOffsetSpace": "Mesh"
+      },
+      "inputs": {
+        "Spawn Time": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.012000000104308128
+          }
+        },
+        "Lifetime Min": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.08299999684095383
+          }
+        },
+        "Lifetime Max": {
+          "struct": {
+            "refPath": "/Script/Niagara.NiagaraFloat"
+          },
+          "value": {
+            "value": 0.08299999684095383
+          }
+        },
+        "Color": {
+          "struct": {
+            "refPath": "/Script/CoreUObject.LinearColor"
+          },
+          "value": {
+            "r": 4.550000190734863,
+            "g": 2.5199999809265137,
+            "b": 0.6899999976158142,
+            "a": 0.46000000834465027
+          }
+        },
+        "Scale Factor": {
+          "struct": {
+            "refPath": "/Script/NiagaraEditor.NiagaraExt_StackInputData_HlslExpression"
+          },
+          "value": {
+            "hlslExpression": "float3(lerp(0.66, 1.06, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)), lerp(0.60, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)), lerp(0.64, 1.0, 1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)))"
+          }
+        }
+      }
+    }
+  },
+  "niagara_compile": {
+    "status": "UpToDate",
+    "errors": 0,
+    "warnings": 0
+  },
+  "range_cm": [
+    165,
+    88
+  ],
+  "paired_720p_frames": 18,
+  "damage_and_range_pulses_per_beat": [
+    1,
+    1,
+    6
+  ],
+  "warm_threshold_rgb": "R>=158 G>=111 R-G>=11 G-B>=8 R-B>=29",
+  "farthest_warm_roi_start_x_px": 552,
+  "warm_measure_roi_xyxy": [
+    445,
+    95,
+    1100,
+    418
+  ],
+  "front_connected_warm_px_s86_s87_at_17ms_and_50ms": [
+    [
+      13,
+      3059
+    ],
+    [
+      374,
+      7736
+    ]
+  ],
+  "new_near_white_pixels_at_17ms_and_50ms": [
+    335,
+    -3207
+  ],
+  "paired_numeric_gates": {
+    "fixed_review_clock_and_projected_guide": true,
+    "remote_stage_luma_stays_within_two": true,
+    "late_warm_fade": true,
+    "blue_tip_retained": true,
+    "early_opening_keeps_white_saturation_contained": true,
+    "onset_and_contact_have_a_connected_warm_gain": true,
+    "stronger_warm_crest_ahead_of_defender": true,
+    "early_core_precedes_cold_baseline": true,
+    "collar_and_core_expired_at_release_101ms": true
+  },
+  "stages": {
+    "flurry-release-onset": {
+      "time_since_hit_s": 0.01666666753590107,
+      "fov_deg": 47.37741470336914,
+      "warm_increment_largest_8_connected": {
+        "pixels": 3056,
+        "bbox_ltrb": [
+          608,
+          197,
+          745,
+          283
+        ],
+        "x_p95": 737,
+        "x_p99": 743,
+        "height_p05_to_p95_px": 70,
+        "width_p05_to_p95_px": 108
+      },
+      "cool_tip_s86_s87": [
+        {
+          "pixels": 0,
+          "bbox_ltrb": null,
+          "x_p95": null,
+          "x_p99": null,
+          "height_p05_to_p95_px": 0
+        },
+        {
+          "pixels": 0,
+          "bbox_ltrb": null,
+          "x_p95": null,
+          "x_p99": null,
+          "height_p05_to_p95_px": 0
+        }
+      ],
+      "guide_edge_s86_s87": [
+        [
+          {
+            "median_outline_contrast": 9.407404604382435,
+            "samples_of_20_at_gt8": 12
+          },
+          {
+            "median_outline_contrast": 4.3788985698890315,
+            "samples_of_20_at_gt8": 0
+          },
+          {
+            "median_outline_contrast": 6.961202920523206,
+            "samples_of_20_at_gt8": 8
+          },
+          {
+            "median_outline_contrast": 23.362282666504655,
+            "samples_of_20_at_gt8": 20
+          }
+        ],
+        [
+          {
+            "median_outline_contrast": 9.496129161106339,
+            "samples_of_20_at_gt8": 12
+          },
+          {
+            "median_outline_contrast": 4.378967768126131,
+            "samples_of_20_at_gt8": 0
+          },
+          {
+            "median_outline_contrast": 6.985251813967594,
+            "samples_of_20_at_gt8": 8
+          },
+          {
+            "median_outline_contrast": 23.382262937833687,
+            "samples_of_20_at_gt8": 20
+          }
+        ]
+      ],
+      "stage_control_patches": {
+        "remote_upper": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.3032,
+          "exact_rgb_pct": 26.566
+        },
+        "remote_slab": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.6406,
+          "exact_rgb_pct": 6.787
+        },
+        "left_background": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.31,
+          "exact_rgb_pct": 24.844
+        }
+      },
+      "live_particles_s86_s87": {
+        "DirectionalBurst": [
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              19.383570006095162
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.6578561067581177,
+                0.6578561067581177
+              ]
+            ]
+          },
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              20.622316028004878
+            ],
+            "particle_scales": [
+              [
+                0.8985965251922607,
+                0.7548027038574219,
+                0.7664912939071655
+              ]
+            ]
+          }
+        ],
+        "ReleaseCore": [
+          {
+            "live_particle_count": 0,
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          },
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              47.600726818683064
+            ],
+            "particle_scales": [
+              [
+                0.7141951322555542,
+                0.6541951298713684,
+                0.6887755990028381
+              ]
+            ]
+          }
+        ]
+      },
+      "pinned_energy_center_drift_cm": {
+        "StormStroke": 0.002613271447313891,
+        "PressureWake": 0.0,
+        "JadeCurrent": 0.0,
+        "TravelingFrontOuter": 0.0,
+        "DistalFilaments": 0.0,
+        "UpperFilaments": 0.0
+      }
+    },
+    "flurry-contact": {
+      "time_since_hit_s": 0.050416669313563034,
+      "fov_deg": 47.98393249511719,
+      "warm_increment_largest_8_connected": {
+        "pixels": 7607,
+        "bbox_ltrb": [
+          646,
+          168,
+          828,
+          268
+        ],
+        "x_p95": 814,
+        "x_p99": 823,
+        "height_p05_to_p95_px": 77,
+        "width_p05_to_p95_px": 151
+      },
+      "cool_tip_s86_s87": [
+        {
+          "pixels": 8472,
+          "bbox_ltrb": [
+            780,
+            204,
+            971,
+            414
+          ],
+          "x_p95": 946,
+          "x_p99": 962,
+          "height_p05_to_p95_px": 130
+        },
+        {
+          "pixels": 8057,
+          "bbox_ltrb": [
+            780,
+            204,
+            971,
+            414
+          ],
+          "x_p95": 947,
+          "x_p99": 962,
+          "height_p05_to_p95_px": 131
+        }
+      ],
+      "guide_edge_s86_s87": [
+        [
+          {
+            "median_outline_contrast": 19.222348579493243,
+            "samples_of_20_at_gt8": 15
+          },
+          {
+            "median_outline_contrast": 7.3500887665620525,
+            "samples_of_20_at_gt8": 8
+          },
+          {
+            "median_outline_contrast": 20.792365138795986,
+            "samples_of_20_at_gt8": 19
+          },
+          {
+            "median_outline_contrast": 47.09157388135546,
+            "samples_of_20_at_gt8": 20
+          }
+        ],
+        [
+          {
+            "median_outline_contrast": 19.205116228002368,
+            "samples_of_20_at_gt8": 15
+          },
+          {
+            "median_outline_contrast": 7.297934497731944,
+            "samples_of_20_at_gt8": 8
+          },
+          {
+            "median_outline_contrast": 20.80404788174613,
+            "samples_of_20_at_gt8": 19
+          },
+          {
+            "median_outline_contrast": 47.54448084352059,
+            "samples_of_20_at_gt8": 20
+          }
+        ]
+      ],
+      "stage_control_patches": {
+        "remote_upper": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.2713,
+          "exact_rgb_pct": 42.929
+        },
+        "remote_slab": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.4487,
+          "exact_rgb_pct": 32.73
+        },
+        "left_background": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.2471,
+          "exact_rgb_pct": 42.723
+        }
+      },
+      "live_particles_s86_s87": {
+        "DirectionalBurst": [
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              27.27094618851719
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                0.9028904438018799,
+                0.9028904438018799
+              ]
+            ]
+          },
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              29.61669094955026
+            ],
+            "particle_scales": [
+              [
+                0.9923638701438904,
+                1.0185233354568481,
+                1.000909686088562
+              ]
+            ]
+          }
+        ],
+        "ReleaseCore": [
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              44.01937659967772
+            ],
+            "particle_scales": [
+              [
+                0.806013286113739,
+                0.7362445592880249,
+                0.7655507326126099
+              ]
+            ]
+          },
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              59.500974212440184
+            ],
+            "particle_scales": [
+              [
+                0.9997325539588928,
+                0.9397326111793518,
+                0.9457593560218811
+              ]
+            ]
+          }
+        ]
+      },
+      "pinned_energy_center_drift_cm": {
+        "StormStroke": 0.01267387062991374,
+        "PressureWake": 3.224321921840412e-06,
+        "JadeCurrent": 0.0,
+        "TravelingFrontOuter": 4.371585954256821e-07,
+        "DistalFilaments": 0.0,
+        "UpperFilaments": 0.0
+      }
+    },
+    "flurry-release": {
+      "time_since_hit_s": 0.10083333862712607,
+      "fov_deg": 48.0,
+      "warm_increment_largest_8_connected": {
+        "pixels": 43,
+        "bbox_ltrb": [
+          701,
+          250,
+          711,
+          262
+        ],
+        "x_p95": 709,
+        "x_p99": 711,
+        "height_p05_to_p95_px": 12,
+        "width_p05_to_p95_px": 7
+      },
+      "cool_tip_s86_s87": [
+        {
+          "pixels": 22300,
+          "bbox_ltrb": [
+            780,
+            191,
+            1184,
+            474
+          ],
+          "x_p95": 1103,
+          "x_p99": 1154,
+          "height_p05_to_p95_px": 226
+        },
+        {
+          "pixels": 22556,
+          "bbox_ltrb": [
+            780,
+            191,
+            1185,
+            475
+          ],
+          "x_p95": 1102,
+          "x_p99": 1154,
+          "height_p05_to_p95_px": 225
+        }
+      ],
+      "guide_edge_s86_s87": [
+        [
+          {
+            "median_outline_contrast": 41.12434107508105,
+            "samples_of_20_at_gt8": 16
+          },
+          {
+            "median_outline_contrast": 59.12220409794024,
+            "samples_of_20_at_gt8": 18
+          },
+          {
+            "median_outline_contrast": 49.10990911307262,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 46.20305451241907,
+            "samples_of_20_at_gt8": 20
+          }
+        ],
+        [
+          {
+            "median_outline_contrast": 40.594001407771216,
+            "samples_of_20_at_gt8": 16
+          },
+          {
+            "median_outline_contrast": 59.49241475640078,
+            "samples_of_20_at_gt8": 18
+          },
+          {
+            "median_outline_contrast": 48.47124356863499,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 46.1181089140471,
+            "samples_of_20_at_gt8": 20
+          }
+        ]
+      ],
+      "stage_control_patches": {
+        "remote_upper": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.2873,
+          "exact_rgb_pct": 44.444
+        },
+        "remote_slab": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.4219,
+          "exact_rgb_pct": 30.367
+        },
+        "left_background": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.2899,
+          "exact_rgb_pct": 40.956
+        }
+      },
+      "live_particles_s86_s87": {
+        "DirectionalBurst": [
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              39.05332233696451
+            ],
+            "particle_scales": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "live_particle_count": 0,
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          }
+        ],
+        "ReleaseCore": [
+          {
+            "live_particle_count": 1,
+            "axial_positions_from_launch_cm": [
+              61.79628852347369
+            ],
+            "particle_scales": [
+              [
+                1.059999942779541,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "live_particle_count": 0,
+            "axial_positions_from_launch_cm": [],
+            "particle_scales": []
+          }
+        ]
+      },
+      "pinned_energy_center_drift_cm": {
+        "StormStroke": 0.027702656228773343,
+        "PressureWake": 8.060804694308597e-06,
+        "JadeCurrent": 0.0,
+        "TravelingFrontOuter": 1.7486341783335245e-06,
+        "DistalFilaments": 2.053683442716131e-06,
+        "UpperFilaments": 1.5640258652638295e-06
+      }
+    },
+    "flurry-follow-through": {
+      "time_since_hit_s": 0.16791667547659017,
+      "fov_deg": 48.0,
+      "warm_increment_largest_8_connected": {
+        "pixels": 0,
+        "bbox_ltrb": null,
+        "x_p95": null,
+        "x_p99": null,
+        "height_p05_to_p95_px": 0,
+        "width_p05_to_p95_px": 0
+      },
+      "cool_tip_s86_s87": [
+        {
+          "pixels": 67,
+          "bbox_ltrb": [
+            783,
+            297,
+            859,
+            349
+          ],
+          "x_p95": 857,
+          "x_p99": 858,
+          "height_p05_to_p95_px": 11
+        },
+        {
+          "pixels": 26,
+          "bbox_ltrb": [
+            781,
+            310,
+            851,
+            342
+          ],
+          "x_p95": 850,
+          "x_p99": 851,
+          "height_p05_to_p95_px": 11
+        }
+      ],
+      "guide_edge_s86_s87": [
+        [
+          {
+            "median_outline_contrast": 38.938274017452656,
+            "samples_of_20_at_gt8": 17
+          },
+          {
+            "median_outline_contrast": 67.4628732709019,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 71.87616922821759,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 50.370093179278896,
+            "samples_of_20_at_gt8": 20
+          }
+        ],
+        [
+          {
+            "median_outline_contrast": 37.50941509672218,
+            "samples_of_20_at_gt8": 18
+          },
+          {
+            "median_outline_contrast": 69.04709162126476,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 72.26071171261825,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 50.199248563900994,
+            "samples_of_20_at_gt8": 20
+          }
+        ]
+      ],
+      "stage_control_patches": {
+        "remote_upper": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.2144,
+          "exact_rgb_pct": 62.828
+        },
+        "remote_slab": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.1555,
+          "exact_rgb_pct": 70.689
+        },
+        "left_background": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.1476,
+          "exact_rgb_pct": 68.191
+        }
+      }
+    },
+    "flurry-ground": {
+      "time_since_hit_s": 0.20166667725425214,
+      "fov_deg": 48.0,
+      "warm_increment_largest_8_connected": {
+        "pixels": 0,
+        "bbox_ltrb": null,
+        "x_p95": null,
+        "x_p99": null,
+        "height_p05_to_p95_px": 0,
+        "width_p05_to_p95_px": 0
+      },
+      "cool_tip_s86_s87": [
+        {
+          "pixels": 18,
+          "bbox_ltrb": [
+            781,
+            334,
+            892,
+            346
+          ],
+          "x_p95": 871,
+          "x_p99": 892,
+          "height_p05_to_p95_px": 11
+        },
+        {
+          "pixels": 8,
+          "bbox_ltrb": [
+            780,
+            334,
+            871,
+            344
+          ],
+          "x_p95": 871,
+          "x_p99": 871,
+          "height_p05_to_p95_px": 10
+        }
+      ],
+      "guide_edge_s86_s87": [
+        [
+          {
+            "median_outline_contrast": 40.61429431457957,
+            "samples_of_20_at_gt8": 17
+          },
+          {
+            "median_outline_contrast": 68.4597536000432,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 69.95083856313423,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 45.93034847614233,
+            "samples_of_20_at_gt8": 20
+          }
+        ],
+        [
+          {
+            "median_outline_contrast": 40.556103049132545,
+            "samples_of_20_at_gt8": 17
+          },
+          {
+            "median_outline_contrast": 68.76869561338557,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 70.05363663940096,
+            "samples_of_20_at_gt8": 20
+          },
+          {
+            "median_outline_contrast": 45.83732146021522,
+            "samples_of_20_at_gt8": 20
+          }
+        ]
+      ],
+      "stage_control_patches": {
+        "remote_upper": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.1699,
+          "exact_rgb_pct": 67.273
+        },
+        "remote_slab": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.1503,
+          "exact_rgb_pct": 72.247
+        },
+        "left_background": {
+          "median_signed_luma_delta": 0.0,
+          "mean_absolute_luma_delta": 0.0821,
+          "exact_rgb_pct": 83.992
+        }
+      }
+    }
+  },
+  "log_errors": {
+    "asset": 0,
+    "pressure-front-60hz": 0
+  }
+}

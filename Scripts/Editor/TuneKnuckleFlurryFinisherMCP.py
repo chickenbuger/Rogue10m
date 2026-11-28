@@ -15,6 +15,7 @@ STREAM = f"{FOLDER}/SM_KnuckleFlurryTravelingStream"
 SURGE_MESH = f"{FOLDER}/SM_KnuckleFlurryTerminalSurge"
 STREAM_TEMPLATE_MESHES = (object_path(STREAM), object_path(SURGE_MESH))
 FRONT = f"{FOLDER}/SM_KnuckleFlurryTravelingFront"
+PRESSURE_FRONT = f"{FOLDER}/SM_KnuckleFlurryPressureFront"
 PRESSURE_MESH = f"{FOLDER}/SM_KnuckleFlurryPressureWake"
 FILAMENT_MESH = f"{FOLDER}/SM_KnuckleFlurryDistalFilaments"
 DUST_MATERIAL = f"{FOLDER}/M_KnuckleFlurryDriftingDust"
@@ -68,13 +69,13 @@ def local_offset(position):
             (*INITIALIZE, "Position Offset", VECTOR, vector(position))]
 
 
-def wave_front(old_mesh, scale, position, pitch, yaw, roll, delay, lifetime, tint, speed, *, initial_radius=.47):
+def wave_front(old_meshes, scale, position, pitch, yaw, roll, delay, lifetime, tint, speed, *, initial_radius=.47):
     # Expand across the attack while preserving the front's authored axial depth.
     progress = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.72), 1.55)"
     radial = f"lerp({initial_radius:.2f}, 1.0, {progress})"
     mesh = mesh_properties(scale, pitch, asset=FRONT, pivot=(0, 0, 0))
     mesh["rotation"].update(yaw=yaw, roll=roll)
-    return (object_path(f"{FOLDER}/{old_mesh}"), mesh,
+    return (tuple(object_path(f"{FOLDER}/{name}") for name in old_meshes), mesh,
             burst(delay, lifetime, tint)
             + local_offset(position) + [NO_CONE_FALLOFF]
             + drift((1, 0, 0), speed, 0)
@@ -88,8 +89,11 @@ STREAM_SCALE = f"float3(lerp(0.24, 1.0, {advance}), lerp(0.40, 1.0, {advance}), 
 pressure_open = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.68), 1.65)"
 PRESSURE_SCALE = (f"float3(lerp(0.73, 1.12, {pressure_open}), lerp(0.56, 1.0, {pressure_open}), "
                   f"lerp(0.62, 1.0, {pressure_open}))")
-CORE_SCALE = (f"float3(lerp(0.54, 1.06, {pressure_open}), lerp(0.46, 1.0, {pressure_open}), "
-              f"lerp(0.52, 1.0, {pressure_open}))")
+front_open = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.62), 1.8)"
+NEAR_SCALE = (f"float3(lerp(0.84, 1.0, {front_open}), lerp(0.59, 1.04, {front_open}), "
+              f"lerp(0.62, 1.02, {front_open}))")
+CORE_SCALE = (f"float3(lerp(0.66, 1.06, {pressure_open}), lerp(0.60, 1.0, {pressure_open}), "
+              f"lerp(0.64, 1.0, {pressure_open}))")
 FILAMENT_RADIUS = f"lerp(0.66, 1.04, {pressure_open})"
 DUST_SPREAD = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 1.95)"
 DUST_SCALE = (f"float3(lerp(0.62, 1.20, {DUST_SPREAD}), lerp(0.71, 1.45, {DUST_SPREAD}), "
@@ -120,11 +124,17 @@ TUNING = {
         burst(.008, .157, (2.65, 3.68, 5.05, .91))
         + drift((.99, 0, .02), 60, 3) + expand(STREAM_SCALE),
     ),
-    NEAR: wave_front("SM_KnuckleFlurryFinisherRings", (1.00, 1.16, 1.02), (20, 0, 1), -6, -8, 12,
-                     .004, .102, (9.10, 7.30, 4.65, .94), 285, initial_radius=.54),
-    MIDDLE: wave_front("SM_KnuckleStrikeCoil", (1.06, 2.20, 2.08), (85, -6, 6), -8, -4, -13,
+    NEAR: (
+        (object_path(FRONT), object_path(f"{FOLDER}/SM_KnuckleFlurryFinisherRings")),
+        mesh_properties((1.00, 1.22, 1.20), -4, asset=PRESSURE_FRONT, pivot=(0, 0, 0)),
+        burst(.004, .092, (4.85, 1.72, .31, .71))
+        + local_offset((21, -4, 4)) + [NO_CONE_FALLOFF]
+        + drift((1, 0, 0), 325, 0) + expand(NEAR_SCALE),
+    ),
+    MIDDLE: wave_front(("SM_KnuckleStrikeCoil",), (1.06, 2.20, 2.08), (85, -6, 6), -8, -4, -13,
                        .017, .121, (8.65, 5.65, 2.20, .93), 340, initial_radius=.61),
-    OUTER: wave_front("SM_KnuckleFlurryTravelingFront", (1.16, 2.78, 2.55), (196, 5, -4), -9, 5, 21,
+    OUTER: wave_front(("SM_KnuckleFlurryTravelingFront", "SM_KnuckleFlurryPressureFront"),
+                      (1.16, 2.78, 2.55), (196, 5, -4), -9, 5, 21,
                       .033, .128, (7.35, 3.38, .76, .87), 680, initial_radius=.59),
     PRESSURE: (
         STREAM_TEMPLATE_MESHES,
@@ -135,8 +145,8 @@ TUNING = {
     CORE: (
         STREAM_TEMPLATE_MESHES,
         mesh_properties((.90, 1.82, 1.55), 2, asset=PRESSURE_MESH),
-        burst(.028, .094, (6.40, 5.10, 3.75, .62))
-        + local_offset((44, 12, 12)) + [NO_CONE_FALLOFF]
+        burst(.012, .083, (4.55, 2.52, .69, .46))
+        + local_offset((56, 12, 10)) + [NO_CONE_FALLOFF]
         + drift((1, 0, 0), 430, 0) + expand(CORE_SCALE),
     ),
     FILAMENTS: (
@@ -203,7 +213,7 @@ def main():
     if client.tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset",
                                  "tool_name": "IsPIERunning", "arguments": {}}, "pie-active") is not False:
         raise RuntimeError("Use an idle, isolated authoring editor")
-    for mesh in (SURGE_MESH, FRONT, PRESSURE_MESH, FILAMENT_MESH, DUST_MATERIAL):
+    for mesh in (SURGE_MESH, FRONT, PRESSURE_FRONT, PRESSURE_MESH, FILAMENT_MESH, DUST_MATERIAL):
         if not asset_tool(client, "exists", {"path": mesh}, f"exists-{mesh.rsplit('/', 1)[-1]}"):
             raise RuntimeError(f"Missing the local release dependency: {mesh}")
 
@@ -215,6 +225,7 @@ def main():
     verify_layout(client, current, current)
 
     overrides = {layer: {"FacingMode": "Default"} for layer in (NEAR, MIDDLE, OUTER, PRESSURE, CORE, FILAMENTS, DUST)}
+    overrides[NEAR]["bOverrideMaterials"] = False
     overrides[STREAM_LAYER] = {"bOverrideMaterials": False}
     overrides.update({layer: {"FacingMode": "Default", "SortOrderHint": -1} for layer in VAPOR_LAYERS})
     overrides[UPPER_FILAMENTS] = {"FacingMode": "Default"}

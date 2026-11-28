@@ -4270,3 +4270,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 권투 파생 시퀀스의 RAW 202~221번 키에서 골반 전진·하강과 가슴 기울기, 오른팔 회전을 보정했다. 양쪽 발볼은 원래 자세에 맞췄다.
 - **검증** 고정 60Hz에서 전진 거리의 절반에 골반이 주먹보다 약 41ms 먼저 도달했다. 일반 SkillReview 18장, 연속 영상 403프레임, StartHub 18건·69장, 전투 기하 3건을 확인했다.
 - **상태** Unreal 에디터 저작과 분리 세션 재로드, 최종 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-flurry-body-drive.md) · [결과](../Feature/doc/2026-11-29_knuckle-flurry-body-drive.md)
+
+### Sprint#87-1 — 백열난무 첫 방출의 금빛 원호
+
+- **목표** 첫 섬광과 청백색 파동 사이에 입체적인 금빛 압력층을 보여 준다.
+- **변경** 기존 깊이 감쇠 재질을 쓰는 금빛 곡면 두 겹을 만들고 첫 원호와 내부 압력층 타이밍을 맞췄다.
+- **검증** 50ms의 상대 앞 금빛 연결 영역 374→7,736px, 일반 SkillReview 18장·403프레임, StartHub 18건·69장 및 전투 지오메트리 3건을 확인했다.
+- **상태** Unreal 에디터 저작, Niagara 컴파일과 새 세션의 실제 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-pressure-front.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-pressure-front.md)
