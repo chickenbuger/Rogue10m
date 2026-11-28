@@ -275,6 +275,10 @@ void ARogue10mSkillReviewStation::ClearLinkedBeat(bool bPreserveParticles)
 	Timers.ClearTimer(RangePulseTimer);
 	Timers.ClearTimer(RangePulseEndTimer);
 	EndRangePulse();
+	if (RangeVfx)
+	{
+		RangeVfx->EndHandGather(0);
+	}
 	for (FTimerHandle& Timer : CueStartTimers)
 	{
 		Timers.ClearTimer(Timer);
@@ -730,7 +734,8 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 		const FRogue10mSkillReviewCue& FinalLaunch = PhaseCues[CueIndex + 2];
 		if (FinalLaunch.System == RangeAttackData->ResolveContactLaunchEffect(PulseCount, PulseCount))
 		{
-			RangeVfx->ShowHandGather(PreviewMeshComponent, FinalLaunch.Delay - Cue.Delay);
+			RangeVfx->ShowHandGather(PreviewMeshComponent, FinalLaunch.Delay - Cue.Delay, 0,
+				URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(*RangeAttackData));
 		}
 	}
 	if (bShowFlurryAccents

@@ -9,6 +9,7 @@ class UAnimMontage;
 class UInstancedStaticMeshComponent;
 class UMaterialInterface;
 class UProceduralMeshComponent;
+class URogue10mAttackSkillData;
 class USkeletalMeshComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
@@ -16,7 +17,8 @@ class UStaticMeshComponent;
 enum class ERogue10mHandGatherStyle : uint8
 {
 	Standard,
-	Opening
+	Opening,
+	Finisher
 };
 enum class ERogue10mGroundDebrisStyle : uint8;
 
@@ -44,6 +46,7 @@ public:
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
 	void ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double AttackReachCm);
 	void ShowGroundDebris(const FVector& Contact, const FVector& AttackForward, double FallbackFeetZ, ERogue10mGroundDebrisStyle Style);
+	static ERogue10mHandGatherStyle GetFinalHandGatherStyle(const URogue10mAttackSkillData& Skill);
 	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0,
 		ERogue10mHandGatherStyle Style = ERogue10mHandGatherStyle::Standard);
 	void EndHandGather(uint32 ExecutionId);

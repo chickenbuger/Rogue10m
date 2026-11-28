@@ -31,9 +31,11 @@ OPENING_GATHER_SECONDS = .450
 GATHER_HANDS = ("hand_l", "hand_r")
 GATHER_FEET = ("ball_l", "ball_r")
 FLURRY_FEET = ("foot_l", "foot_r", *GATHER_FEET)
+ORBIT_SECTION = 5
+ORBIT_CAPTURES = ("flurry-weight", "flurry-ready", "flurry-orbit-late")
 CAPTURES = ((0, "jab-gather"), (0, "jab-contact"), (0, "jab-dust"),
             (1, "cross-lift"), (1, "cross-contact"), (1, "cross-smoke"),
-            (2, "flurry-weight"), (2, "flurry-ready"), (2, "flurry-release-onset"),
+            (2, "flurry-weight"), (2, "flurry-ready"), (2, "flurry-orbit-late"), (2, "flurry-release-onset"),
             (2, "flurry-contact"), (2, "flurry-release"), (2, "flurry-ground"),
             (2, "flurry-scorch"), (2, "flurry-held"))
 GROUND_SECTIONS = {"wake": ("MeleeVfxMesh", 3), "scorch": ("KnuckleGroundScorch", 0)}
@@ -286,6 +288,47 @@ class ComboReview:
             return None
         return {"name": mesh.get_name(), "center_world_cm": middle, "half_extent_cm": radius,
                 "hands_world_cm": hands, "material": asset_path(mesh.get_material(4))}
+
+    def flurry_orbit_geometry(self):
+        meshes = [component for component in self.combo.get_components_by_class(unreal.ProceduralMeshComponent)
+                  if component.get_name().startswith("MeleeVfxMesh") and component.is_visible()
+                  and not prop(component, "hidden_in_game")]
+        require(len(meshes) <= 1, "Expected a single procedural cue mesh")
+        if not meshes:
+            return {"section": ORBIT_SECTION, "triangles": 0}
+        mesh = meshes[0]
+        require(mesh.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION,
+                "The procedural Flurry orbit must not add collision")
+        return mesh_section_geometry(mesh, ORBIT_SECTION)
+
+    def check_flurry_orbit_capture(self, label, attacker):
+        orbit = self.flurry_orbit_geometry()
+        if label not in ORBIT_CAPTURES:
+            require(orbit["triangles"] == 0, f"Flurry orbit leaked into {label}")
+            return orbit
+        require(orbit["triangles"] > 0 and orbit.get("material"), f"Flurry orbit is missing at {label}")
+        lower, upper = orbit["bounds_world_cm"]
+        center = [(a + b) * .5 for a, b in zip(lower, upper, strict=True)]
+        spine = "spine_05" if attacker.does_socket_exist("spine_05") else "spine_03"
+        pelvis = attacker.get_socket_location("pelvis")
+        torso = coords(pelvis + (attacker.get_socket_location(spine) - pelvis) * .55)
+        right_hand = coords(attacker.get_socket_location("hand_r"))
+        orbit.update(center_world_cm=center, torso_world_cm=torso, right_hand_world_cm=right_hand,
+                     torso_horizontal_distance_cm=math.dist(center[:2], torso[:2]),
+                     right_hand_distance_cm=math.dist(center, right_hand))
+        x, y, z = orbit["size_cm"]
+        if label == "flurry-weight":
+            require(min(x, y) >= 45.0 and z >= 25.0, f"Opening Flurry orbit lacks body coverage: {orbit}")
+        elif label == "flurry-ready":
+            require(min(x, y) >= 85.0 and z >= 55.0 and orbit["torso_horizontal_distance_cm"] <= 40.0,
+                    f"Peak Flurry orbit does not surround the torso in three dimensions: {orbit}")
+        else:
+            peak = self.report["screenshots"]["flurry-ready"]["flurry_orbit"]
+            require(min(x, y, z) >= 12.0 and max(x, y) <= max(peak["size_cm"][:2]) * .85
+                    and orbit["right_hand_distance_cm"] <= 45.0
+                    and orbit["right_hand_distance_cm"] + 5.0 <= peak["right_hand_distance_cm"],
+                    f"Late Flurry orbit does not contract towards the right hand: {orbit}; peak {peak}")
+        return orbit
 
     def sample_opening_gather(self, now, start, motion_start, counts, attacker, row):
         record = row.setdefault("opening_gather", {"pose_samples": [], "cue_frames": 0})
@@ -599,6 +642,9 @@ class ComboReview:
         elif label == "flurry-ready":
             last = self.shots[beat]["impact_delays_seconds"][-1]
             ready = count == 7 and (last - .20) <= now - start <= last - .045
+        elif label == "flurry-orbit-late":
+            last = self.shots[beat]["impact_delays_seconds"][-1]
+            ready = count == 7 and last - .092 <= now - start <= last - .058
         elif label == "flurry-release-onset":
             ready = count == 8 and .015 <= age <= .033
         elif label == "flurry-contact":
@@ -633,7 +679,8 @@ class ComboReview:
         self.pending = {"file": f"{label}.png", "camera": actual_camera, "beat_elapsed_seconds": now - start,
                         "last_reaction_age_seconds": age, "defender_reactions_this_cycle": count,
                         "range": {"neutral_visible": True, "contact_visible": contact_visible, "corners_px": screen_corners},
-                        "attacker_screen_px": attacker_screen, "defender_screen_px": defender_screen}
+                        "attacker_screen_px": attacker_screen, "defender_screen_px": defender_screen,
+                        "flurry_orbit": self.check_flurry_orbit_capture(label, attacker)}
         if label == "jab-gather":
             gather = self.opening_gather_geometry(attacker)
             require(gather is not None, "Gather capture has no bounded procedural geometry at both wrist sockets")
@@ -688,9 +735,42 @@ class ComboReview:
             self.set_review_key(True, "G")
         elif visible:
             self.report["range_toggle"].update(on_beat=beat, on_counts=self.counts())
-            self.mode = "restore"
+            self.mode = "orbit_cancel_wait"
+            self.command_clock = time.monotonic() + 15.0
+
+    def sample_orbit_cancel(self, now, beat):
+        require(time.monotonic() < self.command_clock, f"K did not complete Flurry orbit interruption at {self.mode}")
+        if self.mode == "orbit_cancel_wait":
+            require(self.controller.get_view_target() == self.combo, "Flurry interruption lost its review camera")
+            if beat != 2:
+                return
+            planned = float(prop(self.combo, "beat_start_time")) + self.shots[2]["impact_delays_seconds"][-1]
+            if not .14 <= planned - now <= .23:
+                return
+            orbit = self.flurry_orbit_geometry()
+            require(orbit["triangles"] > 0, "Attempted to interrupt without an active Flurry orbit")
+            self.report["flurry_orbit_cancel"] = {"requested_world_seconds": now, "planned_final_world_seconds": planned,
+                                                 "triangles_before": orbit["triangles"], "pulse_counts_before": self.counts()}
+            self.mode = "orbit_cancel_restore"
             self.command_clock = time.monotonic() + 5.0
             self.set_review_key(True)
+            return
+        cancel = self.report["flurry_orbit_cancel"]
+        if self.mode == "orbit_cancel_restore":
+            if self.controller.get_view_target() != self.previous_view:
+                return
+            self.set_review_key(False)
+            self.report["restored_view_target"] = self.previous_view.get_name()
+            self.mode = "orbit_cancel_clear"
+        require(beat < 0 and self.controller.get_view_target() == self.previous_view,
+                "K did not clear the interrupted Flurry review")
+        triangles = self.flurry_orbit_geometry()["triangles"]
+        require(triangles == 0 and self.counts() == cancel["pulse_counts_before"],
+                "Flurry orbit or a deferred pulse persisted after K cancellation")
+        cancel.setdefault("cleared_world_seconds", now)
+        if now >= cancel["planned_final_world_seconds"] + .12:
+            cancel.update(verified_until_world_seconds=now, triangles_after=triangles, pulse_counts_after=self.counts())
+            self.finish()
 
     def tick(self, _delta):
         if self.in_tick:
@@ -713,18 +793,14 @@ class ComboReview:
             if self.mode.startswith("range_"):
                 self.sample_range_toggle()
                 return
-            if self.mode == "restore":
-                require(time.monotonic() < self.command_clock, "K did not restore the original view target")
-                if self.controller.get_view_target() == self.previous_view:
-                    self.set_review_key(False)
-                    self.report["restored_view_target"] = self.previous_view.get_name()
-                    self.finish()
-                return
             now = float(unreal.GameplayStatics.get_time_seconds(world))
             if self.pose_clock == now and not self.pending:
                 return
             self.pose_clock = now
             beat = int(prop(self.combo, "active_beat_index"))
+            if self.mode.startswith("orbit_cancel_"):
+                self.sample_orbit_cancel(now, beat)
+                return
             cycle = int(prop(self.combo, "combo_start_count"))
             if self.mode == "numeric" and cycle <= self.start_counter:
                 return

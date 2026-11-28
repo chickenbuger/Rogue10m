@@ -1995,7 +1995,8 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 			{
 				SecondsToFinal = Execution->AuthoredTimeline.SecondsUntilNext(GetWorld()->GetTimeSeconds());
 			}
-			MeleeVfx->ShowHandGather(Character->GetMesh(), SecondsToFinal, ExecutionId);
+			MeleeVfx->ShowHandGather(Character->GetMesh(), SecondsToFinal, ExecutionId,
+				URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(*SkillData));
 		}
 	}
 	int32 AppliedTargetCount = 0;

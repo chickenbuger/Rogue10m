@@ -4116,3 +4116,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 권투 시퀀스의 오른쪽 윗팔 회전 한 트랙에서 마지막 접촉 약 351~62ms 전을 편집했다.
 - **검증** SkillReview 14장과 StartHub 프로그램 입력 18건·65장을 확인했다. 리뷰에서 오른손의 후퇴와 하강을 대조했고 기존 피해 시각과 165×88cm 범위를 확인했다.
 - **상태** 시퀀스 저장, 새 세션 재로딩 및 통합 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-chamber.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-chamber.md)
+
+### Sprint#65-1 — 백열난무 마지막 축기의 황금 원호
+
+- **목표** 기운이 몸을 감은 뒤 오른주먹으로 모여 마지막 방출을 예고하도록 한다.
+- **변경** 기존 깊이 테스트 재질을 쓰는 입체 원호를 마지막 태세에 추가했다. 실전과 리뷰에서 같은 축기 효과와 종료 경로를 사용한다.
+- **검증** UE 5.8 Editor 빌드, SkillReview 15장과 중단 후 정리, StartHub 18건·67장 및 지오메트리 3건을 통과했다. 같은 피해 시각과 165×88cm 판정을 확인했다.
+- **상태** 리뷰와 실전 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-charge-orbit.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-charge-orbit.md)

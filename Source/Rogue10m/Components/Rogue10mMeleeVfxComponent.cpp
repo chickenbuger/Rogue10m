@@ -34,6 +34,9 @@ constexpr int32 RangeSection = 1;
 constexpr int32 ImpactSection = 2;
 constexpr int32 GroundWakeSection = 3;
 constexpr int32 HandGatherSection = 4;
+constexpr int32 FinisherGatherSection = 5;
+constexpr double FinisherGatherLead = 0.435;
+constexpr double FinisherGatherEndLead = 0.018;
 constexpr int32 GroundScorchSection = 0;
 constexpr double GroundWakeLiftCm = 3.8;
 constexpr double GroundScorchLiftCm = 1.8;
@@ -340,6 +343,88 @@ void DrawOpeningPalmGlow(FCueGeometry& Geometry, const FVector& Palm, const FVec
 		}
 	}
 }
+
+void DrawFinisherGather(FCueGeometry& Geometry, const USkeletalMeshComponent& Mesh, double SecondsToContact)
+{
+	if (SecondsToContact >= FinisherGatherLead || SecondsToContact <= FinisherGatherEndLead)
+	{
+		return;
+	}
+	static const FName PelvisBone(TEXT("pelvis"));
+	static const FName UpperSpineBone(TEXT("spine_05"));
+	static const FName SpineBone(TEXT("spine_03"));
+	static const FName RightHandBone(TEXT("hand_r"));
+	const FVector Up = FVector::UpVector;
+	const FVector Palm = Mesh.GetSocketLocation(RightHandBone);
+	const FVector Pelvis = Mesh.DoesSocketExist(PelvisBone) ? Mesh.GetSocketLocation(PelvisBone) : Palm - Up * 48.0;
+	const FVector Chest = Mesh.DoesSocketExist(UpperSpineBone) ? Mesh.GetSocketLocation(UpperSpineBone)
+		: Mesh.DoesSocketExist(SpineBone) ? Mesh.GetSocketLocation(SpineBone) : Pelvis + Up * 45.0;
+	const FVector Torso = FMath::Lerp(Pelvis, Chest, 0.63);
+	const FVector Radial = (Palm - Torso).GetSafeNormal2D(SMALL_NUMBER, FVector::ForwardVector);
+	const FVector Across = FVector::CrossProduct(Up, Radial);
+
+	const double Progress = (FinisherGatherLead - SecondsToContact) / (FinisherGatherLead - FinisherGatherEndLead);
+	const double Converge = FMath::SmoothStep(0.53, 0.98, Progress);
+	const double Expand = FMath::Lerp(0.74, 1.0, FMath::SmoothStep(0.0, 0.31, Progress));
+	const double Scale = Expand * FMath::Lerp(1.0, 0.09, Converge);
+	const FVector Center = FMath::Lerp(Torso, Palm, Converge);
+	const float Alpha = static_cast<float>(FMath::SmoothStep(0.0, 0.19, Progress)
+		* (1.0 - FMath::SmoothStep(0.87, 1.0, Progress)));
+	const FLinearColor Amber(1.0f, 0.42f, 0.045f);
+	const FLinearColor Gold(1.0f, 0.72f, 0.24f);
+	const FLinearColor Core(1.0f, 0.92f, 0.67f);
+
+	const auto DrawArc = [&](double OrbitRadius, double Turn, double Sweep, double Rise, double Drop,
+		int32 SegmentCount, float Strength)
+	{
+		const auto Point = [&](int32 Index)
+		{
+			const double T = static_cast<double>(Index) / SegmentCount;
+			const double Angle = Turn + (T - 0.5) * Sweep;
+			const double Wave = FMath::Sin(Angle);
+			const double Radius = OrbitRadius * (1.0 + 0.07 * FMath::Sin(4.0 * Angle + Turn)
+				+ 0.025 * FMath::Sin(11.0 * Angle));
+			const FVector Offset = Radius * (Radial * FMath::Cos(Angle) + Across * (0.76 * Wave))
+				+ Across * (22.0 * (T - 0.5) + 6.0 * FMath::Sin(2.0 * Angle))
+				+ Up * (Drop + Rise * Wave + 29.0 * (T - 0.5) + 6.0 * FMath::Sin(3.0 * Angle));
+			return FMath::Lerp(Center + Offset * Scale, Palm, Converge * FMath::SmoothStep(0.77, 1.0, T));
+		};
+		const auto OpacityAt = [&](int32 Index)
+		{
+			const double T = static_cast<double>(Index) / SegmentCount;
+			const double Taper = FMath::SmoothStep(0.0, 0.16, T) * (1.0 - FMath::SmoothStep(0.85, 1.0, T));
+			return Alpha * Strength * static_cast<float>(Taper * (0.74 + 0.26 * FMath::Sin(T * 15.0 + Turn)));
+		};
+		FVector A = Point(0);
+		float StartAlpha = OpacityAt(0);
+		for (int32 Segment = 0; Segment < SegmentCount; ++Segment)
+		{
+			const FVector B = Point(Segment + 1);
+			const FVector Axis = (B - A).GetSafeNormal();
+			const FVector Side = FVector::CrossProduct(Axis, Up).GetSafeNormal(SMALL_NUMBER, Across);
+			const FVector Depth = FVector::CrossProduct(Axis, Side).GetSafeNormal();
+			const double Width = FMath::Lerp(1.0, 0.55, Converge) * (0.86 + 0.14 * FMath::Cos(Turn + Segment * 1.9));
+			const float EndAlpha = OpacityAt(Segment + 1);
+			// Crossed, world-space strokes preserve the sweep from the front and side.
+			Geometry.Streak(A, B, Side * (8.6 * Width), Amber, StartAlpha * 0.54f, EndAlpha * 0.54f);
+			Geometry.Streak(A, B, Side * (2.7 * Width), Core, StartAlpha, EndAlpha);
+			Geometry.Streak(A, B, Depth * (2.7 * Width), Gold, StartAlpha, EndAlpha);
+			if (Segment % 7 == 3)
+			{
+				const FVector Out = (B - Center).GetSafeNormal();
+				const FVector TurnPoint = B + (Out * 10.0 + Axis * 3.0) * Scale;
+				const FVector Tip = TurnPoint + (Out * 4.0 + Axis * 12.0) * Scale;
+				const FVector SparkWidth = Depth * (1.4 * Width);
+				Geometry.Streak(B, TurnPoint, SparkWidth, Gold, EndAlpha, EndAlpha * 0.72f);
+				Geometry.Streak(TurnPoint, Tip, SparkWidth, Gold, EndAlpha * 0.72f, 0.0f);
+			}
+			A = B;
+			StartAlpha = EndAlpha;
+		}
+	};
+	DrawArc(77.0, 0.68 + Progress * 6.1, 5.42, 55.0, 0.0, 24, 1.0f);
+	DrawArc(65.0, 1.95 + Progress * 4.6, 4.32, 13.0, -35.0, 14, 0.60f);
+}
 }
 
 URogue10mMeleeVfxComponent::URogue10mMeleeVfxComponent()
@@ -384,6 +469,7 @@ bool URogue10mMeleeVfxComponent::EnsureMesh()
 	CueMesh->SetMaterial(ImpactSection, CueMaterial);
 	CueMesh->SetMaterial(GroundWakeSection, CueMaterial);
 	CueMesh->SetMaterial(HandGatherSection, CueMaterial);
+	CueMesh->SetMaterial(FinisherGatherSection, CueMaterial);
 	CueMesh->RegisterComponent();
 	return true;
 }
@@ -822,6 +908,7 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 	DrawGroundWakes(Now, Origin);
 
 	FCueGeometry GatherGeometry(Origin);
+	FCueGeometry FinisherGeometry(Origin);
 	const FLinearColor CoreGold(1.0f, 0.84f, 0.30f);
 	if (const USkeletalMeshComponent* Mesh = GatheringHands.Get(); Mesh && Now >= GatherStart && Now < GatherEnd)
 	{
@@ -829,9 +916,17 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 		const float Progress = static_cast<float>((Now - GatherStart) / Duration);
 		const bool bSustained = Duration > 0.24;
 		const bool bOpening = GatherStyle == ERogue10mHandGatherStyle::Opening;
+		const bool bFinisher = GatherStyle == ERogue10mHandGatherStyle::Finisher;
+		const double SecondsToContact = GatherEnd - Now;
+		if (bFinisher)
+		{
+			DrawFinisherGather(FinisherGeometry, *Mesh, SecondsToContact);
+		}
 		const double SizeScale = bOpening ? 1.35 : 1.0;
+		const float HandEmphasis = bFinisher ? static_cast<float>(FMath::Lerp(0.66, 1.0,
+			FMath::SmoothStep(0.18, FinisherGatherLead, SecondsToContact))) : 1.0f;
 		const float Alpha = FMath::SmoothStep(0.0f, bSustained ? 0.21f : 0.50f, Progress)
-			* (1.0f - FMath::SmoothStep(bSustained ? 0.91f : 0.78f, 1.0f, Progress));
+			* (1.0f - FMath::SmoothStep(bSustained ? 0.91f : 0.78f, 1.0f, Progress)) * HandEmphasis;
 		const double Radius = SizeScale * FMath::Lerp(bSustained ? 29.0 : 24.0, bSustained ? 13.0 : 9.0,
 			static_cast<double>(Progress));
 		const FLinearColor Blue(0.16f, 0.44f, 1.0f);
@@ -892,6 +987,7 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 		}
 	}
 	GatherGeometry.Submit(*CueMesh, HandGatherSection);
+	FinisherGeometry.Submit(*CueMesh, FinisherGatherSection);
 }
 
 void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Origin)
@@ -1026,6 +1122,15 @@ void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Orig
 	}
 }
 
+ERogue10mHandGatherStyle URogue10mMeleeVfxComponent::GetFinalHandGatherStyle(const URogue10mAttackSkillData& Skill)
+{
+	return Skill.bEnableAttackEffects && Skill.InputSlot == ERogue10mAttackInputSlot::Primary
+		&& Skill.GroundDebrisStyle == ERogue10mGroundDebrisStyle::Finisher
+		&& Skill.ContactLaunchEffect && Skill.FinalContactLaunchEffect
+		&& Skill.FinalContactLaunchEffect != Skill.ContactLaunchEffect
+		? ERogue10mHandGatherStyle::Finisher : ERogue10mHandGatherStyle::Standard;
+}
+
 void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact,
 	uint32 ExecutionId, ERogue10mHandGatherStyle Style)
 {
@@ -1047,8 +1152,13 @@ void URogue10mMeleeVfxComponent::EndHandGather(uint32 ExecutionId)
 {
 	if (ExecutionId == 0 || GatheringExecutionId == ExecutionId)
 	{
+		if (GatherStyle == ERogue10mHandGatherStyle::Finisher && CueMesh)
+		{
+			CueMesh->ClearMeshSection(FinisherGatherSection);
+		}
 		GatheringHands.Reset();
 		GatheringExecutionId = 0;
+		GatherStyle = ERogue10mHandGatherStyle::Standard;
 	}
 }
 

@@ -1,0 +1,109 @@
+{
+  "baseline_commit": "2ac26199884b92b7d593b67bb833c032822a53d0",
+  "review": {
+    "captures": 15,
+    "fixed_fps": 60,
+    "resolution": [
+      1280,
+      720
+    ],
+    "range_cm": [
+      165.0,
+      88.0
+    ],
+    "samples": {
+      "flurry-weight": {
+        "milliseconds_relative_to_last_contact": -367.917,
+        "valid_triangles": 496,
+        "size_cm": [
+          134.6982008122772,
+          162.60124056077098,
+          105.95913709443153
+        ],
+        "right_hand_distance_cm": 52.55311034553538
+      },
+      "flurry-ready": {
+        "milliseconds_relative_to_last_contact": -200.833,
+        "valid_triangles": 496,
+        "size_cm": [
+          119.15241142376124,
+          167.41506561209576,
+          114.65753277068706
+        ],
+        "right_hand_distance_cm": 50.67686082038212
+      },
+      "flurry-orbit-late": {
+        "milliseconds_relative_to_last_contact": -83.75,
+        "valid_triangles": 496,
+        "size_cm": [
+          52.478108718784995,
+          66.87720069256034,
+          48.334559144598586
+        ],
+        "right_hand_distance_cm": 14.137186521842802
+      },
+      "flurry-release-onset": {
+        "milliseconds_relative_to_last_contact": 16.667,
+        "valid_triangles": 0,
+        "size_cm": null,
+        "right_hand_distance_cm": null
+      }
+    },
+    "cancellation": {
+      "requested_world_seconds": 13.506250704667764,
+      "planned_final_world_seconds": 13.723078594572144,
+      "triangles_before": 496,
+      "pulse_counts_before": [
+        23,
+        23
+      ],
+      "cleared_world_seconds": 13.539584039739566,
+      "verified_until_world_seconds": 13.856250722921686,
+      "triangles_after": 0,
+      "pulse_counts_after": [
+        23,
+        23
+      ]
+    }
+  },
+  "start_hub": {
+    "cases": 18,
+    "captures": 67,
+    "earlier_save_files_preserved": 28,
+    "engine_errors": 0,
+    "damage_times_match": true,
+    "damage_times_seconds": [
+      0.15,
+      0.266667,
+      0.383333,
+      0.483333,
+      0.6,
+      1.483333
+    ],
+    "orbit_receipts": [
+      "case=7 miss=0 peak_elapsed=1.233333 peak_triangles=512 flight_empty=1",
+      "case=17 miss=1 peak_elapsed=1.233333 peak_triangles=512 flight_empty=1"
+    ],
+    "release_receipts": [
+      "case=7 miss=0 base_launches=5 final_launches=1 damage_pulses=6 impact=1 ground_wake=1 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch",
+      "case=17 miss=1 base_launches=5 final_launches=1 damage_pulses=0 impact=0 ground_wake=0 age=0.050000 asset=/Game/Rogue10m/VFX/Character/Combat/Knuckle/NS_KnuckleEnergy_FlurryFinisherLaunch.NS_KnuckleEnergy_FlurryFinisherLaunch"
+    ]
+  },
+  "automation": [
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.FinisherGroundWake",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.ImpactPlacement",
+      "state": "Success",
+      "errors": 0
+    },
+    {
+      "fullTestPath": "Rogue10m.Combat.MeleeVfx.RangeProjection",
+      "state": "Success",
+      "errors": 0
+    }
+  ]
+}

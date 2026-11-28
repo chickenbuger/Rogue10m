@@ -323,6 +323,10 @@ private:
   else if(Phase==TEXT("overhead_load")){bCrushingLoadCaptured=bCompleted;}
   else if(Phase==TEXT("motion")){bMotionCaptured=bCompleted;}
   else if(Phase==TEXT("launch_in_flight")){bLaunchFlightCaptured=bCompleted;}
+  else if(Phase==TEXT("finisher_orbit_peak")||Phase==TEXT("finisher_orbit_miss_peak"))
+  {
+   bFinisherOrbitPeakCaptured=bCompleted;
+  }
   else if(Phase==TEXT("launch_finisher_in_flight")||Phase==TEXT("launch_finisher_miss_in_flight"))
   {
    bFinisherFlightCaptured=bCompleted;
@@ -1691,7 +1695,8 @@ private:
   bSawMeleeTrail=bSawMeleeRange=bSawMeleeImpact=bMotionRequested=bMotionCaptured=false;
   bLaunchFlightRequested=bLaunchFlightCaptured=bSawKnuckleVolumeImpact=false;
   bFinisherFlightRequested=bFinisherFlightCaptured=false;
-  FinisherCaptureAge=-1.f;
+  bFinisherOrbitPeakRequested=bFinisherOrbitPeakCaptured=bFinisherOrbitClearedInFlight=false;
+  FinisherCaptureAge=-1.f;FinisherOrbitCaptureAge=-1.;FinisherOrbitCaptureTriangles=0;
   FlurryLaunches.Reset();
   FlurryBaseLaunches=FlurryFinalLaunches=0;
   bSawKnuckleGroundWake=bSawKnuckleHandGather=false;
@@ -2078,6 +2083,15 @@ private:
    return Section&&Section->bSectionVisible?Section->ProcIndexBuffer.Num()/3:0;
   };
   const int32 TrailTriangles=TriangleCount(0),RangeTriangles=TriangleCount(1),ImpactTriangles=TriangleCount(2);
+  if(bKnuckleFinisherReleaseAudit&&IsKnuckleFlurryCase()&&CueMesh)
+  {
+   // For the flight gate, use the stored buffer even if the section was only hidden.
+   const auto* Orbit=CueMesh->GetProcMeshSection(5);
+   FinisherOrbitTrianglesThisFrame=Orbit?Orbit->ProcIndexBuffer.Num()/3:0;
+   bFinisherOrbitVisibleThisFrame=TriangleCount(5)>0;
+   bFinisherOrbitNoncollidingThisFrame=Orbit&&!Orbit->bEnableCollision
+    &&CueMesh->GetCollisionEnabled()==ECollisionEnabled::NoCollision&&!CueMesh->GetGenerateOverlapEvents();
+  }
   if (IsKnuckleVolumeCase())
   {
    bSawKnuckleGroundWake |= TriangleCount(3)>0;
@@ -2165,6 +2179,11 @@ private:
      if(bKnuckleFinisherReleaseAudit)
      {
       Check(bFinisherFlightCaptured&&FinisherCaptureAge>=.045f,TEXT("knuckle_finisher_release_in_flight_capture_missing"));
+      Check(bFinisherOrbitPeakCaptured&&FinisherOrbitCaptureTriangles>0,TEXT("knuckle_finisher_orbit_peak_capture_missing"));
+      Check(bFinisherOrbitClearedInFlight,TEXT("knuckle_finisher_orbit_not_cleared_in_flight"));
+      UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_ORBIT case=%d miss=%d peak_elapsed=%.6f ")
+       TEXT("peak_triangles=%d flight_empty=%d"),
+       Index,IsKnuckleFinisherReleaseMiss(),FinisherOrbitCaptureAge,FinisherOrbitCaptureTriangles,bFinisherOrbitClearedInFlight);
       UE_LOG(LogRogue10m,Display,TEXT("KNUCKLE_FINISHER_RELEASE case=%d miss=%d base_launches=%d final_launches=%d ")
        TEXT("damage_pulses=%d impact=%d ground_wake=%d age=%.6f asset=%s"),
        Index,IsKnuckleFinisherReleaseMiss(),FlurryBaseLaunches,FlurryFinalLaunches,PulseCount,
@@ -2514,6 +2533,8 @@ private:
   }
   PreviousHealth=Health;
   if(IsKnuckleGroundDebrisCase()&&Accepted>=0.){ObserveKnuckleCamera(*Skill,Now,Drop);}
+  FinisherOrbitTrianglesThisFrame=0;
+  bFinisherOrbitVisibleThisFrame=bFinisherOrbitNoncollidingThisFrame=false;
   const bool bMeleeVfxReady=!bSwordTechniqueAudit&&bMeleeVfxRun&&Accepted>=0&&ObserveMeleeVfx(*Skill,Now,Drop);
   TOptional<float> FinisherFlightAge;
   const TOptional<float> LaunchFlightAge=IsKnuckleVolumeCase()&&CanCheckRenderedLaunches()&&Accepted>=0
@@ -2533,9 +2554,23 @@ private:
     RecordJabDischargeFlight(*Skill,LaunchFlightAge.GetValue());
    }
   }
+  else if(bKnuckleFinisherReleaseAudit&&IsKnuckleFlurryCase()&&Playing&&Accepted>=0.
+   &&Now-Accepted>=1.22&&Now-Accepted<=1.30&&bFinisherOrbitVisibleThisFrame
+   &&!bFinisherOrbitPeakRequested&&!bCapturePending)
+  {
+   Check(bFinisherOrbitNoncollidingThisFrame,TEXT("knuckle_finisher_orbit_must_be_noncolliding"));
+   bFinisherOrbitPeakRequested=Capture(IsKnuckleFinisherReleaseMiss()
+    ?TEXT("finisher_orbit_miss_peak"):TEXT("finisher_orbit_peak"));
+   if(bFinisherOrbitPeakRequested)
+   {
+    FinisherOrbitCaptureAge=Now-Accepted;
+    FinisherOrbitCaptureTriangles=FinisherOrbitTrianglesThisFrame;
+   }
+  }
   else if(bKnuckleFinisherReleaseAudit&&FinisherFlightAge.IsSet()&&bLaunchFlightCaptured
    &&!bFinisherFlightRequested&&!bCapturePending)
   {
+   bFinisherOrbitClearedInFlight=FinisherOrbitTrianglesThisFrame==0;
    bFinisherFlightRequested=Capture(IsKnuckleFinisherReleaseMiss()
     ?TEXT("launch_finisher_miss_in_flight"):TEXT("launch_finisher_in_flight"));
    if(bFinisherFlightRequested){FinisherCaptureAge=FinisherFlightAge.GetValue();}
@@ -2705,7 +2740,7 @@ private:
   const int32 ExpectedCaptures=bMeleeVfxLogicOnly?0:(bSwordTechniqueRender?
    (bEarthSplitterRender&&bEarthSplitterWall?6:(bCrushingCapture||bEarthSplitterRender)?5:4):
    bMeleeVfxRun?(bKnuckleJabDischargeAudit?63:bKnuckleComboStepAudit?59:bKnuckleVolumeAudit?53:46)
-    +(bKnuckleFinisherReleaseAudit?6:0):34);
+    +(bKnuckleFinisherReleaseAudit?8:0):34);
   if(bSwordTechniqueAudit)
   {
    Check(FFileHelper::SaveStringToFile(SwordTechniquePoses,*(Output/TEXT("technique-poses.csv"))),
@@ -2830,6 +2865,10 @@ private:
  bool bKnuckleComboStepAudit=false,bKnuckleStepMovedBeforeHit=false;
  bool bKnuckleJabDischargeAudit=false;
  bool bKnuckleFinisherReleaseAudit=false,bFinisherFlightRequested=false,bFinisherFlightCaptured=false;
+ bool bFinisherOrbitPeakRequested=false,bFinisherOrbitPeakCaptured=false,bFinisherOrbitClearedInFlight=false;
+ bool bFinisherOrbitVisibleThisFrame=false,bFinisherOrbitNoncollidingThisFrame=false;
+ int32 FinisherOrbitTrianglesThisFrame=0,FinisherOrbitCaptureTriangles=0;
+ double FinisherOrbitCaptureAge=-1.;
  TSet<TWeakObjectPtr<UNiagaraComponent>> FlurryLaunches;
  int32 FlurryBaseLaunches=0,FlurryFinalLaunches=0;
  float FinisherCaptureAge=-1.f;

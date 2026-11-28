@@ -212,7 +212,7 @@ try {
     $requests = @($captures | Where-Object event -eq 'request')
     $processed = @($captures | Where-Object event -eq 'processed')
     $expectedCaptures = if ($focusedKnuckle) { 3 } elseif ($SwordEquipMovingBoth) { 5 } elseif ($SwordEquipAppearance) { 4 } elseif ($CapstoneBraceRender) { 2 } elseif ($LogicOnly) { 0 } elseif ($KnuckleJabDischarge) { 63 } elseif ($KnuckleComboStep) { 59 } elseif ($KnuckleVolume) { 53 } else { 46 }
-    if ($KnuckleFinisherRelease) { $expectedCaptures += 6 }
+    if ($KnuckleFinisherRelease) { $expectedCaptures += 8 }
     if ($requests.Count -ne $expectedCaptures -or $processed.Count -ne $expectedCaptures -or
         ($expectedCaptures -gt 0 -and @($requests.file | Select-Object -Unique).Count -ne $expectedCaptures)) {
         throw "Expected $expectedCaptures unique requested and processed screenshots."
@@ -264,8 +264,8 @@ try {
     if ($KnuckleFinisherRelease) {
         $missCase = if ($KnuckleJabDischarge) { 18 } else { 17 }
         $checks = @(
-            @{ Case = 7; Miss = 0; Damage = 6; Impact = 1; Phase = 'launch_finisher_in_flight' },
-            @{ Case = $missCase; Miss = 1; Damage = 0; Impact = 0; Phase = 'launch_finisher_miss_in_flight' }
+            @{ Case = 7; Miss = 0; Damage = 6; Impact = 1; Phase = 'launch_finisher_in_flight'; OrbitPhase = 'finisher_orbit_peak' },
+            @{ Case = $missCase; Miss = 1; Damage = 0; Impact = 0; Phase = 'launch_finisher_miss_in_flight'; OrbitPhase = 'finisher_orbit_miss_peak' }
         )
         foreach ($check in $checks) {
             $capture = @($processed | Where-Object phase -eq $check.Phase)
@@ -278,6 +278,16 @@ try {
             }
             Write-Output $resultLine[0].Line
             Write-Output $capture[0].file
+            $orbitCapture = @($processed | Where-Object phase -eq $check.OrbitPhase)
+            $orbitMarker = "KNUCKLE_FINISHER_ORBIT case=$($check.Case) miss=$($check.Miss) "
+            $orbitLine = @(Select-String -LiteralPath $log -SimpleMatch $orbitMarker)
+            if ($orbitCapture.Count -ne 1 -or $orbitLine.Count -ne 1 -or
+                $orbitLine[0].Line -notmatch 'peak_elapsed=(?<peak>\d+\.\d+) peak_triangles=[1-9]\d* flight_empty=1' -or
+                [double]$Matches.peak -lt 1.22 -or [double]$Matches.peak -gt 1.30) {
+                throw "Missing timed Flurry orbit and cleanup evidence for case $($check.Case)."
+            }
+            Write-Output $orbitLine[0].Line
+            Write-Output $orbitCapture[0].file
         }
     }
     if ($focusedKnuckle) {
