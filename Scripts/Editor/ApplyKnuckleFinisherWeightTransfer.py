@@ -25,6 +25,8 @@ CHAMBER_TAG = "Rogue10m.KnuckleFinisherChamber"
 CHAMBER_VERSION = "1"
 WEIGHTED_RELEASE_TAG = "Rogue10m.KnuckleFinisherWeightedRelease"
 WEIGHTED_RELEASE_VERSION = "1"
+RECOVERY_FOOTWORK_TAG = "Rogue10m.KnuckleFinisherRecoveryFootwork"
+RECOVERY_FOOTWORK_VERSION = "1"
 RATE = 120
 FRAMES = 316
 WINDOW = range(160, 270)
@@ -80,6 +82,17 @@ def weighted_release_matches(receipt, chamber_fingerprint, current_fingerprint):
     return (is_pose_fingerprint(chamber_fingerprint) and is_pose_fingerprint(current_fingerprint)
             and chamber_fingerprint != current_fingerprint
             and receipt == f"{WEIGHTED_RELEASE_VERSION}:{chamber_fingerprint}:{current_fingerprint}")
+
+
+def installed_weighted_release_fingerprint(weighted_release, recovery_footwork, current_fingerprint):
+    if not recovery_footwork:
+        return current_fingerprint
+    weighted_fingerprint = weighted_release.rpartition(":")[2]
+    require(is_pose_fingerprint(weighted_fingerprint) and is_pose_fingerprint(current_fingerprint)
+            and weighted_fingerprint != current_fingerprint
+            and recovery_footwork == f"{RECOVERY_FOOTWORK_VERSION}:{weighted_fingerprint}:{current_fingerprint}",
+            "Recovery footwork does not match the weighted release and current Flurry pose")
+    return weighted_fingerprint
 
 
 def evaluate(poses, sequence, time):
@@ -281,7 +294,9 @@ def main(*, apply=False, report_path=None):
     require(all(bone in tracks for bone in (*LEGS, "pelvis", "hand_r", "spine_02", "root")), "Required Manny bone track missing")
     tag = assets.get_metadata_tag(sequence, TAG)
     weighted_release = assets.get_metadata_tag(sequence, WEIGHTED_RELEASE_TAG)
+    recovery_footwork = assets.get_metadata_tag(sequence, RECOVERY_FOOTWORK_TAG)
     require(not weighted_release or tag, "Weighted release is missing its source foot support receipt")
+    require(not recovery_footwork or weighted_release, "Recovery footwork is missing its weighted release receipt")
     receipt = {"sequence": SEQUENCE, "montage": MONTAGE, "skill": SKILL, "frame_rate": RATE, "frames": FRAMES,
                "authored_contacts": contacts, "edited_key_window": [WINDOW.start, WINDOW.stop - 1],
                "lead_plant_runtime_seconds_relative_to_contact": [PLANT_START / PLAY_RATE, PLANT_END / PLAY_RATE],
@@ -292,12 +307,15 @@ def main(*, apply=False, report_path=None):
         chamber = assets.get_metadata_tag(sequence, CHAMBER_TAG)
         if weighted_release:
             chamber_fingerprint = chamber.rpartition(":")[2]
+            weighted_fingerprint = installed_weighted_release_fingerprint(weighted_release, recovery_footwork, fingerprint)
             require(base_version == VERSION and is_pose_fingerprint(base_fingerprint)
                     and base_fingerprint != chamber_fingerprint
                     and chamber == f"{CHAMBER_VERSION}:{base_fingerprint}:{chamber_fingerprint}"
-                    and weighted_release_matches(weighted_release, chamber_fingerprint, fingerprint),
+                    and weighted_release_matches(weighted_release, chamber_fingerprint, weighted_fingerprint),
                     "Weighted release or one of its source Flurry pose receipts changed")
-            receipt["weighted_release_fingerprint"] = fingerprint
+            receipt["weighted_release_fingerprint"] = weighted_fingerprint
+            if recovery_footwork:
+                receipt["recovery_footwork_fingerprint"] = fingerprint
         else:
             chamber_matches = (base_version == VERSION and len(base_fingerprint) == 64
                                and chamber == f"{CHAMBER_VERSION}:{base_fingerprint}:{fingerprint}")

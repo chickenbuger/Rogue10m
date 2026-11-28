@@ -4172,3 +4172,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 진행 방향을 감으며 열리는 청백색 입체 곡선과 Niagara 메시 이미터를 추가했다.
 - **검증** 17·50·101ms, StartHub 명중과 빗나감, 여섯 피해 시각, 165×88cm를 대조했다. SkillReview 18장, StartHub 18건·69장과 전투 기하 3건을 통과했다.
 - **상태** 에디터 저장과 새 세션의 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-pressure-wake.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-pressure-wake.md)
+
+### Sprint#73-1 — 백열난무 마지막 타격 뒤의 발 교대
+
+- **목표** 마지막 스트레이트를 거두는 사이 앞발이 낮은 높이에서 밀리는 현상을 완화한다.
+- **변경** 기존 Manny 복싱 파생 시퀀스에서 뒷발을 들어 먼저 디디고 앞발을 거두도록 후반 다리 키를 보정했다.
+- **검증** 낮은 측면의 167~200ms 앞발 수평 이동 9.36→0.004cm, 기본 SkillReview 18장, StartHub 18건·69장, 전투 기하 3건을 확인했다. 여섯 타격 시각과 165×88cm 범위를 대조했다.
+- **상태** 애니메이션 저장과 새 세션 읽기, 준비·방출·발 교대 렌더 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-finisher-recovery-footwork.md) · [결과](../Feature/doc/2026-11-29_knuckle-finisher-recovery-footwork.md)
