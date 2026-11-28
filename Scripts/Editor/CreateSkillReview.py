@@ -84,6 +84,9 @@ def attack_cues(row, data, animation_rate):
             delay = float(get(data, "hit_start_delay_seconds")) / max(0.01, float(get(data, "animation_play_rate")))
             interval = max(0.01, float(get(data, "hit_interval")))
             times = [delay + index * interval for index in range(max(1, int(get(data, "hit_count"))))]
+            final_interval = float(get(data, "final_hit_interval"))
+            if len(times) > 1 and final_interval > 0.0:
+                times[-1] = times[-2] + max(0.01, final_interval)
         montage = get(data, "attack_montage")
         boxing_tag = unreal.EditorAssetLibrary.get_metadata_tag(montage, BOXING_CONTACT_TAG) if montage else ""
         boxing_contacts = json.loads(boxing_tag) if boxing_tag else []

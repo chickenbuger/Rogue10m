@@ -30,7 +30,7 @@ public:
 	/** Draw the fixed footprint of a review station without starting the cue tick. */
 	void SetReviewRange(const TArray<FVector>& WorldPolyline);
 	void ShowImpact(const FVector& WorldPoint, const FVector& SurfaceNormal, int32 Tier, bool bSword, bool bReducedOverlay);
-	void ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double ReachCm);
+	void ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double AttackReachCm);
 	void ShowHandGather(USkeletalMeshComponent* Mesh, double SecondsToContact, uint32 ExecutionId = 0);
 	void EndHandGather(uint32 ExecutionId);
 

@@ -42,6 +42,7 @@ struct FRogue10mActiveAttackExecution
 	TMap<TWeakObjectPtr<AActor>, int32> TargetHitCounts;
 	TArray<TWeakObjectPtr<AActor>> LockedTargets;
 	FTimerHandle TimerHandle;
+	float FinalHitInterval = 0.0f;
 	float ProjectileTravelDistance = 0.0f;
 	int32 CompletedPulses = 0;
 	bool bConfirmedCameraFeedbackSent = false;
@@ -246,6 +247,7 @@ private:
 	void HandleAuthoredContactTimer(uint32 ExecutionId, uint64 ArmGeneration, int32 ExpectedContact);
 	void ReleaseAuthoredRecoveryAction(const FRogue10mActiveAttackExecution& Execution);
 	bool HasActiveAuthoredContacts() const;
+	bool HasAttackOwningInput() const;
 	bool CanContinueAuthoredContacts(const FRogue10mActiveAttackExecution& Execution) const;
 	void ScheduleNextAuthoredContact(uint32 ExecutionId);
 	void MonitorAuthoredContacts();

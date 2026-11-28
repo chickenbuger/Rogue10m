@@ -110,6 +110,17 @@ bool UsesKnuckleContactPresentation(const URogue10mAttackSkillData& Skill, ERogu
 		&& Skill.InputSlot == ERogue10mAttackInputSlot::Primary && HasContactLaunchEffect(Skill);
 }
 
+float ResolveFinalHitInterval(const URogue10mAttackSkillData& Skill, float AttackSpeed)
+{
+	if (!Skill.AttackMontage || Skill.HitMode == ERogue10mAttackHitMode::Single || Skill.HitCount < 2
+		|| Skill.AttackShape == ERogue10mAttackShape::Projectile || !Skill.AuthoredContactTimes.IsEmpty()
+		|| !FMath::IsFinite(Skill.FinalHitInterval) || Skill.FinalHitInterval <= 0.0f)
+	{
+		return 0.0f;
+	}
+	return FMath::Max(0.01f, Skill.FinalHitInterval / AttackSpeed);
+}
+
 FName GetContactLaunchSocket(const URogue10mAttackSkillData& Skill, int32 PulseIndex)
 {
 	return Skill.bAlternateContactLaunchHands && PulseIndex % 2 == 0
@@ -526,6 +537,18 @@ bool URogue10mCombatComponent::HasActiveAuthoredContacts() const
 	return false;
 }
 
+bool URogue10mCombatComponent::HasAttackOwningInput() const
+{
+	for (const auto& Pair : ActiveAttackExecutions)
+	{
+		if (Pair.Value.bAuthoredContactSequence || Pair.Value.FinalHitInterval > 0.0f)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 bool URogue10mCombatComponent::CanContinueAuthoredContacts(const FRogue10mActiveAttackExecution& Execution) const
 {
 	const auto* Character = GetOwnerCharacter();
@@ -641,7 +664,7 @@ void URogue10mCombatComponent::HandleEquippedSkillReleased(ERogue10mAttackInputS
 bool URogue10mCombatComponent::CanUseBoundSkill(const URogue10mAttackSkillData* Skill) const
 {
 	const ARogue10mCharacter* Character = GetOwnerCharacter();
-	if (!Skill || !Character || !Character->IsLocallyControlled() || !CanUseCombatInput() || IsTechniqueMovementActive() || HasActiveAuthoredContacts()
+	if (!Skill || !Character || !Character->IsLocallyControlled() || !CanUseCombatInput() || IsTechniqueMovementActive() || HasAttackOwningInput()
 		|| !IsSelectableActiveTechnique(Skill) || !IsAttackSkillUnlocked(Skill)
 		|| Skill->SkillTreeNodeType != ERogue10mSkillTreeNodeType::ActiveTechnique || !GetWorld()) { return false; }
 	bool bEquipped = false;
@@ -1414,7 +1437,7 @@ void URogue10mCombatComponent::ExecuteCombatAttack(bool bPrimaryAttack, bool bCh
 
 bool URogue10mCombatComponent::ExecuteAttackSkill(const URogue10mAttackSkillData& SkillData, bool bComboAttack)
 {
-	if (bAcceptingAttack || IsTechniqueMovementActive() || HasActiveAuthoredContacts()) { return false; }
+	if (bAcceptingAttack || IsTechniqueMovementActive() || HasAttackOwningInput()) { return false; }
 	TGuardValue<bool> AcceptingGuard(bAcceptingAttack, true);
 	ARogue10mCharacter* Character = GetOwnerCharacter();
 	UCameraComponent* Camera = Character ? Character->GetGameplayCameraComponent() : nullptr;
@@ -1543,8 +1566,11 @@ bool URogue10mCombatComponent::ExecuteAttackSkill(const URogue10mAttackSkillData
 
 	const float Windup = FMath::Max(0.0f, SkillData.HitStartDelaySeconds) / AnimationRate;
 	const int32 Pulses = SkillData.HitMode == ERogue10mAttackHitMode::Single ? 1 : FMath::Clamp(SkillData.HitCount, 1, 64);
-	const float MeleeTail = SkillData.AttackShape != ERogue10mAttackShape::Projectile
-		? (Pulses - 1) * FMath::Max(0.01f, SkillData.HitInterval / GetAttackSpeedMultiplier()) : 0.0f;
+	const float AttackSpeed = GetAttackSpeedMultiplier();
+	const float Interval = FMath::Max(0.01f, SkillData.HitInterval / AttackSpeed);
+	const float FinalInterval = ResolveFinalHitInterval(SkillData, AttackSpeed);
+	const float MeleeTail = SkillData.AttackShape != ERogue10mAttackShape::Projectile && Pulses > 1
+		? (Pulses - 2) * Interval + (FinalInterval > 0.0f ? FinalInterval : Interval) : 0.0f;
 	float AnimationDuration = SkillData.AttackMontage
 		? SkillData.AttackMontage->GetPlayLength() / (bAuthoredContacts ? EffectiveContactRate : AnimationRate) : 0.0f;
 	if (!SkillData.AttackMontage && Character->GetBasicBrawlerComponent()
@@ -1640,6 +1666,8 @@ void URogue10mCombatComponent::StartAttackHitSequence(const URogue10mAttackSkill
 	// Presentation belongs to the accepted attack, not to a weapon equipped between pulses.
 	Execution.bBrawlerPresentation = Brawler && Brawler->IsBasicBrawlerActive();
 	const auto& ContactTimes = AcceptedContactTimes ? *AcceptedContactTimes : SkillData.AuthoredContactTimes;
+	const float AttackSpeed = GetAttackSpeedMultiplier();
+	Execution.FinalHitInterval = ContactTimes.IsEmpty() ? ResolveFinalHitInterval(SkillData, AttackSpeed) : 0.0f;
 	Execution.MeleeVfxTier = Character
 		? ResolveMeleeVfxTier(*Character, SkillData, Execution.AcceptedWeaponType, Execution.MasteryTrack) : INDEX_NONE;
 	if (Execution.MeleeVfxTier != INDEX_NONE)
@@ -1723,13 +1751,15 @@ void URogue10mCombatComponent::StartAttackHitSequence(const URogue10mAttackSkill
 
 	const int32 PulseCount = SkillData.HitMode == ERogue10mAttackHitMode::Single
 		? 1 : FMath::Clamp(SkillData.HitCount, 1, 64);
-	if (PulseCount > 1 && ActiveAttackExecutions.Contains(ExecutionId))
+	// An immediate first hit can already have armed the distinct final pulse of a two-hit attack.
+	if (FRogue10mActiveAttackExecution* Active = ActiveAttackExecutions.Find(ExecutionId);
+		PulseCount > 1 && Active && !GetWorld()->GetTimerManager().TimerExists(Active->TimerHandle))
 	{
 		FTimerDelegate PulseDelegate;
 		PulseDelegate.BindUObject(this, &URogue10mCombatComponent::ExecuteAttackHitPulse, ExecutionId);
 		const float Interval = FMath::Max(0.01f, SkillData.HitInterval / GetAttackSpeedMultiplier());
 		GetWorld()->GetTimerManager().SetTimer(
-			ActiveAttackExecutions.FindChecked(ExecutionId).TimerHandle,
+			Active->TimerHandle,
 			PulseDelegate, Interval, true);
 	}
 }
@@ -1784,6 +1814,13 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 	ARogue10mCharacter* Character = GetOwnerCharacter();
 	UCameraComponent* Camera = Character ? Character->GetGameplayCameraComponent() : nullptr;
 	if (!Execution || !SkillData || !Character || Character->IsDead() || !Camera || !GetWorld())
+	{
+		FinishAttackHitSequence(ExecutionId);
+		return;
+	}
+	if (Execution->FinalHitInterval > 0.0f
+		&& !URogue10mTechniqueMotionComponent::DoesMontageContinue(*Character, Execution->AdvanceAnimInstance.Get(),
+			Execution->AdvanceMontage.Get(), Execution->AdvanceMontageInstanceId))
 	{
 		FinishAttackHitSequence(ExecutionId);
 		return;
@@ -1871,7 +1908,13 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 		}
 		else if (Execution->CompletedPulses + 1 == PulseCount)
 		{
-			MeleeVfx->ShowHandGather(Character->GetMesh(), SkillData->HitInterval / GetAttackSpeedMultiplier(), ExecutionId);
+			double SecondsToFinal = Execution->FinalHitInterval > 0.0f ? Execution->FinalHitInterval
+				: SkillData->HitInterval / GetAttackSpeedMultiplier();
+			if (Execution->bAuthoredContactSequence)
+			{
+				SecondsToFinal = Execution->AuthoredTimeline.SecondsUntilNext(GetWorld()->GetTimeSeconds());
+			}
+			MeleeVfx->ShowHandGather(Character->GetMesh(), SecondsToFinal, ExecutionId);
 		}
 	}
 	int32 AppliedTargetCount = 0;
@@ -1907,6 +1950,11 @@ void URogue10mCombatComponent::ExecuteAttackHitPulse(uint32 ExecutionId)
 		|| (SkillData->HitMode == ERogue10mAttackHitMode::MultiHit && Execution->LockedTargets.IsEmpty()))
 	{
 		FinishAttackHitSequence(ExecutionId);
+	}
+	else if (Execution->FinalHitInterval > 0.0f && Execution->CompletedPulses + 1 == PulseCount)
+	{
+		FTimerDelegate FinalPulse = FTimerDelegate::CreateUObject(this, &ThisClass::ExecuteAttackHitPulse, ExecutionId);
+		GetWorld()->GetTimerManager().SetTimer(Execution->TimerHandle, FinalPulse, Execution->FinalHitInterval, false);
 	}
 }
 
@@ -2107,7 +2155,7 @@ bool URogue10mCombatComponent::ApplyAttackDamage(
 			const UCapsuleComponent* Capsule = Character->GetCapsuleComponent();
 			const FVector Feet = Capsule->GetComponentLocation() - FVector::UpVector * Capsule->GetScaledCapsuleHalfHeight();
 			const float RangeScale = FMath::Clamp(Execution.IdentityEffect.RangeMultiplier, 1.0f, 2.0f);
-			MeleeVfx->ShowGroundWake(Feet, DamageDirection, Feet.Z, SkillData.AttackRange * RangeScale * 1.30);
+			MeleeVfx->ShowGroundWake(Feet, DamageDirection, Feet.Z, SkillData.AttackRange * RangeScale);
 			Execution.bConfirmedKnuckleWakeSent = true;
 		}
 	}
@@ -2432,10 +2480,15 @@ void URogue10mCombatComponent::CancelPendingAttackHits(const URogue10mAttackSkil
 	{
 		const URogue10mAttackSkillData* ActiveSkill = It.Value().SkillData.Get();
 		if (ActiveSkill && (!SkillData || ActiveSkill == SkillData)
-			&& (It.Value().bAuthoredContactSequence || (ActiveSkill->HitStartDelaySeconds > 0.0f && It.Value().CompletedPulses == 0)))
+			&& (It.Value().bAuthoredContactSequence || It.Value().FinalHitInterval > 0.0f
+				|| (ActiveSkill->HitStartDelaySeconds > 0.0f && It.Value().CompletedPulses == 0)))
 		{
 			if (UWorld* World = GetWorld()) { World->GetTimerManager().ClearTimer(It.Value().TimerHandle); }
-			if (MeleeVfx) { MeleeVfx->EndTrail(It.Key()); }
+			if (MeleeVfx)
+			{
+				MeleeVfx->EndTrail(It.Key());
+				MeleeVfx->EndHandGather(It.Key());
+			}
 			ReleaseAuthoredRecoveryAction(It.Value());
 			if (ARogue10mCharacter* Character = GetOwnerCharacter(); Character && It.Key() != ResolvingAttackExecutionId
 				&& !It.Value().bTraitHitRegistered)

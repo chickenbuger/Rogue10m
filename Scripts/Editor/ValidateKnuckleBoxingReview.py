@@ -50,8 +50,11 @@ def saved_timing(skill, montage, expected_hits):
     else:
         first = float(prop(skill, "hit_start_delay_seconds")) / data_rate
         interval = max(0.01, float(prop(skill, "hit_interval")))
-        times = [((first + delay * interval) * effective_rate, first + delay * interval)
-                 for delay in range(expected_hits)]
+        delays = [first + index * interval for index in range(expected_hits)]
+        final_interval = float(prop(skill, "final_hit_interval"))
+        if len(delays) > 1 and final_interval > 0.0:
+            delays[-1] = delays[-2] + max(0.01, final_interval)
+        times = [(delay * effective_rate, delay) for delay in delays]
     require(len(times) == expected_hits and all(0 < marker < montage.get_play_length() for marker, _ in times),
             f"The contact schedule falls outside {asset_path(montage)}")
     return times, effective_rate

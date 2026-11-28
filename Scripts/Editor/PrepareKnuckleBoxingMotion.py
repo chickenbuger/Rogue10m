@@ -17,6 +17,9 @@ SOURCE_CONTACT = CONTACT_FRAME / RATE
 MOTION_REVISION_TAG = "Rogue10m.KnuckleBoxingMotionRevision"
 MOTION_REVISION = "4"
 FLURRY_MOTION_REVISION = "5"
+CHARGED_FLURRY_MOTION_REVISION = "6"
+FLURRY_UNCHARGED_FRAMES = 200
+FLURRY_CHARGE_ADDED_SECONDS = 0.78
 FLURRY_RETURN_FRACTION = 0.62
 FLURRY_FINISH_DRIVE = 1.43
 
@@ -55,6 +58,31 @@ def vector(point):
 def smoothstep(t):
     t = max(0.0, min(1.0, t))
     return t * t * (3.0 - 2.0 * t)
+
+
+def boxing_contact_times(skill, *, interval=None, final_interval=None):
+    rate = float(prop(skill, "animation_play_rate"))
+    first = float(prop(skill, "hit_start_delay_seconds"))
+    interval = float(prop(skill, "hit_interval")) if interval is None else interval
+    final_interval = float(prop(skill, "final_hit_interval")) if final_interval is None else final_interval
+    count = int(prop(skill, "hit_count"))
+    contacts = [first + index * rate * interval for index in range(count)]
+    if count > 1 and final_interval > 0.0:
+        contacts[-1] = contacts[-2] + rate * final_interval
+    return contacts
+
+
+def finisher_charge_phase(elapsed, span, uncharged_gap):
+    opening = 0.165
+    # Smoothstep peaks at 1.5x its average, so this span keeps the old transfer's peak speed.
+    release = uncharged_gap * 0.75
+    hold_end = span - release
+    if elapsed < opening:
+        return 0.5 * smoothstep(elapsed / opening), 0.0
+    if elapsed < hold_end:
+        hold = (elapsed - opening) / (hold_end - opening)
+        return 0.5, math.sin(math.pi * hold) ** 2
+    return 0.5 + 0.5 * smoothstep((elapsed - hold_end) / release), 0.0
 
 
 def dot(a, b):
@@ -186,7 +214,7 @@ class BoxingPoses:
         for side, leg in ankles.items():
             self.keep_ankle(sample, side, *leg)
 
-    def lift_guard(self, sample, height_cm, final_open):
+    def lift_guard(self, sample, height_cm, final_open, held_charge):
         if height_cm <= 1e-6 and final_open <= 1e-6:
             return
         math_library = unreal.MathLibrary
@@ -196,19 +224,21 @@ class BoxingPoses:
             wrist = self.component(sample, f"hand_{side}")
             reach = wrist.translation - upper_arm.translation
             # Manny's boxing clips face +Y. Open from the shoulders, then draw the right fist back.
-            shoulder_offset = (21.0, 4.0, 8.0) if side == "l" else (-21.0, -8.0, 14.0)
+            shoulder_offset = ((21.0, 4.0, 8.0) if side == "l"
+                               else (-21.0, -8.0 - 3.0 * held_charge, 14.0 + 4.0 * held_charge))
             lifted = (reach + unreal.Vector(0.0, -0.38 * height_cm, height_cm)
                       + unreal.Vector(*shoulder_offset) * final_open)
             # Rotate the arm from the shoulder so wrist and elbow chains retain their lengths.
             upper_arm.rotation = math_library.quat_find_between_vectors(reach, lifted) * upper_arm.rotation
             sample[bone] = math_library.make_relative_transform(upper_arm, self.component(sample, self.parents[bone]))
 
-    def sample(self, time, contacts, hands, duration, tuning):
+    def sample(self, time, contacts, hands, duration, tuning, uncharged_finisher_gap=0.0):
         def turn_for(hand):
             return 1.0 if hand == "left" else -1.0
 
         is_flurry = len(contacts) > 1
         final_open = 0.0
+        held_charge = 0.0
         if time <= contacts[0]:
             # Hold the gather briefly, then accelerate to the original contact clock.
             progress = time / contacts[0]
@@ -237,38 +267,43 @@ class BoxingPoses:
             turn = turn_for(hands[-1]) * drive
         else:
             index = next(i for i in range(len(contacts) - 1) if time < contacts[i + 1])
-            progress = (time - contacts[index]) / (contacts[index + 1] - contacts[index])
+            elapsed = time - contacts[index]
+            span = contacts[index + 1] - contacts[index]
+            is_final_transfer = index + 2 == len(contacts)
+            progress = elapsed / span
+            if is_final_transfer and uncharged_finisher_gap:
+                progress, held_charge = finisher_charge_phase(elapsed, span, uncharged_finisher_gap)
             # Recover the striking hand while the other hand comes through. Both source clips
             # share the same lower-body stance and the blend lands on each full contact pose.
             outgoing = self.source_pose(hands[index], SOURCE_CONTACT + 0.24 * progress)
             gather = math.sin(math.pi * progress) ** 2
             incoming = self.source_pose(hands[index + 1], SOURCE_CONTACT - 0.22 * (1.0 - progress + 0.12 * gather))
             sample = blend_pose(outgoing, incoming, smoothstep(progress))
-            is_final_transfer = index + 2 == len(contacts)
             if is_final_transfer:
                 final_open = gather * gather
             release = smoothstep((progress - 0.42) / 0.58) * (FLURRY_FINISH_DRIVE if is_final_transfer else 1.0)
             recoil = 1.0 - smoothstep(progress / 0.52)
             drive = release + recoil
-            load = (0.72 if is_final_transfer else 0.49) * gather
-            turn = turn_for(hands[index]) * (recoil + 0.48 * final_open) + turn_for(hands[index + 1]) * release
+            load = (0.72 if is_final_transfer else 0.49) * gather + 0.24 * held_charge
+            turn = (turn_for(hands[index]) * (recoil + 0.48 * final_open + 0.21 * held_charge)
+                    + turn_for(hands[index + 1]) * release)
         # Capsule travel belongs to combat. Keep the same root and source foot path.
         sample["root"] = self.guard["root"]
         if load > 1e-6 or drive > 1e-6:
             self.add_weight(sample, load, drive, turn, tuning)
         guard = min(1.0, load + 0.30 * max(0.0, 1.0 - drive))
-        self.lift_guard(sample, tuning.guard_lift_cm * guard, final_open)
+        self.lift_guard(sample, tuning.guard_lift_cm * guard, final_open, held_charge)
         return sample
 
 
-def build_sequence(name, poses, contacts, hands, frames, existing=None):
+def build_sequence(name, poses, contacts, hands, frames, existing=None, *, uncharged_finisher_gap=0.0):
     output = f"{OUTPUT}/A_KnuckleBoxing_{name}"
     asset = existing or unreal.EditorAssetLibrary.duplicate_asset(SOURCE[hands[0]], output)
     if not isinstance(asset, unreal.AnimSequence):
         raise RuntimeError(f"Could not duplicate source into {output}")
     keys = {bone: ([], [], []) for bone in poses.bones}
     for frame in range(frames + 1):
-        sample = poses.sample(frame / RATE, contacts, hands, frames / RATE, WEIGHT[name])
+        sample = poses.sample(frame / RATE, contacts, hands, frames / RATE, WEIGHT[name], uncharged_finisher_gap)
         for bone, (positions, rotations, scales) in keys.items():
             transform = sample[bone]
             positions.append(transform.translation)
@@ -317,6 +352,26 @@ def build_montage(name, sequence, blend_in, blend_out):
     return montage
 
 
+def extend_montage(montage, frames):
+    tracks = list(prop(montage, "slot_anim_tracks"))
+    slot = tracks[0]
+    track = prop(slot, "anim_track")
+    segments = list(prop(track, "anim_segments"))
+    length = frames / RATE
+    segments[0].set_editor_properties({"anim_end_time": length, "cached_play_length": length})
+    track.set_editor_property("anim_segments", segments)
+    slot.set_editor_property("anim_track", track)
+    montage.set_editor_property("slot_anim_tracks", tracks)
+
+    controller = prop(montage, "controller")
+    controller.open_bracket("Extend the boxing montage through the held finisher", False)
+    try:
+        controller.set_frame_rate(unreal.FrameRate(RATE, 1), False)
+        controller.set_number_of_frames(unreal.FrameNumber(frames), False)
+    finally:
+        controller.close_bracket(False)
+
+
 def contact_metrics(sequence, poses, contacts, hands):
     rows = []
     for time, hand in zip(contacts, hands):
@@ -347,10 +402,17 @@ def montage_metrics(montage, sequence, poses, contacts, hands, duration):
     segments = prop(prop(tracks[0], "anim_track"), "anim_segments")
     if len(segments) != 1 or prop(segments[0], "anim_reference") != sequence:
         raise RuntimeError("Boxing montage does not reference its authored sequence")
+    segment = segments[0]
+    if (abs(float(prop(segment, "anim_end_time")) - duration) > 1e-4
+            or float(prop(segment, "anim_start_time")) != 0.0
+            or float(prop(segment, "start_pos")) != 0.0
+            or float(prop(segment, "anim_play_rate")) != 1.0
+            or int(prop(segment, "looping_count")) != 1):
+        raise RuntimeError(f"Unexpected boxing montage segment boundaries: {montage.get_path_name()}")
     return contact_metrics(sequence, poses, contacts, hands)
 
 
-def prepare_motions(skills, *, flurry_interval=None):
+def prepare_motions(skills, *, flurry_interval=None, charge_finisher=False):
     """Build/validate three montage pairs without changing any AttackSkillData.
 
     Contacts are montage seconds, while hit_interval is the neutral legacy runtime interval.
@@ -373,22 +435,39 @@ def prepare_motions(skills, *, flurry_interval=None):
             raise RuntimeError(f"Review montage speed before changing {name}")
         if prop(skill, "authored_contact_times"):
             raise RuntimeError(f"Review current authored contact schedule before changing {name}")
-        first = float(prop(skill, "hit_start_delay_seconds"))
         interval = float(prop(skill, "hit_interval"))
         if index == 2 and flurry_interval is not None:
             interval = float(flurry_interval)
         hands = ("left",) if index == 0 else ("right",) if index == 1 else ("left", "right") * 3
-        contacts = [first + hit * interval * speed for hit in range(len(hands))]
+        if int(prop(skill, "hit_count")) != len(hands):
+            raise RuntimeError(f"Unexpected hit count for {name}")
+
+        initial_final_interval = float(prop(skill, "final_hit_interval"))
+        charged = index == 2 and (charge_finisher or initial_final_interval > 0.0)
+        final_interval = interval + FLURRY_CHARGE_ADDED_SECONDS if charged else 0.0
+        if initial_final_interval and not math.isclose(initial_final_interval, final_interval, abs_tol=1e-6):
+            raise RuntimeError(f"Unexpected final hit interval for {name}")
+        old_contacts = boxing_contact_times(skill, interval=interval, final_interval=0.0)
+        contacts = boxing_contact_times(skill, interval=interval, final_interval=final_interval)
         frames = round(float(previous.get_play_length()) * RATE)
-        if int(prop(skill, "hit_count")) != len(hands) or frames % 4 or first <= 0.0 or contacts[-1] >= frames / RATE - 0.12:
+        if charged:
+            charged_frames = FLURRY_UNCHARGED_FRAMES + round(FLURRY_CHARGE_ADDED_SECONDS * speed * RATE)
+            if frames not in (FLURRY_UNCHARGED_FRAMES, charged_frames):
+                raise RuntimeError(f"Unrecognized Flurry montage duration: {previous.get_play_length():.6f}s")
+            frames = charged_frames
+        if frames % 4 or contacts[0] <= 0.0 or contacts[-1] >= frames / RATE - 0.12:
             raise RuntimeError(f"Current hit count, duration or timing could not be preserved for {name}")
-        jobs.append((name, previous, contacts, hands, frames, interval))
+        jobs.append((name, previous, old_contacts, contacts, hands, frames, interval, final_interval))
 
     result = []
     dirty_assets = []
     unreal.EditorAssetLibrary.make_directory(OUTPUT)
-    for name, previous, contacts, hands, frames, interval in jobs:
-        target_revision = FLURRY_MOTION_REVISION if name == "Flurry" else MOTION_REVISION
+    for name, previous, old_contacts, contacts, hands, frames, interval, final_interval in jobs:
+        uncharged_gap = old_contacts[-1] - old_contacts[-2] if final_interval else 0.0
+        if final_interval:
+            target_revision = CHARGED_FLURRY_MOTION_REVISION
+        else:
+            target_revision = FLURRY_MOTION_REVISION if name == "Flurry" else MOTION_REVISION
         sequence_path = f"{OUTPUT}/A_KnuckleBoxing_{name}"
         montage_path = f"{OUTPUT}/AM_KnuckleBoxing_{name}"
         sequence_exists = unreal.EditorAssetLibrary.does_asset_exist(sequence_path)
@@ -405,18 +484,32 @@ def prepare_motions(skills, *, flurry_interval=None):
             revision = unreal.EditorAssetLibrary.get_metadata_tag(sequence, MOTION_REVISION_TAG)
             if revision != target_revision:
                 source_tag = "; ".join(sources)
-                accepted_revisions = ("2", "3", MOTION_REVISION) if name == "Flurry" else ("", "3")
+                if final_interval:
+                    accepted_revisions = (FLURRY_MOTION_REVISION,)
+                else:
+                    accepted_revisions = ("2", "3", MOTION_REVISION) if name == "Flurry" else ("", "3")
                 if (revision not in accepted_revisions or previous != montage
                         or any(unreal.EditorAssetLibrary.get_metadata_tag(asset, "Rogue10m.Source") != source_tag
                                for asset in (sequence, montage))):
                     raise RuntimeError(f"Cannot rebake {name} without its installed legacy boxing provenance")
-                montage_metrics(montage, sequence, poses, contacts, hands, frames / RATE)
-                sequence = build_sequence(name, poses, contacts, hands, frames, existing=sequence)
+                prior_frames = FLURRY_UNCHARGED_FRAMES if final_interval else frames
+                old_metrics = montage_metrics(montage, sequence, poses, old_contacts, hands, prior_frames / RATE)
+                sequence = build_sequence(name, poses, contacts, hands, frames, existing=sequence,
+                                          uncharged_finisher_gap=uncharged_gap)
+                if final_interval:
+                    extend_montage(montage, frames)
+                    dirty_assets.append(montage)
                 rebake = True
         else:
+            if final_interval:
+                raise RuntimeError("Install the known Flurry boxing pair before extending its finisher")
             sequence = build_sequence(name, poses, contacts, hands, frames)
             montage = build_montage(name, sequence, blend_in, blend_out)
         metrics = montage_metrics(montage, sequence, poses, contacts, hands, frames / RATE)
+        if rebake and final_interval:
+            for old, new in zip(old_metrics, metrics, strict=True):
+                if math.dist(old["component_hand_cm"], new["component_hand_cm"]) > 0.5:
+                    raise RuntimeError(f"Finisher retiming moved {new['hand']} contact at {new['montage_seconds']:.4f}s")
         if not sequence_exists or rebake:
             # The installed montages retain their sequences and blend settings during a rebake.
             for asset in ((sequence,) if rebake else (sequence, montage)):
@@ -427,6 +520,7 @@ def prepare_motions(skills, *, flurry_interval=None):
                 dirty_assets.append(asset)
         result.append({"montage": montage, "sequence": sequence, "contact_times": contacts,
                        "hands": [f"hand_{hand[0]}" for hand in hands], "hit_interval": interval,
+                       "final_hit_interval": final_interval,
                        "sources": sources, "metrics": metrics, "duration": frames / RATE,
                        "source_contact_seconds": SOURCE_CONTACT, "motion_revision": target_revision})
     for asset in dirty_assets:

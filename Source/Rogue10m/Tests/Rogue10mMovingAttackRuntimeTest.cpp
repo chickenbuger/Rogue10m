@@ -59,8 +59,17 @@ static FString Header(const TCHAR* Prefix)
 struct FAcceptance
 {
     int32 Skill=INDEX_NONE, Pulses=0, ExpectedPulses=1;
-    double Time=0, Delay=0, Interval=0, FirstError=0;
+    double Time=0, Delay=0, Interval=0, FinalInterval=0, FirstError=0;
     bool bCancelled=false;
+
+    double NextPulseOffset() const
+    {
+        if (ExpectedPulses > 1 && Pulses + 1 == ExpectedPulses)
+        {
+            return Delay + (Pulses - 1) * Interval + FinalInterval;
+        }
+        return Delay + Pulses * Interval;
+    }
 };
 
 class FRun : public TSharedFromThis<FRun>
@@ -343,6 +352,8 @@ private:
                 const float Speed=FMath::Clamp(Character->GetRogueAttributeSet()->GetAttackSpeedMultiplier(),.1f,5.f);
                 Event.Delay=Skill->HitStartDelaySeconds/FMath::Max(.01f,Speed*Skill->AnimationPlayRate);
                 Event.Interval=FMath::Max(.01f,Skill->HitInterval/Speed);
+                Event.FinalInterval = FMath::IsFinite(Skill->FinalHitInterval) && Skill->FinalHitInterval > 0.0f
+                    ? FMath::Max(.01f, Skill->FinalHitInterval / Speed) : Event.Interval;
                 Event.ExpectedPulses=Skill->HitMode==ERogue10mAttackHitMode::Single?1:FMath::Clamp(Skill->HitCount,1,64);
                 Accepted.Add(Event);
                 Check(Character->GetCombatComponent()->GetLastAcceptedAttackSkill()==Skill,TEXT("accepted_skill_does_not_match_native_exact_skill"));
@@ -360,14 +371,14 @@ private:
             for(int32 I=0;I<Accepted.Num();++I)
             {
                 const auto& Event=Accepted[I]; if(Event.bCancelled || Event.Pulses>=Event.ExpectedPulses){continue;}
-                const double Error=FMath::Abs(Now-Event.Time-Event.Delay-Event.Pulses*Event.Interval);
+                const double Error=FMath::Abs(Now-Event.Time-Event.NextPulseOffset());
                 if(Error<BestError){BestError=Error;Best=I;}
             }
             Check(Best!=INDEX_NONE,TEXT("damage_without_uncancelled_accepted_attack"));
             if(Best!=INDEX_NONE)
             {
                 auto& Event=Accepted[Best]; const double Elapsed=Now-Event.Time;
-                const double Expected=Event.Delay+Event.Pulses*Event.Interval; const double Error=Elapsed-Expected;
+                const double Expected=Event.NextPulseOffset(); const double Error=Elapsed-Expected;
                 Check(FMath::Abs(Error)<=1./30.+.015,TEXT("actual_damage_pulse_outside_original_timer_schedule"));
                 ++Event.Pulses; if(Event.Pulses==1){Event.FirstError=Error;}
                 MaxDamageTimingError=FMath::Max(MaxDamageTimingError,FMath::Abs(Error));

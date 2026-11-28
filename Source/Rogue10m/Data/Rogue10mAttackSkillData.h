@@ -229,6 +229,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Combat|Multi Hit", meta=(EditCondition="HitCount > 1", ClampMin="0.01", Units="s"))
 	float HitInterval = 0.08f;
 
+	/** Optional last interval for a timed player melee sequence at base attack speed. Zero uses HitInterval. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Combat|Multi Hit", meta=(EditCondition="HitCount > 1", ClampMin="0.0", Units="s"))
+	float FinalHitInterval = 0.0f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rogue10m|Combat|Multi Hit", meta=(ClampMin="1", ClampMax="64"))
 	int32 MaxTargetsPerHit = 8;
 

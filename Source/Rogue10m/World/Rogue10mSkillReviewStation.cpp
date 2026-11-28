@@ -359,7 +359,7 @@ void ARogue10mSkillReviewStation::PlayCue(int32 CueIndex)
 		&& Cue.System == RangeAttackData->ImpactEffect)
 	{
 		const FVector Feet = PreviewMeshComponent->GetComponentLocation();
-		RangeVfx->ShowGroundWake(Feet, Effect->GetForwardVector(), Feet.Z, RangeAttackData->AttackRange * 1.30);
+		RangeVfx->ShowGroundWake(Feet, Effect->GetForwardVector(), Feet.Z, RangeAttackData->AttackRange);
 	}
 	++CueActivationCount;
 	++CueActivationCounts[CueIndex];

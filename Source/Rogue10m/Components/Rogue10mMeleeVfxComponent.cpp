@@ -34,8 +34,24 @@ constexpr int32 GroundScorchSection = 0;
 constexpr double GroundWakeLiftCm = 3.8;
 constexpr double GroundScorchLiftCm = 1.8;
 constexpr double GroundWakeDuration = 0.46;
+constexpr double GroundScorchDuration = 0.82;
 constexpr double GroundWakeDelay = 0.018;
+constexpr double GroundSurfaceDeviationCm = 5.0;
 constexpr double EmphasizedRangeDuration = 0.60;
+
+struct FGroundWakeSurfacePoint
+{
+	FVector Position;
+	FVector Normal;
+};
+
+bool IsContinuousGround(const FGroundWakeSurfacePoint& A, const FGroundWakeSurfacePoint& B)
+{
+	const FVector Offset = B.Position - A.Position;
+	// The tangent planes reject a ledge without limiting the rise of a continuous ramp.
+	return FMath::Abs(FVector::DotProduct(Offset, A.Normal)) <= GroundSurfaceDeviationCm * A.Normal.Z
+		&& FMath::Abs(FVector::DotProduct(Offset, B.Normal)) <= GroundSurfaceDeviationCm * B.Normal.Z;
+}
 
 double TrailDuration(int32 Tier) { return 0.15 + 0.03 * Tier; }
 double RangeDuration(int32 Tier) { return 0.24 + 0.03 * Tier; }
@@ -643,16 +659,20 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 	const FLinearColor CoreGold(1.0f, 0.84f, 0.30f);
 	if (const USkeletalMeshComponent* Mesh = GatheringHands.Get(); Mesh && Now >= GatherStart && Now < GatherEnd)
 	{
-		const float Progress = static_cast<float>((Now - GatherStart) / (GatherEnd - GatherStart));
-		const float Alpha = FMath::SmoothStep(0.0f, 0.50f, Progress) * (1.0f - FMath::SmoothStep(0.78f, 1.0f, Progress));
-		const double Radius = FMath::Lerp(24.0, 9.0, static_cast<double>(Progress));
+		const double Duration = GatherEnd - GatherStart;
+		const float Progress = static_cast<float>((Now - GatherStart) / Duration);
+		const bool bSustained = Duration > 0.24;
+		const float Alpha = FMath::SmoothStep(0.0f, bSustained ? 0.21f : 0.50f, Progress)
+			* (1.0f - FMath::SmoothStep(bSustained ? 0.91f : 0.78f, 1.0f, Progress));
+		const double Radius = FMath::Lerp(bSustained ? 29.0 : 24.0, bSustained ? 13.0 : 9.0,
+			static_cast<double>(Progress));
 		const FLinearColor Blue(0.16f, 0.44f, 1.0f);
 		const FName Hands[] = {TEXT("hand_l"), TEXT("hand_r")};
 		for (int32 Hand = 0; Hand < UE_ARRAY_COUNT(Hands); ++Hand)
 		{
 			const FVector Center = Mesh->GetSocketLocation(Hands[Hand]);
 			const double SideSign = Hand == 0 ? 1.0 : -1.0;
-			const double Sweep = SideSign * (Progress * 4.6 + 0.4);
+			const double Sweep = SideSign * (Progress * (bSustained ? 17.0 : 4.6) + 0.4);
 			const FVector Axis = Mesh->GetForwardVector() * SideSign;
 			const auto OnSpiral = [&](double Angle)
 			{
@@ -679,6 +699,23 @@ void URogue10mMeleeVfxComponent::DrawCues(double Now)
 					GatherGeometry.Streak(A, Tip, Side * 0.55, CoreGold, ArcAlpha * 0.82f, 0.0f);
 				}
 			}
+			if (bSustained)
+			{
+				const float Glow = Alpha * (0.57f + 0.43f * FMath::SmoothStep(0.25f, 0.88f, Progress));
+				const double FlareReach = FMath::Lerp(10.0, 24.0, static_cast<double>(Glow));
+				const FVector PalmForward = Mesh->GetRightVector();
+				for (int32 Ray = 0; Ray < 5; ++Ray)
+				{
+					const double Angle = Sweep + Ray * (2.0 * UE_PI / 5.0);
+					const FVector Direction = Axis * FMath::Cos(Angle) + FVector::UpVector * FMath::Sin(Angle)
+						+ PalmForward * (0.36 + 0.12 * FMath::Sin(2.0 * Angle));
+					const FVector Tip = Center + Direction * (FlareReach * (Ray % 2 == 0 ? 1.00 : 0.67));
+					const FVector Side = FVector::CrossProduct(Tip - Center, CameraPoint - Center).GetSafeNormal();
+					GatherGeometry.Streak(Center, Tip, Side * 3.1, Ray % 2 == 0 ? Blue : CoreGold, Glow * 0.55f, 0.0f);
+					GatherGeometry.Streak(Center, FMath::Lerp(Center, Tip, 0.68), Side * 1.15,
+						FLinearColor(1.0f, 0.91f, 0.66f), Glow * 0.85f, 0.0f);
+				}
+			}
 		}
 	}
 	GatherGeometry.Submit(*CueMesh, HandGatherSection);
@@ -699,44 +736,72 @@ void URogue10mMeleeVfxComponent::DrawGroundWakes(double Now, const FVector& Orig
 			continue;
 		}
 		const int32 LastIndex = Wake.Path.Num() - 1;
-		const double Drawn = LastIndex * FMath::SmoothStep(0.0, 0.11, Age);
 		const float Alpha = 1.0f - static_cast<float>(FMath::SmoothStep(0.08, GroundWakeDuration, Age));
-		const float ScorchAlpha = 0.72f * (1.0f - static_cast<float>(FMath::SmoothStep(0.26, GroundWakeDuration, Age)));
+		const double LightningDrawn = Alpha > 0.0f ? LastIndex * FMath::SmoothStep(0.0, 0.11, Age) : 0.0;
+		const double ScorchDrawn = Wake.ScorchEdges.IsEmpty() ? 0.0 : LastIndex * FMath::SmoothStep(0.014, 0.13, Age);
+		const float ScorchAlpha = 0.99f * (1.0f - static_cast<float>(FMath::SmoothStep(0.36, GroundScorchDuration, Age)));
 		const auto FilamentAlpha = [Age, Alpha](int32 Index)
 		{
 			return Alpha * static_cast<float>(0.73 + 0.27 * FMath::Sin(142.0 * Age + 2.38 * Index));
 		};
-		for (int32 Index = 0; Index < LastIndex && Index < Drawn; ++Index)
+		const auto ScorchShade = [ScorchAlpha](double Progress)
+		{
+			const double Taper = FMath::SmoothStep(0.0, 0.17, Progress) * (1.0 - FMath::SmoothStep(0.79, 1.0, Progress));
+			return Opacity(FLinearColor::White, ScorchAlpha * static_cast<float>(Taper));
+		};
+		const double VisibleSegments = FMath::Max(LightningDrawn, ScorchDrawn);
+		for (int32 Index = 0; Index < LastIndex && Index < VisibleSegments; ++Index)
 		{
 			const FVector& Start = Wake.Path[Index];
 			const FVector& End = Wake.Path[Index + 1];
-			const double Fraction = FMath::Min(Drawn - Index, 1.0);
-			const FVector Tip = FMath::Lerp(Start, End, Fraction);
-			const FVector Side = FVector::CrossProduct(FVector::UpVector, End - Start).GetSafeNormal();
-			const float StartAlpha = FilamentAlpha(Index);
-			const float TipAlpha = Index + 1 < LastIndex && Fraction >= 1.0 ? FilamentAlpha(Index + 1) : 0.0f;
-			WakeGeometry.Streak(Start, Tip, Side * 2.9, Ember, 0.34f * StartAlpha, 0.34f * TipAlpha);
-			WakeGeometry.Streak(Start, Tip, Side * 0.76, HotGold, 0.98f * StartAlpha, 0.98f * TipAlpha);
-
-			if (Wake.ScorchEdges.IsValidIndex(Index + 1))
+			if (Index < LightningDrawn)
 			{
+				const double Fraction = FMath::Min(LightningDrawn - Index, 1.0);
+				const FVector Tip = FMath::Lerp(Start, End, Fraction);
+				const FVector Side = FVector::CrossProduct(FVector::UpVector, End - Start).GetSafeNormal();
+				const float StartAlpha = FilamentAlpha(Index);
+				const float TipAlpha = Index + 1 < LastIndex && Fraction >= 1.0 ? FilamentAlpha(Index + 1) : 0.0f;
+				WakeGeometry.Streak(Start, Tip, Side * 2.9, Ember, 0.34f * StartAlpha, 0.34f * TipAlpha);
+				WakeGeometry.Streak(Start, Tip, Side * 0.76, HotGold, 0.98f * StartAlpha, 0.98f * TipAlpha);
+			}
+
+			if (Index < ScorchDrawn)
+			{
+				const double Fraction = FMath::Min(ScorchDrawn - Index, 1.0);
 				const auto& EdgeA = Wake.ScorchEdges[Index];
 				const auto& EdgeB = Wake.ScorchEdges[Index + 1];
+				const FVector CenterA = Start - LowerScorch;
+				const FVector CenterB = FMath::Lerp(Start, End, Fraction) - LowerScorch;
+				const FVector LeftB = FMath::Lerp(EdgeA.Left, EdgeB.Left, Fraction);
+				const FVector RightB = FMath::Lerp(EdgeA.Right, EdgeB.Right, Fraction);
+				// Preserve a dark middle on both sides of the traced center and feather the last third of each edge.
+				constexpr double Feather = 0.31;
+				const FVector RowA[] = {EdgeA.Left, FMath::Lerp(EdgeA.Left, CenterA, Feather), CenterA,
+					FMath::Lerp(EdgeA.Right, CenterA, Feather), EdgeA.Right};
+				const FVector RowB[] = {LeftB, FMath::Lerp(LeftB, CenterB, Feather), CenterB,
+					FMath::Lerp(RightB, CenterB, Feather), RightB};
 				const double U0 = static_cast<double>(Index) / LastIndex;
 				const double U1 = (Index + Fraction) / LastIndex;
-				const FLinearColor ShadeA = Opacity(FLinearColor::White, ScorchAlpha * FMath::Sin(U0 * UE_PI));
-				const FLinearColor ShadeB = Opacity(FLinearColor::White,
-					Fraction >= 1.0 ? ScorchAlpha * FMath::Sin(U1 * UE_PI) : 0.0f);
+				const FLinearColor ShadeA = ScorchShade(U0);
+				const FLinearColor ShadeB = Fraction >= 1.0 ? ScorchShade(U1) : FLinearColor::Transparent;
 				const FLinearColor Clear = FLinearColor::Transparent;
-				ScorchGeometry.TexturedQuad(EdgeA.Left, Start - LowerScorch,
-					FMath::Lerp(EdgeA.Left, EdgeB.Left, Fraction), Tip - LowerScorch,
-					Clear, ShadeA, Clear, ShadeB, FVector2D(U0, 0.0), FVector2D(U1, 0.5));
-				ScorchGeometry.TexturedQuad(Start - LowerScorch, EdgeA.Right,
-					Tip - LowerScorch, FMath::Lerp(EdgeA.Right, EdgeB.Right, Fraction),
-					ShadeA, Clear, ShadeB, Clear, FVector2D(U0, 0.5), FVector2D(U1, 1.0));
+				const FLinearColor ShadesA[] = {Clear, ShadeA, ShadeA, ShadeA, Clear};
+				const FLinearColor ShadesB[] = {Clear, ShadeB, ShadeB, ShadeB, Clear};
+				constexpr double Across[] = {0.0, 0.5 * Feather, 0.5, 1.0 - 0.5 * Feather, 1.0};
+				constexpr double TextureRepeats = 2.1;
+				for (int32 Strip = 0; Strip < UE_ARRAY_COUNT(Across) - 1; ++Strip)
+				{
+					ScorchGeometry.TexturedQuad(RowA[Strip], RowA[Strip + 1], RowB[Strip], RowB[Strip + 1],
+						ShadesA[Strip], ShadesA[Strip + 1], ShadesB[Strip], ShadesB[Strip + 1],
+						FVector2D(TextureRepeats * U0, Across[Strip]), FVector2D(TextureRepeats * U1, Across[Strip + 1]));
+				}
 			}
 		}
 
+		if (Alpha <= 0.0f)
+		{
+			continue;
+		}
 		for (const FGroundWakeBranch& Branch : Wake.Branches)
 		{
 			const double StartTime = 0.021 + 0.081 * Branch.RootIndex / LastIndex;
@@ -775,7 +840,8 @@ void URogue10mMeleeVfxComponent::ShowHandGather(USkeletalMeshComponent* Mesh, do
 	GatheringHands = Mesh;
 	GatheringExecutionId = ExecutionId;
 	GatherEnd = GetWorld()->GetTimeSeconds() + SecondsToContact;
-	GatherStart = GatherEnd - FMath::Min(SecondsToContact, 0.18);
+	const double LeadWindow = SecondsToContact > 0.24 ? 0.94 : 0.18;
+	GatherStart = GatherEnd - FMath::Min(SecondsToContact, LeadWindow);
 	SetComponentTickEnabled(true);
 }
 
@@ -788,49 +854,66 @@ void URogue10mMeleeVfxComponent::EndHandGather(uint32 ExecutionId)
 	}
 }
 
-void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double ReachCm)
+void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVector& Forward, double FeetZ, double AttackReachCm)
 {
 	const FVector Direction = Forward.GetSafeNormal2D();
 	const UWorld* World = GetWorld();
 	if (!World || Origin.ContainsNaN() || Direction.ContainsNaN() || Direction.IsNearlyZero()
-		|| !FMath::IsFinite(FeetZ) || !FMath::IsFinite(ReachCm) || ReachCm < 30.0)
+		|| !FMath::IsFinite(FeetZ) || !FMath::IsFinite(AttackReachCm) || AttackReachCm < 20.0)
 	{
 		return;
 	}
 
 	const FCollisionQueryParams Query(SCENE_QUERY_STAT(Rogue10mKnuckleGroundWake), false, GetOwner());
 	const FCollisionObjectQueryParams StaticObjects(ECC_WorldStatic);
-	const auto Project = [World, &Query, &StaticObjects, FeetZ](const FVector& Point) -> TOptional<FVector>
+	const auto Project = [World, &Query, &StaticObjects](const FVector& Point, double SurfaceZ) -> TOptional<FGroundWakeSurfacePoint>
 	{
-		const FVector Start(Point.X, Point.Y, FeetZ + 48.0);
-		const FVector End(Point.X, Point.Y, FeetZ - 55.0);
+		const FVector Start(Point.X, Point.Y, SurfaceZ + 48.0);
+		const FVector End(Point.X, Point.Y, SurfaceZ - 55.0);
 		FHitResult Hit;
 		if (World->LineTraceSingleByObjectType(Hit, Start, End, StaticObjects, Query) && Hit.ImpactNormal.Z >= 0.55)
 		{
-			return Hit.ImpactPoint + FVector(0.0, 0.0, GroundWakeLiftCm);
+			return FGroundWakeSurfacePoint{Hit.ImpactPoint + FVector(0.0, 0.0, GroundWakeLiftCm), Hit.ImpactNormal};
 		}
 		return {};
 	};
 
+	const auto ProjectNeighbor = [&Project](const FGroundWakeSurfacePoint& From, const FVector& Point)
+	{
+		const FVector Offset(Point.X - From.Position.X, Point.Y - From.Position.Y, 0.0);
+		const double SurfaceZ = From.Position.Z - GroundWakeLiftCm - FVector::DotProduct(Offset, From.Normal) / From.Normal.Z;
+		const auto Neighbor = Project(Point, SurfaceZ);
+		return Neighbor && IsContinuousGround(From, *Neighbor) ? Neighbor : TOptional<FGroundWakeSurfacePoint>();
+	};
+	const auto StartSurface = Project(Origin, FeetZ);
+	if (!StartSurface)
+	{
+		return;
+	}
 	const FVector Side = FVector::CrossProduct(FVector::UpVector, Direction);
 	constexpr int32 PointCount = 18;
-	const double Span = FMath::Min(ReachCm, 360.0);
+	// Residual energy can travel past the hit boundary while following the same surface.
+	const double Span = FMath::Min(AttackReachCm * 1.85, 360.0);
 	const double Spread = FMath::Clamp(Span * 0.19, 12.0, 62.0);
 	FRandomStream Pattern(static_cast<int32>(HashCombine(GetTypeHash(Origin), GetTypeHash(Direction))));
 	FGroundWake Wake;
 	Wake.Path.Reserve(PointCount);
+	TArray<FGroundWakeSurfacePoint, TInlineAllocator<PointCount>> SurfacePath;
+	FGroundWakeSurfacePoint Previous = *StartSurface;
 	for (int32 Index = 0; Index < PointCount; ++Index)
 	{
 		const double Progress = static_cast<double>(Index) / (PointCount - 1);
 		const double Distance = FMath::Lerp(20.0, Span, Progress);
 		const double Taper = FMath::Sin(Progress * UE_PI);
 		const double Lateral = Taper * Spread * (0.20 * Pattern.FRandRange(-1.0f, 1.0f) + 0.11 * FMath::Sin(Progress * 19.0));
-		const auto Ground = Project(Origin + Direction * Distance + Side * Lateral);
-		if (!Ground || (!Wake.Path.IsEmpty() && FMath::Abs(Ground->Z - Wake.Path.Last().Z) > 20.0))
+		const auto Ground = ProjectNeighbor(Previous, Origin + Direction * Distance + Side * Lateral);
+		if (!Ground)
 		{
 			break;
 		}
-		Wake.Path.Add(*Ground);
+		Previous = *Ground;
+		SurfacePath.Add(Previous);
+		Wake.Path.Add(Previous.Position);
 	}
 	if (Wake.Path.Num() < 2 || !EnsureMesh())
 	{
@@ -849,17 +932,19 @@ void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVe
 		Branch.Path.Add(Root);
 		Branch.RootIndex = RootIndex;
 		Branch.Strength = Strength;
+		FGroundWakeSurfacePoint Last = SurfacePath[RootIndex];
 		for (int32 Step = 1; Step <= 3; ++Step)
 		{
 			const double Progress = Step / 3.0;
 			const double Bend = Step < 3 ? Spread * Pattern.FRandRange(-0.22f, 0.22f) : 0.0;
-			const auto Ground = Project(Root + Direction * (ForwardTravel * Progress + Bend)
+			const auto Ground = ProjectNeighbor(Last, Root + Direction * (ForwardTravel * Progress + Bend)
 				+ Side * (SideTravel * Progress));
-			if (!Ground || FMath::Abs(Ground->Z - Branch.Path.Last().Z) > 20.0)
+			if (!Ground)
 			{
 				break;
 			}
-			Branch.Path.Add(*Ground);
+			Last = *Ground;
+			Branch.Path.Add(Last.Position);
 		}
 		if (Branch.Path.Num() > 1)
 		{
@@ -889,19 +974,29 @@ void URogue10mMeleeVfxComponent::ShowGroundWake(const FVector& Origin, const FVe
 	if (GroundScorchMesh)
 	{
 		const FVector LowerScorch(0.0, 0.0, GroundWakeLiftCm - GroundScorchLiftCm);
+		const double Length = FVector::DotProduct(Wake.Path.Last() - Wake.Path[0], Direction);
+		const double HalfWidth = FMath::Clamp(0.23 * Length, 10.0, 78.0);
 		Wake.ScorchEdges.Reserve(Wake.Path.Num());
 		for (int32 Index = 0; Index < Wake.Path.Num(); ++Index)
 		{
-			const FVector& Point = Wake.Path[Index];
+			const FGroundWakeSurfacePoint& Surface = SurfacePath[Index];
 			const double Progress = static_cast<double>(Index) / (Wake.Path.Num() - 1);
-			const double Width = Spread * FMath::Sin(Progress * UE_PI);
+			const double Taper = FMath::Sqrt(FMath::Max(0.0, FMath::Sin(Progress * UE_PI)));
+			const double Width = HalfWidth * Taper;
 			const auto ProjectEdge = [&](double WidthScale)
 			{
-				const auto Edge = Project(Point + Side * (Width * WidthScale));
-				return (Edge && FMath::Abs(Edge->Z - Point.Z) <= 20.0 ? *Edge : Point) - LowerScorch;
+				const FVector Offset = Side * (Width * WidthScale);
+				const auto Edge = ProjectNeighbor(Surface, Surface.Position + Offset);
+				if (Edge)
+				{
+					return Edge->Position - LowerScorch;
+				}
+				const auto InnerEdge = ProjectNeighbor(Surface, Surface.Position + 0.5 * Offset);
+				return (InnerEdge ? InnerEdge->Position : Surface.Position) - LowerScorch;
 			};
-			Wake.ScorchEdges.Add({ProjectEdge(-Pattern.FRandRange(0.78f, 1.22f)),
-				ProjectEdge(Pattern.FRandRange(0.78f, 1.22f))});
+			const double LeftWidth = Pattern.FRandRange(0.74f, 1.17f) * (0.94 + 0.12 * FMath::Sin(Progress * 29.0));
+			const double RightWidth = Pattern.FRandRange(0.74f, 1.17f) * (0.94 + 0.12 * FMath::Sin(Progress * 33.0 + 1.4));
+			Wake.ScorchEdges.Add({ProjectEdge(-LeftWidth), ProjectEdge(RightWidth)});
 		}
 	}
 	Wake.Time = World->GetTimeSeconds();
@@ -925,7 +1020,11 @@ void URogue10mMeleeVfxComponent::TickComponent(float DeltaTime, ELevelTick TickT
 	SampleTrails(Now);
 	Ranges.RemoveAll([Now](const FRangeCue& Range) { return Now - Range.Time >= Range.Duration; });
 	Impacts.RemoveAll([Now](const FImpactCue& Impact) { return Now - Impact.Time >= ImpactDuration(Impact.Tier); });
-	GroundWakes.RemoveAll([Now](const FGroundWake& Wake) { return Now - Wake.Time >= GroundWakeDelay + GroundWakeDuration; });
+	GroundWakes.RemoveAll([Now](const FGroundWake& Wake)
+	{
+		const double Duration = Wake.ScorchEdges.IsEmpty() ? GroundWakeDuration : GroundScorchDuration;
+		return Now - Wake.Time >= GroundWakeDelay + Duration;
+	});
 	if (Now >= GatherEnd)
 	{
 		EndHandGather(0);

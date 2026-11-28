@@ -1,0 +1,37 @@
+{
+  "actual_damage_seconds_since_acceptance": [
+    0.15,
+    0.266667,
+    0.383333,
+    0.483333,
+    0.6,
+    1.483333
+  ],
+  "speed_adjusted_expected_seconds": [
+    0.142315,
+    0.2550601055555556,
+    0.36780521111111114,
+    0.48055031666666675,
+    0.5932954222222223,
+    1.4707464611111112
+  ],
+  "signed_errors_seconds": [
+    0.007684999999999997,
+    0.011606894444444404,
+    0.015527788888888838,
+    0.002782683333333258,
+    0.006704577777777665,
+    0.012586538888888832
+  ],
+  "fifth_to_sixth_seconds": 0.883333,
+  "time_scale_from_fixture_first_expected_delay": 0.9803922222222223,
+  "first_five_deltas_from_previous_fixture_seconds": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "current_engine_log_sha256": "a6de118205190e0f763a793fedf916b00438861b408310006edf0df6c1d03ec3",
+  "baseline_engine_log_sha256": "ab3aabc26b289e365d07fdd33556757fd022e2d0e990de1f3b2fa560e7592238"
+}
