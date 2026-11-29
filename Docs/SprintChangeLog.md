@@ -4319,3 +4319,10 @@ G2 동시작업 경계: stage 후 자연경계 소유 작업이 디스크709개�
 - **변경** 기존 발사 Niagara 입체 메시의 로컬 가로 배율을 1.14→1.62로 조정했다.
 - **검증** StartHub 19건·73장, SkillReview 18장. 같은 후방 범위 밖 83ms의 오른쪽 구역에서 금빛 분류 픽셀이 2,049→2,675개였다. 첫 명중 사진은 셰이더 준비 표시 때문에 수치 비교에서 제외했다.
 - **상태** Unreal 저작, 새 세션의 Niagara 컴파일과 실제 D3D11 검증 완료. [설계](../Feature/architect/2026-11-29_knuckle-jab-rear-readability.md) · [결과](../Feature/doc/2026-11-29_knuckle-jab-rear-readability.md)
+
+### Sprint#94-1 — 연환권 금빛 명중 원호 복구
+
+- **목표** 후방 카메라에서 낮은 방출을 읽으면서 명중 지점을 확인할 수 있게 한다.
+- **변경** 초기 배율이 0이던 명중 Niagara의 원호에 단위 초기 배율을 지정하고, 생성 시점과 폭 및 감쇠를 보정했다.
+- **검증** 동일 구도의 첫 명중 약 56ms에서 하단의 금빛 분류 픽셀이 995→1,234개였다. StartHub 19건·73장과 SkillReview 18장, 명중·빗나감과 공격 범위를 확인했다.
+- **상태** Unreal 저작과 D3D11 렌더 검증. [설계](../Feature/architect/2026-11-29_knuckle-jab-first-contact.md) · [결과](../Feature/doc/2026-11-29_knuckle-jab-first-contact.md)

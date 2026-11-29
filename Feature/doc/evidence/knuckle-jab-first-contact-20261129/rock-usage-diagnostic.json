@@ -1,0 +1,96 @@
+{
+  "base_commit": "70250b959760434a2bcb25b8bd066cc5eb30934d",
+  "samples": {
+    "first_hit": {
+      "age_seconds": 0.083333,
+      "fixture_frame": 997,
+      "pixels": {
+        "main": {
+          "baseline_gold_pixels": 1133,
+          "diagnostic_gold_pixels": 1157,
+          "changed_pixels": 639
+        },
+        "beyond_target_right": {
+          "baseline_gold_pixels": 27,
+          "diagnostic_gold_pixels": 31,
+          "changed_pixels": 103
+        },
+        "near_player_left": {
+          "baseline_gold_pixels": 978,
+          "diagnostic_gold_pixels": 970,
+          "changed_pixels": 134
+        },
+        "foot": {
+          "baseline_gold_pixels": 95,
+          "diagnostic_gold_pixels": 95,
+          "changed_pixels": 1084
+        }
+      },
+      "baseline_sha256": "018213ec083b4128a5f6fd6401f300b821c70cc527569f22fe1c062bffce093f",
+      "diagnostic_sha256": "96835414d4defd6256d5093327fef3b650d54a60b373d506d7abc7741ed5b89e"
+    },
+    "later_outside": {
+      "age_seconds": 0.083333,
+      "fixture_frame": 3347,
+      "pixels": {
+        "main": {
+          "baseline_gold_pixels": 2675,
+          "diagnostic_gold_pixels": 2563,
+          "changed_pixels": 1281
+        },
+        "beyond_target_right": {
+          "baseline_gold_pixels": 384,
+          "diagnostic_gold_pixels": 336,
+          "changed_pixels": 318
+        },
+        "near_player_left": {
+          "baseline_gold_pixels": 1194,
+          "diagnostic_gold_pixels": 1203,
+          "changed_pixels": 153
+        },
+        "foot": {
+          "baseline_gold_pixels": 116,
+          "diagnostic_gold_pixels": 116,
+          "changed_pixels": 350
+        }
+      },
+      "baseline_sha256": "31aba9abb304b73adb6ab3e2b74d95d530cdd1856840265142c0891e92ad97e2",
+      "diagnostic_sha256": "5ec3875797866d60d16ebe185d1b3cd11ce49212177fdf61b7e9cfc2c73541ca"
+    }
+  },
+  "instanced_material_warning_count": {
+    "KnuckleJabView93Test": 1,
+    "JabFirst94RockUsage": 0
+  },
+  "regions_xyxy_px": {
+    "main": [
+      495,
+      394,
+      622,
+      469
+    ],
+    "beyond_target_right": [
+      562,
+      398,
+      625,
+      460
+    ],
+    "near_player_left": [
+      388,
+      395,
+      440,
+      457
+    ],
+    "foot": [
+      512,
+      479,
+      598,
+      529
+    ]
+  },
+  "shader_overlay_jobs": [
+    4,
+    2
+  ],
+  "baseline_material_restored_sha256": "2a2a237cfc23c8d44bb96b71cca8fe3f2da4bcf37bf03c4890cb1788e2ea3dd3"
+}

@@ -1,0 +1,688 @@
+{
+  "base_commit": "70250b959760434a2bcb25b8bd066cc5eb30934d",
+  "regions_xyxy_px": {
+    "left_flank": [
+      363,
+      361,
+      452,
+      482
+    ],
+    "right_flank": [
+      530,
+      372,
+      643,
+      486
+    ],
+    "near_contact": [
+      387,
+      361,
+      643,
+      486
+    ],
+    "low_arc": [
+      373,
+      456,
+      573,
+      527
+    ],
+    "range": [
+      390,
+      518,
+      630,
+      680
+    ]
+  },
+  "scope": "Process-first confirmed hit, then repeated with the same starting transforms; programmatic production input.",
+  "gold_filter_srgb": "R>=228, G>=203, 0<=R-G<=38, G-B>=12",
+  "cyan_filter_srgb": "G>=224, B>=218, G-R>=10, B-R>=5",
+  "trials": {
+    "first": {
+      "geometry_error_cm_or_deg": {
+        "ready": {
+          "pawn": 0.0,
+          "target": 0.0,
+          "camera": 0.0,
+          "control": 0.0,
+          "camera_rot": 0.0
+        },
+        "damage": {
+          "pawn": 0.0,
+          "target": 0.0,
+          "camera": 0.0,
+          "control": 0.0,
+          "camera_rot": 0.0
+        }
+      },
+      "montage_pose_seconds": [
+        0.15633335709571838
+      ],
+      "phases": {
+        "contact": {
+          "age_seconds_baseline_candidate": [
+            0.01666666753590107,
+            0.01666666753590107
+          ],
+          "pixels_baseline_candidate": {
+            "left_flank": [
+              {
+                "pixels": 549,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  365,
+                  451,
+                  441
+                ]
+              },
+              {
+                "pixels": 550,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  365,
+                  451,
+                  441
+                ]
+              }
+            ],
+            "right_flank": [
+              {
+                "pixels": 110,
+                "width": 17,
+                "bounds_xyxy": [
+                  530,
+                  383,
+                  546,
+                  480
+                ]
+              },
+              {
+                "pixels": 111,
+                "width": 17,
+                "bounds_xyxy": [
+                  530,
+                  383,
+                  546,
+                  480
+                ]
+              }
+            ],
+            "near_contact": [
+              {
+                "pixels": 2565,
+                "width": 160,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  546,
+                  485
+                ]
+              },
+              {
+                "pixels": 2573,
+                "width": 160,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  546,
+                  485
+                ]
+              }
+            ],
+            "low_arc": [
+              {
+                "pixels": 1202,
+                "width": 145,
+                "bounds_xyxy": [
+                  398,
+                  456,
+                  542,
+                  526
+                ]
+              },
+              {
+                "pixels": 1199,
+                "width": 148,
+                "bounds_xyxy": [
+                  395,
+                  456,
+                  542,
+                  526
+                ]
+              }
+            ],
+            "range": [
+              {
+                "pixels": 3126,
+                "width": 218,
+                "bounds_xyxy": [
+                  400,
+                  526,
+                  617,
+                  672
+                ]
+              },
+              {
+                "pixels": 2788,
+                "width": 218,
+                "bounds_xyxy": [
+                  400,
+                  526,
+                  617,
+                  672
+                ]
+              }
+            ]
+          }
+        },
+        "flight": {
+          "age_seconds_baseline_candidate": [
+            0.056333335873205215,
+            0.05566666921367869
+          ],
+          "pixels_baseline_candidate": {
+            "left_flank": [
+              {
+                "pixels": 1333,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  362,
+                  451,
+                  441
+                ]
+              },
+              {
+                "pixels": 1537,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  361,
+                  451,
+                  463
+                ]
+              }
+            ],
+            "right_flank": [
+              {
+                "pixels": 576,
+                "width": 52,
+                "bounds_xyxy": [
+                  530,
+                  391,
+                  581,
+                  436
+                ]
+              },
+              {
+                "pixels": 610,
+                "width": 52,
+                "bounds_xyxy": [
+                  530,
+                  390,
+                  581,
+                  485
+                ]
+              }
+            ],
+            "near_contact": [
+              {
+                "pixels": 3807,
+                "width": 195,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  581,
+                  485
+                ]
+              },
+              {
+                "pixels": 4031,
+                "width": 195,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  581,
+                  485
+                ]
+              }
+            ],
+            "low_arc": [
+              {
+                "pixels": 995,
+                "width": 49,
+                "bounds_xyxy": [
+                  480,
+                  456,
+                  528,
+                  526
+                ]
+              },
+              {
+                "pixels": 1234,
+                "width": 136,
+                "bounds_xyxy": [
+                  402,
+                  456,
+                  537,
+                  526
+                ]
+              }
+            ],
+            "range": [
+              {
+                "pixels": 3260,
+                "width": 218,
+                "bounds_xyxy": [
+                  400,
+                  526,
+                  617,
+                  672
+                ]
+              },
+              {
+                "pixels": 2964,
+                "width": 217,
+                "bounds_xyxy": [
+                  401,
+                  526,
+                  617,
+                  672
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "repeat": {
+      "geometry_error_cm_or_deg": {
+        "ready": {
+          "pawn": 0.0,
+          "target": 0.0,
+          "camera": 0.0,
+          "control": 0.0,
+          "camera_rot": 0.0
+        },
+        "damage": {
+          "pawn": 0.0,
+          "target": 0.0,
+          "camera": 0.0,
+          "control": 0.0,
+          "camera_rot": 0.0
+        }
+      },
+      "montage_pose_seconds": [
+        0.15633335709571838
+      ],
+      "phases": {
+        "contact": {
+          "age_seconds_baseline_candidate": [
+            0.01666666753590107,
+            0.01666666753590107
+          ],
+          "pixels_baseline_candidate": {
+            "left_flank": [
+              {
+                "pixels": 659,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  365,
+                  451,
+                  444
+                ]
+              },
+              {
+                "pixels": 777,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  365,
+                  451,
+                  452
+                ]
+              }
+            ],
+            "right_flank": [
+              {
+                "pixels": 114,
+                "width": 21,
+                "bounds_xyxy": [
+                  530,
+                  382,
+                  550,
+                  477
+                ]
+              },
+              {
+                "pixels": 111,
+                "width": 23,
+                "bounds_xyxy": [
+                  530,
+                  382,
+                  552,
+                  476
+                ]
+              }
+            ],
+            "near_contact": [
+              {
+                "pixels": 2625,
+                "width": 164,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  550,
+                  485
+                ]
+              },
+              {
+                "pixels": 2758,
+                "width": 166,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  552,
+                  485
+                ]
+              }
+            ],
+            "low_arc": [
+              {
+                "pixels": 1203,
+                "width": 146,
+                "bounds_xyxy": [
+                  394,
+                  456,
+                  539,
+                  526
+                ]
+              },
+              {
+                "pixels": 1228,
+                "width": 139,
+                "bounds_xyxy": [
+                  393,
+                  456,
+                  531,
+                  526
+                ]
+              }
+            ],
+            "range": [
+              {
+                "pixels": 3103,
+                "width": 217,
+                "bounds_xyxy": [
+                  400,
+                  526,
+                  616,
+                  672
+                ]
+              },
+              {
+                "pixels": 2816,
+                "width": 217,
+                "bounds_xyxy": [
+                  400,
+                  526,
+                  616,
+                  672
+                ]
+              }
+            ]
+          }
+        },
+        "flight": {
+          "age_seconds_baseline_candidate": [
+            0.055333335883915424,
+            0.055333335883915424
+          ],
+          "pixels_baseline_candidate": {
+            "left_flank": [
+              {
+                "pixels": 1004,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  362,
+                  451,
+                  449
+                ]
+              },
+              {
+                "pixels": 1601,
+                "width": 88,
+                "bounds_xyxy": [
+                  364,
+                  361,
+                  451,
+                  462
+                ]
+              }
+            ],
+            "right_flank": [
+              {
+                "pixels": 646,
+                "width": 55,
+                "bounds_xyxy": [
+                  530,
+                  391,
+                  584,
+                  435
+                ]
+              },
+              {
+                "pixels": 614,
+                "width": 53,
+                "bounds_xyxy": [
+                  530,
+                  391,
+                  582,
+                  485
+                ]
+              }
+            ],
+            "near_contact": [
+              {
+                "pixels": 3602,
+                "width": 198,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  584,
+                  485
+                ]
+              },
+              {
+                "pixels": 4092,
+                "width": 196,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  582,
+                  485
+                ]
+              }
+            ],
+            "low_arc": [
+              {
+                "pixels": 982,
+                "width": 49,
+                "bounds_xyxy": [
+                  480,
+                  456,
+                  528,
+                  526
+                ]
+              },
+              {
+                "pixels": 1188,
+                "width": 131,
+                "bounds_xyxy": [
+                  403,
+                  456,
+                  533,
+                  526
+                ]
+              }
+            ],
+            "range": [
+              {
+                "pixels": 3238,
+                "width": 218,
+                "bounds_xyxy": [
+                  400,
+                  526,
+                  617,
+                  672
+                ]
+              },
+              {
+                "pixels": 2983,
+                "width": 217,
+                "bounds_xyxy": [
+                  401,
+                  526,
+                  617,
+                  672
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "passed": true,
+  "niagara": {
+    "cold_compile": {
+      "status": "UpToDate",
+      "errors": 0,
+      "warnings": 0
+    },
+    "initial_scale": {
+      "struct": {
+        "refPath": "/Script/CoreUObject.Vector3f"
+      },
+      "value": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    "begin_seconds": 0.00800000037997961,
+    "impact_sha256": "e223ef539cc15ce4d426aaa8b178b9ffc9e89e61b9aeec4fd903b49f16e936b7",
+    "same_startup_process_pairs": [
+      {
+        "label": "first",
+        "confirmed_damage_pulses": 1,
+        "phases": [
+          {
+            "phase": "contact",
+            "asset": "NS_KnuckleEnergy_JabImpact",
+            "component_origin_cm": [
+              28.149516995871295,
+              -1949.0684213530947,
+              128.99499673599584
+            ],
+            "world_after_damage_seconds": 0.01666666753590107,
+            "sim_age_seconds": 0.03333333507180214,
+            "particle_age_seconds": 0.008766666986048222,
+            "mesh_particle_scale": [
+              1.0,
+              0.8875983357429504,
+              0.6947929859161377
+            ]
+          },
+          {
+            "phase": "flight",
+            "asset": "NS_KnuckleEnergy_JabImpact",
+            "component_origin_cm": [
+              28.149516995871295,
+              -1949.0684213530947,
+              128.99499673599584
+            ],
+            "world_after_damage_seconds": 0.05566666921367869,
+            "sim_age_seconds": 0.07233330607414246,
+            "particle_age_seconds": 0.04776667058467865,
+            "mesh_particle_scale": [
+              1.0,
+              1.3495112657546997,
+              1.1504638195037842
+            ]
+          }
+        ]
+      },
+      {
+        "label": "repeat",
+        "confirmed_damage_pulses": 1,
+        "phases": [
+          {
+            "phase": "contact",
+            "asset": "NS_KnuckleEnergy_JabImpact",
+            "component_origin_cm": [
+              28.149516995871295,
+              -1949.0684213530947,
+              128.99499673599584
+            ],
+            "world_after_damage_seconds": 0.01666666753590107,
+            "sim_age_seconds": 0.03333333507180214,
+            "particle_age_seconds": 0.008766666986048222,
+            "mesh_particle_scale": [
+              1.0,
+              0.8598552942276001,
+              0.6674247980117798
+            ]
+          },
+          {
+            "phase": "flight",
+            "asset": "NS_KnuckleEnergy_JabImpact",
+            "component_origin_cm": [
+              28.149516995871295,
+              -1949.0684213530947,
+              128.99499673599584
+            ],
+            "world_after_damage_seconds": 0.055333335883915424,
+            "sim_age_seconds": 0.07199997454881668,
+            "particle_age_seconds": 0.047433339059352875,
+            "mesh_particle_scale": [
+              1.0,
+              1.3058618307113647,
+              1.107404351234436
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "captures": 73,
+    "cases": 19,
+    "new_errors": 0,
+    "safe_slot_check": true,
+    "first_confirmed_hit_s": 0.116667,
+    "outside_damage": 0,
+    "outside_impact": 0,
+    "outside_launches": 1,
+    "existing_starter_rock_instanced_usage_warning": 1
+  },
+  "skill_review": {
+    "captures": 18,
+    "hits": 8,
+    "attack_range_pulses": 8,
+    "actual_base_range_cm": [
+      165,
+      88
+    ],
+    "review_errors": 0,
+    "equal_fields": [
+      "beats",
+      "camera_samples",
+      "saved_shots",
+      "range_toggle",
+      "pair"
+    ]
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "base_commit": "70250b959760434a2bcb25b8bd066cc5eb30934d",
+  "regions_xyxy_px": {
+    "left_flank": [
+      363,
+      361,
+      452,
+      482
+    ],
+    "right_flank": [
+      530,
+      372,
+      643,
+      486
+    ],
+    "near_contact": [
+      387,
+      361,
+      643,
+      486
+    ],
+    "range": [
+      390,
+      518,
+      630,
+      680
+    ]
+  },
+  "scope": "Process-first confirmed hit, then repeated with the same starting transforms; programmatic production input.",
+  "gold_filter_srgb": "R>=228, G>=203, 0<=R-G<=38, G-B>=12",
+  "cyan_filter_srgb": "G>=198, B>=188, G-R>=18, B-R>=17",
+  "trials": {
+    "first": {
+      "geometry_error_cm_or_deg": {
+        "ready": {
+          "pawn": 0.0,
+          "target": 0.0,
+          "camera": 0.0,
+          "control": 0.0,
+          "camera_rot": 0.0
+        },
+        "damage": {
+          "pawn": 0.0,
+          "target": 0.0,
+          "camera": 0.0,
+          "control": 0.0,
+          "camera_rot": 0.0
+        }
+      },
+      "montage_pose_seconds": [
+        0.15633335709571838
+      ],
+      "phases": {
+        "contact": {
+          "age_seconds_baseline_candidate": [
+            0.01666666753590107,
+            0.01666666753590107
+          ],
+          "pixels_baseline_candidate": {
+            "left_flank": [
+              {
+                "pixels": 549,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  365,
+                  451,
+                  441
+                ]
+              },
+              {
+                "pixels": 538,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  365,
+                  451,
+                  441
+                ]
+              }
+            ],
+            "right_flank": [
+              {
+                "pixels": 110,
+                "width": 17,
+                "bounds_xyxy": [
+                  530,
+                  383,
+                  546,
+                  480
+                ]
+              },
+              {
+                "pixels": 110,
+                "width": 17,
+                "bounds_xyxy": [
+                  530,
+                  383,
+                  546,
+                  480
+                ]
+              }
+            ],
+            "near_contact": [
+              {
+                "pixels": 2565,
+                "width": 160,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  546,
+                  485
+                ]
+              },
+              {
+                "pixels": 2558,
+                "width": 160,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  546,
+                  485
+                ]
+              }
+            ],
+            "range": [
+              {
+                "pixels": 14,
+                "width": 95,
+                "bounds_xyxy": [
+                  432,
+                  584,
+                  526,
+                  663
+                ]
+              },
+              {
+                "pixels": 11,
+                "width": 39,
+                "bounds_xyxy": [
+                  432,
+                  584,
+                  470,
+                  661
+                ]
+              }
+            ]
+          }
+        },
+        "flight": {
+          "age_seconds_baseline_candidate": [
+            0.056333335873205215,
+            0.056333335873205215
+          ],
+          "pixels_baseline_candidate": {
+            "left_flank": [
+              {
+                "pixels": 1333,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  362,
+                  451,
+                  441
+                ]
+              },
+              {
+                "pixels": 1280,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  361,
+                  451,
+                  441
+                ]
+              }
+            ],
+            "right_flank": [
+              {
+                "pixels": 576,
+                "width": 52,
+                "bounds_xyxy": [
+                  530,
+                  391,
+                  581,
+                  436
+                ]
+              },
+              {
+                "pixels": 606,
+                "width": 53,
+                "bounds_xyxy": [
+                  530,
+                  391,
+                  582,
+                  436
+                ]
+              }
+            ],
+            "near_contact": [
+              {
+                "pixels": 3807,
+                "width": 195,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  581,
+                  485
+                ]
+              },
+              {
+                "pixels": 3807,
+                "width": 196,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  582,
+                  485
+                ]
+              }
+            ],
+            "range": [
+              {
+                "pixels": 15,
+                "width": 95,
+                "bounds_xyxy": [
+                  432,
+                  527,
+                  526,
+                  663
+                ]
+              },
+              {
+                "pixels": 12,
+                "width": 87,
+                "bounds_xyxy": [
+                  432,
+                  527,
+                  518,
+                  663
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "repeat": {
+      "geometry_error_cm_or_deg": {
+        "ready": {
+          "pawn": 0.0,
+          "target": 0.0,
+          "camera": 0.0,
+          "control": 0.0,
+          "camera_rot": 0.0
+        },
+        "damage": {
+          "pawn": 0.0,
+          "target": 0.0,
+          "camera": 0.0,
+          "control": 0.0,
+          "camera_rot": 0.0
+        }
+      },
+      "montage_pose_seconds": [
+        0.15633335709571838
+      ],
+      "phases": {
+        "contact": {
+          "age_seconds_baseline_candidate": [
+            0.01666666753590107,
+            0.01666666753590107
+          ],
+          "pixels_baseline_candidate": {
+            "left_flank": [
+              {
+                "pixels": 659,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  365,
+                  451,
+                  444
+                ]
+              },
+              {
+                "pixels": 609,
+                "width": 89,
+                "bounds_xyxy": [
+                  363,
+                  365,
+                  451,
+                  445
+                ]
+              }
+            ],
+            "right_flank": [
+              {
+                "pixels": 114,
+                "width": 21,
+                "bounds_xyxy": [
+                  530,
+                  382,
+                  550,
+                  477
+                ]
+              },
+              {
+                "pixels": 113,
+                "width": 23,
+                "bounds_xyxy": [
+                  530,
+                  382,
+                  552,
+                  477
+                ]
+              }
+            ],
+            "near_contact": [
+              {
+                "pixels": 2625,
+                "width": 164,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  550,
+                  485
+                ]
+              },
+              {
+                "pixels": 2589,
+                "width": 166,
+                "bounds_xyxy": [
+                  387,
+                  361,
+                  552,
+                  485
+                ]
+              }
+            ],
+            "range": [
+              {
+                "pixels": 9,
+                "width": 63,
+                "bounds_xyxy": [
+                  465,
+                  529,
+                  527,
+                  664
+                ]
+              },
+              {
+                "pixels": 12,
+                "width": 34,
+                "bounds_xyxy": [
+                  465,
+                  584,
+                  498,
+                  663
+                ]
+              }
+            ]
+          }
+        },
+        "flight": {
+          "age_seconds_baseline_candidate": [
+            0.055333335883915424,
+            0.07133333676028997
+          ],
+          "excluded": "Capture ages differ by more than 3ms."
+        }
+      }
+    }
+  },
+  "candidate_sha256": "dc4979674e6eb44b2432b413bd68c12f225b915068f7092174c26466c8a3ca50",
+  "result": "Rejected: same-geometry 16.7 ms onset did not gain gold at either flank."
+}

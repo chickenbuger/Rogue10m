@@ -30,6 +30,7 @@ BURST = ("EmitterUpdateScript", "SpawnBurst_Instantaneous")
 INITIALIZE = ("ParticleSpawnScript", "InitializeParticle")
 CONE = ("ParticleSpawnScript", VELOCITY)
 SCALE = (UPDATE, SCALE_MODULE)
+SCALE_COLOR = (UPDATE, "ScaleColor")
 
 
 def vector(values):
@@ -73,6 +74,9 @@ def mesh_properties(scale, pitch=0, *, asset=None, pivot=None):
 
 unfold = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge / 0.66), 2.15)"
 UNFOLD_SCALE = f"float3(lerp(0.26, 1.0, {unfold}), lerp(0.62, 1.0, {unfold}), lerp(0.44, 1.0, {unfold}))"
+contact_open = "1.0 - pow(1.0 - saturate(Particles.NormalizedAge), 3.5)"
+CONTACT_SCALE = f"float3(1.0, lerp(0.68, 1.42, {contact_open}), lerp(0.49, 1.22, {contact_open}))"
+CONTACT_ALPHA = "0.88 * pow(1.0 - saturate(Particles.NormalizedAge), 0.72)"
 TUNING = {
     LAUNCH: {
         "StormStroke": (
@@ -90,8 +94,13 @@ TUNING = {
     },
     IMPACT: {
         "JadeSeal": (
-            object_path(f"{FOLDER}/SM_KnuckleStrikeCoil"), mesh_properties((1.22, 2.15, 1.10), -25, pivot=(0, 0, -58)),
-            planned_inputs(.024, (.094, .129), (3.58, 1.74, .27, .52)),
+            object_path(f"{FOLDER}/SM_KnuckleStrikeCoil"),
+            mesh_properties((.85, 2.82, .78), -10, pivot=(-22, 0, -32)),
+            planned_inputs(.008, (.094, .129), (5.10, 2.76, .53, .86))
+            # The inherited Initial.Scale binding evaluates to zero for this emitter.
+            + [(*SCALE, "Initial Mesh Scale", VECTOR, vector((1, 1, 1))),
+               (*SCALE, "Scale Factor", EXPRESSION, {"hlslExpression": CONTACT_SCALE}),
+               (*SCALE_COLOR, "Scale Alpha", EXPRESSION, {"hlslExpression": CONTACT_ALPHA})],
         ),
         "ImpactHaze": (
             "/Engine/BasicShapes/Sphere.Sphere", mesh_properties((1.80, 1.29, .72), pivot=(44, -63, -107)),
